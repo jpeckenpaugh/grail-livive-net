@@ -1,0 +1,12 @@
+[project]
+name = "grail"
+version = "0.0.1"
+description = "Git Repository Anchor Index Layer — deterministic per-repo indexing at selectable time resolutions"
+requires-python = ">=3.14"
+license = { text = "MIT" }
+
+[project.scripts]
+grail = "grail.cli:main"
+
+[tool.grail]
+schema = "schema.sql"

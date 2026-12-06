@@ -1,0 +1,23 @@
+{
+  "repo": "github.com/jpeckenpaugh/nexttext",
+  "horizon": "2026-11-06T23:59:59Z",
+  "resolution_s": 604800,
+  "anchors": [
+    {
+      "sha": "5e00c15dd589a3ec1a61266beb348f719be87d12",
+      "state_ts": "2025-09-29T13:07:59Z",
+      "period_start_ts": "2025-09-29T05:59:31Z",
+      "period_end_ts": "2026-10-20T01:49:11Z",
+      "is_genesis": true,
+      "commit_count": 27
+    },
+    {
+      "sha": "8afd57be8aed079019761768d9552c54cfe7053f",
+      "state_ts": "2026-10-20T01:49:11Z",
+      "period_start_ts": "2026-10-20T01:49:11Z",
+      "period_end_ts": "2026-11-06T23:59:59Z",
+      "is_genesis": false,
+      "commit_count": 22
+    }
+  ]
+}

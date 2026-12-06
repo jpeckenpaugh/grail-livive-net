@@ -1,0 +1,219 @@
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from . import db, gitio, indexer, report, verify
+
+DEFAULT_DB = "build/grail.db"
+DEFAULT_CACHE = "build/cache"
+
+
+def _connect(args):
+    p = Path(args.db)
+    if not p.exists():
+        raise SystemExit(f"database not found: {p} (run `grail init` first)")
+    return db.connect(p)
+
+
+def _resolve_repo(conn, value: str | None):
+    if value is None:
+        return None
+    row = conn.execute(
+        "SELECT * FROM repo WHERE url = ? OR name = ?", (value, value)
+    ).fetchone()
+    if not row:
+        raise SystemExit(f"unknown repo: {value}")
+    return row
+
+
+def cmd_init(args):
+    conn = db.init_db(args.db)
+    db.set_meta(conn, "schema_version", "1")
+    db.set_meta(conn, "tool_version", db.TOOL_VERSION)
+    conn.commit()
+    print(f"initialized {args.db}")
+
+
+def cmd_add(args):
+    conn = _connect(args)
+    ref = gitio.parse_repo_url(args.url)
+    horizon_ts = db.iso_to_epoch(args.horizon)
+    db.set_meta(conn, "horizon_ts", str(horizon_ts))
+    run_id = db.start_run(conn, horizon_ts)
+    try:
+        repo_id, n = indexer.ingest(conn, ref, Path(args.cache), horizon_ts, run_id)
+        db.finish_run(conn, run_id)
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    print(f"added {ref.url}: {n} commits (repo_id={repo_id})")
+
+
+def cmd_index(args):
+    conn = _connect(args)
+    horizon = db.get_meta(conn, "horizon_ts")
+    if not horizon:
+        raise SystemExit("no horizon set; run `grail add` first")
+    horizon_ts = int(horizon)
+    resolutions = [db.parse_resolution(r) for r in args.resolution]
+    repo = _resolve_repo(conn, args.repo)
+    repos = [repo] if repo else conn.execute("SELECT * FROM repo ORDER BY url").fetchall()
+    run_id = db.start_run(conn, horizon_ts)
+    try:
+        for row in repos:
+            for res in resolutions:
+                bursts, anchors = indexer.index_repo(
+                    conn, row, Path(args.cache), res, horizon_ts, run_id
+                )
+                print(f"{row['url']} @ {res}s: {bursts} bursts, {anchors} anchors")
+        db.finish_run(conn, run_id)
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+
+
+def cmd_state(args):
+    conn = _connect(args)
+    res = db.parse_resolution(args.resolution)
+    at = db.iso_to_epoch(args.as_of)
+    repo = _resolve_repo(conn, args.repo)
+    sql = (
+        "SELECT r.url, a.sha, a.state_ts, a.period_start_ts, a.period_end_ts, a.is_genesis "
+        "FROM anchor a JOIN repo r ON r.id = a.repo_id "
+        "WHERE a.resolution_s = ? AND ? >= a.period_start_ts AND ? < a.period_end_ts"
+    )
+    params = [res, at, at]
+    if repo:
+        sql += " AND r.id = ?"
+        params.append(repo["id"])
+    sql += " ORDER BY r.url"
+    rows = conn.execute(sql, params).fetchall()
+    if not rows:
+        raise SystemExit("no settled state at that time")
+    payload = [
+        {
+            "repo": r["url"],
+            "as_of": db.epoch_to_iso(at),
+            "resolution_s": res,
+            "sha": r["sha"],
+            "state_ts": db.epoch_to_iso(r["state_ts"]),
+            "period": [db.epoch_to_iso(r["period_start_ts"]), db.epoch_to_iso(r["period_end_ts"])],
+            "genesis": bool(r["is_genesis"]),
+        }
+        for r in rows
+    ]
+    if args.json:
+        print(json.dumps(payload, indent=2))
+    else:
+        for p in payload:
+            print(f"{p['repo']} @ {p['as_of']} -> {p['sha'][:12]} (settled {p['state_ts']})")
+
+
+def cmd_timeline(args):
+    conn = _connect(args)
+    res = db.parse_resolution(args.resolution)
+    repo = _resolve_repo(conn, args.repo)
+    sql = (
+        "SELECT r.url, a.sha, a.state_ts, a.period_start_ts, a.period_end_ts, a.is_genesis, "
+        "       b.commit_count "
+        "FROM anchor a JOIN repo r ON r.id = a.repo_id "
+        "LEFT JOIN burst b ON b.id = a.burst_id "
+        "WHERE a.resolution_s = ?"
+    )
+    params = [res]
+    if repo:
+        sql += " AND r.id = ?"
+        params.append(repo["id"])
+    sql += " ORDER BY r.url, a.period_start_ts"
+    rows = conn.execute(sql, params).fetchall()
+    for r in rows:
+        mark = "*" if r["is_genesis"] else " "
+        print(
+            f"{mark} {db.epoch_to_date(r['period_start_ts'])} .. "
+            f"{db.epoch_to_date(r['period_end_ts'])}  settled {db.epoch_to_date(r['state_ts'])}  "
+            f"{r['sha'][:10]}  commits={r['commit_count']}  {r['url']}"
+        )
+
+
+def cmd_verify(args):
+    conn = _connect(args)
+    errors = verify.check(conn)
+    if errors:
+        print(f"FAIL ({len(errors)} error(s))")
+        for e in errors:
+            print(f"  - {e}")
+        raise SystemExit(1)
+    print(f"OK  fingerprint={db.logical_hash(conn)}")
+
+
+def cmd_report(args):
+    conn = _connect(args)
+    report.write(conn, args.repo, args.out)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="grail", description="Git Repository Anchor Index Layer")
+    sub = p.add_subparsers(dest="command", required=True)
+
+    s = sub.add_parser("init", help="create the SQLite database")
+    s.add_argument("--db", default=DEFAULT_DB)
+    s.set_defaults(func=cmd_init)
+
+    s = sub.add_parser("add", help="ingest one repository")
+    s.add_argument("--db", default=DEFAULT_DB)
+    s.add_argument("--url", required=True)
+    s.add_argument("--horizon", required=True)
+    s.add_argument("--cache", default=DEFAULT_CACHE)
+    s.set_defaults(func=cmd_add)
+
+    s = sub.add_parser("index", help="sessionize into anchors and compute metrics")
+    s.add_argument("--db", default=DEFAULT_DB)
+    s.add_argument("--resolution", action="append", default=None,
+                   help="e.g. 1d, 48h, 7d; repeatable")
+    s.add_argument("--repo", default=None)
+    s.add_argument("--cache", default=DEFAULT_CACHE)
+    s.set_defaults(func=cmd_index)
+
+    s = sub.add_parser("state", help="settled state as of a time")
+    s.add_argument("--db", default=DEFAULT_DB)
+    s.add_argument("--repo", default=None)
+    s.add_argument("--as-of", dest="as_of", required=True)
+    s.add_argument("--resolution", default="7d")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(func=cmd_state)
+
+    s = sub.add_parser("timeline", help="list anchors")
+    s.add_argument("--db", default=DEFAULT_DB)
+    s.add_argument("--repo", default=None)
+    s.add_argument("--resolution", default="7d")
+    s.set_defaults(func=cmd_timeline)
+
+    s = sub.add_parser("verify", help="check invariants")
+    s.add_argument("--db", default=DEFAULT_DB)
+    s.set_defaults(func=cmd_verify)
+
+    s = sub.add_parser("report", help="render a markdown report")
+    s.add_argument("--db", default=DEFAULT_DB)
+    s.add_argument("--repo", required=True)
+    s.add_argument("--out", required=True)
+    s.set_defaults(func=cmd_report)
+
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if getattr(args, "resolution", None) is None:
+        args.resolution = ["7d"]
+    args.func(args)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
