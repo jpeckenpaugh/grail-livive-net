@@ -44,7 +44,7 @@ def cmd_add(args):
     db.set_meta(conn, "horizon_ts", str(horizon_ts))
     run_id = db.start_run(conn, horizon_ts)
     try:
-        repo_id, n = indexer.ingest(conn, ref, Path(args.cache), horizon_ts, run_id)
+        repo_id, n = indexer.ingest(conn, ref, Path(args.cache), horizon_ts, run_id, refresh=args.refresh)
         db.finish_run(conn, run_id)
         conn.commit()
     except Exception:
@@ -63,11 +63,14 @@ def cmd_index(args):
     repo = _resolve_repo(conn, args.repo)
     repos = [repo] if repo else conn.execute("SELECT * FROM repo ORDER BY url").fetchall()
     run_id = db.start_run(conn, horizon_ts)
+    metric_cache: dict = {}
     try:
         for row in repos:
+            ref = gitio.RepoRef(row["host"], row["owner"], row["name"])
+            repo_dir = gitio.ensure_clone(ref, Path(args.cache), refresh=args.refresh)
             for res in resolutions:
                 bursts, anchors = indexer.index_repo(
-                    conn, row, Path(args.cache), res, horizon_ts, run_id
+                    conn, row, repo_dir, res, horizon_ts, run_id, metric_cache
                 )
                 print(f"{row['url']} @ {res}s: {bursts} bursts, {anchors} anchors")
         db.finish_run(conn, run_id)
@@ -181,6 +184,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--url", required=True)
     s.add_argument("--horizon", required=True)
     s.add_argument("--cache", default=DEFAULT_CACHE)
+    s.add_argument("--refresh", action="store_true", help="fetch an existing local clone")
     s.set_defaults(func=cmd_add)
 
     s = sub.add_parser("index", help="sessionize into anchors and compute metrics")
@@ -189,6 +193,7 @@ def build_parser() -> argparse.ArgumentParser:
                    help="e.g. 1d, 48h, 7d; repeatable")
     s.add_argument("--repo", default=None)
     s.add_argument("--cache", default=DEFAULT_CACHE)
+    s.add_argument("--refresh", action="store_true", help="fetch existing local clones")
     s.set_defaults(func=cmd_index)
 
     s = sub.add_parser("state", help="settled state as of a time")

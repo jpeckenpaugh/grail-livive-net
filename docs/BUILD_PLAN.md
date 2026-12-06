@@ -48,3 +48,11 @@ Cross-repo edges, centrality/ranking, multi-repo discovery, surfaces, web UI.
 - Fork contamination → `repo.is_fork` field reserves the case; `nexttext` is safe.
 - Metric drift → `meta.tool_version` + rebuildable metrics.
 - Nondeterminism → logical fingerprint over natural keys.
+
+## v0.0.3 — 10-repo cohort (2026-12-06)
+
+- Cohort: first 10 public, non-fork repos by creation under `jpeckenpaugh`.
+- Size cap: 100 MB (skips lumentera, aom, rigd-livive-net).
+- Network: one GitHub API request; one full clone per repo; no refetch per resolution.
+- Determinism: metric cache keyed by (repo, anchor SHA); export excludes wall-clock.
+- Gate: verify OK, `web/data` stable across a clean rebuild, client switches repos.

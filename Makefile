@@ -2,10 +2,13 @@ PY      ?= python3.14
 REPO    ?= github.com/jpeckenpaugh/nexttext
 HORIZON ?= 2026-11-06T23:59:59Z
 DB      ?= build/grail.db
+LIMIT   ?= 10
+MAX_SIZE_KB ?= 100000
+RESOLUTIONS ?= 3600s,86400s,172800s,604800s,2592000s,7776000s
 
 export PYTHONPATH := src
 
-.PHONY: test demo web clean
+.PHONY: test demo web web1 clean
 
 test:
 	$(PY) -m unittest discover -s tests -v
@@ -19,9 +22,25 @@ demo:
 	$(PY) -m grail timeline --db $(DB) --resolution 7d
 	$(PY) -m grail report --db $(DB) --repo $(REPO) --out docs/nexttext-report.md
 
-# Build the deterministic static-site data from scratch:
-# fresh DB -> ingest -> index at all six public resolutions -> verify -> export JSON.
+# Build the 10-repo cohort deterministically: one API cohort request, one local
+# clone per repo, six resolutions, verify, JSON export, per-repo reports.
 web:
+	rm -rf build
+	$(PY) scripts/crawl_first_public.py \
+		--account jpeckenpaugh \
+		--limit $(LIMIT) \
+		--max-size-kb $(MAX_SIZE_KB) \
+		--horizon $(HORIZON) \
+		--db $(DB) \
+		--cache build/cache \
+		--resolutions "$(RESOLUTIONS)" \
+		--export web/data \
+		--reports-dir docs/repos \
+		--fresh
+	$(PY) -m grail report --db $(DB) --repo $(REPO) --out docs/nexttext-report.md
+
+# Single-repo build retained for debugging the original vertical slice.
+web1:
 	rm -rf build
 	$(PY) -m grail init --db $(DB)
 	$(PY) -m grail add --db $(DB) --url $(REPO) --horizon $(HORIZON)

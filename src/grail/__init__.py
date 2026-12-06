@@ -1,3 +1,3 @@
 """GRAIL — Git Repository Anchor Index Layer."""
 
-__version__ = "0.0.2"
+__version__ = "0.0.3"

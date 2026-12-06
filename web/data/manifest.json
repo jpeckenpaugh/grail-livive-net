@@ -5,7 +5,7 @@
   "repos": [
     {
       "bytes": 63706,
-      "fingerprint": "6542ea20b76f47d7f8761040ca42cfa74c7196e54767770bbe7635d604a55105",
+      "fingerprint": "0f5eef4f75aba4132863076e914bb7e49b2651631a76f8dd36c294c01569017e",
       "host": "github.com",
       "name": "nexttext",
       "owner": "jpeckenpaugh",
@@ -18,10 +18,181 @@
         2592000,
         7776000
       ],
-      "sha256": "dfa8df71cacfdede9badfce20cf84cbb0889606a22fc8f457bce1018129927b8",
+      "sha256": "83ed6f4653cf2a06dc1454b920e93b27639611ec01963d1e73490dbf1abc7e5e",
       "slug": "nexttext",
       "url": "github.com/jpeckenpaugh/nexttext"
+    },
+    {
+      "bytes": 25995,
+      "fingerprint": "0f5eef4f75aba4132863076e914bb7e49b2651631a76f8dd36c294c01569017e",
+      "host": "github.com",
+      "name": "gemini_bootstrap",
+      "owner": "jpeckenpaugh",
+      "path": "repos/gemini_bootstrap.json",
+      "resolutions": [
+        3600,
+        86400,
+        172800,
+        604800,
+        2592000,
+        7776000
+      ],
+      "sha256": "17b424be2b7e816e5a89773f890e941239eb6a0e3d76e13655114279c91154c3",
+      "slug": "gemini_bootstrap",
+      "url": "github.com/jpeckenpaugh/gemini_bootstrap"
+    },
+    {
+      "bytes": 25116,
+      "fingerprint": "0f5eef4f75aba4132863076e914bb7e49b2651631a76f8dd36c294c01569017e",
+      "host": "github.com",
+      "name": "seekdepth-game",
+      "owner": "jpeckenpaugh",
+      "path": "repos/seekdepth-game.json",
+      "resolutions": [
+        3600,
+        86400,
+        172800,
+        604800,
+        2592000,
+        7776000
+      ],
+      "sha256": "a06f7530e8d7b91c00fc7a5564e455358d6597197d1d27d14cb0940b4b345a52",
+      "slug": "seekdepth-game",
+      "url": "github.com/jpeckenpaugh/seekdepth-game"
+    },
+    {
+      "bytes": 45816,
+      "fingerprint": "0f5eef4f75aba4132863076e914bb7e49b2651631a76f8dd36c294c01569017e",
+      "host": "github.com",
+      "name": "ai_chat_distil_01",
+      "owner": "jpeckenpaugh",
+      "path": "repos/ai_chat_distil_01.json",
+      "resolutions": [
+        3600,
+        86400,
+        172800,
+        604800,
+        2592000,
+        7776000
+      ],
+      "sha256": "0c9bab8fd6e75db9cd6aae486110a64d4c759aae2e1f3a547c56dbe5d1e47d41",
+      "slug": "ai_chat_distil_01",
+      "url": "github.com/jpeckenpaugh/ai_chat_distil_01"
+    },
+    {
+      "bytes": 64815,
+      "fingerprint": "0f5eef4f75aba4132863076e914bb7e49b2651631a76f8dd36c294c01569017e",
+      "host": "github.com",
+      "name": "lokarta",
+      "owner": "jpeckenpaugh",
+      "path": "repos/lokarta.json",
+      "resolutions": [
+        3600,
+        86400,
+        172800,
+        604800,
+        2592000,
+        7776000
+      ],
+      "sha256": "dcf84e15075ea6826b708bc3ecc3158334cc4bfc8bad3842fed6836dae6f8be8",
+      "slug": "lokarta",
+      "url": "github.com/jpeckenpaugh/lokarta"
+    },
+    {
+      "bytes": 314741,
+      "fingerprint": "0f5eef4f75aba4132863076e914bb7e49b2651631a76f8dd36c294c01569017e",
+      "host": "github.com",
+      "name": "jpeckenpaugh.github.io",
+      "owner": "jpeckenpaugh",
+      "path": "repos/jpeckenpaugh.github.io.json",
+      "resolutions": [
+        3600,
+        86400,
+        172800,
+        604800,
+        2592000,
+        7776000
+      ],
+      "sha256": "ee65de7d0d5fc53ecb2356b45604dbd8aa097e0184b5d858c884711f5324c910",
+      "slug": "jpeckenpaugh.github.io",
+      "url": "github.com/jpeckenpaugh/jpeckenpaugh.github.io"
+    },
+    {
+      "bytes": 21622,
+      "fingerprint": "0f5eef4f75aba4132863076e914bb7e49b2651631a76f8dd36c294c01569017e",
+      "host": "github.com",
+      "name": "python_classes",
+      "owner": "jpeckenpaugh",
+      "path": "repos/python_classes.json",
+      "resolutions": [
+        3600,
+        86400,
+        172800,
+        604800,
+        2592000,
+        7776000
+      ],
+      "sha256": "b4c7042ed2d6bd9c104daa88845e4ef75b61fa204e0a9a20a12e8a119019feea",
+      "slug": "python_classes",
+      "url": "github.com/jpeckenpaugh/python_classes"
+    },
+    {
+      "bytes": 28777,
+      "fingerprint": "0f5eef4f75aba4132863076e914bb7e49b2651631a76f8dd36c294c01569017e",
+      "host": "github.com",
+      "name": "apertiasm-en-es",
+      "owner": "jpeckenpaugh",
+      "path": "repos/apertiasm-en-es.json",
+      "resolutions": [
+        3600,
+        86400,
+        172800,
+        604800,
+        2592000,
+        7776000
+      ],
+      "sha256": "bcd9b0abc2b1e7d72b92c61e952495f9ead5ad06f926ec073b6ae3d42ab6ae09",
+      "slug": "apertiasm-en-es",
+      "url": "github.com/jpeckenpaugh/apertiasm-en-es"
+    },
+    {
+      "bytes": 63790,
+      "fingerprint": "0f5eef4f75aba4132863076e914bb7e49b2651631a76f8dd36c294c01569017e",
+      "host": "github.com",
+      "name": "EuchreGame",
+      "owner": "jpeckenpaugh",
+      "path": "repos/EuchreGame.json",
+      "resolutions": [
+        3600,
+        86400,
+        172800,
+        604800,
+        2592000,
+        7776000
+      ],
+      "sha256": "43085400c5bb1b503204bbc6498ba154a0f594bc9c54f23adbb899f6f36ff0a9",
+      "slug": "EuchreGame",
+      "url": "github.com/jpeckenpaugh/EuchreGame"
+    },
+    {
+      "bytes": 79000,
+      "fingerprint": "0f5eef4f75aba4132863076e914bb7e49b2651631a76f8dd36c294c01569017e",
+      "host": "github.com",
+      "name": "game-pending",
+      "owner": "jpeckenpaugh",
+      "path": "repos/game-pending.json",
+      "resolutions": [
+        3600,
+        86400,
+        172800,
+        604800,
+        2592000,
+        7776000
+      ],
+      "sha256": "f9be5083820ff4506251335a9a54ac971d579b7ee5740818855d0a0783b2ca24",
+      "slug": "game-pending",
+      "url": "github.com/jpeckenpaugh/game-pending"
     }
   ],
-  "tool_version": "0.0.2"
+  "tool_version": "0.0.3"
 }

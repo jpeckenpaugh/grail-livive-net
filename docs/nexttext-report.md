@@ -2,8 +2,8 @@
 
 - **Repo:** `github.com/jpeckenpaugh/nexttext`
 - **Horizon:** 2026-11-06 23:59:59 UTC
-- **Tool:** GRAIL 0.0.2
-- **Fingerprint:** `6542ea20b76f47d7f8761040ca42cfa74c7196e54767770bbe7635d604a55105`
+- **Tool:** GRAIL 0.0.3
+- **Fingerprint:** `0f5eef4f75aba4132863076e914bb7e49b2651631a76f8dd36c294c01569017e`
 
 ## Summary
 

@@ -41,25 +41,23 @@ def _git(repo_dir: Path | None, *args: str, text: bool = True) -> subprocess.Com
     return subprocess.run(cmd, check=True, capture_output=True, text=text)
 
 
-def ensure_clone(ref: RepoRef, cache_dir: Path) -> Path:
+def ensure_clone(ref: RepoRef, cache_dir: Path, refresh: bool = False, partial: bool = False) -> Path:
+    """Return a local bare clone. Network is touched only on first use or refresh.
+
+    The first 10-repo experiment uses full clones: commit stats (--numstat) need
+    blob content, so a filtered clone would lazily fetch the same bytes anyway.
+    """
     cache_dir.mkdir(parents=True, exist_ok=True)
     dest = cache_dir / f"{ref.owner}__{ref.name}.git"
     if dest.exists():
-        _git(dest, "fetch", "--quiet", "--prune", "origin")
+        if refresh:
+            _git(dest, "fetch", "--quiet", "--prune", "origin")
         return dest
-    try:
-        _git(
-            None,
-            "clone",
-            "--quiet",
-            "--bare",
-            "--filter=blob:none",
-            ref.clone_url,
-            str(dest),
-        )
-    except subprocess.CalledProcessError:
-        # Server may not support partial clone; fall back to a full bare clone.
-        _git(None, "clone", "--quiet", "--bare", ref.clone_url, str(dest))
+    cmd = ["clone", "--quiet", "--bare"]
+    if partial:
+        cmd.append("--filter=blob:none")
+    cmd += [ref.clone_url, str(dest)]
+    _git(None, *cmd)
     return dest
 
 

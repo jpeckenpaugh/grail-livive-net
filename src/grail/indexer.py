@@ -10,8 +10,9 @@ def _repo_row(conn, ref: gitio.RepoRef):
     return conn.execute("SELECT * FROM repo WHERE url = ?", (ref.url,)).fetchone()
 
 
-def ingest(conn, ref: gitio.RepoRef, cache_dir: Path, horizon_ts: int, run_id: int) -> tuple[int, int]:
-    repo_dir = gitio.ensure_clone(ref, cache_dir)
+def ingest(conn, ref: gitio.RepoRef, cache_dir: Path, horizon_ts: int, run_id: int,
+           refresh: bool = False) -> tuple[int, int]:
+    repo_dir = gitio.ensure_clone(ref, cache_dir, refresh=refresh)
     commits = gitio.list_commits(repo_dir, horizon_ts)
     if not commits:
         raise RuntimeError(f"{ref.url}: no commits at or before the horizon")
@@ -68,14 +69,13 @@ def _commit_dicts(conn, repo_id: int) -> list[dict]:
 def index_repo(
     conn,
     repo_row,
-    cache_dir: Path,
+    repo_dir: Path,
     resolution_s: int,
     horizon_ts: int,
     run_id: int,
+    metric_cache: dict | None = None,
 ) -> tuple[int, int]:
     repo_id = int(repo_row["id"])
-    ref = gitio.RepoRef(repo_row["host"], repo_row["owner"], repo_row["name"])
-    repo_dir = gitio.ensure_clone(ref, cache_dir)
     commits = _commit_dicts(conn, repo_id)
     if not commits:
         raise RuntimeError(f"{repo_row['url']}: ingest first (no commits stored)")
@@ -109,8 +109,14 @@ def index_repo(
         )
         anchor_id = int(cur.lastrowid)
 
-        entries = gitio.tree_entries(repo_dir, anchor.sha)
-        metric, languages = metrics.compute(repo_dir, anchor.sha, entries)
+        cache_key = (repo_id, anchor.sha)
+        if metric_cache is not None and cache_key in metric_cache:
+            metric, languages = metric_cache[cache_key]
+        else:
+            entries = gitio.tree_entries(repo_dir, anchor.sha)
+            metric, languages = metrics.compute(repo_dir, anchor.sha, entries)
+            if metric_cache is not None:
+                metric_cache[cache_key] = (metric, languages)
         conn.execute(
             "INSERT INTO anchor_metric(anchor_id, files, bytes, loc_total, binary_files, "
             "       vendored_files, generated_files, dir_depth_max, largest_file_bytes, "

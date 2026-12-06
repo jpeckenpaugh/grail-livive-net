@@ -7,21 +7,24 @@ resolutions. SQLite-backed, Python standard library only.
 
 Live client: <https://grail.livive.net/>
 
-## What v0.0.2 is
+## What v0.0.3 is
 
-v0.0.2 is a **single-repo vertical slice** with a static web client and a versioned
-JSON export. It ingests one repository, sessionizes its history into anchors, measures
-each anchor, verifies the result, and exports the whole index as deterministic JSON
-that a browser can read from `web/data/`.
+v0.0.3 expands the vertical slice to the **first 10 public, non-fork repositories**
+created under `jpeckenpaugh`, oldest first, each indexed at six resolutions. It
+sessionizes each history into anchors, measures each anchor, verifies the corpus,
+and exports a deterministic JSON catalog that the static client loads.
 
 The build is still deliberately narrow:
 
-- **One repository** (`github.com/jpeckenpaugh/nexttext`).
+- **Ten repositories** (creation order; 100 MB size cap for this first cohort).
 - **Six fixed resolutions**: 1h, 1d, 2d, 7d, 30d, 90d.
-- **No** cross-repo edges, no centrality or ranking, and no multi-repo discovery.
+- **No** cross-repo edges, no centrality or ranking, and no multi-repo discovery
+  beyond the account-level cohort selection.
+- One **full local clone per repo**; no re-fetches across resolutions.
 
-Guinea pig: [`jpeckenpaugh/nexttext`](https://github.com/jpeckenpaugh/nexttext) —
-49 commits, 5 active days, one 380.7-day dormancy.
+Cohort: `nexttext`, `gemini_bootstrap`, `seekdepth-game`, `ai_chat_distil_01`,
+`lokarta`, `jpeckenpaugh.github.io`, `python_classes`, `apertiasm-en-es`,
+`EuchreGame`, `game-pending`.
 
 ## Quickstart
 
@@ -33,10 +36,11 @@ make test
 make web
 ```
 
-`make web` performs a clean rebuild: it removes `build/`, creates a fresh SQLite
-database, ingests the repository at horizon `2026-11-06T23:59:59Z`, indexes all six
-resolutions, runs `grail verify`, writes the JSON export to `web/data/`, and
-regenerates `docs/nexttext-report.md`.
+`make web` performs a clean rebuild: it removes `build/`, selects the 10-repo cohort
+with one GitHub API request, clones each repo once into `build/cache/`, ingests at
+horizon `2026-11-06T23:59:59Z`, indexes all six resolutions, runs `grail verify`,
+writes the JSON export to `web/data/`, and regenerates one report per repo under
+`docs/repos/`. `make web1` retains the original single-repo `nexttext` build.
 
 To preview the static client locally:
 
@@ -53,7 +57,7 @@ The committed export lives in `web/data/`:
 
 ```
 web/data/manifest.json        index of repos, horizon, resolutions, SHA-256 hashes
-web/data/repos/nexttext.json  the full repo: anchors, metrics, languages, commits
+web/data/repos/<slug>.json   one repo: anchors, metrics, languages, commits
 ```
 
 The format is specified in [`docs/EXPORT_CONTRACT.md`](docs/EXPORT_CONTRACT.md).
@@ -100,7 +104,7 @@ python3.14 -m grail timeline --db build/grail.db --repo nexttext --resolution 7d
 ## Architecture
 
 ```
-git (bare partial clone) -> gitio -> indexer/sessionize -> metrics -> SQLite
+git (one full bare clone/repo) -> gitio -> indexer/sessionize -> metrics -> SQLite
                                                                        |
                                         verify / report / export <----+
                                                                        |
@@ -109,12 +113,14 @@ git (bare partial clone) -> gitio -> indexer/sessionize -> metrics -> SQLite
 
 - `src/grail/cli.py` — command dispatch (`init`, `add`, `index`, `state`,
   `timeline`, `verify`, `report`, `export`).
-- `src/grail/gitio.py` — repository URL parsing and the local bare partial clone.
+- `src/grail/gitio.py` — repository URL parsing and the local bare clone (partial optional).
 - `src/grail/indexer.py`, `sessionize.py` — commit walk, bursts, anchors, periods.
 - `src/grail/metrics.py` — files, bytes, LOC, languages, tests, docs, dependencies.
 - `src/grail/verify.py` — invariant checks and the logical fingerprint.
 - `src/grail/report.py`, `db.py` — report rendering, persistence, and JSON export support.
+- `scripts/crawl_first_public.py` — one API cohort request, one clone per repo, six resolutions.
 - `web/` — static client (`index.html`, `app.js`, `styles.css`) plus generated `data/`.
+- `docs/repos/` — generated per-repo reports.
 - `schema.sql` — SQLite schema.
 
 Determinism is enforced by `grail verify`, which prints a logical fingerprint over

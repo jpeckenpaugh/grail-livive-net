@@ -1,0 +1,963 @@
+{
+  "commits": [
+    {
+      "additions": 84,
+      "deletions": 0,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T07:56:11Z",
+      "message": "Init",
+      "sha": "ff02e32bd067defd1f95e9846ef3b1b184ef71d6",
+      "short": "ff02e32b",
+      "ts": 1766390171
+    },
+    {
+      "additions": 212,
+      "deletions": 7,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T08:25:17Z",
+      "message": "gameboard 2d",
+      "sha": "90f177340964a0d7f9ef9508f49901b989226949",
+      "short": "90f17734",
+      "ts": 1766391917
+    },
+    {
+      "additions": 170,
+      "deletions": 70,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T08:35:19Z",
+      "message": "3d gameboard",
+      "sha": "c7e03aa59eaa3a0aa02671144883fd1615719c84",
+      "short": "c7e03aa5",
+      "ts": 1766392519
+    },
+    {
+      "additions": 8,
+      "deletions": 7,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T08:50:53Z",
+      "message": "debug rotation",
+      "sha": "be64fbe95aa2caeb65bc6b05de051d02dda3298f",
+      "short": "be64fbe9",
+      "ts": 1766393453
+    },
+    {
+      "additions": 18,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T08:52:11Z",
+      "message": "color",
+      "sha": "ecdd019d718c25e7a19f861c417b52add8254b19",
+      "short": "ecdd019d",
+      "ts": 1766393531
+    },
+    {
+      "additions": 96,
+      "deletions": 35,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T09:15:43Z",
+      "message": "3d euclidan distance for coloring",
+      "sha": "bfb48a97cded1cf409f56e0649b247895ef135ad",
+      "short": "bfb48a97",
+      "ts": 1766394943
+    },
+    {
+      "additions": 90,
+      "deletions": 29,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T09:20:58Z",
+      "message": "click to remove cell",
+      "sha": "a718ddaf6d1f3d168eff31981fa6ffb62a524bdf",
+      "short": "a718ddaf",
+      "ts": 1766395258
+    },
+    {
+      "additions": 12,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T09:24:30Z",
+      "message": "wip",
+      "sha": "c0fe086720d66fd441029738503ff69afa33a7b8",
+      "short": "c0fe0867",
+      "ts": 1766395470
+    },
+    {
+      "additions": 29,
+      "deletions": 60,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T09:29:57Z",
+      "message": "fix shading",
+      "sha": "0c3f3589ebc445f1e8452547e256c99f40c800e9",
+      "short": "0c3f3589",
+      "ts": 1766395797
+    },
+    {
+      "additions": 8,
+      "deletions": 21,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T09:32:24Z",
+      "message": "key updates",
+      "sha": "70bcd576b94922547d035e23b6304cb30107d873",
+      "short": "70bcd576",
+      "ts": 1766395944
+    },
+    {
+      "additions": 18,
+      "deletions": 6,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T09:34:16Z",
+      "message": "WIP",
+      "sha": "93b39bdcb5df45e7b1ecee104cc6cf5c19c556f5",
+      "short": "93b39bdc",
+      "ts": 1766396056
+    },
+    {
+      "additions": 26,
+      "deletions": 8,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T09:44:36Z",
+      "message": "WIP",
+      "sha": "44fed85427eb8ec1a04234df01a21456ac862f62",
+      "short": "44fed854",
+      "ts": 1766396676
+    },
+    {
+      "additions": 70,
+      "deletions": 16,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T10:04:30Z",
+      "message": "rotation debug",
+      "sha": "06e08d7eaa96469784c950cdb8622fe333e8412f",
+      "short": "06e08d7e",
+      "ts": 1766397870
+    },
+    {
+      "additions": 72,
+      "deletions": 49,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T10:17:41Z",
+      "message": "rotation working - click face not",
+      "sha": "668f5fd44d906d0957a272dbf1a89d8701729231",
+      "short": "668f5fd4",
+      "ts": 1766398661
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T10:19:42Z",
+      "message": "rotation and clicking working",
+      "sha": "05c45eb601441468613cc9722de12164ecaa5938",
+      "short": "05c45eb6",
+      "ts": 1766398782
+    },
+    {
+      "additions": 17,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T10:28:04Z",
+      "message": "WIP",
+      "sha": "b6767f0839789c9ac7229c03972de5a51ab46ec6",
+      "short": "b6767f08",
+      "ts": 1766399284
+    },
+    {
+      "additions": 9,
+      "deletions": 4,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T10:30:13Z",
+      "message": "cell clickability debugged",
+      "sha": "4a1241b402d1d0e659fcd6d6230811eb12e6c78c",
+      "short": "4a1241b4",
+      "ts": 1766399413
+    },
+    {
+      "additions": 48,
+      "deletions": 14,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T10:33:27Z",
+      "message": "2 players",
+      "sha": "43cfea3b88e11c77bc9769858397e80502c7d245",
+      "short": "43cfea3b",
+      "ts": 1766399607
+    },
+    {
+      "additions": 93,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T10:51:15Z",
+      "message": "new game animation",
+      "sha": "ce8875dc6cda0205b3ec75b78127d425077273f1",
+      "short": "ce8875dc",
+      "ts": 1766400675
+    },
+    {
+      "additions": 2,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T10:54:18Z",
+      "message": "game start",
+      "sha": "e0f5b9b9f8d4d010a23ff131d8d52d668861dcb7",
+      "short": "e0f5b9b9",
+      "ts": 1766400858
+    },
+    {
+      "additions": 68,
+      "deletions": 30,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T11:03:27Z",
+      "message": "players",
+      "sha": "bfb8699881e979d2c771de421f694fdb8c880150",
+      "short": "bfb86998",
+      "ts": 1766401407
+    },
+    {
+      "additions": 2,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T11:05:35Z",
+      "message": "logic",
+      "sha": "2828b4bed4ee37b9001a091277c2cb28839636df",
+      "short": "2828b4be",
+      "ts": 1766401535
+    },
+    {
+      "additions": 32,
+      "deletions": 18,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T11:10:32Z",
+      "message": "layout",
+      "sha": "ab24b6c17844f9bb7248ec794eca90dcf0eda82c",
+      "short": "ab24b6c1",
+      "ts": 1766401832
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T11:17:24Z",
+      "message": "main gameboard",
+      "sha": "28eb697732085feeab21c8a284ad5f5d7248efc5",
+      "short": "28eb6977",
+      "ts": 1766402244
+    },
+    {
+      "additions": 685,
+      "deletions": 705,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T11:35:03Z",
+      "message": "cleanup",
+      "sha": "e2bcf85262276cf314d0663cbf082f4079ce626b",
+      "short": "e2bcf852",
+      "ts": 1766403303
+    },
+    {
+      "additions": 39,
+      "deletions": 3,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T11:37:34Z",
+      "message": "SeekDepth",
+      "sha": "968f565f20b073dfb04c0e48b66de6349c6c89f8",
+      "short": "968f565f",
+      "ts": 1766403454
+    },
+    {
+      "additions": 118,
+      "deletions": 4,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T11:57:45Z",
+      "message": "power cells",
+      "sha": "9e9f58ab3b7634ff59941b786e727a32bdaa258b",
+      "short": "9e9f58ab",
+      "ts": 1766404665
+    },
+    {
+      "additions": 101,
+      "deletions": 7,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T12:07:22Z",
+      "message": "power cell",
+      "sha": "f9b84386893d1720b1a0f7e160614219980349a2",
+      "short": "f9b84386",
+      "ts": 1766405242
+    },
+    {
+      "additions": 60,
+      "deletions": 4,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T12:31:21Z",
+      "message": "WIP",
+      "sha": "fe100912eae9885eba322746336eb81b10010acb",
+      "short": "fe100912",
+      "ts": 1766406681
+    },
+    {
+      "additions": 27,
+      "deletions": 7,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T12:43:56Z",
+      "message": "gameboard",
+      "sha": "46f6f7269d86588e1fd77395e83ba4ee3e70c5e6",
+      "short": "46f6f726",
+      "ts": 1766407436
+    },
+    {
+      "additions": 19,
+      "deletions": 4,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T13:05:31Z",
+      "message": "adjust game cube size",
+      "sha": "65be8484ae82b75d1a6cb6499bc807c95ed5858a",
+      "short": "65be8484",
+      "ts": 1766408731
+    },
+    {
+      "additions": 173,
+      "deletions": 3,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T13:18:42Z",
+      "message": "new game settings wip",
+      "sha": "d3b301aca0841998355aec2420f1f8ce8c373b52",
+      "short": "d3b301ac",
+      "ts": 1766409522
+    },
+    {
+      "additions": 75,
+      "deletions": 20,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T13:29:00Z",
+      "message": "Title Screen",
+      "sha": "8055afc94ad2cc64edc37396f05d92ee6e0769d4",
+      "short": "8055afc9",
+      "ts": 1766410140
+    },
+    {
+      "additions": 47,
+      "deletions": 25,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T13:36:23Z",
+      "message": "title",
+      "sha": "66371f12151450c383098a14d23492d057206189",
+      "short": "66371f12",
+      "ts": 1766410583
+    },
+    {
+      "additions": 129,
+      "deletions": 5,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T13:44:56Z",
+      "message": "1 player option",
+      "sha": "2d6980e090c530087140ca8d778cb12816f2986c",
+      "short": "2d6980e0",
+      "ts": 1766411096
+    },
+    {
+      "additions": 216,
+      "deletions": 40,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T14:12:06Z",
+      "message": "enhancements",
+      "sha": "2262078284ab785d2c002ff490900d01bb3c8979",
+      "short": "22620782",
+      "ts": 1766412726
+    },
+    {
+      "additions": 114,
+      "deletions": 2,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T14:25:26Z",
+      "message": "wip",
+      "sha": "7a2e0cfa272aecae41363c97eb24257ea96ad7bd",
+      "short": "7a2e0cfa",
+      "ts": 1766413526
+    },
+    {
+      "additions": 209,
+      "deletions": 52,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T14:56:22Z",
+      "message": "UI cleanup",
+      "sha": "55952c9137ccafedbeb0011742403c1b5e361e8a",
+      "short": "55952c91",
+      "ts": 1766415382
+    },
+    {
+      "additions": 100,
+      "deletions": 3,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T15:02:15Z",
+      "message": "multiplier scoreboards",
+      "sha": "d85eb164dcb25904897cdbbbb4b21c2776cafa87",
+      "short": "d85eb164",
+      "ts": 1766415735
+    },
+    {
+      "additions": 147,
+      "deletions": 84,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T15:46:57Z",
+      "message": "2nd row not clickable - bug",
+      "sha": "9e99775b8966e87597f62afd2fee2b14408bcfe2",
+      "short": "9e99775b",
+      "ts": 1766418417
+    },
+    {
+      "additions": 9,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T16:05:29Z",
+      "message": "debugged",
+      "sha": "59957f79cc1405bf6ac3e4f01f1c5f8a10a0574d",
+      "short": "59957f79",
+      "ts": 1766419529
+    },
+    {
+      "additions": 89,
+      "deletions": 12,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T16:25:00Z",
+      "message": "debug",
+      "sha": "6d56f90a13b34a57c5032387586a7f7bb91d4366",
+      "short": "6d56f90a",
+      "ts": 1766420700
+    },
+    {
+      "additions": 898,
+      "deletions": 912,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T16:53:07Z",
+      "message": "cleanup",
+      "sha": "04e320ed75483d0e844787920bac95a83c4fec89",
+      "short": "04e320ed",
+      "ts": 1766422387
+    },
+    {
+      "additions": 83,
+      "deletions": 30,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-12-22T17:10:34Z",
+      "message": "README",
+      "sha": "9d769cabf84da0fd10eb40d4e27c7f3c239b33b9",
+      "short": "9d769cab",
+      "ts": 1766423434
+    }
+  ],
+  "export_schema": 1,
+  "fingerprint": "0f5eef4f75aba4132863076e914bb7e49b2651631a76f8dd36c294c01569017e",
+  "horizon": "2026-11-06T23:59:59Z",
+  "horizon_ts": 1794009599,
+  "repo": {
+    "created": "2025-12-22T07:56:11Z",
+    "created_ts": 1766390171,
+    "host": "github.com",
+    "is_fork": false,
+    "name": "seekdepth-game",
+    "owner": "jpeckenpaugh",
+    "slug": "seekdepth-game",
+    "url": "github.com/jpeckenpaugh/seekdepth-game"
+  },
+  "resolutions": [
+    {
+      "anchors": [
+        {
+          "commits": 44,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 78290,
+              "files": 8,
+              "loc": 2106,
+              "name": "Python"
+            },
+            {
+              "bytes": 790,
+              "files": 1,
+              "loc": 66,
+              "name": "Other"
+            },
+            {
+              "bytes": 2627,
+              "files": 2,
+              "loc": 52,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 5,
+              "files": 1,
+              "loc": 1,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 81712,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 1,
+            "docs_bytes": 2632,
+            "files": 12,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 28331,
+            "loc": 2225,
+            "readme_bytes": 1580,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-06T23:59:59Z",
+          "period_end_ts": 1794009599,
+          "period_start": "2025-12-22T07:56:11Z",
+          "period_start_ts": 1766390171,
+          "sha": "9d769cabf84da0fd10eb40d4e27c7f3c239b33b9",
+          "short": "9d769cab",
+          "state": "2025-12-22T17:10:34Z",
+          "state_ts": 1766423434,
+          "tree_sha": "3619eb7c591166c8cf9a8df20dab8d4585ab4835"
+        }
+      ],
+      "label": "1h",
+      "seconds": 3600
+    },
+    {
+      "anchors": [
+        {
+          "commits": 44,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 78290,
+              "files": 8,
+              "loc": 2106,
+              "name": "Python"
+            },
+            {
+              "bytes": 790,
+              "files": 1,
+              "loc": 66,
+              "name": "Other"
+            },
+            {
+              "bytes": 2627,
+              "files": 2,
+              "loc": 52,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 5,
+              "files": 1,
+              "loc": 1,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 81712,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 1,
+            "docs_bytes": 2632,
+            "files": 12,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 28331,
+            "loc": 2225,
+            "readme_bytes": 1580,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-06T23:59:59Z",
+          "period_end_ts": 1794009599,
+          "period_start": "2025-12-22T07:56:11Z",
+          "period_start_ts": 1766390171,
+          "sha": "9d769cabf84da0fd10eb40d4e27c7f3c239b33b9",
+          "short": "9d769cab",
+          "state": "2025-12-22T17:10:34Z",
+          "state_ts": 1766423434,
+          "tree_sha": "3619eb7c591166c8cf9a8df20dab8d4585ab4835"
+        }
+      ],
+      "label": "1d",
+      "seconds": 86400
+    },
+    {
+      "anchors": [
+        {
+          "commits": 44,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 78290,
+              "files": 8,
+              "loc": 2106,
+              "name": "Python"
+            },
+            {
+              "bytes": 790,
+              "files": 1,
+              "loc": 66,
+              "name": "Other"
+            },
+            {
+              "bytes": 2627,
+              "files": 2,
+              "loc": 52,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 5,
+              "files": 1,
+              "loc": 1,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 81712,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 1,
+            "docs_bytes": 2632,
+            "files": 12,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 28331,
+            "loc": 2225,
+            "readme_bytes": 1580,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-06T23:59:59Z",
+          "period_end_ts": 1794009599,
+          "period_start": "2025-12-22T07:56:11Z",
+          "period_start_ts": 1766390171,
+          "sha": "9d769cabf84da0fd10eb40d4e27c7f3c239b33b9",
+          "short": "9d769cab",
+          "state": "2025-12-22T17:10:34Z",
+          "state_ts": 1766423434,
+          "tree_sha": "3619eb7c591166c8cf9a8df20dab8d4585ab4835"
+        }
+      ],
+      "label": "2d",
+      "seconds": 172800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 44,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 78290,
+              "files": 8,
+              "loc": 2106,
+              "name": "Python"
+            },
+            {
+              "bytes": 790,
+              "files": 1,
+              "loc": 66,
+              "name": "Other"
+            },
+            {
+              "bytes": 2627,
+              "files": 2,
+              "loc": 52,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 5,
+              "files": 1,
+              "loc": 1,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 81712,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 1,
+            "docs_bytes": 2632,
+            "files": 12,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 28331,
+            "loc": 2225,
+            "readme_bytes": 1580,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-06T23:59:59Z",
+          "period_end_ts": 1794009599,
+          "period_start": "2025-12-22T07:56:11Z",
+          "period_start_ts": 1766390171,
+          "sha": "9d769cabf84da0fd10eb40d4e27c7f3c239b33b9",
+          "short": "9d769cab",
+          "state": "2025-12-22T17:10:34Z",
+          "state_ts": 1766423434,
+          "tree_sha": "3619eb7c591166c8cf9a8df20dab8d4585ab4835"
+        }
+      ],
+      "label": "7d",
+      "seconds": 604800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 44,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 78290,
+              "files": 8,
+              "loc": 2106,
+              "name": "Python"
+            },
+            {
+              "bytes": 790,
+              "files": 1,
+              "loc": 66,
+              "name": "Other"
+            },
+            {
+              "bytes": 2627,
+              "files": 2,
+              "loc": 52,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 5,
+              "files": 1,
+              "loc": 1,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 81712,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 1,
+            "docs_bytes": 2632,
+            "files": 12,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 28331,
+            "loc": 2225,
+            "readme_bytes": 1580,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-06T23:59:59Z",
+          "period_end_ts": 1794009599,
+          "period_start": "2025-12-22T07:56:11Z",
+          "period_start_ts": 1766390171,
+          "sha": "9d769cabf84da0fd10eb40d4e27c7f3c239b33b9",
+          "short": "9d769cab",
+          "state": "2025-12-22T17:10:34Z",
+          "state_ts": 1766423434,
+          "tree_sha": "3619eb7c591166c8cf9a8df20dab8d4585ab4835"
+        }
+      ],
+      "label": "30d",
+      "seconds": 2592000
+    },
+    {
+      "anchors": [
+        {
+          "commits": 44,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 78290,
+              "files": 8,
+              "loc": 2106,
+              "name": "Python"
+            },
+            {
+              "bytes": 790,
+              "files": 1,
+              "loc": 66,
+              "name": "Other"
+            },
+            {
+              "bytes": 2627,
+              "files": 2,
+              "loc": 52,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 5,
+              "files": 1,
+              "loc": 1,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 81712,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 1,
+            "docs_bytes": 2632,
+            "files": 12,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 28331,
+            "loc": 2225,
+            "readme_bytes": 1580,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-06T23:59:59Z",
+          "period_end_ts": 1794009599,
+          "period_start": "2025-12-22T07:56:11Z",
+          "period_start_ts": 1766390171,
+          "sha": "9d769cabf84da0fd10eb40d4e27c7f3c239b33b9",
+          "short": "9d769cab",
+          "state": "2025-12-22T17:10:34Z",
+          "state_ts": 1766423434,
+          "tree_sha": "3619eb7c591166c8cf9a8df20dab8d4585ab4835"
+        }
+      ],
+      "label": "90d",
+      "seconds": 7776000
+    }
+  ],
+  "tool_version": "0.0.3"
+}

@@ -201,8 +201,12 @@ def compute(repo_dir, commit: str, entries: list[dict]) -> tuple[dict, list[dict
         if ext in DOC_EXTS or path.startswith("docs/"):
             docs_bytes += size
 
-        data = gitio.blob(repo_dir, e["blob_sha"]) if size <= 4_000_000 else b""
-        if _looks_binary(path, data):
+        ext_name = ext.lstrip(".")
+        if ext_name in BINARY_EXT or size > 4_000_000:
+            binary_files += 1
+            continue
+        data = gitio.blob(repo_dir, e["blob_sha"])
+        if b"\x00" in data[:8192]:
             binary_files += 1
             continue
 

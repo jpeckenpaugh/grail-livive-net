@@ -183,7 +183,7 @@ def render_repo(conn, repo_url: str, slug: str | None = None) -> dict:
 
 def _select_repos(conn, repo_url: str | None):
     if repo_url is None:
-        return conn.execute("SELECT * FROM repo ORDER BY url").fetchall()
+        return conn.execute("SELECT * FROM repo ORDER BY created_ts, url").fetchall()
     row = conn.execute(
         "SELECT * FROM repo WHERE url = ? OR name = ?", (repo_url, repo_url)
     ).fetchone()

@@ -8,7 +8,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-TOOL_VERSION = "0.0.2"
+TOOL_VERSION = "0.0.3"
 SCHEMA_PATH = Path(__file__).resolve().parent.parent.parent / "schema.sql"
 
 

@@ -1,4 +1,4 @@
-# Testing GRAIL v0.0.2
+# Testing GRAIL v0.0.3
 
 This document covers the automated suite, the deterministic site build, local
 preview, live-site checks, export hash verification, inspection of the SQLite
@@ -17,7 +17,7 @@ git --version
 the Python standard library only — there is nothing to `pip install`.
 
 Network access is required by the integration test and by `make web`, because both
-clone `github.com/jpeckenpaugh/nexttext`.
+clone the 10-repo cohort (`make web`) or `nexttext` (`make test`).
 
 ## 1. Automated tests — `make test`
 
@@ -27,7 +27,7 @@ make test
 
 This runs `python3.14 -m unittest discover -s tests -v` with `PYTHONPATH=src`.
 
-The suite contains **at least 11 tests** (the v0.0.2 tree currently runs 22):
+The suite contains **at least 11 tests** (the v0.0.3 tree currently runs 22):
 
 - `tests/test_sessionize.py` — 3 pure unit tests for gap/burst boundaries, the
   `nexttext` shape, and period tiling. These never touch the network.
@@ -62,29 +62,30 @@ make web
 The target is intentionally destructive and starts from a clean `build/`:
 
 1. `rm -rf build`
-2. `grail init` — create `build/grail.db`.
-3. `grail add` — clone into `build/cache/` and ingest 49 commits at horizon
-   `2026-11-06T23:59:59Z`.
-4. `grail index` — index at **3600s, 86400s, 172800s, 604800s, 2592000s,
-   7776000s** (1h, 1d, 2d, 7d, 30d, 90d; the CLI requires a `s` suffix on bare
-   seconds).
-5. `grail verify` — check invariants; prints `OK fingerprint=<64 hex>`.
-6. `grail export` — write `web/data/`.
-7. `grail report` — regenerate `docs/nexttext-report.md`.
+2. `scripts/crawl_first_public.py` — one GitHub API request selects the first 10
+   public non-fork repos by creation (100 MB cap).
+3. One **full bare clone per repo** into `build/cache/`; no refetch per resolution.
+4. Ingest each repo at horizon `2026-11-06T23:59:59Z`.
+5. Index at **3600s, 86400s, 172800s, 604800s, 2592000s, 7776000s**
+   (1h, 1d, 2d, 7d, 30d, 90d).
+6. `grail verify` — check invariants; prints `OK fingerprint=<64 hex>`.
+7. `grail export` — write `web/data/` for all 10 repos.
+8. Per-repo reports — regenerate `docs/repos/<slug>.md`.
 
 Files produced or refreshed:
 
 | Path | What it is |
 |---|---|
 | `build/grail.db` | SQLite index (not committed; `build/` is ignored) |
-| `build/cache/nexttext.git` | local bare partial clone (not committed) |
-| `web/data/manifest.json` | export index: repo, horizon, resolutions, sha256, bytes, fingerprint |
-| `web/data/repos/nexttext.json` | full repo export: anchors, metrics, languages, commits |
-| `docs/nexttext-report.md` | generated markdown report (committed) |
+| `build/cache/<owner>__<name>.git` | local bare clones (not committed) |
+| `web/data/manifest.json` | export index: 10 repos, horizon, resolutions, sha256, bytes, fingerprint |
+| `web/data/repos/<slug>.json` | one repo export: anchors, metrics, languages, commits |
+| `docs/repos/<slug>.md` | generated markdown report per repo (committed) |
 
 The export is deterministic. Running `make web` twice should leave
-`git status --short -- web/data docs/nexttext-report.md` empty. CI enforces this
-with `git diff --exit-code -- web/data docs/nexttext-report.md`.
+`git status --short -- web/data docs/repos` empty. CI enforces this with
+`git diff --exit-code -- web/data docs/repos docs/nexttext-report.md`.
+Expected corpus size: **10 repos, 635 commits, 241 anchor rows**.
 
 ## 3. Local preview
 
@@ -100,17 +101,20 @@ The server must be rooted at `web/` (the `-d web` flag). Do not open
 
 What to check:
 
-1. The page loads and shows the `nexttext` repo without a JavaScript console error.
-2. The resolution control offers **1h, 1d, 2d, 7d, 30d, 90d**. Switching resolution
+1. The page loads and the repo selector lists all **10 cohort repos** (oldest first);
+   `nexttext` is selected by default.
+2. Switching repo (try `EuchreGame` and `jpeckenpaugh.github.io`) reloads that
+   repo's file and verifies its hash.
+3. The resolution control offers **1h, 1d, 2d, 7d, 30d, 90d**. Switching resolution
    changes the anchor count (shorter windows produce more anchors).
-3. Clicking an anchor selects it and shows its settled commit SHA, period, and
+4. Clicking an anchor selects it and shows its settled commit SHA, period, and
    metrics (files, bytes, LOC, languages, commits).
-4. The timeline/periods tile without gaps from the first public commit to the
+5. The timeline/periods tile without gaps from the first public commit to the
    horizon, and the dormancy around 2026 is visible at wide resolutions.
-5. If the client exposes an as-of lookup, `2026-01-01` resolves to the first
+6. The as-of lookup, `2026-01-01` resolves to the first
    settled 7d anchor (the 2025-09-29 state).
-6. Opening DevTools → Network confirms `data/manifest.json` is fetched first, then
-   `data/repos/nexttext.json`; there should be no failed requests.
+7. Opening DevTools → Network confirms `data/manifest.json` is fetched first, then
+   the selected repo's `data/repos/<slug>.json`; there should be no failed requests.
 
 Stop the server with `Ctrl-C`.
 

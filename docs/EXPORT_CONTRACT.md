@@ -33,7 +33,7 @@ Writes:
 ```json
 {
   "export_schema": 1,
-  "tool_version": "0.0.2",
+  "tool_version": "0.0.3",
   "horizon_ts": 1794009599,
   "horizon": "2026-11-06T23:59:59Z",
   "repos": [
@@ -60,7 +60,7 @@ Writes:
 ```json
 {
   "export_schema": 1,
-  "tool_version": "0.0.2",
+  "tool_version": "0.0.3",
   "repo": {
     "slug": "nexttext",
     "url": "github.com/jpeckenpaugh/nexttext",

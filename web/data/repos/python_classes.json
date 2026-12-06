@@ -1,0 +1,789 @@
+{
+  "commits": [
+    {
+      "additions": 207,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-02-08T02:24:37Z",
+      "message": "Initial commit",
+      "sha": "d6d6bfb045fd5fc86eddf13bd69b967852e0da83",
+      "short": "d6d6bfb0",
+      "ts": 1770517477
+    },
+    {
+      "additions": 594,
+      "deletions": 0,
+      "files_changed": 10,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-02-08T02:30:15Z",
+      "message": "Init",
+      "sha": "a4ca8aea9a53b70145b5d5391132743b98b2731f",
+      "short": "a4ca8aea",
+      "ts": 1770517815
+    },
+    {
+      "additions": 214,
+      "deletions": 100,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-02-08T02:42:35Z",
+      "message": "WIP",
+      "sha": "9ed4a4b9fd52637a29b7f979dbb540351a1543fa",
+      "short": "9ed4a4b9",
+      "ts": 1770518555
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T11:45:07Z",
+      "message": "feat(branding): add solar gold category favicon.ico",
+      "sha": "f863bd67bddddefc004388ea4df2a6863680bfee",
+      "short": "f863bd67",
+      "ts": 1792323907
+    }
+  ],
+  "export_schema": 1,
+  "fingerprint": "0f5eef4f75aba4132863076e914bb7e49b2651631a76f8dd36c294c01569017e",
+  "horizon": "2026-11-06T23:59:59Z",
+  "horizon_ts": 1794009599,
+  "repo": {
+    "created": "2026-02-08T02:24:37Z",
+    "created_ts": 1770517477,
+    "host": "github.com",
+    "is_fork": false,
+    "name": "python_classes",
+    "owner": "jpeckenpaugh",
+    "slug": "python_classes",
+    "url": "github.com/jpeckenpaugh/python_classes"
+  },
+  "resolutions": [
+    {
+      "anchors": [
+        {
+          "commits": 3,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 16807,
+              "files": 11,
+              "loc": 643,
+              "name": "Python"
+            },
+            {
+              "bytes": 4688,
+              "files": 1,
+              "loc": 207,
+              "name": "Other"
+            },
+            {
+              "bytes": 1923,
+              "files": 1,
+              "loc": 65,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 23418,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 1923,
+            "files": 13,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 6331,
+            "loc": 915,
+            "readme_bytes": 1923,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:45:07Z",
+          "period_end_ts": 1792323907,
+          "period_start": "2026-02-08T02:24:37Z",
+          "period_start_ts": 1770517477,
+          "sha": "9ed4a4b9fd52637a29b7f979dbb540351a1543fa",
+          "short": "9ed4a4b9",
+          "state": "2026-02-08T02:42:35Z",
+          "state_ts": 1770518555,
+          "tree_sha": "5c1c9af1692ae6264fec95c7277bc27db29dc3bb"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 16807,
+              "files": 11,
+              "loc": 643,
+              "name": "Python"
+            },
+            {
+              "bytes": 4688,
+              "files": 1,
+              "loc": 207,
+              "name": "Other"
+            },
+            {
+              "bytes": 1923,
+              "files": 1,
+              "loc": 65,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 31505,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 1923,
+            "files": 14,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 8087,
+            "loc": 915,
+            "readme_bytes": 1923,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-06T23:59:59Z",
+          "period_end_ts": 1794009599,
+          "period_start": "2026-10-18T11:45:07Z",
+          "period_start_ts": 1792323907,
+          "sha": "f863bd67bddddefc004388ea4df2a6863680bfee",
+          "short": "f863bd67",
+          "state": "2026-10-18T11:45:07Z",
+          "state_ts": 1792323907,
+          "tree_sha": "8e07682ae20a6ba0204c29c2310d2b0838b8f548"
+        }
+      ],
+      "label": "1h",
+      "seconds": 3600
+    },
+    {
+      "anchors": [
+        {
+          "commits": 3,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 16807,
+              "files": 11,
+              "loc": 643,
+              "name": "Python"
+            },
+            {
+              "bytes": 4688,
+              "files": 1,
+              "loc": 207,
+              "name": "Other"
+            },
+            {
+              "bytes": 1923,
+              "files": 1,
+              "loc": 65,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 23418,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 1923,
+            "files": 13,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 6331,
+            "loc": 915,
+            "readme_bytes": 1923,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:45:07Z",
+          "period_end_ts": 1792323907,
+          "period_start": "2026-02-08T02:24:37Z",
+          "period_start_ts": 1770517477,
+          "sha": "9ed4a4b9fd52637a29b7f979dbb540351a1543fa",
+          "short": "9ed4a4b9",
+          "state": "2026-02-08T02:42:35Z",
+          "state_ts": 1770518555,
+          "tree_sha": "5c1c9af1692ae6264fec95c7277bc27db29dc3bb"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 16807,
+              "files": 11,
+              "loc": 643,
+              "name": "Python"
+            },
+            {
+              "bytes": 4688,
+              "files": 1,
+              "loc": 207,
+              "name": "Other"
+            },
+            {
+              "bytes": 1923,
+              "files": 1,
+              "loc": 65,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 31505,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 1923,
+            "files": 14,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 8087,
+            "loc": 915,
+            "readme_bytes": 1923,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-06T23:59:59Z",
+          "period_end_ts": 1794009599,
+          "period_start": "2026-10-18T11:45:07Z",
+          "period_start_ts": 1792323907,
+          "sha": "f863bd67bddddefc004388ea4df2a6863680bfee",
+          "short": "f863bd67",
+          "state": "2026-10-18T11:45:07Z",
+          "state_ts": 1792323907,
+          "tree_sha": "8e07682ae20a6ba0204c29c2310d2b0838b8f548"
+        }
+      ],
+      "label": "1d",
+      "seconds": 86400
+    },
+    {
+      "anchors": [
+        {
+          "commits": 3,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 16807,
+              "files": 11,
+              "loc": 643,
+              "name": "Python"
+            },
+            {
+              "bytes": 4688,
+              "files": 1,
+              "loc": 207,
+              "name": "Other"
+            },
+            {
+              "bytes": 1923,
+              "files": 1,
+              "loc": 65,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 23418,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 1923,
+            "files": 13,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 6331,
+            "loc": 915,
+            "readme_bytes": 1923,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:45:07Z",
+          "period_end_ts": 1792323907,
+          "period_start": "2026-02-08T02:24:37Z",
+          "period_start_ts": 1770517477,
+          "sha": "9ed4a4b9fd52637a29b7f979dbb540351a1543fa",
+          "short": "9ed4a4b9",
+          "state": "2026-02-08T02:42:35Z",
+          "state_ts": 1770518555,
+          "tree_sha": "5c1c9af1692ae6264fec95c7277bc27db29dc3bb"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 16807,
+              "files": 11,
+              "loc": 643,
+              "name": "Python"
+            },
+            {
+              "bytes": 4688,
+              "files": 1,
+              "loc": 207,
+              "name": "Other"
+            },
+            {
+              "bytes": 1923,
+              "files": 1,
+              "loc": 65,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 31505,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 1923,
+            "files": 14,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 8087,
+            "loc": 915,
+            "readme_bytes": 1923,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-06T23:59:59Z",
+          "period_end_ts": 1794009599,
+          "period_start": "2026-10-18T11:45:07Z",
+          "period_start_ts": 1792323907,
+          "sha": "f863bd67bddddefc004388ea4df2a6863680bfee",
+          "short": "f863bd67",
+          "state": "2026-10-18T11:45:07Z",
+          "state_ts": 1792323907,
+          "tree_sha": "8e07682ae20a6ba0204c29c2310d2b0838b8f548"
+        }
+      ],
+      "label": "2d",
+      "seconds": 172800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 3,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 16807,
+              "files": 11,
+              "loc": 643,
+              "name": "Python"
+            },
+            {
+              "bytes": 4688,
+              "files": 1,
+              "loc": 207,
+              "name": "Other"
+            },
+            {
+              "bytes": 1923,
+              "files": 1,
+              "loc": 65,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 23418,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 1923,
+            "files": 13,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 6331,
+            "loc": 915,
+            "readme_bytes": 1923,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:45:07Z",
+          "period_end_ts": 1792323907,
+          "period_start": "2026-02-08T02:24:37Z",
+          "period_start_ts": 1770517477,
+          "sha": "9ed4a4b9fd52637a29b7f979dbb540351a1543fa",
+          "short": "9ed4a4b9",
+          "state": "2026-02-08T02:42:35Z",
+          "state_ts": 1770518555,
+          "tree_sha": "5c1c9af1692ae6264fec95c7277bc27db29dc3bb"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 16807,
+              "files": 11,
+              "loc": 643,
+              "name": "Python"
+            },
+            {
+              "bytes": 4688,
+              "files": 1,
+              "loc": 207,
+              "name": "Other"
+            },
+            {
+              "bytes": 1923,
+              "files": 1,
+              "loc": 65,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 31505,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 1923,
+            "files": 14,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 8087,
+            "loc": 915,
+            "readme_bytes": 1923,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-06T23:59:59Z",
+          "period_end_ts": 1794009599,
+          "period_start": "2026-10-18T11:45:07Z",
+          "period_start_ts": 1792323907,
+          "sha": "f863bd67bddddefc004388ea4df2a6863680bfee",
+          "short": "f863bd67",
+          "state": "2026-10-18T11:45:07Z",
+          "state_ts": 1792323907,
+          "tree_sha": "8e07682ae20a6ba0204c29c2310d2b0838b8f548"
+        }
+      ],
+      "label": "7d",
+      "seconds": 604800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 3,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 16807,
+              "files": 11,
+              "loc": 643,
+              "name": "Python"
+            },
+            {
+              "bytes": 4688,
+              "files": 1,
+              "loc": 207,
+              "name": "Other"
+            },
+            {
+              "bytes": 1923,
+              "files": 1,
+              "loc": 65,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 23418,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 1923,
+            "files": 13,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 6331,
+            "loc": 915,
+            "readme_bytes": 1923,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:45:07Z",
+          "period_end_ts": 1792323907,
+          "period_start": "2026-02-08T02:24:37Z",
+          "period_start_ts": 1770517477,
+          "sha": "9ed4a4b9fd52637a29b7f979dbb540351a1543fa",
+          "short": "9ed4a4b9",
+          "state": "2026-02-08T02:42:35Z",
+          "state_ts": 1770518555,
+          "tree_sha": "5c1c9af1692ae6264fec95c7277bc27db29dc3bb"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 16807,
+              "files": 11,
+              "loc": 643,
+              "name": "Python"
+            },
+            {
+              "bytes": 4688,
+              "files": 1,
+              "loc": 207,
+              "name": "Other"
+            },
+            {
+              "bytes": 1923,
+              "files": 1,
+              "loc": 65,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 31505,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 1923,
+            "files": 14,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 8087,
+            "loc": 915,
+            "readme_bytes": 1923,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-06T23:59:59Z",
+          "period_end_ts": 1794009599,
+          "period_start": "2026-10-18T11:45:07Z",
+          "period_start_ts": 1792323907,
+          "sha": "f863bd67bddddefc004388ea4df2a6863680bfee",
+          "short": "f863bd67",
+          "state": "2026-10-18T11:45:07Z",
+          "state_ts": 1792323907,
+          "tree_sha": "8e07682ae20a6ba0204c29c2310d2b0838b8f548"
+        }
+      ],
+      "label": "30d",
+      "seconds": 2592000
+    },
+    {
+      "anchors": [
+        {
+          "commits": 3,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 16807,
+              "files": 11,
+              "loc": 643,
+              "name": "Python"
+            },
+            {
+              "bytes": 4688,
+              "files": 1,
+              "loc": 207,
+              "name": "Other"
+            },
+            {
+              "bytes": 1923,
+              "files": 1,
+              "loc": 65,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 23418,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 1923,
+            "files": 13,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 6331,
+            "loc": 915,
+            "readme_bytes": 1923,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:45:07Z",
+          "period_end_ts": 1792323907,
+          "period_start": "2026-02-08T02:24:37Z",
+          "period_start_ts": 1770517477,
+          "sha": "9ed4a4b9fd52637a29b7f979dbb540351a1543fa",
+          "short": "9ed4a4b9",
+          "state": "2026-02-08T02:42:35Z",
+          "state_ts": 1770518555,
+          "tree_sha": "5c1c9af1692ae6264fec95c7277bc27db29dc3bb"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 16807,
+              "files": 11,
+              "loc": 643,
+              "name": "Python"
+            },
+            {
+              "bytes": 4688,
+              "files": 1,
+              "loc": 207,
+              "name": "Other"
+            },
+            {
+              "bytes": 1923,
+              "files": 1,
+              "loc": 65,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 31505,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 1923,
+            "files": 14,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 8087,
+            "loc": 915,
+            "readme_bytes": 1923,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-06T23:59:59Z",
+          "period_end_ts": 1794009599,
+          "period_start": "2026-10-18T11:45:07Z",
+          "period_start_ts": 1792323907,
+          "sha": "f863bd67bddddefc004388ea4df2a6863680bfee",
+          "short": "f863bd67",
+          "state": "2026-10-18T11:45:07Z",
+          "state_ts": 1792323907,
+          "tree_sha": "8e07682ae20a6ba0204c29c2310d2b0838b8f548"
+        }
+      ],
+      "label": "90d",
+      "seconds": 7776000
+    }
+  ],
+  "tool_version": "0.0.3"
+}

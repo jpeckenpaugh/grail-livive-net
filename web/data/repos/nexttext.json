@@ -590,7 +590,7 @@
     }
   ],
   "export_schema": 1,
-  "fingerprint": "6542ea20b76f47d7f8761040ca42cfa74c7196e54767770bbe7635d604a55105",
+  "fingerprint": "0f5eef4f75aba4132863076e914bb7e49b2651631a76f8dd36c294c01569017e",
   "horizon": "2026-11-06T23:59:59Z",
   "horizon_ts": 1794009599,
   "repo": {
@@ -2345,5 +2345,5 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.0.2"
+  "tool_version": "0.0.3"
 }
