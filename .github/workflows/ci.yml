@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Run tests
+        run: make test
+
+      - name: Build the web data
+        run: make web
+
+      # The exporter is deterministic: rebuilding from the same repo at the same
+      # horizon must reproduce the committed JSON and report byte for byte.
+      - name: Check that the committed export is current
+        run: git diff --exit-code -- web/data docs/nexttext-report.md

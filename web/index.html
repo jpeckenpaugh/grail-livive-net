@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>GRAIL — repository anchor index</title>
+  <meta name="description" content="Deterministic Git repository anchor index. Inspect anchored states and as-of deltas.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <p class="brand">GRAIL <span class="brand-version" id="brand-version">0.0.2</span></p>
+        <p class="tagline">Deterministic repository anchor index</p>
+      </div>
+
+      <dl class="meta-grid" aria-label="Index metadata">
+        <div class="meta-item">
+          <dt>Repository</dt>
+          <dd id="meta-repo">—</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Horizon</dt>
+          <dd id="meta-horizon">—</dd>
+        </div>
+        <div class="meta-item">
+          <dt>Tool version</dt>
+          <dd id="meta-tool">—</dd>
+        </div>
+        <div class="meta-item meta-fingerprint">
+          <dt>Fingerprint</dt>
+          <dd id="meta-fingerprint">—</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="panel controls-panel" aria-labelledby="controls-heading">
+      <div class="section-head">
+        <h1 id="controls-heading">As-of view</h1>
+        <p class="section-note">All times are UTC. The selected anchor owns the half-open period containing the as-of time.</p>
+      </div>
+
+      <div class="control-grid">
+        <div class="field">
+          <label for="repo-select">Repository</label>
+          <select id="repo-select" disabled>
+            <option value="">Loading…</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="res-select">Resolution</label>
+          <select id="res-select" disabled>
+            <option value="">—</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="asof-input">As-of date and time (UTC)</label>
+          <input id="asof-input" type="datetime-local" step="1" disabled>
+        </div>
+
+        <div class="field field-actions">
+          <span class="field-label" id="jump-label">Jump to</span>
+          <div class="button-row" role="group" aria-labelledby="jump-label">
+            <button id="first-btn" type="button" class="button button-quiet" disabled>First anchor</button>
+            <button id="latest-btn" type="button" class="button" disabled>Latest anchor</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="hint">Tip: select a mark on the timeline to jump to that anchor. Share or reload the URL to restore repo, resolution, and as-of time.</p>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <section id="error-panel" class="panel error-panel" aria-labelledby="error-title" aria-live="assertive" hidden>
+      <h2 id="error-title">Unable to load the index</h2>
+      <p id="error-detail"></p>
+    </section>
+
+    <div id="workspace" hidden>
+      <section class="panel timeline-panel" aria-labelledby="timeline-heading">
+        <div class="section-head">
+          <h2 id="timeline-heading">Timeline</h2>
+          <p id="timeline-meta" class="section-note"></p>
+        </div>
+        <div id="timeline" class="timeline" role="group" aria-label="Anchor timeline" aria-describedby="timeline-caption"></div>
+        <div id="timeline-axis" class="timeline-axis" aria-hidden="true"></div>
+        <p id="timeline-caption" class="section-note timeline-caption">Marks are anchor settle points; shaded bands are the as-of periods they own. Select a mark to jump.</p>
+      </section>
+
+      <div class="view-grid">
+        <section class="panel anchor-panel" aria-labelledby="anchor-heading">
+          <div class="section-head">
+            <h2 id="anchor-heading">Anchor detail</h2>
+            <p id="anchor-subtitle" class="section-note"></p>
+          </div>
+          <div id="anchor-detail"></div>
+        </section>
+
+        <section class="panel delta-panel" aria-labelledby="delta-heading">
+          <div class="section-head">
+            <h2 id="delta-heading">Change</h2>
+            <p class="section-note">Selected anchor minus a baseline. Signs are explicit; colour is neutral.</p>
+          </div>
+
+          <div class="field compare-field">
+            <label for="compare-select">Compare with</label>
+            <select id="compare-select" disabled>
+              <option value="prev">Previous anchor</option>
+            </select>
+          </div>
+
+          <div id="delta-body"></div>
+        </section>
+      </div>
+
+      <details id="commits-panel" class="panel commits-panel">
+        <summary>
+          <span>Commits</span>
+          <span id="commits-count" class="count">—</span>
+        </summary>
+        <div class="commits-body">
+          <div class="field commit-filter-field">
+            <label for="commit-filter">Filter commits</label>
+            <input id="commit-filter" type="search" placeholder="Message or SHA" autocomplete="off" spellcheck="false" disabled>
+          </div>
+          <p id="commits-shown" class="section-note"></p>
+          <ol id="commit-list" class="commit-list"></ol>
+        </div>
+      </details>
+    </div>
+
+    <noscript>
+      <p class="panel error-panel">This client needs JavaScript to verify and display the exported index.</p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <p>GRAIL <span id="footer-version">0.0.2</span> · Repository files are SHA-256 verified in your browser before display.</p>
+  </footer>
+</body>
+</html>

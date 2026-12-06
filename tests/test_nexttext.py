@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 import os
 import shutil
-import sqlite3
 import sys
 import tempfile
 import unittest
@@ -11,25 +10,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from grail import db, gitio, indexer, report, verify  # noqa: E402
-
-HORIZON = "2026-11-06T23:59:59Z"
-REPO = "github.com/jpeckenpaugh/nexttext"
-
-
-def build_db(path: Path, resolutions: list[str]) -> sqlite3.Connection:
-    conn = db.init_db(path)
-    ref = gitio.parse_repo_url(REPO)
-    horizon_ts = db.iso_to_epoch(HORIZON)
-    db.set_meta(conn, "horizon_ts", str(horizon_ts))
-    run_id = db.start_run(conn, horizon_ts)
-    indexer.ingest(conn, ref, path.parent / "cache", horizon_ts, run_id)
-    for r in resolutions:
-        row = conn.execute("SELECT * FROM repo WHERE url = ?", (REPO,)).fetchone()
-        indexer.index_repo(conn, row, path.parent / "cache", db.parse_resolution(r), horizon_ts, run_id)
-    db.finish_run(conn, run_id)
-    conn.commit()
-    return conn
+from grail import db, report, verify  # noqa: E402
+from helpers import REPO, build_nexttext_db  # noqa: E402
 
 
 @unittest.skipIf(os.environ.get("GRAIL_OFFLINE") == "1", "network disabled")
@@ -37,7 +19,7 @@ class NexttextIntegrationTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = Path(tempfile.mkdtemp(prefix="grail-test-"))
-        cls.conn = build_db(cls.tmp / "grail.db", ["7d", "2d", "1d"])
+        cls.conn = build_nexttext_db(cls.tmp, ["7d", "2d", "1d"])
 
     @classmethod
     def tearDownClass(cls):
@@ -105,7 +87,7 @@ class NexttextIntegrationTest(unittest.TestCase):
         self.assertIn("Anchors @ 604800s", text)
 
     def test_fingerprint_stable(self):
-        other = build_db(self.tmp / "other.db", ["7d", "2d", "1d"])
+        other = build_nexttext_db(self.tmp / "other", ["7d", "2d", "1d"])
         try:
             self.assertEqual(db.logical_hash(self.conn), db.logical_hash(other))
         finally:

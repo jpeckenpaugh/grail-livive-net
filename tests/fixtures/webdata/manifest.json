@@ -1,0 +1,27 @@
+{
+  "export_schema": 1,
+  "horizon": "2026-11-06T23:59:59Z",
+  "horizon_ts": 1794009599,
+  "repos": [
+    {
+      "bytes": 64626,
+      "fingerprint": "96a72784a13a28e9328bb38c556cad9f94003f4c7b686522f63914bed5403340",
+      "host": "github.com",
+      "name": "nexttext",
+      "owner": "jpeckenpaugh",
+      "path": "repos/nexttext.json",
+      "resolutions": [
+        3600,
+        86400,
+        172800,
+        604800,
+        2592000,
+        7776000
+      ],
+      "sha256": "58ad8bb64eae136ec03bd749f2bfe381161a9b9b10ecd68b3442f7989429c523",
+      "slug": "nexttext",
+      "url": "github.com/jpeckenpaugh/nexttext"
+    }
+  ],
+  "tool_version": "0.0.2"
+}

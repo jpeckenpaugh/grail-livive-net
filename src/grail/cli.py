@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import db, gitio, indexer, report, verify
+from . import db, export, gitio, indexer, report, verify
 
 DEFAULT_DB = "build/grail.db"
 DEFAULT_CACHE = "build/cache"
@@ -156,6 +156,18 @@ def cmd_report(args):
     report.write(conn, args.repo, args.out)
 
 
+def cmd_export(args):
+    conn = _connect(args)
+    try:
+        manifest = export.export(conn, Path(args.out), args.repo)
+    finally:
+        conn.close()
+    print(
+        f"exported {len(manifest['repos'])} repo(s) -> {args.out} "
+        f"(export_schema={manifest['export_schema']})"
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="grail", description="Git Repository Anchor Index Layer")
     sub = p.add_subparsers(dest="command", required=True)
@@ -202,6 +214,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--repo", required=True)
     s.add_argument("--out", required=True)
     s.set_defaults(func=cmd_report)
+
+    s = sub.add_parser("export", help="write canonical JSON for the static client")
+    s.add_argument("--db", default=DEFAULT_DB)
+    s.add_argument("--out", required=True)
+    s.add_argument("--repo", default=None)
+    s.set_defaults(func=cmd_export)
 
     return p
 
