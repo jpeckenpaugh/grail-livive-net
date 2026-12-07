@@ -1,9 +1,9 @@
 # GRAIL report — gm-livive-net
 
 - **Repo:** `github.com/jpeckenpaugh/gm-livive-net`
-- **Horizon:** 2026-12-06 23:59:59 UTC
+- **Horizon:** 2026-12-07 23:59:59 UTC
 - **Tool:** GRAIL 0.4.0
-- **Fingerprint:** `5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1`
+- **Fingerprint:** `3a39f07760c86a5ccdbdef6f4818d3d3fccbc590431dc6c27b812f220b638f0f`
 
 ## Summary
 
@@ -28,7 +28,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-27 | `c92f6cdd` | 3 | 2026-10-27 → 2026-12-06 | 56 | 286,372 | 7,917 | 18 | 61,816 | 1 | 0 | 0 |
+| 1 | 2026-10-27 | `c92f6cdd` | 3 | 2026-10-27 → 2026-12-07 | 56 | 286,372 | 7,917 | 18 | 61,816 | 1 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -43,7 +43,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-27 | `c92f6cdd` | 3 | 2026-10-27 → 2026-12-06 | 56 | 286,372 | 7,917 | 18 | 61,816 | 1 | 0 | 0 |
+| 1 | 2026-10-27 | `c92f6cdd` | 3 | 2026-10-27 → 2026-12-07 | 56 | 286,372 | 7,917 | 18 | 61,816 | 1 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -58,7 +58,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-27 | `c92f6cdd` | 3 | 2026-10-27 → 2026-12-06 | 56 | 286,372 | 7,917 | 18 | 61,816 | 1 | 0 | 0 |
+| 1 | 2026-10-27 | `c92f6cdd` | 3 | 2026-10-27 → 2026-12-07 | 56 | 286,372 | 7,917 | 18 | 61,816 | 1 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -73,7 +73,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-27 | `c92f6cdd` | 3 | 2026-10-27 → 2026-12-06 | 56 | 286,372 | 7,917 | 18 | 61,816 | 1 | 0 | 0 |
+| 1 | 2026-10-27 | `c92f6cdd` | 3 | 2026-10-27 → 2026-12-07 | 56 | 286,372 | 7,917 | 18 | 61,816 | 1 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -88,7 +88,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-27 | `c92f6cdd` | 3 | 2026-10-27 → 2026-12-06 | 56 | 286,372 | 7,917 | 18 | 61,816 | 1 | 0 | 0 |
+| 1 | 2026-10-27 | `c92f6cdd` | 3 | 2026-10-27 → 2026-12-07 | 56 | 286,372 | 7,917 | 18 | 61,816 | 1 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -103,7 +103,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-27 | `c92f6cdd` | 3 | 2026-10-27 → 2026-12-06 | 56 | 286,372 | 7,917 | 18 | 61,816 | 1 | 0 | 0 |
+| 1 | 2026-10-27 | `c92f6cdd` | 3 | 2026-10-27 → 2026-12-07 | 56 | 286,372 | 7,917 | 18 | 61,816 | 1 | 0 | 0 |
 
 ### Languages at latest anchor
 

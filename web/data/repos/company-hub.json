@@ -693,9 +693,9 @@
     }
   ],
   "export_schema": 4,
-  "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
-  "horizon": "2026-12-06T23:59:59Z",
-  "horizon_ts": 1796601599,
+  "fingerprint": "3a39f07760c86a5ccdbdef6f4818d3d3fccbc590431dc6c27b812f220b638f0f",
+  "horizon": "2026-12-07T23:59:59Z",
+  "horizon_ts": 1796687999,
   "referenced_by": [
     {
       "confidence": 0.4,
@@ -747,6 +747,45 @@
       "occurrences": 2,
       "open": true,
       "path": "instructions/meta/summaries/2026-09-05T2117.md",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-12-07T01:26:37Z",
+      "first_seen_ts": 1796606797,
+      "from_slug": "grail-livive-net",
+      "from_url": "github.com/jpeckenpaugh/grail-livive-net",
+      "last_seen": "2026-12-07T01:26:37Z",
+      "last_seen_ts": 1796606797,
+      "occurrences": 1,
+      "open": true,
+      "path": "web/data/graph.json",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-12-07T01:26:37Z",
+      "first_seen_ts": 1796606797,
+      "from_slug": "grail-livive-net",
+      "from_url": "github.com/jpeckenpaugh/grail-livive-net",
+      "last_seen": "2026-12-07T01:26:37Z",
+      "last_seen_ts": 1796606797,
+      "occurrences": 1,
+      "open": true,
+      "path": "web/data/repos/wasm-fb-livive-net.json",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-12-07T01:26:37Z",
+      "first_seen_ts": 1796606797,
+      "from_slug": "grail-livive-net",
+      "from_url": "github.com/jpeckenpaugh/grail-livive-net",
+      "last_seen": "2026-12-07T01:26:37Z",
+      "last_seen_ts": 1796606797,
+      "occurrences": 1,
+      "open": true,
+      "path": "web/data/repos/www-livive-net.json",
       "type": "mention"
     },
     {
@@ -1371,8 +1410,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-06T23:59:59Z",
-          "period_end_ts": 1796601599,
+          "period_end": "2026-12-07T23:59:59Z",
+          "period_end_ts": 1796687999,
           "period_start": "2026-09-06T05:19:05Z",
           "period_start_ts": 1788671945,
           "sha": "edc84d5aeea07d66b4a7354eedde7cc8bd84039b",
@@ -1563,8 +1602,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-06T23:59:59Z",
-          "period_end_ts": 1796601599,
+          "period_end": "2026-12-07T23:59:59Z",
+          "period_end_ts": 1796687999,
           "period_start": "2026-09-06T05:19:05Z",
           "period_start_ts": 1788671945,
           "sha": "edc84d5aeea07d66b4a7354eedde7cc8bd84039b",
@@ -1755,8 +1794,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-06T23:59:59Z",
-          "period_end_ts": 1796601599,
+          "period_end": "2026-12-07T23:59:59Z",
+          "period_end_ts": 1796687999,
           "period_start": "2026-09-06T05:19:05Z",
           "period_start_ts": 1788671945,
           "sha": "edc84d5aeea07d66b4a7354eedde7cc8bd84039b",
@@ -1860,8 +1899,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-06T23:59:59Z",
-          "period_end_ts": 1796601599,
+          "period_end": "2026-12-07T23:59:59Z",
+          "period_end_ts": 1796687999,
           "period_start": "2026-09-02T02:54:31Z",
           "period_start_ts": 1788317671,
           "sha": "edc84d5aeea07d66b4a7354eedde7cc8bd84039b",
@@ -1965,8 +2004,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-06T23:59:59Z",
-          "period_end_ts": 1796601599,
+          "period_end": "2026-12-07T23:59:59Z",
+          "period_end_ts": 1796687999,
           "period_start": "2026-09-02T02:54:31Z",
           "period_start_ts": 1788317671,
           "sha": "edc84d5aeea07d66b4a7354eedde7cc8bd84039b",
@@ -2070,8 +2109,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-06T23:59:59Z",
-          "period_end_ts": 1796601599,
+          "period_end": "2026-12-07T23:59:59Z",
+          "period_end_ts": 1796687999,
           "period_start": "2026-09-02T02:54:31Z",
           "period_start_ts": 1788317671,
           "sha": "edc84d5aeea07d66b4a7354eedde7cc8bd84039b",
