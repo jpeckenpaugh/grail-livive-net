@@ -80,6 +80,7 @@ pub fn run(argv: Vec<String>) -> i32 {
     match args.cmd.as_str() {
         "capabilities" => cmd_capabilities(&args),
         "manual" => cmd_manual(&args),
+        "status" => cmd_status(&args),
         "doctor" => cmd_doctor(&args),
         "state" => cmd_state(&args),
         "timeline" => cmd_timeline(&args),
@@ -103,6 +104,7 @@ Usage:
   grail-cli --version
   grail-cli capabilities
   grail-cli manual [--json]
+  grail-cli status --data <dir> [--json]
   grail-cli doctor --data <dir> [--json]
   grail-cli state --data <dir> --repo <name|slug|url> --as-of <ISO8601|unix> --resolution <7d|86400s|604800> [--json]
   grail-cli timeline --data <dir> --repo <name|slug|url> --resolution <...> [--json]
@@ -129,6 +131,7 @@ GRAIL CLI (grail-cli) is a pure-Rust, zero-dependency (std only) read-only query
 - `grail-cli --version`: Print version.
 - `grail-cli capabilities`: JSON manifest of commands and flags.
 - `grail-cli manual [--json]`: Print this manual (or structured JSON).
+- `grail-cli status --data <dir> [--json]`: Read-only freshness/scope status from manifest (and corpus manifest when found). Reports horizon, schema, counts, presence, and corpus scope summary.
 - `grail-cli doctor --data <dir>`: Check export presence/parseability and basic sanity. Exit nonzero on failure.
 - `grail-cli state --data <dir> --repo <name|slug|url> --as-of <ISO8601|unix> --resolution <7d|86400s|604800> [--json]`:
   Resolve the settled anchor whose period contains `--as-of` for the repo/resolution.
@@ -185,6 +188,7 @@ fn cmd_capabilities(_args: &Args) -> i32 {
             cmd_cap("version", "Print version", vec![]),
             cmd_cap("capabilities", "JSON manifest of commands/flags", vec![]),
             cmd_cap("manual", "Print embedded manual", vec![flag_cap("json", "bool", false, "Emit structured JSON")]),
+            cmd_cap("status", "Read-only freshness/scope status from manifest and corpus manifest", vec![flag_cap("data","string",false,"Export data directory"), flag_cap("json","bool",false,"Emit JSON")]),
             cmd_cap("doctor", "Check export sanity", vec![flag_cap("data","string",false,"Export data directory"), flag_cap("json","bool",false,"Emit JSON")]),
             cmd_cap("state", "Resolve settled state as of time", vec![
                 flag_cap("data","string",false,"Export data directory"),
@@ -291,6 +295,189 @@ fn load_repo_file(data: &Path, manifest: &Value, needle: &str) -> Result<(Value,
     let path = repo_path(data, &repo_entry)?;
     let repo = load_json(&path)?;
     Ok((repo_entry, repo))
+}
+
+fn find_corpus_manifest(data: &Path) -> Option<(PathBuf, Value)> {
+    let mut candidates: Vec<PathBuf> = Vec::new();
+    // <data_dir>/../cohorts/corpus.json
+    if let Some(p) = data.parent() {
+        candidates.push(util::join(p, "cohorts/corpus.json"));
+        // <data_dir>/../../cohorts/corpus.json
+        if let Some(pp) = p.parent() {
+            candidates.push(util::join(pp, "cohorts/corpus.json"));
+        }
+    }
+    // ./cohorts/corpus.json relative to cwd
+    candidates.push(PathBuf::from("cohorts/corpus.json"));
+
+    for p in candidates {
+        if p.exists() {
+            if let Ok(v) = load_json(&p) {
+                return Some((p, v));
+            }
+        }
+    }
+    None
+}
+
+fn corpus_scope_summary(corpus: &Value) -> Value {
+    let sot = corpus.get("source_of_truth");
+    let build = corpus.get("build");
+    let query = corpus.get("query");
+    let artifacts = corpus.get("artifacts");
+    let mut pairs: Vec<(&str, Value)> = Vec::new();
+    if let Some(cv) = corpus.get("contract_version") { pairs.push(("contract_version", cv.clone())); }
+    if let Some(sot) = sot {
+        pairs.push(("owner", sot.get("owner").cloned().unwrap_or(Value::Null)));
+        pairs.push(("scope", sot.get("scope").cloned().unwrap_or(Value::Null)));
+        pairs.push(("cohort_file", sot.get("cohort_file").cloned().unwrap_or(Value::Null)));
+        pairs.push(("provider", sot.get("provider").cloned().unwrap_or(Value::Null)));
+        pairs.push(("include_forks", sot.get("include_forks").cloned().unwrap_or(Value::Null)));
+    }
+    if let Some(build) = build {
+        pairs.push(("default_horizon", build.get("default_horizon").cloned().unwrap_or(Value::Null)));
+        pairs.push(("default_horizon_policy", build.get("default_horizon_policy").cloned().unwrap_or(Value::Null)));
+        pairs.push(("builder", build.get("builder").cloned().unwrap_or(Value::Null)));
+        pairs.push(("refresh_fetch_full_rebuild", build.get("refresh_fetch_full_rebuild").cloned().unwrap_or(Value::Null)));
+        pairs.push(("incremental_db_ingest", build.get("incremental_db_ingest").cloned().unwrap_or(Value::Null)));
+        pairs.push(("edge_resolution", build.get("edge_resolution").cloned().unwrap_or(Value::Null)));
+    }
+    if let Some(query) = query {
+        pairs.push(("query_cli", query.get("cli").cloned().unwrap_or(Value::Null)));
+        pairs.push(("query_read_only", query.get("read_only").cloned().unwrap_or(Value::Null)));
+    }
+    if let Some(artifacts) = artifacts {
+        pairs.push(("artifact_export_dir", artifacts.get("export_dir").cloned().unwrap_or(Value::Null)));
+        pairs.push(("artifact_db", artifacts.get("db").cloned().unwrap_or(Value::Null)));
+    }
+    json::obj(pairs)
+}
+
+fn build_status_report(data: &Path) -> Result<Value, String> {
+    let manifest_path = data.join("manifest.json");
+    let manifest = load_json(&manifest_path)?;
+
+    let export_schema = manifest.get("export_schema").cloned().unwrap_or(Value::Null);
+    let tool_version = manifest.get("tool_version").cloned().unwrap_or(Value::Null);
+    let horizon = manifest.get("horizon").cloned().unwrap_or(Value::Null);
+    let horizon_ts = manifest.get("horizon_ts").cloned().unwrap_or(Value::Null);
+    let repo_count = manifest.get_array("repos").map(|r| r.len() as i64).unwrap_or(0);
+
+    let graph_entry = manifest.get("graph");
+    let graph_path = graph_entry.and_then(|g| g.get_str("path")).unwrap_or("graph.json");
+    let graph_file = util::join(&data, graph_path);
+    let graph_present = graph_file.exists();
+    let graph_hash_present = graph_entry.and_then(|g| g.get_str("sha256")).map(|s| !s.is_empty()).unwrap_or(false);
+
+    let search_file = data.join("search.json");
+    let search_present = search_file.exists();
+
+    // arch dirs present (indexes)
+    let arch_dir = data.join("arch");
+    let mut arch_repos: Vec<String> = Vec::new();
+    if arch_dir.is_dir() {
+        if let Ok(entries) = std::fs::read_dir(&arch_dir) {
+            let mut names: Vec<String> = entries.filter_map(|e| e.ok()).filter_map(|e| {
+                let p = e.path();
+                if p.is_dir() && p.join("index.json").exists() {
+                    Some(e.file_name().to_string_lossy().to_string())
+                } else { None }
+            }).collect();
+            names.sort();
+            arch_repos = names;
+        }
+    }
+
+    // corpus manifest
+    let corpus_found = find_corpus_manifest(&data);
+    let (corpus_path, corpus_summary) = match &corpus_found {
+        Some((p, v)) => (json::s(&p.to_string_lossy()), corpus_scope_summary(v)),
+        None => (Value::Null, Value::Null),
+    };
+
+    let mut hints: Vec<Value> = Vec::new();
+    if manifest.get_i64("horizon_ts").is_none() {
+        hints.push(json::s("missing_horizon_ts"));
+    }
+    if manifest.get_str("horizon").is_none() {
+        hints.push(json::s("missing_horizon"));
+    }
+    if !graph_present { hints.push(json::s("missing_graph_file")); }
+    if !search_present { hints.push(json::s("missing_search_file")); }
+    if corpus_found.is_none() { hints.push(json::s("corpus_manifest_not_found")); }
+
+    Ok(json::obj(vec![
+        ("ok", json::b(true)),
+        ("data_dir", json::s(&data.to_string_lossy())),
+        ("manifest_path", json::s(&manifest_path.to_string_lossy())),
+        ("export_schema", export_schema),
+        ("tool_version", tool_version),
+        ("horizon", horizon),
+        ("horizon_ts", horizon_ts),
+        ("repo_count", json::i(repo_count)),
+        ("graph_present", json::b(graph_present)),
+        ("graph_hash_present", json::b(graph_hash_present)),
+        ("search_present", json::b(search_present)),
+        ("arch_index_count", json::i(arch_repos.len() as i64)),
+        ("arch_repos", json::arr(arch_repos.iter().map(|s| json::s(s)).collect())),
+        ("corpus_manifest_path", corpus_path),
+        ("corpus_scope", corpus_summary),
+        ("freshness_hints", json::arr(hints)),
+    ]))
+}
+
+fn cmd_status(args: &Args) -> i32 {
+    let data = data_dir(args);
+    let report = match build_status_report(&data) {
+        Ok(v) => v,
+        Err(e) => return err(e),
+    };
+
+    if has(args, "json") {
+        print!("{}", json::stringify(&report));
+    } else {
+        println!("status: OK");
+        println!("data_dir: {}", report.get_str("data_dir").unwrap_or(""));
+        println!("manifest: {}", report.get_str("manifest_path").unwrap_or(""));
+        let schema = report.get("export_schema").and_then(|v| v.as_i64()).map(|v| v.to_string()).unwrap_or_else(|| "null".to_string());
+        println!("export_schema: {}", schema);
+        match report.get_str("tool_version") {
+            Some(tv) => println!("tool_version: {}", tv),
+            None => println!("tool_version: (missing)"),
+        }
+        match (report.get_str("horizon"), report.get("horizon_ts").and_then(|v| v.as_i64())) {
+            (Some(h), Some(ts)) => println!("horizon: {} ({})", h, ts),
+            (Some(h), None) => println!("horizon: {}", h),
+            (None, Some(ts)) => println!("horizon_ts: {}", ts),
+            _ => println!("horizon: (missing)"),
+        }
+        println!("repo_count: {}", report.get_i64("repo_count").unwrap_or(0));
+        println!("graph: present={} hash_present={}", report.get_bool("graph_present").unwrap_or(false), report.get_bool("graph_hash_present").unwrap_or(false));
+        println!("search: present={}", report.get_bool("search_present").unwrap_or(false));
+        let arch = report.get_array("arch_repos").cloned().unwrap_or_default();
+        let arch_names: Vec<String> = arch.iter().filter_map(|v| v.as_str().map(|s| s.to_string())).collect();
+        println!("arch indexes: {}{}", arch_names.len(), if arch_names.is_empty() { "".to_string() } else { format!(" ({})", arch_names.join(",")) });
+        match report.get_str("corpus_manifest_path") {
+            Some(p) => {
+                println!("corpus_manifest: {}", p);
+                if let Some(scope) = report.get("corpus_scope") {
+                    if let Some(owner) = scope.get_str("owner") { println!("  owner: {}", owner); }
+                    if let Some(sc) = scope.get_str("scope") { println!("  scope: {}", sc); }
+                    if let Some(cf) = scope.get_str("cohort_file") { println!("  cohort_file: {}", cf); }
+                    if let Some(dh) = scope.get_str("default_horizon") { println!("  default_horizon: {}", dh); }
+                    if let Some(bp) = scope.get_str("default_horizon_policy") { println!("  horizon_policy: {}", bp); }
+                }
+            }
+            None => println!("corpus_manifest: (not found)"),
+        }
+        if let Some(hints) = report.get_array("freshness_hints") {
+            if !hints.is_empty() {
+                let hint_strs: Vec<String> = hints.iter().filter_map(|h| h.as_str().map(|s| s.to_string())).collect();
+                println!("hints: {}", hint_strs.join(", "));
+            }
+        }
+    }
+    0
 }
 
 fn cmd_doctor(args: &Args) -> i32 {
@@ -982,5 +1169,92 @@ mod tests {
         assert!(search_entry_matches(&e, "cli"));
         assert!(search_entry_matches(&e, "dev-tools"));
         assert!(!search_entry_matches(&e, "rust"));
+    }
+
+    fn mktemp(name: &str) -> std::path::PathBuf {
+        let mut p = std::env::temp_dir();
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        p.push(format!("grail-cli-test-{}-{}-{}", name, std::process::id(), nanos));
+        std::fs::create_dir_all(&p).unwrap();
+        p
+    }
+
+    fn write_text(path: &std::path::Path, content: &str) {
+        if let Some(parent) = path.parent() { std::fs::create_dir_all(parent).unwrap(); }
+        std::fs::write(path, content).unwrap();
+    }
+
+    #[test]
+    fn status_report_json_shape() {
+        let root = mktemp("status");
+        let data = root.join("web").join("data");
+        std::fs::create_dir_all(&data).unwrap();
+        // manifest
+        write_text(&data.join("manifest.json"), r#"{
+  "export_schema": 4,
+  "tool_version": "0.9.0-test",
+  "horizon": "2026-12-07T23:59:59Z",
+  "horizon_ts": 1796687999,
+  "repos": [
+    {"name":"a","slug":"a","url":"github.com/o/a","path":"repos/a.json","sha256":"abc"}
+  ],
+  "graph": {"path":"graph.json","sha256":"deadbeef"}
+}"#);
+        // graph + search + arch
+        write_text(&data.join("graph.json"), r#"{"nodes":[],"edges":[]}"#);
+        write_text(&data.join("search.json"), r#"{"entries":[]}"#);
+        write_text(&data.join("arch").join("repo-a").join("index.json"), r#"{"anchors":[]}"#);
+        // corpus manifest at <data_dir>/../../cohorts/corpus.json (root/cohorts/corpus.json)
+        write_text(&root.join("cohorts").join("corpus.json"), r#"{
+  "contract_version": 1,
+  "source_of_truth": {"owner":"jpeckenpaugh","scope":"github.com/jpeckenpaugh/*","cohort_file":"cohorts/all-public-2026-12-06.txt","provider":"github","include_forks":false},
+  "build": {"default_horizon":"2026-12-07T23:59:59Z","default_horizon_policy":"explicit-utc","builder":"grail-xkv8","refresh_fetch_full_rebuild":true,"incremental_db_ingest":false,"edge_resolution":"7d"},
+  "query": {"cli":"grail-cli","read_only":true},
+  "artifacts": {"export_dir":"web/data","db":"build/grail.db"}
+}"#);
+
+        let report = super::build_status_report(&data).unwrap();
+        assert_eq!(report.get_bool("ok"), Some(true));
+        assert_eq!(report.get_str("data_dir"), Some(data.to_string_lossy().as_ref()));
+        assert_eq!(report.get_str("manifest_path"), Some(data.join("manifest.json").to_string_lossy().as_ref()));
+        assert_eq!(report.get_i64("export_schema"), Some(4));
+        assert_eq!(report.get_str("tool_version"), Some("0.9.0-test"));
+        assert_eq!(report.get_str("horizon"), Some("2026-12-07T23:59:59Z"));
+        assert_eq!(report.get_i64("horizon_ts"), Some(1796687999));
+        assert_eq!(report.get_i64("repo_count"), Some(1));
+        assert_eq!(report.get_bool("graph_present"), Some(true));
+        assert_eq!(report.get_bool("graph_hash_present"), Some(true));
+        assert_eq!(report.get_bool("search_present"), Some(true));
+        assert_eq!(report.get_i64("arch_index_count"), Some(1));
+        let arch = report.get_array("arch_repos").unwrap();
+        assert_eq!(arch.len(), 1);
+        assert_eq!(arch[0].as_str(), Some("repo-a"));
+
+        let corpus_path = report.get_str("corpus_manifest_path").unwrap();
+        assert!(corpus_path.ends_with("cohorts/corpus.json"));
+        let scope = report.get("corpus_scope").unwrap();
+        assert_eq!(scope.get_str("owner"), Some("jpeckenpaugh"));
+        assert_eq!(scope.get_str("scope"), Some("github.com/jpeckenpaugh/*"));
+        assert_eq!(scope.get_str("cohort_file"), Some("cohorts/all-public-2026-12-06.txt"));
+        assert_eq!(scope.get_str("default_horizon"), Some("2026-12-07T23:59:59Z"));
+        assert_eq!(scope.get_str("default_horizon_policy"), Some("explicit-utc"));
+
+        let hints = report.get_array("freshness_hints").unwrap();
+        assert!(hints.is_empty(), "expected no hints, got {:?}", hints);
+
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn status_report_missing_manifest_errors() {
+        let root = mktemp("status-missing");
+        let data = root.join("web").join("data");
+        std::fs::create_dir_all(&data).unwrap();
+        let err = super::build_status_report(&data).unwrap_err();
+        assert!(err.contains("manifest.json"));
+        let _ = std::fs::remove_dir_all(&root);
     }
 }
