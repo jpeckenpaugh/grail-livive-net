@@ -1,41 +1,40 @@
 # Handoff protocol
 
-The heavy work is the crawl. Run it yourself, then hand back the artifacts; the
-reviewer reads one small JSON file instead of re-running the pipeline.
-
-## Run
+One command:
 
 ```sh
-mkdir -p build
-make test > build/test.log 2>&1; echo "test exit=$?"
-make web  > build/run.log  2>&1; echo "web exit=$?"
-make review
+make build
 ```
 
-- `make web` removes only `build/grail.db`; `build/cache/*.git` is reused.
-- `make review` is read-only: it checks invariants, manifest/graph hashes, span
-  counts, active-edge counts, and whether the committed export is current.
-- It writes `build/review.json` and prints a compact summary.
+It runs the test suite, the crawl/export, and the read-only review. Logs go to
+`build/test.log` and `build/run.log`; the review writes `build/review.json` and
+prints the summary. It stops at the first failure and shows the tail of that log.
 
-## Hand back
+Then say **done**. The reviewer reads `build/review.json` first and only opens the
+database or logs if something looks wrong.
 
-Say "done" and leave these in place:
+## Artifacts to leave in place
 
 | Path | Why |
 |---|---|
 | `build/review.json` | one-file summary: counts, hashes, active edges, errors |
-| `build/run.log` | crawl output, including skipped repos and failure lines |
 | `build/test.log` | test pass/skip/fail evidence |
-| `build/grail.db` | source of truth for any deeper query |
+| `build/run.log` | crawl output, skipped repos, failures |
+| `build/grail.db` | source of truth for deeper queries |
 | `web/data/` | exported manifest, graph, and per-repo JSON |
 | `docs/repos/` | generated per-repo reports |
 
-Do not delete `build/cache/`; it is what makes the next run fast.
+Do not delete `build/cache/`; it makes the next build fast.
 
-## Reviewer behavior
+## Granular commands (only if needed)
 
-1. Read `build/review.json`.
-2. If `errors` is empty and the key counts look right, inspect only the artifacts
-   needed for the question.
-3. If something is off, query `build/grail.db` and the logs rather than rebuilding.
-4. Only re-run the crawl when source, cohort, horizon, or aliases changed.
+```sh
+make test
+make web
+make review
+```
+
+## When a rebuild is required
+
+Only when source, cohort, horizon, or aliases change. Documentation-only changes do
+not require a new crawl.

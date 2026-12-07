@@ -192,8 +192,9 @@ docs/nexttext-report.md     generated report (make web)
 
 ## Handoff
 
-Run `make web`, then `make review`; the reviewer reads `build/review.json` and
-the logs instead of rebuilding. See [`docs/HANDOFF.md`](docs/HANDOFF.md).
+Run `make build`. It runs tests, the crawl/export, and the read-only review, then
+prints the handoff summary. The reviewer reads `build/review.json` and the logs
+instead of rebuilding. See [`docs/HANDOFF.md`](docs/HANDOFF.md).
 
 ## Testing
 
