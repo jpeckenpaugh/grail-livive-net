@@ -5,7 +5,7 @@ import json
 import shutil
 from pathlib import Path
 
-from . import db, edges, taxonomy
+from . import atlas, db, edges, taxonomy
 
 EXPORT_SCHEMA = 4
 
@@ -329,6 +329,34 @@ def export(conn, out_dir: Path, repo_url: str | None = None) -> dict:
         repo_facets = facets.get(repo_ids.get(str(node["url"])), {})
         node["categories"] = list(repo_facets.get("categories", []))
         node["tags"] = list(repo_facets.get("tags", []))
+
+    atlas_categories = []
+    if conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'category'"
+    ).fetchone():
+        atlas_categories = [
+            {"slug": str(row["slug"]), "label": str(row["label"])}
+            for row in conn.execute("SELECT slug, label FROM category ORDER BY slug")
+        ]
+    atlas_nodes = [
+        {
+            "slug": node["slug"],
+            "categories": node["categories"],
+            "tags": node["tags"],
+            "in_degree": node["in_degree"],
+        }
+        for node in graph["nodes"]
+    ]
+    # Atlas coordinates are the only floating-point values in graph.json. The
+    # layout rounds them to six decimals and serializes sorted collections, so
+    # graph.json (and manifest.graph.sha256) stays deterministic.
+    layout = atlas.build_atlas(atlas_nodes, atlas_categories)
+    if layout["atlas"] is not None:
+        graph["atlas"] = layout["atlas"]
+        for node in graph["nodes"]:
+            node["position"] = layout["positions"][node["slug"]]
+            node["primary_category"] = layout["primary_category"][node["slug"]]
+
     graph_data = canonical_bytes(graph)
     (out_dir / "graph.json").write_bytes(graph_data)
 

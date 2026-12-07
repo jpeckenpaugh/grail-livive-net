@@ -1,4 +1,76 @@
 {
+  "atlas": {
+    "bounds": {
+      "max": [
+        2.14,
+        1.64,
+        1.94
+      ],
+      "min": [
+        -1.94799,
+        -2.99,
+        -1.54
+      ]
+    },
+    "categories": [
+      {
+        "center": [
+          -1.2,
+          0.25,
+          0.35
+        ],
+        "count": 2,
+        "label": "Developer Tools",
+        "radius": 0.74799,
+        "slug": "dev-tools"
+      },
+      {
+        "center": [
+          1.45,
+          0.35,
+          -0.55
+        ],
+        "count": 1,
+        "label": "Games",
+        "radius": 0.69,
+        "slug": "games"
+      },
+      {
+        "center": [
+          -0.55,
+          -1.25,
+          -0.85
+        ],
+        "count": 1,
+        "label": "Infrastructure & Experiments",
+        "radius": 0.69,
+        "slug": "infrastructure"
+      },
+      {
+        "center": [
+          1.15,
+          0.95,
+          0.9
+        ],
+        "count": 1,
+        "label": "Web Apps",
+        "radius": 0.69,
+        "slug": "web-apps"
+      }
+    ],
+    "layout_version": "atlas-1",
+    "schema": 1,
+    "uncategorized": {
+      "center": [
+        0.0,
+        -2.3,
+        1.25
+      ],
+      "count": 1,
+      "label": "Uncategorized",
+      "radius": 0.69
+    }
+  },
   "edges": [
     {
       "confidence": 0.4,
@@ -112,6 +184,12 @@
       "orphan": false,
       "out_degree": 2,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.83,
+        -0.505,
+        0.001667
+      ],
+      "primary_category": "dev-tools",
       "slug": "lib-core",
       "tags": [
         "deterministic",
@@ -136,6 +214,12 @@
       "orphan": false,
       "out_degree": 1,
       "owner": "jpeckenpaugh",
+      "position": [
+        -1.05,
+        0.33,
+        0.55
+      ],
+      "primary_category": "dev-tools",
       "slug": "util",
       "tags": [
         "library",
@@ -161,6 +245,12 @@
       "orphan": false,
       "out_degree": 3,
       "owner": "jpeckenpaugh",
+      "position": [
+        1.145,
+        0.75,
+        0.1775
+      ],
+      "primary_category": "web-apps",
       "slug": "hub-repo",
       "tags": [
         "browser",
@@ -183,6 +273,12 @@
       "orphan": true,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.18,
+        -2.22,
+        1.05
+      ],
+      "primary_category": "uncategorized",
       "slug": "loner",
       "tags": [],
       "url": "github.com/jpeckenpaugh/loner"

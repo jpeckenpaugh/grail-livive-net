@@ -2,7 +2,7 @@
 
 - **Repo:** `github.com/jpeckenpaugh/lokarta-v2`
 - **Horizon:** 2026-12-06 23:59:59 UTC
-- **Tool:** GRAIL 0.3.0
+- **Tool:** GRAIL 0.4.0
 - **Fingerprint:** `5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1`
 
 ## Summary

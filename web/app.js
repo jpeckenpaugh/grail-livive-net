@@ -10,7 +10,7 @@
 const DEFAULT_DATA_BASE = "data/";
 const SUPPORTED_SCHEMAS = [1, 2, 3, 4];
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
-const VIEWS = ["browse", "timeline", "architecture", "constellation", "graph"];
+const VIEWS = ["browse", "timeline", "architecture", "constellation", "graph", "atlas"];
 const ARCH_LAYERS = ["code", "runtime", "data", "provider", "deployment"];
 const ARCH_LAYER_LABELS = {
   code: "Code",
@@ -20,6 +20,10 @@ const ARCH_LAYER_LABELS = {
   deployment: "Deployment",
 };
 const COMPONENT_COLORS = [
+  "#82c7ff", "#ffcf7a", "#9be3a0", "#f4a7c6", "#c7a8ff", "#ff9f80",
+  "#7fe0d4", "#d8df79", "#f0b3ff", "#8eb6ff",
+];
+const ATLAS_COLORS = [
   "#82c7ff", "#ffcf7a", "#9be3a0", "#f4a7c6", "#c7a8ff", "#ff9f80",
   "#7fe0d4", "#d8df79", "#f0b3ff", "#8eb6ff",
 ];
@@ -62,6 +66,15 @@ const state = {
   graphFilters: {
     showUnresolved: false,
     hideMentions: true,
+  },
+  atlas: {
+    instance: null,
+    modulePromise: null,
+    loading: false,
+    error: null,
+    pendingFocus: null,
+    webgl: undefined,
+    unavailableNotice: null,
   },
   search: {
     available: false,
@@ -120,7 +133,7 @@ function cacheElements() {
   const ids = [
     "brand-version", "footer-version",
     "meta-repo", "meta-horizon", "meta-tool", "meta-fingerprint",
-    "tab-browse", "tab-timeline", "tab-architecture", "tab-constellation", "tab-graph",
+    "tab-browse", "tab-timeline", "tab-architecture", "tab-constellation", "tab-graph", "tab-atlas",
     "global-search", "search-input", "search-status", "search-results",
     "browse-panel", "browse-stats", "browse-status", "browse-scope",
     "browse-categories", "browse-tags", "browse-list", "browse-list-stats",
@@ -141,12 +154,17 @@ function cacheElements() {
     "graph-asof", "graph-compare", "graph-compare-summary",
     "graph-cat-filter", "graph-tag-filter",
     "graph-show-unresolved", "graph-hide-mentions",
+    "atlas-panel", "atlas-stats", "atlas-status", "atlas-stage", "atlas-chart",
+    "atlas-tooltip", "atlas-empty", "atlas-asof", "atlas-cat-filter",
+    "atlas-tag-filter", "atlas-show-unresolved", "atlas-hide-mentions",
+    "atlas-reset", "atlas-hover-status",
   ];
   for (const id of ids) {
     els[id.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = document.getElementById(id);
   }
   // "graph-asof" would camel-case to graphAsof; keep the explicit AsOf spelling.
   els.graphAsOf = document.getElementById("graph-asof");
+  els.atlasAsOf = document.getElementById("atlas-asof");
 }
 
 function bindEvents() {
@@ -190,6 +208,26 @@ function bindEvents() {
   els.graphAsOf.addEventListener("change", handleGraphAsOfChange);
   els.graphCompare.addEventListener("change", handleGraphCompareChange);
 
+  if (els.atlasAsOf) els.atlasAsOf.addEventListener("change", handleAtlasAsOfChange);
+  if (els.atlasCatFilter) {
+    els.atlasCatFilter.addEventListener("change", () => setScope(els.atlasCatFilter.value || null, state.tag));
+  }
+  if (els.atlasTagFilter) {
+    els.atlasTagFilter.addEventListener("change", () => setScope(state.cat, els.atlasTagFilter.value || null));
+  }
+  if (els.atlasShowUnresolved) els.atlasShowUnresolved.addEventListener("change", handleAtlasFilterChange);
+  if (els.atlasHideMentions) els.atlasHideMentions.addEventListener("change", handleAtlasFilterChange);
+  if (els.atlasReset) {
+    els.atlasReset.addEventListener("click", () => {
+      if (state.atlas.instance) state.atlas.instance.resetView();
+    });
+  }
+  if (els.atlasEmpty) {
+    els.atlasEmpty.addEventListener("click", (event) => {
+      if (event.target.closest("[data-atlas-graph]")) activateView("graph");
+    });
+  }
+
   if (els.searchInput) {
     els.searchInput.addEventListener("focus", handleSearchFocus);
     els.searchInput.addEventListener("input", handleSearchInput);
@@ -214,7 +252,34 @@ function bindEvents() {
 function handleGraphFilterChange() {
   state.graphFilters.showUnresolved = els.graphShowUnresolved.checked;
   state.graphFilters.hideMentions = els.graphHideMentions.checked;
+  syncAtlasFilterControls();
   if (state.graph) renderGraph();
+  if (state.atlas.instance) renderAtlas();
+}
+
+function syncAtlasFilterControls() {
+  if (els.atlasShowUnresolved) els.atlasShowUnresolved.checked = state.graphFilters.showUnresolved;
+  if (els.atlasHideMentions) els.atlasHideMentions.checked = state.graphFilters.hideMentions;
+}
+
+function handleAtlasFilterChange() {
+  state.graphFilters.showUnresolved = els.atlasShowUnresolved.checked;
+  state.graphFilters.hideMentions = els.atlasHideMentions.checked;
+  els.graphShowUnresolved.checked = state.graphFilters.showUnresolved;
+  els.graphHideMentions.checked = state.graphFilters.hideMentions;
+  if (state.graph) renderGraph();
+  if (state.atlas.instance) renderAtlas();
+}
+
+function handleAtlasAsOfChange() {
+  const parsed = inputToTs(els.atlasAsOf.value);
+  state.graphAsOfTs = parsed === null ? graphHorizonTs() : parsed;
+  if (state.graphAsOfTs !== null) els.atlasAsOf.value = tsToInput(state.graphAsOfTs);
+  if (state.graph) {
+    renderGraph();
+    if (state.atlas.instance) renderAtlas();
+  }
+  syncUrl();
 }
 
 function handleGraphAsOfChange() {
@@ -222,12 +287,14 @@ function handleGraphAsOfChange() {
   state.graphAsOfTs = parsed === null ? graphHorizonTs() : parsed;
   if (state.graphAsOfTs !== null) els.graphAsOf.value = tsToInput(state.graphAsOfTs);
   if (state.graph) renderGraph();
+  if (state.atlas.instance) renderAtlas();
   syncUrl();
 }
 
 function handleGraphCompareChange() {
   state.graphCompareTs = inputToTs(els.graphCompare.value);
   if (state.graph) renderGraph();
+  if (state.atlas.instance) renderAtlas();
   syncUrl();
 }
 
@@ -256,6 +323,14 @@ async function loadManifest() {
     updateTabAvailability();
     if (taxonomyAvailable()) loadBrowseIndex();
     loadSearchIndex();
+    if (!taxonomyAvailable() && graphAvailable() && !state.graph) {
+      // Without taxonomy there is no Browse-index fetch to discover atlas data.
+      // Load graph.json in the background (not Three.js) so the Atlas tab can be
+      // shown or hidden according to the verified graph.
+      fetchGraphData()
+        .then(() => refreshAtlasTabVisibility())
+        .catch(() => {});
+    }
 
     const params = new URLSearchParams(window.location.search);
     const wanted = params.get("repo");
@@ -641,8 +716,26 @@ function openSearchResult(slug) {
   if (!meta) return;
   setSearchOpen(false);
   if (els.searchInput) els.searchInput.blur();
+  if (state.view === "atlas" && atlasAvailable()) {
+    focusAtlasSlug(meta.slug);
+    return;
+  }
   state.view = "timeline";
   loadRepo(meta, { resValue: state.resSeconds, asofTs: state.asofTs });
+}
+
+function focusAtlasSlug(slug) {
+  if (!state.atlas.instance) {
+    state.atlas.pendingFocus = slug;
+    loadAtlas();
+    return;
+  }
+  if (state.atlas.instance.focusSlug(slug)) return;
+  if (state.cat || state.tag) {
+    setScope(null, null);
+    if (state.atlas.instance && state.atlas.instance.focusSlug(slug)) return;
+  }
+  state.atlas.pendingFocus = slug;
 }
 
 function isEditableTarget(target) {
@@ -894,6 +987,7 @@ function setScope(cat, tag, options) {
   renderBrowse();
   if (state.constellation.loaded) renderConstellation();
   if (state.graph) renderGraph();
+  if (state.atlas.instance) renderAtlas();
   syncUrl();
 
   if (options && options.status) setStatus(options.status);
@@ -1006,6 +1100,7 @@ async function loadBrowseIndex() {
     renderBrowse();
     if (state.constellation.loaded) renderConstellation();
     if (state.graph && state.view === "graph") renderGraph();
+    if (state.atlas.instance) renderAtlas();
   } catch (error) {
     browse.error = error;
     renderBrowse();
@@ -1937,7 +2032,7 @@ function normalizeView(value) {
 }
 
 function tabButtons() {
-  return [els.tabBrowse, els.tabTimeline, els.tabArchitecture, els.tabConstellation, els.tabGraph].filter(Boolean);
+  return [els.tabBrowse, els.tabTimeline, els.tabArchitecture, els.tabConstellation, els.tabGraph, els.tabAtlas].filter(Boolean);
 }
 
 function graphAvailable() {
@@ -1956,12 +2051,19 @@ function updateTabAvailability() {
   const graphOk = graphAvailable();
   const browseOk = taxonomyAvailable();
   const archOk = archAvailable();
+  const atlasOk = atlasAvailable();
   els.tabGraph.hidden = !graphOk;
   els.tabBrowse.hidden = !browseOk;
   els.tabArchitecture.hidden = !archOk;
+  if (els.tabAtlas) els.tabAtlas.hidden = !atlasOk;
   if (!graphOk && state.view === "graph") state.view = browseOk ? "browse" : "timeline";
   if (!browseOk && state.view === "browse") state.view = "timeline";
   setTabs();
+}
+
+function refreshAtlasTabVisibility() {
+  if (!els.tabAtlas) return;
+  els.tabAtlas.hidden = !atlasAvailable();
 }
 
 function setTabs() {
@@ -1975,6 +2077,7 @@ function setTabs() {
 
 function applyView() {
   if (state.view === "graph" && !graphAvailable()) state.view = taxonomyAvailable() ? "browse" : "timeline";
+  if (state.view === "atlas" && !graphAvailable()) state.view = taxonomyAvailable() ? "browse" : "timeline";
   if (state.view === "browse" && !taxonomyAvailable()) state.view = "timeline";
   if (state.view === null) state.view = taxonomyAvailable() ? "browse" : "timeline";
   const view = state.view;
@@ -1986,6 +2089,7 @@ function applyView() {
   els.architecturePanel.hidden = view !== "architecture";
   els.constellationPanel.hidden = view !== "constellation";
   els.graphPanel.hidden = view !== "graph";
+  if (els.atlasPanel) els.atlasPanel.hidden = view !== "atlas";
 
   if (view === "browse") {
     if (taxonomyAvailable() && !state.browse.loaded && !state.browse.loading) loadBrowseIndex();
@@ -1994,12 +2098,14 @@ function applyView() {
   if (view === "architecture") renderArchitecture();
   if (view === "constellation") loadConstellation();
   if (view === "graph") loadGraph();
+  if (view === "atlas") loadAtlas();
   syncUrl();
 }
 
 function activateView(view) {
   if (!VIEWS.includes(view)) return;
   if (view === "graph" && !graphAvailable()) return;
+  if (view === "atlas" && !graphAvailable()) return;
   if (view === "browse" && !taxonomyAvailable()) return;
   if (view === "architecture" && !archAvailable()) return;
   state.view = view;
@@ -2366,6 +2472,7 @@ async function fetchGraphData() {
 
     validateGraph(graph, graphMeta.path);
     state.graph = graph;
+    refreshAtlasTabVisibility();
     return graph;
   })();
 
@@ -2394,8 +2501,9 @@ async function loadGraph() {
   if (state.graph) {
     prepareGraphTime();
     renderGraphTimeControls();
-    els.graphStatus.textContent = "";
+    els.graphStatus.textContent = state.atlas.unavailableNotice || "";
     renderGraph();
+    if (state.atlas.instance) renderAtlas();
     syncUrl();
     return;
   }
@@ -2409,8 +2517,9 @@ async function loadGraph() {
     await fetchGraphData();
     prepareGraphTime();
     renderGraphTimeControls();
-    els.graphStatus.textContent = "";
+    els.graphStatus.textContent = state.atlas.unavailableNotice || "";
     renderGraph();
+    if (state.atlas.instance) renderAtlas();
     syncUrl();
   } catch (error) {
     state.graphError = error;
@@ -2474,31 +2583,33 @@ function graphWindow() {
 }
 
 function renderGraphTaxonomyOptions() {
-  if (!els.graphCatFilter || !els.graphTagFilter) return;
   const available = taxonomyAvailable();
-  if (!available) {
-    els.graphCatFilter.innerHTML = '<option value="">All categories</option>';
-    els.graphTagFilter.innerHTML = '<option value="">All tags</option>';
-    els.graphCatFilter.disabled = true;
-    els.graphTagFilter.disabled = true;
-    return;
-  }
+  const catSelects = [els.graphCatFilter, els.atlasCatFilter].filter(Boolean);
+  const tagSelects = [els.graphTagFilter, els.atlasTagFilter].filter(Boolean);
+  const catOptions = available
+    ? '<option value="">All categories</option>' +
+      taxonomyCategories().map((category) => (
+        `<option value="${escapeHtml(category.slug)}">${escapeHtml(category.label)}</option>`
+      )).join("") +
+      '<option value="uncategorized">Uncategorized</option>'
+    : '<option value="">All categories</option>';
+  const tagOptions = available
+    ? '<option value="">All tags</option>' +
+      taxonomyTags().map((tag) => (
+        `<option value="${escapeHtml(tag.slug)}">${escapeHtml(tag.label)} (${escapeHtml(facetLabel(tag.facet))})</option>`
+      )).join("")
+    : '<option value="">All tags</option>';
 
-  els.graphCatFilter.innerHTML =
-    '<option value="">All categories</option>' +
-    taxonomyCategories().map((category) => (
-      `<option value="${escapeHtml(category.slug)}">${escapeHtml(category.label)}</option>`
-    )).join("") +
-    '<option value="uncategorized">Uncategorized</option>';
-  els.graphTagFilter.innerHTML =
-    '<option value="">All tags</option>' +
-    taxonomyTags().map((tag) => (
-      `<option value="${escapeHtml(tag.slug)}">${escapeHtml(tag.label)} (${escapeHtml(facetLabel(tag.facet))})</option>`
-    )).join("");
-  els.graphCatFilter.disabled = false;
-  els.graphTagFilter.disabled = false;
-  els.graphCatFilter.value = state.cat || "";
-  els.graphTagFilter.value = state.tag || "";
+  for (const select of catSelects) {
+    select.innerHTML = catOptions;
+    select.disabled = !available;
+    select.value = state.cat || "";
+  }
+  for (const select of tagSelects) {
+    select.innerHTML = tagOptions;
+    select.disabled = !available;
+    select.value = state.tag || "";
+  }
 }
 
 function renderGraphTimeControls() {
@@ -2519,6 +2630,14 @@ function renderGraphTimeControls() {
   }
   els.graphAsOf.removeAttribute("max");
   els.graphCompare.removeAttribute("max");
+
+  if (els.atlasAsOf) {
+    els.atlasAsOf.value = state.graphAsOfTs === null ? "" : tsToInput(state.graphAsOfTs);
+    els.atlasAsOf.disabled = !state.graph;
+    if (win.firstTs !== null) els.atlasAsOf.min = tsToInput(win.firstTs);
+    else els.atlasAsOf.removeAttribute("min");
+    els.atlasAsOf.removeAttribute("max");
+  }
 }
 
 function edgeActiveAt(edge, ts) {
@@ -2955,6 +3074,311 @@ function handleGraphKeydown(event) {
   if (!slug) return;
   event.preventDefault();
   openCatalogRepo(slug);
+}
+
+/* -------------------------------------------------------------------------
+ * Atlas (Three.js, lazy)
+ * ---------------------------------------------------------------------- */
+
+function atlasAvailable() {
+  const atlas = state.graph && state.graph.atlas;
+  if (!graphAvailable() || !atlas || typeof atlas !== "object") return false;
+  if (!Array.isArray(atlas.categories) || !atlas.categories.length) return false;
+  return atlas.categories.every((category) => (
+    category &&
+    typeof category.slug === "string" &&
+    Array.isArray(category.center) &&
+    category.center.length >= 3 &&
+    category.center.slice(0, 3).every((value) => Number.isFinite(Number(value))) &&
+    Number.isFinite(Number(category.radius))
+  ));
+}
+
+function atlasWebGLAvailable() {
+  if (state.atlas.webgl !== undefined) return state.atlas.webgl;
+  try {
+    const canvas = document.createElement("canvas");
+    state.atlas.webgl = Boolean(
+      canvas.getContext("webgl2") ||
+      canvas.getContext("webgl") ||
+      canvas.getContext("experimental-webgl")
+    );
+  } catch {
+    state.atlas.webgl = false;
+  }
+  return state.atlas.webgl;
+}
+
+function renderAtlasFallback(title, body, offerGraph) {
+  if (!els.atlasEmpty || !els.atlasStage) return;
+  els.atlasEmpty.innerHTML =
+    `<p class="empty-title">${escapeHtml(title)}</p>` +
+    `<p>${escapeHtml(body)}</p>` +
+    (offerGraph
+      ? '<p><button type="button" class="button button-quiet" data-atlas-graph>Open Graph view</button></p>'
+      : "");
+  els.atlasEmpty.hidden = false;
+  els.atlasStage.hidden = true;
+  els.atlasStats.textContent = "";
+  if (els.atlasHoverStatus) els.atlasHoverStatus.textContent = "";
+}
+
+async function loadAtlas() {
+  const atlasState = state.atlas;
+  if (!graphAvailable()) {
+    renderAtlasFallback(
+      "Atlas unavailable",
+      "This export does not include a reference graph, so there is no atlas layout to render.",
+      false
+    );
+    return;
+  }
+  if (atlasState.loading) return;
+
+  atlasState.loading = true;
+  atlasState.error = null;
+  if (els.atlasStatus) els.atlasStatus.textContent = "Loading and verifying graph.json…";
+
+  try {
+    if (!state.graph) {
+      await fetchGraphData();
+    }
+    if (!atlasAvailable()) {
+      atlasState.error = new Error("This export has no atlas layout.");
+      atlasState.unavailableNotice = "Atlas data is unavailable; showing the reference graph instead.";
+      renderAtlasFallback(
+        "Atlas data is not available",
+        "This export has no atlas block, so the repository positions cannot be placed in 3D. The 2D Graph view shows the same data.",
+        true
+      );
+      state.view = graphAvailable() ? "graph" : taxonomyAvailable() ? "browse" : "timeline";
+      applyView();
+      return;
+    }
+    if (state.view !== "atlas") {
+      applyView();
+      return;
+    }
+
+    atlasState.unavailableNotice = null;
+    prepareGraphTime();
+    renderGraphTimeControls();
+    syncAtlasFilterControls();
+    updateTabAvailability();
+
+    if (!atlasWebGLAvailable()) {
+      renderAtlasFallback(
+        "WebGL is unavailable",
+        "The 3D atlas needs WebGL. The 2D Graph view remains available and shows the same filtered repositories and references.",
+        true
+      );
+      return;
+    }
+
+    els.atlasEmpty.hidden = true;
+    els.atlasStage.hidden = false;
+
+    if (!atlasState.modulePromise) {
+      els.atlasStatus.textContent = "Loading the Three.js atlas renderer…";
+      atlasState.modulePromise = import("./atlas.js");
+    }
+    const module = await atlasState.modulePromise;
+    if (state.view !== "atlas") {
+      applyView();
+      return;
+    }
+
+    if (!atlasState.instance) {
+      atlasState.instance = module.createAtlas({
+        container: els.atlasChart,
+        tooltip: els.atlasTooltip,
+        onSelect: (slug) => openCatalogRepo(slug),
+        onHover: (node) => {
+          if (!els.atlasHoverStatus) return;
+          if (!node) {
+            els.atlasHoverStatus.textContent = "";
+            return;
+          }
+          const category = node.primaryCategory && node.primaryCategory !== "uncategorized"
+            ? categoryLabel(node.primaryCategory)
+            : "Uncategorized";
+          const tags = (Array.isArray(node.tags) ? node.tags : []).map(tagLabel).join(", ");
+          els.atlasHoverStatus.textContent =
+            `${node.label || node.slug} · ${category}` + (tags ? ` · ${tags}` : "");
+        },
+        reduceMotion: window.matchMedia
+          ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          : false,
+      });
+    }
+
+    els.atlasStatus.textContent = "";
+    renderAtlas();
+  } catch (error) {
+    atlasState.error = error;
+    atlasState.modulePromise = null;
+    renderAtlasFallback(
+      "Unable to start the atlas",
+      `The Three.js renderer could not be loaded: ${errorMessage(error)}. The 2D Graph view remains available.`,
+      true
+    );
+  } finally {
+    atlasState.loading = false;
+  }
+}
+
+function atlasFallbackPosition(rawNode, filteredNode, atlas) {
+  const primary = rawNode.primary_category || (filteredNode.categories && filteredNode.categories[0]);
+  const category = primary && Array.isArray(atlas.categories)
+    ? atlas.categories.find((item) => item.slug === primary)
+    : null;
+  if (category && Array.isArray(category.center)) {
+    const center = category.center.slice(0, 3).map(Number);
+    const radius = Math.max(0.05, Number(category.radius) || 0.5);
+    return [center[0] + radius * 0.3, center[1] + radius * 0.2, center[2] - radius * 0.25];
+  }
+  const uncategorized = atlas.uncategorized;
+  if (uncategorized && Array.isArray(uncategorized.center)) {
+    const center = uncategorized.center.slice(0, 3).map(Number);
+    return [center[0] + 0.15, center[1] + 0.1, center[2] - 0.12];
+  }
+  return [0, 0, 0];
+}
+
+function externalOffset(index) {
+  const angle = (index + 1) * 2.399963229728653;
+  const y = (((index * 0.618033988749895) % 1) * 1.2) - 0.6;
+  const ring = Math.sqrt(Math.max(0, 1 - y * y));
+  const scale = 0.28;
+  return [Math.cos(angle) * ring * scale, y * scale, Math.sin(angle) * ring * scale];
+}
+
+function buildAtlasPayload(filtered) {
+  const atlas = state.graph.atlas;
+  const rawBySlug = new Map((state.graph.nodes || []).map((node) => [node.slug, node]));
+  const categories = atlas.categories
+    .filter((category) => category && typeof category.slug === "string")
+    .map((category, index) => ({
+      slug: category.slug,
+      label: category.label || category.slug,
+      center: category.center.slice(0, 3).map(Number),
+      radius: Number(category.radius),
+      count: Number(category.count) || 0,
+      color: ATLAS_COLORS[index % ATLAS_COLORS.length],
+    }));
+  const categoryColors = new Map(categories.map((category) => [category.slug, category.color]));
+
+  const positions = new Map();
+  const nodes = filtered.nodes.map((node) => {
+    const raw = rawBySlug.get(node.slug) || {};
+    let position = null;
+    if (!node.external) {
+      position = Array.isArray(raw.position) && raw.position.length >= 3
+        ? raw.position.slice(0, 3).map(Number)
+        : null;
+      if (!position || !position.every(Number.isFinite)) {
+        position = atlasFallbackPosition(raw, node, atlas);
+      }
+      positions.set(node.key, position);
+    }
+    return {
+      key: node.key,
+      slug: node.slug,
+      label: node.label,
+      external: Boolean(node.external),
+      inDegree: Number(node.inDegree) || 0,
+      outDegree: Number(node.outDegree) || 0,
+      degree: Number(node.degree) || 0,
+      component: node.component,
+      categories: Array.isArray(node.categories) ? node.categories : [],
+      tags: Array.isArray(node.tags) ? node.tags : [],
+      primaryCategory: raw.primary_category || (node.categories && node.categories[0]) || "uncategorized",
+      live: raw.live === true || raw.is_live === true,
+      deployed: raw.deployed === true || raw.is_deployed === true,
+      color: categoryColors.get(raw.primary_category || (node.categories && node.categories[0])) || (node.external ? null : ATLAS_COLORS[0]),
+      position,
+    };
+  });
+
+  let externalIndex = 0;
+  for (const node of nodes) {
+    if (!node.external) continue;
+    const incident = filtered.edges.find((edge) => edge.fromKey === node.key || edge.toKey === node.key);
+    let anchorKey = null;
+    if (incident) anchorKey = incident.fromKey === node.key ? incident.toKey : incident.fromKey;
+    const anchor = positions.get(anchorKey) || [0, 0, 0];
+    const offset = externalOffset(externalIndex++);
+    node.position = [
+      Number(anchor[0]) + offset[0],
+      Number(anchor[1]) + offset[1],
+      Number(anchor[2]) + offset[2],
+    ];
+    positions.set(node.key, node.position);
+  }
+
+  const categoryLabels = {};
+  for (const category of categories) categoryLabels[category.slug] = category.label;
+  for (const category of taxonomyCategories()) categoryLabels[category.slug] = category.label;
+  const tagLabels = {};
+  for (const tag of taxonomyTags()) tagLabels[tag.slug] = tag.label || tag.slug;
+
+  const bounds = atlas.bounds && Array.isArray(atlas.bounds.min) && Array.isArray(atlas.bounds.max)
+    ? { min: atlas.bounds.min.slice(0, 3).map(Number), max: atlas.bounds.max.slice(0, 3).map(Number) }
+    : null;
+
+  return {
+    categories,
+    uncategorized: atlas.uncategorized || null,
+    nodes,
+    edges: filtered.edges.map(({ fromKey, toKey, type, status }) => ({ fromKey, toKey, type, status })),
+    labels: { categories: categoryLabels, tags: tagLabels },
+    bounds,
+  };
+}
+
+function renderAtlas() {
+  const instance = state.atlas.instance;
+  if (!instance || !state.graph) return;
+  if (!atlasAvailable()) {
+    renderAtlasFallback(
+      "Atlas data is not available",
+      "This export has no atlas block. The 2D Graph view remains available.",
+      true
+    );
+    return;
+  }
+
+  const filtered = buildFilteredGraph(state.graph);
+  const payload = buildAtlasPayload(filtered);
+  instance.setData(payload);
+  els.atlasEmpty.hidden = true;
+  els.atlasStage.hidden = false;
+
+  const scopeBits = [];
+  if (state.cat) scopeBits.push(categoryLabel(state.cat));
+  if (state.tag) scopeBits.push(tagLabel(state.tag));
+  const externalCount = payload.nodes.filter((node) => node.external).length;
+  const multiCount = payload.nodes.filter((node) => !node.external && node.categories.length > 1).length;
+  els.atlasStats.textContent =
+    `${pluralCount(filtered.visibleCatalog, "repository", "repositories")}` +
+    (filtered.visibleCatalog !== filtered.totalCatalog
+      ? ` of ${fmtInt(filtered.totalCatalog)}`
+      : "") +
+    (scopeBits.length ? ` (${scopeBits.join(" + ")})` : "") +
+    ` · ${pluralCount(payload.categories.length, "category sphere", "category spheres")}` +
+    ` · ${pluralCount(filtered.activeAtAsOf, "active edge")}` +
+    ` · ${fmtInt(multiCount)} multi-category` +
+    (externalCount ? ` · ${pluralCount(externalCount, "unresolved target", "unresolved targets")}` : "");
+
+  els.atlasStatus.textContent = state.graphAsOfTs === null
+    ? ""
+    : `As of ${formatDateTime(state.graphAsOfTs)}. Hover a point for details; select it to open Timeline.`;
+
+  if (state.atlas.pendingFocus) {
+    const slug = state.atlas.pendingFocus;
+    state.atlas.pendingFocus = null;
+    instance.focusSlug(slug);
+  }
 }
 
 /* -------------------------------------------------------------------------

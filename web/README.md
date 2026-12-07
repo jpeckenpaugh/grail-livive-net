@@ -1,7 +1,8 @@
 # GRAIL web client
 
 Zero-build static client. Vanilla HTML, CSS, and JavaScript only: no framework,
-no CDN, no bundler, and no external network requests.
+no CDN, no bundler, and no external network requests. Three.js is vendored under
+`vendor/three/` and loaded lazily by the Atlas view through an import map.
 
 ## Preview locally
 
@@ -64,9 +65,11 @@ about the port or path prefix.
 | `architecture` | One repository's architecture anchors, layered snapshot graph, reachable/deployed badges, and a diff against the previous anchor. Visible only when `arch/<slug>/index.json` exists. |
 | `constellation` | Every repository (or the current Browse scope) on one shared time axis. Lanes are ordered by `repo.created_ts`; marks are anchors at the selected resolution; dormancy appears as gaps. Select a lane to open that repo in Timeline. |
 | `graph` | Cross-repository references from `graph.json`, loaded lazily and verified against `manifest.graph.sha256`. Circular layout, curved chords, component colours, and unresolved targets. Hover/focus highlights incident edges; select a node to open the source repository in Timeline. |
+| `atlas` | Three-dimensional `atlas-1` layout from `graph.json`. Translucent category spheres, category-coloured repo points sized by in-degree, glow for multi-category/live repos, and active reference edges at the same as-of time and filters as Graph. Hover shows name/category/tags; select opens Timeline. Visible only when `graph.json` contains an `atlas` block. |
 
-Browse is hidden when the manifest has no `taxonomy` object. The Graph tab is
-hidden when the manifest has `export_schema: 1` or no `graph` object. The
+Browse is hidden when the manifest has no `taxonomy` object. The Graph and Atlas
+tabs are hidden when the manifest has `export_schema: 1` or no `graph` object;
+Atlas is additionally hidden unless the verified graph has an `atlas` block. The
 Architecture tab is hidden when the selected repository has no architecture
 index. Reference panels show empty lists for v1 repository files.
 
@@ -81,7 +84,9 @@ name, primary category, up to three tags, and an **Architecture** badge when
 - Press `/` outside an editable field, or `Ctrl+K` / `Cmd+K`, to focus search.
 - `Escape` closes the results; `↑` / `↓` move the active row; `Enter` opens it.
 - Selecting a result opens that repository in Timeline and preserves the
-  current `cat`, `tag`, `res`, and `asof` parameters.
+  current `cat`, `tag`, `res`, and `asof` parameters. When the Atlas tab is
+  active, selecting a result instead flies the Atlas camera to that repository
+  without leaving the view.
 - The current query is kept in the URL as `q`.
 - If `search.json` is absent, the entire search block is hidden. Empty and
   no-match states are rendered inline.
@@ -167,6 +172,32 @@ Filtered edges drive node degrees, component colours, comparison counts, and the
 Graph stats line. The stats line reports “N of M repositories” when a filter is
 active, and an empty state explains when nothing matches.
 
+### Atlas
+
+The Atlas tab renders the deterministic build-time layout stored in
+`graph.json.atlas` and `nodes[].position`. It is loaded lazily: opening the tab
+dynamically imports `atlas.js`, which in turn imports the locally vendored
+Three.js and OrbitControls modules through the import map in `index.html`. No
+Three.js bytes are requested on the initial page load, and no CDN is used.
+
+- Each entry in `atlas.categories` becomes a translucent sphere at its `center`
+  with its `radius`; the optional `uncategorized` sphere is drawn too.
+- Repo points use `nodes[].position`. Colour follows `primary_category`, size
+  follows in-degree, and a glow marks multi-category or live/deployed repos.
+- Edges use the same filtered, as-of graph as the Graph tab: category/tag scope,
+  `gasof`, unresolved-target visibility, and mention hiding all apply.
+  Submodule/catalog edges are strong; link/mention edges are weak. Unresolved
+  targets are dashed.
+- OrbitControls provide drag-orbit, scroll-zoom, and pan. Hovering a point shows
+  its name, categories, tags, degree, and badges; selecting a catalog repo opens
+  it in Timeline.
+- Category, tag, as-of, and edge-filter changes rebuild points and edges without
+  resetting the camera. **Reset view** reframes the scene.
+- Search results fly the camera to the matching node while Atlas is active.
+- If `atlas` is absent, the tab is hidden and the Graph view remains the
+  fallback. If WebGL is unavailable or the renderer cannot start, the Atlas panel
+  shows a clear fallback with a button to open Graph.
+
 ## References and repo taxonomy
 
 Repository files from v3 include `first_seen` / `last_seen` and `occurrences` on
@@ -185,7 +216,7 @@ before.
 | Param | Meaning | Example |
 |---|---|---|
 | `data` | Data directory prefix, trailing slash recommended | `data/` |
-| `view` | Active view | `browse`, `timeline`, `architecture`, `constellation`, or `graph` |
+| `view` | Active view | `browse`, `timeline`, `architecture`, `constellation`, `graph`, or `atlas` |
 | `repo` | Repo slug from the manifest | `hub-repo` |
 | `res` | Resolution in seconds (a label such as `7d` is also accepted) | `604800` |
 | `asof` | Timeline as-of time as ISO-8601 UTC or unix seconds | `2026-10-20T01:49:11Z` |
@@ -216,7 +247,10 @@ The fixture taxonomy has four categories and eight tags. Its four repos produce
 five category assignments (two multi-category repos) and one Uncategorized repo.
 Every repo and graph node has v4 category/tag slugs; repo files also carry tag
 spans. `manifest.json` contains the SHA-256 and byte count of every repo file and
-of `graph.json`, computed over the exact canonical bytes.
+of `graph.json`, computed over the exact canonical bytes. The graph fixture also
+contains an `atlas` block (`atlas-1`) with four sorted category spheres, an
+uncategorized sphere, bounds, and rounded positions/primary categories for all
+four repos.
 
 The fixture also includes global search and architecture mocks:
 
@@ -236,10 +270,14 @@ directly; the optional manifest hash path is supported when present.
 
 ## Files
 
-- `index.html` — static shell, tabs, search, and accessible controls.
-- `app.js` — fetch, hash verification, state, search, architecture rendering,
-  URL state.
+- `index.html` — static shell, tabs, search, and accessible controls; import map
+  for the vendored Three.js modules.
+- `app.js` — fetch, hash verification, state, search, architecture and graph
+  rendering, Atlas orchestration, URL state.
+- `atlas.js` — lazily imported Three.js/OrbitControls Atlas renderer with
+  categories, points, edges, hover, camera fly-to, and fallbacks.
 - `styles.css` — responsive dark/light styling; no external assets.
-- `tests/fixtures/webdata/` — mock v4 manifest, repo files, graph, search, and
-  architecture data for local development only (copy to `web/_testdata/` for
-  preview).
+- `vendor/three/` — vendored Three.js `0.170.0`, OrbitControls, and licence.
+- `tests/fixtures/webdata/` — mock v4 manifest, repo files, graph (including
+  atlas layout), search, and architecture data for local development only (copy
+  to `web/_testdata/` for preview).

@@ -1,4 +1,120 @@
 {
+  "atlas": {
+    "bounds": {
+      "max": [
+        2.197613,
+        2.674573,
+        2.16229
+      ],
+      "min": [
+        -1.884475,
+        -2.85,
+        -2.654777
+      ]
+    },
+    "categories": [
+      {
+        "center": [
+          0.266846,
+          0.333168,
+          0.361071
+        ],
+        "count": 35,
+        "label": "AI & Machine Learning",
+        "radius": 1.378251,
+        "slug": "ai-ml"
+      },
+      {
+        "center": [
+          -0.792257,
+          0.625282,
+          0.999291
+        ],
+        "count": 15,
+        "label": "Developer Tools",
+        "radius": 1.092218,
+        "slug": "dev-tools"
+      },
+      {
+        "center": [
+          -0.015194,
+          -0.994258,
+          0.847025
+        ],
+        "count": 10,
+        "label": "Education & Explainers",
+        "radius": 0.992719,
+        "slug": "education"
+      },
+      {
+        "center": [
+          0.647691,
+          1.345086,
+          0.832803
+        ],
+        "count": 31,
+        "label": "Games",
+        "radius": 1.329487,
+        "slug": "games"
+      },
+      {
+        "center": [
+          -0.828407,
+          -0.429343,
+          0.167506
+        ],
+        "count": 9,
+        "label": "Infrastructure & Experiments",
+        "radius": 0.97,
+        "slug": "infrastructure"
+      },
+      {
+        "center": [
+          1.334563,
+          -1.232941,
+          -0.788759
+        ],
+        "count": 5,
+        "label": "Language & Learning",
+        "radius": 0.86305,
+        "slug": "language-learning"
+      },
+      {
+        "center": [
+          -0.046764,
+          0.747468,
+          -0.818937
+        ],
+        "count": 7,
+        "label": "Vision & Kinematics",
+        "radius": 0.920405,
+        "slug": "vision-kinematics"
+      },
+      {
+        "center": [
+          -0.566478,
+          -0.394462,
+          -1.6
+        ],
+        "count": 13,
+        "label": "Web Apps",
+        "radius": 1.054777,
+        "slug": "web-apps"
+      }
+    ],
+    "layout_version": "atlas-1",
+    "schema": 1,
+    "uncategorized": {
+      "center": [
+        0.0,
+        -2.2,
+        0.0
+      ],
+      "count": 3,
+      "label": "Uncategorized",
+      "radius": 0.65
+    }
+  },
   "edges": [
     {
       "confidence": 1.0,
@@ -7349,6 +7465,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.193569,
+        0.346939,
+        0.744768
+      ],
+      "primary_category": "dev-tools",
       "slug": "nexttext",
       "tags": [
         "article",
@@ -7382,6 +7504,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.290279,
+        0.697043,
+        0.824583
+      ],
+      "primary_category": "dev-tools",
       "slug": "gemini_bootstrap",
       "tags": [
         "article",
@@ -7407,6 +7535,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        1.153722,
+        1.233837,
+        0.533669
+      ],
+      "primary_category": "games",
       "slug": "seekdepth-game",
       "tags": [
         "browser",
@@ -7433,6 +7567,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.55098,
+        0.333168,
+        0.912371
+      ],
+      "primary_category": "ai-ml",
       "slug": "ai_chat_distil_01",
       "tags": [
         "browser",
@@ -7461,6 +7601,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        1.112749,
+        1.049254,
+        1.065464
+      ],
+      "primary_category": "games",
       "slug": "lokarta",
       "tags": [
         "article",
@@ -7488,6 +7634,12 @@
       "orphan": false,
       "out_degree": 1,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.137495,
+        1.25484,
+        1.131938
+      ],
+      "primary_category": "games",
       "slug": "jpeckenpaugh.github.io",
       "tags": [
         "browser",
@@ -7516,6 +7668,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.344594,
+        -0.692501,
+        0.847025
+      ],
+      "primary_category": "education",
       "slug": "python_classes",
       "tags": [
         "python"
@@ -7538,6 +7696,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.386538,
+        -0.855248,
+        -0.238031
+      ],
+      "primary_category": "language-learning",
       "slug": "apertiasm-en-es",
       "tags": [
         "article",
@@ -7565,6 +7729,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.543837,
+        0.923454,
+        0.873696
+      ],
+      "primary_category": "games",
       "slug": "EuchreGame",
       "tags": [
         "article",
@@ -7601,6 +7771,12 @@
       "orphan": false,
       "out_degree": 2,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.095537,
+        1.573007,
+        0.799566
+      ],
+      "primary_category": "games",
       "slug": "lumentera",
       "tags": [
         "browser",
@@ -7628,6 +7804,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.683867,
+        0.932871,
+        1.264887
+      ],
+      "primary_category": "games",
       "slug": "game-pending",
       "tags": [
         "article",
@@ -7656,6 +7838,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -1.154673,
+        0.957284,
+        0.999291
+      ],
+      "primary_category": "dev-tools",
       "slug": "roblox-api-database",
       "tags": [
         "cli",
@@ -7682,6 +7870,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.027194,
+        -0.261648,
+        0.557001
+      ],
+      "primary_category": "education",
       "slug": "seekdepth.org",
       "tags": [
         "article",
@@ -7704,6 +7898,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.533739,
+        0.430637,
+        -0.190229
+      ],
+      "primary_category": "ai-ml",
       "slug": "sm3",
       "tags": [
         "article",
@@ -7737,6 +7937,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.407141,
+        -0.450709,
+        1.025943
+      ],
+      "primary_category": "education",
       "slug": "docker-sql-lessons",
       "tags": [
         "article",
@@ -7764,6 +7970,12 @@
       "orphan": false,
       "out_degree": 2,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.216757,
+        1.106903,
+        1.025121
+      ],
+      "primary_category": "games",
       "slug": "fast-ttt",
       "tags": [
         "article",
@@ -7792,6 +8004,12 @@
       "orphan": false,
       "out_degree": 2,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.594513,
+        0.934718,
+        0.40072
+      ],
+      "primary_category": "games",
       "slug": "vibe-tic-tac-toe",
       "tags": [
         "browser",
@@ -7819,6 +8037,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        1.367439,
+        -1.607541,
+        -0.885852
+      ],
+      "primary_category": "language-learning",
       "slug": "vibe-hindi-language-tutor",
       "tags": [
         "browser",
@@ -7844,6 +8068,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        1.591447,
+        -1.232941,
+        -0.49748
+      ],
+      "primary_category": "language-learning",
       "slug": "hebrew-language-tutor",
       "tags": [
         "article",
@@ -7874,6 +8104,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.425916,
+        0.625282,
+        1.326956
+      ],
+      "primary_category": "dev-tools",
       "slug": "open-code-workflows",
       "tags": [
         "article",
@@ -7898,6 +8134,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.317774,
+        -0.994258,
+        1.14484
+      ],
+      "primary_category": "education",
       "slug": "herons-fountain",
       "tags": [
         "browser",
@@ -7922,6 +8164,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.529305,
+        -0.818028,
+        -1.389045
+      ],
+      "primary_category": "web-apps",
       "slug": "company-hub",
       "tags": [
         "article",
@@ -7952,6 +8200,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.176003,
+        -0.642849,
+        -1.705478
+      ],
+      "primary_category": "web-apps",
       "slug": "executive-assistant",
       "tags": [
         "article",
@@ -7981,6 +8235,12 @@
       "orphan": false,
       "out_degree": 4,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.827346,
+        -0.155485,
+        -1.283567
+      ],
+      "primary_category": "web-apps",
       "slug": "ch",
       "tags": [
         "article",
@@ -8014,6 +8274,12 @@
       "orphan": false,
       "out_degree": 2,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.236674,
+        0.633192,
+        0.53437
+      ],
+      "primary_category": "games",
       "slug": "p2p-ttt",
       "tags": [
         "article",
@@ -8045,6 +8311,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.112692,
+        0.202074,
+        -1.208194
+      ],
+      "primary_category": "vision-kinematics",
       "slug": "robot-motion-studio",
       "tags": [
         "article",
@@ -8076,6 +8348,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.218736,
+        -0.19855,
+        -0.973786
+      ],
+      "primary_category": "web-apps",
       "slug": "vid-factory",
       "tags": [
         "browser",
@@ -8111,6 +8389,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.375334,
+        1.732485,
+        0.467194
+      ],
+      "primary_category": "games",
       "slug": "threat-sweep",
       "tags": [
         "browser",
@@ -8138,6 +8422,12 @@
       "orphan": true,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.49849,
+        1.900106,
+        0.998989
+      ],
+      "primary_category": "games",
       "slug": "lokarta-v2",
       "tags": [
         "article",
@@ -8169,6 +8459,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.354786,
+        0.580357,
+        0.59279
+      ],
+      "primary_category": "ai-ml",
       "slug": "qsbc",
       "tags": [
         "article",
@@ -8199,6 +8495,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.074025,
+        0.645433,
+        0.774546
+      ],
+      "primary_category": "ai-ml",
       "slug": "cde",
       "tags": [
         "browser",
@@ -8232,6 +8534,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.341442,
+        0.395066,
+        0.927203
+      ],
+      "primary_category": "dev-tools",
       "slug": "c3pa-sentence-label-parser",
       "tags": [
         "cli",
@@ -8259,6 +8567,12 @@
       "orphan": false,
       "out_degree": 1,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.34903,
+        -0.394462,
+        -1.178089
+      ],
+      "primary_category": "web-apps",
       "slug": "c3pa-explorer",
       "tags": [
         "browser",
@@ -8289,6 +8603,12 @@
       "orphan": true,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.375801,
+        0.821579,
+        0.932515
+      ],
+      "primary_category": "games",
       "slug": "lokarta-v3",
       "tags": [
         "article",
@@ -8314,6 +8634,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.013916,
+        -1.325951,
+        0.549209
+      ],
+      "primary_category": "education",
       "slug": "tech-livive-net",
       "tags": [
         "browser",
@@ -8339,6 +8665,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        1.20879,
+        1.549999,
+        0.866041
+      ],
+      "primary_category": "games",
       "slug": "lokarta-v4",
       "tags": [
         "article",
@@ -8365,6 +8697,12 @@
       "orphan": false,
       "out_degree": 2,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.19329,
+        -0.582639,
+        0.513229
+      ],
+      "primary_category": "education",
       "slug": "tc-livive-org",
       "tags": [
         "browser",
@@ -8395,6 +8733,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -1.033872,
+        -0.477137,
+        -1.6
+      ],
+      "primary_category": "web-apps",
       "slug": "driver-hub-prototype",
       "tags": [
         "browser",
@@ -8420,6 +8764,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.122612,
+        0.86971,
+        0.085421
+      ],
+      "primary_category": "ai-ml",
       "slug": "rag-data-synthesizer",
       "tags": [
         "dataset",
@@ -8445,6 +8795,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.033334,
+        -0.179101,
+        -0.500959
+      ],
+      "primary_category": "ai-ml",
       "slug": "rag-poc",
       "tags": [
         "browser",
@@ -8480,6 +8836,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.844325,
+        1.345086,
+        1.397835
+      ],
+      "primary_category": "games",
       "slug": "aom",
       "tags": [
         "demo",
@@ -8507,6 +8869,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.335671,
+        0.896331,
+        0.823707
+      ],
+      "primary_category": "games",
       "slug": "chk-livive-net",
       "tags": [
         "browser",
@@ -8536,6 +8904,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.202347,
+        1.142921,
+        0.929921
+      ],
+      "primary_category": "dev-tools",
       "slug": "oblique-livive-net",
       "tags": [
         "browser",
@@ -8562,6 +8936,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.204627,
+        0.684326,
+        0.482643
+      ],
+      "primary_category": "ai-ml",
       "slug": "rl-livive-net",
       "tags": [
         "browser",
@@ -8594,6 +8974,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.026649,
+        1.012251,
+        0.81815
+      ],
+      "primary_category": "dev-tools",
       "slug": "sprites-livive-net",
       "tags": [
         "browser",
@@ -8619,6 +9005,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.673129,
+        1.078633,
+        0.67374
+      ],
+      "primary_category": "games",
       "slug": "mines-livive-net",
       "tags": [
         "article",
@@ -8650,6 +9042,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.183327,
+        0.764816,
+        0.582621
+      ],
+      "primary_category": "ai-ml",
       "slug": "mines-sm",
       "tags": [
         "browser",
@@ -8686,6 +9084,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.718569,
+        -0.13087,
+        -0.606145
+      ],
+      "primary_category": "web-apps",
       "slug": "snow-compliance-demo",
       "tags": [
         "browser",
@@ -8714,6 +9118,12 @@
       "orphan": false,
       "out_degree": 227,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.362224,
+        -0.319869,
+        -2.021911
+      ],
+      "primary_category": "web-apps",
       "slug": "www-livive-net",
       "tags": [
         "article",
@@ -8739,6 +9149,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.729539,
+        -0.708426,
+        -1.916433
+      ],
+      "primary_category": "web-apps",
       "slug": "snow-cuad",
       "tags": [
         "article",
@@ -8763,6 +9179,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        1.490861,
+        -1.029078,
+        -1.080039
+      ],
+      "primary_category": "language-learning",
       "slug": "yds-livive-net",
       "tags": [
         "browser",
@@ -8795,6 +9217,12 @@
       "orphan": false,
       "out_degree": 16,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.393608,
+        -0.762545,
+        0.391777
+      ],
+      "primary_category": "education",
       "slug": "wasm-livive-net",
       "tags": [
         "article",
@@ -8830,6 +9258,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.315419,
+        -0.220296,
+        0.636721
+      ],
+      "primary_category": "ai-ml",
       "slug": "chtbx-livive-net",
       "tags": [
         "browser",
@@ -8858,6 +9292,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.285212,
+        -0.231184,
+        0.399408
+      ],
+      "primary_category": "ai-ml",
       "slug": "trot-livive-net",
       "tags": [
         "article",
@@ -8891,6 +9331,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.048468,
+        0.416213,
+        -0.337876
+      ],
+      "primary_category": "vision-kinematics",
       "slug": "ocr-livive-net",
       "tags": [
         "browser",
@@ -8926,6 +9372,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.080261,
+        0.642609,
+        -0.221175
+      ],
+      "primary_category": "vision-kinematics",
       "slug": "fourcast-livive-net",
       "tags": [
         "browser",
@@ -8957,6 +9409,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.76023,
+        0.260344,
+        0.671626
+      ],
+      "primary_category": "dev-tools",
       "slug": "snap-cite-livive-net",
       "tags": [
         "browser",
@@ -8984,6 +9442,12 @@
       "orphan": false,
       "out_degree": 3,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.049134,
+        0.166147,
+        -0.168935
+      ],
+      "primary_category": "vision-kinematics",
       "slug": "rigd-livive-net",
       "tags": [
         "asl",
@@ -9013,6 +9477,12 @@
       "orphan": false,
       "out_degree": 2,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.043877,
+        0.723755,
+        -0.189348
+      ],
+      "primary_category": "vision-kinematics",
       "slug": "ckpe-livive-net",
       "tags": [
         "browser",
@@ -9038,6 +9508,12 @@
       "orphan": true,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.21568,
+        -2.002419,
+        0.0
+      ],
+      "primary_category": null,
       "slug": "jpeckenpaugh",
       "tags": [
         "article"
@@ -9059,6 +9535,12 @@
       "orphan": false,
       "out_degree": 2,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.897718,
+        0.810792,
+        0.733092
+      ],
+      "primary_category": "games",
       "slug": "pp-livive-net",
       "tags": [
         "browser",
@@ -9088,6 +9570,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.510289,
+        0.865352,
+        0.757582
+      ],
+      "primary_category": "ai-ml",
       "slug": "cc-livive-net",
       "tags": [
         "browser",
@@ -9119,6 +9607,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.777069,
+        0.008606,
+        0.223246
+      ],
+      "primary_category": "ai-ml",
       "slug": "mo-lab-livive-net",
       "tags": [
         "cli",
@@ -9150,6 +9644,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.031097,
+        0.738425,
+        -0.274221
+      ],
+      "primary_category": "vision-kinematics",
       "slug": "lexd-sl-src",
       "tags": [
         "article",
@@ -9174,6 +9674,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.276158,
+        0.532577,
+        -0.263612
+      ],
+      "primary_category": "vision-kinematics",
       "slug": "lexd-livive-net",
       "tags": [
         "article",
@@ -9198,6 +9704,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.935821,
+        1.720901,
+        1.198412
+      ],
+      "primary_category": "games",
       "slug": "gm-livive-net",
       "tags": [
         "deterministic",
@@ -9222,6 +9734,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.343886,
+        0.225138,
+        0.361071
+      ],
+      "primary_category": "ai-ml",
       "slug": "dgen-livive-net",
       "tags": [
         "browser",
@@ -9247,6 +9765,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.053778,
+        -0.077081,
+        -0.052404
+      ],
+      "primary_category": "ai-ml",
       "slug": "rasp-livive-net",
       "tags": [
         "browser",
@@ -9275,6 +9799,12 @@
       "orphan": false,
       "out_degree": 103,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.765383,
+        0.062955,
+        0.342761
+      ],
+      "primary_category": "infrastructure",
       "slug": "wasm-fb-livive-net",
       "tags": [
         "article",
@@ -9310,6 +9840,12 @@
       "orphan": true,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.218017,
+        -2.2,
+        0.195
+      ],
+      "primary_category": null,
       "slug": "app-livive-net",
       "tags": [
         "article",
@@ -9335,6 +9871,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.632137,
+        0.832405,
+        0.81121
+      ],
+      "primary_category": "games",
       "slug": "chs-livive-net",
       "tags": [
         "article",
@@ -9363,6 +9905,12 @@
       "orphan": false,
       "out_degree": 1,
       "owner": "jpeckenpaugh",
+      "position": [
+        1.057283,
+        -0.97893,
+        -0.691666
+      ],
+      "primary_category": "language-learning",
       "slug": "kor-livive-net",
       "tags": [
         "browser",
@@ -9389,6 +9937,12 @@
       "orphan": true,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.580636,
+        0.727645,
+        0.748724
+      ],
+      "primary_category": "games",
       "slug": "gemini-chess",
       "tags": [
         "browser",
@@ -9416,6 +9970,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.403839,
+        1.568475,
+        1.331361
+      ],
+      "primary_category": "games",
       "slug": "cupcake-livive-net",
       "tags": [
         "browser",
@@ -9440,6 +10000,12 @@
       "orphan": false,
       "out_degree": 2,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.819697,
+        1.893468,
+        0.666618
+      ],
+      "primary_category": "games",
       "slug": "pri-livive-net",
       "tags": [
         "browser",
@@ -9464,6 +10030,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.170807,
+        1.068722,
+        0.600143
+      ],
+      "primary_category": "games",
       "slug": "rj-livive-net",
       "tags": [
         "browser",
@@ -9487,6 +10059,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.67686,
+        0.016155,
+        -1.810955
+      ],
+      "primary_category": "web-apps",
       "slug": "kpi-livive-net",
       "tags": [
         "browser",
@@ -9511,6 +10089,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.900565,
+        1.558208,
+        0.334246
+      ],
+      "primary_category": "games",
       "slug": "vt-livive-net",
       "tags": [
         "browser",
@@ -9535,6 +10119,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.451225,
+        1.353211,
+        0.267771
+      ],
+      "primary_category": "games",
       "slug": "wwyd-livive-net",
       "tags": [
         "browser",
@@ -9560,6 +10150,12 @@
       "orphan": false,
       "out_degree": 1,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.068053,
+        -0.396254,
+        0.524172
+      ],
+      "primary_category": "education",
       "slug": "tbb-livive-net",
       "tags": [
         "article",
@@ -9583,6 +10179,12 @@
       "orphan": false,
       "out_degree": 12,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.345371,
+        0.043619,
+        0.107263
+      ],
+      "primary_category": "infrastructure",
       "slug": "theseus-livive-net",
       "tags": [
         "article",
@@ -9619,6 +10221,12 @@
       "orphan": false,
       "out_degree": 6,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.47333,
+        0.408801,
+        0.573736
+      ],
+      "primary_category": "dev-tools",
       "slug": "tool-ops-livive-net",
       "tags": [
         "cli",
@@ -9649,6 +10257,12 @@
       "orphan": false,
       "out_degree": 1,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.634772,
+        0.813062,
+        0.498896
+      ],
+      "primary_category": "ai-ml",
       "slug": "cm-livive-net",
       "tags": [
         "article",
@@ -9677,6 +10291,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.398634,
+        -0.316764,
+        0.291511
+      ],
+      "primary_category": "infrastructure",
       "slug": "lodolite-livive-net",
       "tags": [
         "browser",
@@ -9708,6 +10328,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.284904,
+        -0.027198,
+        -1.494522
+      ],
+      "primary_category": "web-apps",
       "slug": "cp-livive-net",
       "tags": [
         "browser",
@@ -9736,6 +10362,12 @@
       "orphan": false,
       "out_degree": 3,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.391907,
+        -0.429343,
+        0.167506
+      ],
+      "primary_category": "infrastructure",
       "slug": "llw-livive-net",
       "tags": [
         "browser",
@@ -9766,6 +10398,12 @@
       "orphan": false,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.293702,
+        0.396843,
+        0.274905
+      ],
+      "primary_category": "infrastructure",
       "slug": "umpire-livive-net",
       "tags": [
         "browser",
@@ -9798,6 +10436,12 @@
       "orphan": false,
       "out_degree": 39,
       "owner": "jpeckenpaugh",
+      "position": [
+        -0.957199,
+        0.098997,
+        0.71934
+      ],
+      "primary_category": "dev-tools",
       "slug": "grail-livive-net",
       "tags": [
         "browser",
@@ -9826,6 +10470,12 @@
       "orphan": false,
       "out_degree": 10,
       "owner": "jpeckenpaugh",
+      "position": [
+        0.01906,
+        -2.417182,
+        -0.195
+      ],
+      "primary_category": null,
       "slug": "reflections",
       "tags": [
         "article",
@@ -9841,7 +10491,7 @@
       "url": "github.com/jpeckenpaugh/reflections"
     }
   ],
-  "tool_version": "0.3.0",
+  "tool_version": "0.4.0",
   "window": {
     "first": "2026-02-03T12:54:15Z",
     "first_ts": 1770123255,

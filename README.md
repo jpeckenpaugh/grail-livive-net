@@ -7,10 +7,11 @@ resolutions. SQLite-backed, Python standard library only.
 
 Live client: <https://grail.livive.net/>
 
-## What v0.3.0 is
+## What v0.4.0 is
 
-v0.3.0 adds **Search** and an **Architecture tab**, on top of the Browse/taxonomy
-layer. The cohort remains
+v0.4.0 adds a **3D Atlas**: deterministic category spheres with repos placed in
+their overlaps, rendered by a locally vendored Three.js. The 2D Graph remains the
+accessible fallback. The cohort remains
 [`cohorts/all-public-2026-12-06.txt`](cohorts/all-public-2026-12-06.txt) — 90 non-fork
 public repos at horizon `2026-12-06T23:59:59Z`; one empty repo is skipped, so the
 export contains **89 repos**.
@@ -35,6 +36,9 @@ export contains **89 repos**.
   backend is visibly present but **not** on the live static path.
 - **Architecture extractor** `arch-0.1.0` in `src/grail/arch/`, with the `ch`
   case study under `docs/arch/ch/`.
+- **3D Atlas**: 8 category spheres plus an uncategorized region, 89 repo positions,
+  deterministic `atlas-1` layout stored in `graph.json`. Three.js and OrbitControls
+  are vendored locally and lazy-loaded; no CDN.
 - Forks are excluded (`dwarf`, `tiny-rs-livive-net`, `arm-js`).
 ## Quickstart
 

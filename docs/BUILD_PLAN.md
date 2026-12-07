@@ -203,3 +203,23 @@ Gates:
 3. At latest `ch`, backend is reachable but not deployed; static POC providers are deployed.
 4. Architecture tab hides for repos without an index; v1–v4 compatibility preserved.
 5. `make web` regenerates arch + search; CI diff covers `web/data`.
+
+## v0.4.0 — deterministic 3D Atlas (2026-12-06)
+
+Status: shipped.
+
+| Decision | Choice |
+|---|---|
+| Layout | `atlas-1`, build-time deterministic, stored in `graph.json` |
+| Visual | translucent category spheres, repo points, edges, Three.js |
+| Client | lazy-loaded Atlas tab; 2D Graph fallback |
+| Vendor | Three.js 0.170.0 + OrbitControls, local only |
+| Tests | 159 |
+
+Gates:
+
+1. Layout is byte-identical across rebuilds; coordinates rounded to 6 decimals.
+2. 89/89 nodes have positions; 8 category spheres plus uncategorized.
+3. Atlas shares `cat`, `tag`, `gasof`, search scope with Graph.
+4. Missing WebGL/atlas falls back to Graph with a clear message.
+5. `make web` regenerates atlas in `web/data/graph.json`; CI diff covers it.

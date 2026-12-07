@@ -90,6 +90,31 @@ class ExportTest(unittest.TestCase):
         self.assertIs(node["orphan"], True)
         self.assertEqual(self.graph["edges"], [])
 
+    def test_graph_atlas_shape(self):
+        block = self.graph["atlas"]
+        self.assertEqual(block["schema"], 1)
+        self.assertEqual(block["layout_version"], "atlas-1")
+        self.assertEqual(
+            [category["slug"] for category in block["categories"]],
+            sorted(category["slug"] for category in block["categories"]),
+        )
+        self.assertEqual(len(block["categories"]), 8)
+        for category in block["categories"]:
+            self.assertEqual(len(category["center"]), 3)
+            for value in category["center"]:
+                self.assertEqual(value, round(value, 6))
+            self.assertEqual(category["radius"], round(category["radius"], 6))
+            self.assertIs(type(category["count"]), int)
+
+        node = self.graph["nodes"][0]
+        self.assertEqual(node["primary_category"], "dev-tools")
+        self.assertEqual(len(node["position"]), 3)
+        for value in node["position"]:
+            self.assertEqual(value, round(value, 6))
+        for axis in range(3):
+            self.assertLessEqual(block["bounds"]["min"][axis], node["position"][axis])
+            self.assertGreaterEqual(block["bounds"]["max"][axis], node["position"][axis])
+
     def test_repo_file_parses(self):
         self.assertTrue(self.repo_path.exists())
         self.assertEqual(self.obj["export_schema"], 4)
@@ -196,7 +221,13 @@ class ExportTest(unittest.TestCase):
     def test_no_floats(self):
         _assert_no_floats(self, self.obj)
         _assert_no_floats(self, self.manifest)
-        _assert_no_floats(self, self.graph)
+        # Atlas coordinates are the only new floats in graph.json; they are
+        # explicitly rounded by the atlas layout. Check every other field.
+        graph_without_atlas = json.loads(json.dumps(self.graph))
+        graph_without_atlas.pop("atlas", None)
+        for node in graph_without_atlas["nodes"]:
+            node.pop("position", None)
+        _assert_no_floats(self, graph_without_atlas)
 
     def test_golden_hash(self):
         expected = FIXTURE.read_text(encoding="utf-8").strip()
@@ -337,6 +368,12 @@ class ExportV3SpansTest(unittest.TestCase):
         self.assertEqual(payload["window"]["first_ts"], 100)
         self.assertEqual(payload["window"]["last_ts"], 300)
 
+    def test_graph_has_no_atlas_without_categories(self):
+        self.assertNotIn("atlas", self.graph)
+        for node in self.graph["nodes"]:
+            self.assertNotIn("position", node)
+            self.assertNotIn("primary_category", node)
+
 
 class ExportV4TaxonomyTest(unittest.TestCase):
     """Synthetic taxonomy: repo facets, manifest block, and graph node slugs."""
@@ -459,6 +496,26 @@ class ExportV4TaxonomyTest(unittest.TestCase):
         self.assertEqual(nodes["alpha"]["tags"], ["wasm"])
         self.assertEqual(nodes["beta"]["categories"], [])
         self.assertEqual(nodes["beta"]["tags"], [])
+
+    def test_graph_atlas_with_category_data(self):
+        block = self.graph["atlas"]
+        self.assertEqual(block["schema"], 1)
+        self.assertEqual(block["layout_version"], "atlas-1")
+        categories = {category["slug"]: category for category in block["categories"]}
+        self.assertEqual(categories["games"]["count"], 1)
+        self.assertEqual(categories["ai-ml"]["count"], 1)
+        self.assertEqual(block["uncategorized"]["count"], 1)
+
+        nodes = {node["slug"]: node for node in self.graph["nodes"]}
+        self.assertEqual(nodes["alpha"]["primary_category"], "games")
+        self.assertIsNone(nodes["beta"]["primary_category"])
+        self.assertEqual(len(nodes["alpha"]["position"]), 3)
+        self.assertEqual(len(nodes["beta"]["position"]), 3)
+        # The uncategorized repo sits in the uncategorized region.
+        center = block["uncategorized"]["center"]
+        position = nodes["beta"]["position"]
+        distance = sum((position[k] - center[k]) ** 2 for k in range(3)) ** 0.5
+        self.assertLessEqual(distance, block["uncategorized"]["radius"])
 
 
 if __name__ == "__main__":

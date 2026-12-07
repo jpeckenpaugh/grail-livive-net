@@ -1438,7 +1438,8 @@ th.num {
 /* Constellation ----------------------------------------------------------- */
 
 .constellation-panel,
-.graph-panel {
+.graph-panel,
+.atlas-panel {
   padding: clamp(1rem, 2.5vw, 1.5rem);
   margin-bottom: 1rem;
 }
@@ -1831,6 +1832,132 @@ th.num {
 
 .graph-legend {
   margin-top: 0.8rem;
+}
+
+/* Atlas ------------------------------------------------------------------- */
+
+.atlas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.7rem 1rem;
+}
+
+.atlas-toolbar .field {
+  width: min(210px, 100%);
+}
+
+.atlas-toolbar .button {
+  align-self: flex-end;
+}
+
+.atlas-status,
+.atlas-hover-status {
+  min-height: 1.15rem;
+  margin: 0.55rem 0 0;
+}
+
+.atlas-hover-status {
+  color: var(--text);
+}
+
+.atlas-stage {
+  position: relative;
+  height: clamp(360px, 64vh, 640px);
+  margin-top: 0.85rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(130, 199, 255, 0.08), transparent 58%),
+    linear-gradient(160deg, var(--panel-raised), var(--bg-soft));
+}
+
+.atlas-chart {
+  position: absolute;
+  inset: 0;
+}
+
+.atlas-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.atlas-tooltip {
+  position: absolute;
+  z-index: 3;
+  max-width: 270px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: var(--panel-raised);
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.atlas-tooltip[hidden] {
+  display: none;
+}
+
+.atlas-tip-title {
+  margin: 0 0 0.3rem;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.atlas-tip-row {
+  display: flex;
+  gap: 0.45rem;
+  margin: 0.12rem 0;
+}
+
+.atlas-tip-row span {
+  min-width: 4.4rem;
+  color: var(--faint);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.64rem;
+}
+
+.atlas-tip-note {
+  margin: 0.25rem 0 0;
+  color: var(--faint);
+  font-size: 0.7rem;
+}
+
+.atlas-legend {
+  margin-top: 0.8rem;
+}
+
+.legend-sphere {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent-soft);
+}
+
+.legend-node.legend-glow {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 0 9px var(--accent);
+}
+
+@media (max-width: 720px) {
+  .atlas-stage {
+    height: clamp(320px, 58vh, 480px);
+  }
+
+  .atlas-toolbar .field {
+    width: min(180px, 100%);
+  }
 }
 
 /* Footer ------------------------------------------------------------------ */

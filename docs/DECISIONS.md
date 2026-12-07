@@ -153,3 +153,12 @@ commit counts, arch availability). The client filters it locally; no server sear
 Architecture data is exported per repo (`web/data/arch/<slug>`), initially only for
 `ch`. The tab is hidden when no index exists; other repos keep Browse/Timeline/
 Constellation/Graph.
+
+## D029 — Atlas coordinates are build-time deterministic
+The 3D layout is computed in Python at export time using fixed constants and stored
+in `graph.json` as rounded coordinates. The client never runs a physics layout, so
+positions are stable across reloads, snapshots, and machines.
+
+## D030 — Atlas is an additive view, not a replacement
+Atlas is a lazy-loaded Three.js tab. The 2D Graph remains the accessible fallback and
+the authoritative edge view. Three.js is vendored locally; no CDN at runtime.

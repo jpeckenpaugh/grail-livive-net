@@ -74,3 +74,10 @@ Each node gains:
 
 `manifest.graph.sha256` still covers `graph.json`. Per-repo hashes cover the new
 fields. Tag spans are derived from anchor timestamps and sorted deterministically.
+
+
+## Atlas extension
+
+`graph.json` also carries an `atlas` block and per-node `position` /
+`primary_category` fields. The layout contract is `docs/ATLAS_CONTRACT.md`.
+Coordinates are the only floats in the export and are rounded to six decimals.
