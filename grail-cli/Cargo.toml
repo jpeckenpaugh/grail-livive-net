@@ -1,0 +1,10 @@
+[package]
+name = "grail-cli"
+version = "0.1.0"
+edition = "2024"
+description = "Pure Rust read-only query/analysis CLI for GRAIL canonical exports"
+license = "MIT"
+
+[workspace]
+
+[dependencies]
