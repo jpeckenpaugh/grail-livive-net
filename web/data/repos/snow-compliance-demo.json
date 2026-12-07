@@ -1,4 +1,16 @@
 {
+  "categories": [
+    {
+      "label": "Web Apps",
+      "primary": true,
+      "slug": "web-apps"
+    },
+    {
+      "label": "Developer Tools",
+      "primary": false,
+      "slug": "dev-tools"
+    }
+  ],
   "commits": [
     {
       "additions": 1,
@@ -181,7 +193,7 @@
       "ts": 1792489551
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -1345,5 +1357,84 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-20T09:45:51Z",
+      "first_seen_ts": 1792489551,
+      "label": "Dataset",
+      "last_seen": "2026-10-20T09:45:51Z",
+      "last_seen_ts": 1792489551,
+      "occurrences": 1,
+      "open": true,
+      "slug": "dataset"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-20T09:45:51Z",
+      "first_seen_ts": 1792489551,
+      "label": "Demo",
+      "last_seen": "2026-10-20T09:45:51Z",
+      "last_seen_ts": 1792489551,
+      "occurrences": 1,
+      "open": true,
+      "slug": "demo"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-10-20T09:45:51Z",
+      "first_seen_ts": 1792489551,
+      "label": "Browser",
+      "last_seen": "2026-10-20T09:45:51Z",
+      "last_seen_ts": 1792489551,
+      "occurrences": 1,
+      "open": true,
+      "slug": "browser"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-20T09:45:51Z",
+      "first_seen_ts": 1792489551,
+      "label": "Python",
+      "last_seen": "2026-10-20T09:45:51Z",
+      "last_seen_ts": 1792489551,
+      "occurrences": 1,
+      "open": true,
+      "slug": "python"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-20T09:45:51Z",
+      "first_seen_ts": 1792489551,
+      "label": "Reinforcement Learning",
+      "last_seen": "2026-10-20T09:45:51Z",
+      "last_seen_ts": 1792489551,
+      "occurrences": 1,
+      "open": true,
+      "slug": "rl"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-20T09:45:51Z",
+      "first_seen_ts": 1792489551,
+      "label": "SQLite",
+      "last_seen": "2026-10-20T09:45:51Z",
+      "last_seen_ts": 1792489551,
+      "occurrences": 1,
+      "open": true,
+      "slug": "sqlite"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-20T09:45:51Z",
+      "first_seen_ts": 1792489551,
+      "label": "Static / No-build",
+      "last_seen": "2026-10-20T09:45:51Z",
+      "last_seen_ts": 1792489551,
+      "occurrences": 1,
+      "open": true,
+      "slug": "static"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

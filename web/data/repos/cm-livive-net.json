@@ -1,4 +1,11 @@
 {
+  "categories": [
+    {
+      "label": "AI & Machine Learning",
+      "primary": true,
+      "slug": "ai-ml"
+    }
+  ],
   "commits": [
     {
       "additions": 21,
@@ -145,7 +152,7 @@
       "ts": 1796383317
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -841,5 +848,84 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-12-04T11:21:57Z",
+      "first_seen_ts": 1796383317,
+      "label": "Article",
+      "last_seen": "2026-12-04T11:21:57Z",
+      "last_seen_ts": 1796383317,
+      "occurrences": 1,
+      "open": true,
+      "slug": "article"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-12-04T11:21:57Z",
+      "first_seen_ts": 1796383317,
+      "label": "Dataset",
+      "last_seen": "2026-12-04T11:21:57Z",
+      "last_seen_ts": 1796383317,
+      "occurrences": 1,
+      "open": true,
+      "slug": "dataset"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-12-04T11:21:57Z",
+      "first_seen_ts": 1796383317,
+      "label": "Library",
+      "last_seen": "2026-12-04T11:21:57Z",
+      "last_seen_ts": 1796383317,
+      "occurrences": 1,
+      "open": true,
+      "slug": "library"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-04T11:21:57Z",
+      "first_seen_ts": 1796383317,
+      "label": "Deterministic",
+      "last_seen": "2026-12-04T11:21:57Z",
+      "last_seen_ts": 1796383317,
+      "occurrences": 1,
+      "open": true,
+      "slug": "deterministic"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-04T11:21:57Z",
+      "first_seen_ts": 1796383317,
+      "label": "MCP",
+      "last_seen": "2026-12-04T11:21:57Z",
+      "last_seen_ts": 1796383317,
+      "occurrences": 1,
+      "open": true,
+      "slug": "mcp"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-04T11:21:57Z",
+      "first_seen_ts": 1796383317,
+      "label": "Python",
+      "last_seen": "2026-12-04T11:21:57Z",
+      "last_seen_ts": 1796383317,
+      "occurrences": 1,
+      "open": true,
+      "slug": "python"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-04T11:21:57Z",
+      "first_seen_ts": 1796383317,
+      "label": "RAG",
+      "last_seen": "2026-12-04T11:21:57Z",
+      "last_seen_ts": 1796383317,
+      "occurrences": 1,
+      "open": true,
+      "slug": "rag"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

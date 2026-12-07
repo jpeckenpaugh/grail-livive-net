@@ -1,4 +1,11 @@
 {
+  "categories": [
+    {
+      "label": "Education & Explainers",
+      "primary": true,
+      "slug": "education"
+    }
+  ],
   "commits": [
     {
       "additions": 352,
@@ -265,7 +272,7 @@
       "ts": 1792323002
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -1168,5 +1175,51 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-08-31T11:34:42Z",
+      "first_seen_ts": 1788176082,
+      "label": "Demo",
+      "last_seen": "2026-10-18T11:30:02Z",
+      "last_seen_ts": 1792323002,
+      "occurrences": 2,
+      "open": true,
+      "slug": "demo"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-08-31T11:34:42Z",
+      "first_seen_ts": 1788176082,
+      "label": "Browser",
+      "last_seen": "2026-10-18T11:30:02Z",
+      "last_seen_ts": 1792323002,
+      "occurrences": 2,
+      "open": true,
+      "slug": "browser"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-08-31T11:34:42Z",
+      "first_seen_ts": 1788176082,
+      "label": "JavaScript",
+      "last_seen": "2026-10-18T11:30:02Z",
+      "last_seen_ts": 1792323002,
+      "occurrences": 2,
+      "open": true,
+      "slug": "javascript"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-08-31T11:34:42Z",
+      "first_seen_ts": 1788176082,
+      "label": "Static / No-build",
+      "last_seen": "2026-10-18T11:30:02Z",
+      "last_seen_ts": 1792323002,
+      "occurrences": 2,
+      "open": true,
+      "slug": "static"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

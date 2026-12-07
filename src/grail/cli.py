@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import db, edges, export, gitio, indexer, report, verify
+from . import db, edges, export, gitio, indexer, report, taxonomy, verify
 
 DEFAULT_DB = "build/grail.db"
 DEFAULT_CACHE = "build/cache"
@@ -186,6 +186,39 @@ def cmd_export(args):
     )
 
 
+def _print_coverage(cov: dict) -> None:
+    in_use = sum(1 for tag in cov["tags"] if tag["repos"])
+    print(
+        f"taxonomy: {cov['repos']} repos, {cov['categorized']} categorized, "
+        f"{cov['uncategorized']} uncategorized, "
+        f"{cov['multi_assignment']} multi-assignment, "
+        f"{in_use}/{len(cov['tags'])} tags in use, {cov['tag_spans']} tag spans"
+    )
+    print("categories:")
+    for category in cov["categories"]:
+        print(
+            f"  {category['slug']:<20} unique={category['unique']:<3} "
+            f"primary={category['primary']:<3} secondary={category['secondary']:<3} "
+            f"{category['label']}"
+        )
+    print("tags:")
+    for tag in cov["tags"]:
+        print(
+            f"  {tag['facet']:<10} {tag['slug']:<18} "
+            f"repos={tag['repos']:<3} open={tag['open']}"
+        )
+
+
+def cmd_taxonomy(args):
+    conn = _connect(args)
+    try:
+        resolution = db.parse_resolution(args.resolution)
+        cov = taxonomy.build_all(conn, Path(args.cache), resolution)
+    finally:
+        conn.close()
+    _print_coverage(cov)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="grail", description="Git Repository Anchor Index Layer")
     sub = p.add_subparsers(dest="command", required=True)
@@ -246,6 +279,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--resolution", default="7d")
     s.add_argument("--cache", default=DEFAULT_CACHE)
     s.set_defaults(func=cmd_edges)
+
+    s = sub.add_parser("taxonomy", help="rebuild categories and tag spans")
+    s.add_argument("--db", default=DEFAULT_DB)
+    s.add_argument("--resolution", default="7d")
+    s.add_argument("--cache", default=DEFAULT_CACHE)
+    s.set_defaults(func=cmd_taxonomy)
 
     return p
 

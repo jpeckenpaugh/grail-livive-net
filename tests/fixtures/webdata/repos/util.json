@@ -1,4 +1,11 @@
 {
+  "categories": [
+    {
+      "label": "Developer Tools",
+      "primary": true,
+      "slug": "dev-tools"
+    }
+  ],
   "commits": [
     {
       "additions": 40,
@@ -73,7 +80,7 @@
       "ts": 1730363400
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "c91fe478b72388cb08627fb6c8af4a2220c31d327afc11b06bc594eee95ebb7c",
   "horizon": "2026-12-07T05:19:59Z",
   "horizon_ts": 1796620799,
@@ -123,6 +130,7 @@
     "created_ts": 1726475400,
     "host": "github.com",
     "is_fork": false,
+    "live": true,
     "name": "util",
     "owner": "jpeckenpaugh",
     "slug": "util",
@@ -7484,6 +7492,41 @@
       ],
       "label": "30d",
       "seconds": 2592000
+    }
+  ],
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2024-09-19T00:20:24Z",
+      "first_seen_ts": 1726705224,
+      "label": "Library",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 115,
+      "open": true,
+      "slug": "library"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2025-08-04T00:00:00Z",
+      "first_seen_ts": 1754265600,
+      "label": "Tool",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 12,
+      "open": true,
+      "slug": "tool"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2025-02-01T00:00:00Z",
+      "first_seen_ts": 1738368000,
+      "label": "Python",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 52,
+      "open": true,
+      "slug": "python"
     }
   ],
   "tool_version": "0.0.5"

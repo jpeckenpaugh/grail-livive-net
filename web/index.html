@@ -43,8 +43,12 @@
   <main id="main" class="page">
     <nav class="view-tabs" aria-label="Index views">
       <div class="tablist" role="tablist" aria-label="Index views">
-        <button id="tab-timeline" class="tab is-active" type="button" role="tab"
-          aria-selected="true" aria-controls="workspace" data-view="timeline">Timeline</button>
+        <button id="tab-browse" class="tab is-active" type="button" role="tab"
+          aria-selected="true" aria-controls="browse-panel" data-view="browse"
+          hidden>Browse</button>
+        <button id="tab-timeline" class="tab" type="button" role="tab"
+          aria-selected="false" aria-controls="workspace" data-view="timeline"
+          tabindex="-1">Timeline</button>
         <button id="tab-constellation" class="tab" type="button" role="tab"
           aria-selected="false" aria-controls="constellation-panel" data-view="constellation"
           tabindex="-1">Constellation</button>
@@ -53,6 +57,42 @@
           tabindex="-1" hidden>Graph</button>
       </div>
     </nav>
+
+    <section id="browse-panel" class="panel browse-panel" role="tabpanel"
+      aria-labelledby="tab-browse" hidden>
+      <div class="section-head">
+        <h2>Browse</h2>
+        <p id="browse-stats" class="section-note"></p>
+      </div>
+
+      <p id="browse-status" class="section-note browse-status" role="status" aria-live="polite"></p>
+
+      <div id="browse-scope" class="browse-scope" aria-live="polite"></div>
+
+      <section class="browse-section" aria-labelledby="browse-categories-heading">
+        <div class="section-head">
+          <h3 id="browse-categories-heading">Categories</h3>
+          <p class="section-note">Unique repositories per category, within the active tag scope. A repository may appear in its primary and secondary categories.</p>
+        </div>
+        <div id="browse-categories" class="category-grid"></div>
+      </section>
+
+      <section class="browse-section" aria-labelledby="browse-tags-heading">
+        <div class="section-head">
+          <h3 id="browse-tags-heading">Tags</h3>
+          <p class="section-note">Tags cross-cut categories. Choose one tag to narrow the list.</p>
+        </div>
+        <div id="browse-tags" class="tag-facets"></div>
+      </section>
+
+      <section class="browse-section" aria-labelledby="browse-repos-heading">
+        <div class="section-head">
+          <h3 id="browse-repos-heading">Repositories</h3>
+          <p id="browse-list-stats" class="section-note"></p>
+        </div>
+        <div id="browse-list" class="browse-list"></div>
+      </section>
+    </section>
 
     <section id="controls-panel" class="panel controls-panel" aria-labelledby="controls-heading">
       <div class="section-head">
@@ -100,6 +140,14 @@
     </section>
 
     <div id="workspace" role="tabpanel" aria-labelledby="tab-timeline" hidden>
+      <section id="repo-taxonomy" class="panel repo-taxonomy-panel" aria-labelledby="repo-taxonomy-heading" hidden>
+        <div class="section-head">
+          <h2 id="repo-taxonomy-heading">Repository</h2>
+          <p id="repo-taxonomy-note" class="section-note"></p>
+        </div>
+        <div id="repo-taxonomy-body"></div>
+      </section>
+
       <section class="panel timeline-panel" aria-labelledby="timeline-heading">
         <div class="section-head">
           <h2 id="timeline-heading">Timeline</h2>
@@ -219,6 +267,18 @@
 
       <div class="graph-filters" role="group" aria-labelledby="graph-filters-label">
         <span id="graph-filters-label" class="field-label">Filters</span>
+        <div class="field graph-taxonomy-field">
+          <label for="graph-cat-filter">Category</label>
+          <select id="graph-cat-filter" disabled>
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="field graph-taxonomy-field">
+          <label for="graph-tag-filter">Tag</label>
+          <select id="graph-tag-filter" disabled>
+            <option value="">All tags</option>
+          </select>
+        </div>
         <label class="checkbox-field">
           <input id="graph-show-unresolved" type="checkbox">
           <span>Show unresolved targets</span>
@@ -239,7 +299,7 @@
         <span class="legend-item"><span class="legend-node legend-external"></span> unresolved target</span>
         <span class="legend-item"><span class="legend-node legend-catalog"></span> catalog repository</span>
       </div>
-      <p class="section-note graph-hint">Edges are active when <code>first_seen_ts &lt;= T &lt;= last_seen_ts</code>. Node size reflects catalog in-degree, colour reflects component, and both are recomputed for the selected as-of time. Hover or focus a node to highlight its edges; select a repository to open it in Timeline.</p>
+      <p class="section-note graph-hint">Edges are active when <code>first_seen_ts &lt;= T &lt;= last_seen_ts</code>. Node size reflects catalog in-degree, colour reflects component, and both are recomputed for the selected as-of time. Category and tag filters use node metadata and recompute visible nodes, edges, components, and counts. Hover or focus a node to highlight its edges; select a repository to open it in Timeline.</p>
     </section>
 
     <noscript>

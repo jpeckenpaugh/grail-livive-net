@@ -1,4 +1,16 @@
 {
+  "categories": [
+    {
+      "label": "Vision & Kinematics",
+      "primary": true,
+      "slug": "vision-kinematics"
+    },
+    {
+      "label": "AI & Machine Learning",
+      "primary": false,
+      "slug": "ai-ml"
+    }
+  ],
   "commits": [
     {
       "additions": 23,
@@ -85,7 +97,7 @@
       "ts": 1792895125
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -485,5 +497,40 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-25T02:25:25Z",
+      "first_seen_ts": 1792895125,
+      "label": "Article",
+      "last_seen": "2026-10-25T02:25:25Z",
+      "last_seen_ts": 1792895125,
+      "occurrences": 1,
+      "open": true,
+      "slug": "article"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-25T02:25:25Z",
+      "first_seen_ts": 1792895125,
+      "label": "ASL / Sign Language",
+      "last_seen": "2026-10-25T02:25:25Z",
+      "last_seen_ts": 1792895125,
+      "occurrences": 1,
+      "open": true,
+      "slug": "asl"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-25T02:25:25Z",
+      "first_seen_ts": 1792895125,
+      "label": "Deterministic",
+      "last_seen": "2026-10-25T02:25:25Z",
+      "last_seen_ts": 1792895125,
+      "occurrences": 1,
+      "open": true,
+      "slug": "deterministic"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

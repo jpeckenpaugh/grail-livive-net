@@ -1,4 +1,16 @@
 {
+  "categories": [
+    {
+      "label": "Developer Tools",
+      "primary": true,
+      "slug": "dev-tools"
+    },
+    {
+      "label": "AI & Machine Learning",
+      "primary": false,
+      "slug": "ai-ml"
+    }
+  ],
   "commits": [
     {
       "additions": 428,
@@ -589,7 +601,7 @@
       "ts": 1792460951
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -2569,5 +2581,139 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-20T01:49:11Z",
+      "first_seen_ts": 1792460951,
+      "label": "Article",
+      "last_seen": "2026-10-20T01:49:11Z",
+      "last_seen_ts": 1792460951,
+      "occurrences": 1,
+      "open": true,
+      "slug": "article"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-20T01:49:11Z",
+      "first_seen_ts": 1792460951,
+      "label": "Dataset",
+      "last_seen": "2026-10-20T01:49:11Z",
+      "last_seen_ts": 1792460951,
+      "occurrences": 1,
+      "open": true,
+      "slug": "dataset"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-20T01:49:11Z",
+      "first_seen_ts": 1792460951,
+      "label": "Demo",
+      "last_seen": "2026-10-20T01:49:11Z",
+      "last_seen_ts": 1792460951,
+      "occurrences": 1,
+      "open": true,
+      "slug": "demo"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2025-09-29T13:07:59Z",
+      "first_seen_ts": 1759151279,
+      "label": "Library",
+      "last_seen": "2026-10-20T01:49:11Z",
+      "last_seen_ts": 1792460951,
+      "occurrences": 2,
+      "open": true,
+      "slug": "library"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2025-09-29T13:07:59Z",
+      "first_seen_ts": 1759151279,
+      "label": "Tool",
+      "last_seen": "2026-10-20T01:49:11Z",
+      "last_seen_ts": 1792460951,
+      "occurrences": 2,
+      "open": true,
+      "slug": "tool"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-10-20T01:49:11Z",
+      "first_seen_ts": 1792460951,
+      "label": "Browser",
+      "last_seen": "2026-10-20T01:49:11Z",
+      "last_seen_ts": 1792460951,
+      "occurrences": 1,
+      "open": true,
+      "slug": "browser"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-10-20T01:49:11Z",
+      "first_seen_ts": 1792460951,
+      "label": "CLI",
+      "last_seen": "2026-10-20T01:49:11Z",
+      "last_seen_ts": 1792460951,
+      "occurrences": 1,
+      "open": true,
+      "slug": "cli"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-20T01:49:11Z",
+      "first_seen_ts": 1792460951,
+      "label": "Deterministic",
+      "last_seen": "2026-10-20T01:49:11Z",
+      "last_seen_ts": 1792460951,
+      "occurrences": 1,
+      "open": true,
+      "slug": "deterministic"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-20T01:49:11Z",
+      "first_seen_ts": 1792460951,
+      "label": "JavaScript",
+      "last_seen": "2026-10-20T01:49:11Z",
+      "last_seen_ts": 1792460951,
+      "occurrences": 1,
+      "open": true,
+      "slug": "javascript"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-20T01:49:11Z",
+      "first_seen_ts": 1792460951,
+      "label": "Pyodide",
+      "last_seen": "2026-10-20T01:49:11Z",
+      "last_seen_ts": 1792460951,
+      "occurrences": 1,
+      "open": true,
+      "slug": "pyodide"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2025-09-29T13:07:59Z",
+      "first_seen_ts": 1759151279,
+      "label": "Python",
+      "last_seen": "2026-10-20T01:49:11Z",
+      "last_seen_ts": 1792460951,
+      "occurrences": 2,
+      "open": true,
+      "slug": "python"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-20T01:49:11Z",
+      "first_seen_ts": 1792460951,
+      "label": "Reinforcement Learning",
+      "last_seen": "2026-10-20T01:49:11Z",
+      "last_seen_ts": 1792460951,
+      "occurrences": 1,
+      "open": true,
+      "slug": "rl"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

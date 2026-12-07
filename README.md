@@ -7,26 +7,28 @@ resolutions. SQLite-backed, Python standard library only.
 
 Live client: <https://grail.livive.net/>
 
-## What v0.1.0 is
+## What v0.2.0 is
 
-v0.1.0 is the **full public corpus**. The cohort is
-[`cohorts/all-public-2026-12-06.txt`](cohorts/all-public-2026-12-06.txt): all 90
-non-fork public repos under `jpeckenpaugh`, oldest first, at horizon
-`2026-12-06T23:59:59Z`. One empty repo is skipped, so the current export contains
-**89 repos**.
+v0.2.0 adds the **Browse layer**: independent categories and tags over the full
+public corpus, with temporal tag spans. The cohort remains
+[`cohorts/all-public-2026-12-06.txt`](cohorts/all-public-2026-12-06.txt) — 90 non-fork
+public repos at horizon `2026-12-06T23:59:59Z`; one empty repo is skipped, so the
+export contains **89 repos**.
 
-- **Parallel crawl**: `--jobs 3` builds one SQLite shard per repo, then merges the
-  shards in deterministic `(created_ts, url)` order. Output is byte-identical to a
-  serial build; completion order cannot affect the result.
-- **Six fixed resolutions**: 1h, 1d, 2d, 7d, 30d, 90d.
-- **Temporal cross-repo edges** (`submodule`, `link`, `mention`, `catalog`,
-  `external`): extracted at every 7d anchor, with `first_seen`, `last_seen`,
-  `occurrences`, and `open`. See `docs/EXPORT_CONTRACT_V3.md`.
-- **Graph as-of / compare**: `graph.json` carries a `window` and per-edge spans.
-- **Alias resolution** via [`cohorts/aliases.txt`](cohorts/aliases.txt).
-- **Cache-preserving build**: `make web` deletes only `build/grail.db`, so
-  `build/cache/*.git` is reused. Forks are excluded; `dwarf`, `tiny-rs-livive-net`,
-  and `arm-js` are not in the full cohort.
+- **Browse tab** (default when taxonomy exists): category tiles, tag chips, scoped
+  repo lists, and an explicit Uncategorized bucket.
+- **8 categories, 30 tags** from an independent evaluation — not copied from the
+  livive portfolio. See [`docs/TAXONOMY.md`](docs/TAXONOMY.md) and
+  [`docs/TAXONOMY_EVAL.md`](docs/TAXONOMY_EVAL.md).
+- **86/89 repos categorized**, 39 with multiple category assignments; 3 are
+  explicitly uncategorized.
+- **Temporal tags**: rules derive tags at every 7d anchor from tree/README/manifest
+  evidence; tag spans carry `first_seen`, `last_seen`, `occurrences`, and `open`.
+- **Categories are editorial and current** in v0.2.0; temporal category spans are a
+  later refinement.
+- **Parallel crawl**: `--jobs 3`, one SQLite shard per repo, deterministic merge.
+- **Temporal edges and graph as-of/compare** remain from v0.0.5/v0.1.0.
+- Forks are excluded (`dwarf`, `tiny-rs-livive-net`, `arm-js`).
 
 ## Quickstart
 
@@ -40,7 +42,7 @@ make build-cohort # fast 26-repo ecosystem cohort
 
 `make web` removes only `build/grail.db` (not the clone cache), reads the ordered
 cohort file, clones each repo once into `build/cache/`, ingests at horizon
-`2026-12-06T23:59:59Z`, indexes all six resolutions, extracts edges at every 7d
+`2026-12-06T23:59:59Z`, indexes all six resolutions, extracts edges and tags at every 7d
 anchor, runs `grail verify`, writes the JSON export (including `graph.json`) to
 `web/data/`, and regenerates one report per repo under `docs/repos/`. Because
 `build/cache/` survives, a second `make web` reuses the existing clones and makes no

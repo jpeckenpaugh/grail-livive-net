@@ -1,0 +1,640 @@
+{
+  "categories": [
+    {
+      "slug": "games",
+      "label": "Games",
+      "description": "Playable games, puzzles, game engines, and game-design sandboxes.",
+      "order": 1
+    },
+    {
+      "slug": "ai-ml",
+      "label": "AI & Machine Learning",
+      "description": "Models, training and inference pipelines, RAG, agents, RL environments, and MLOps.",
+      "order": 2
+    },
+    {
+      "slug": "dev-tools",
+      "label": "Developer Tools",
+      "description": "Developer utilities, parsers, data tooling, registries, crawlers, and workflow infrastructure.",
+      "order": 3
+    },
+    {
+      "slug": "language-learning",
+      "label": "Language & Learning",
+      "description": "Language tutors, conversation readers, translation assets, and vocabulary tools.",
+      "order": 4
+    },
+    {
+      "slug": "vision-kinematics",
+      "label": "Vision & Kinematics",
+      "description": "Computer vision, OCR, sign-language data, skeletal rigs, and robotics/kinematics.",
+      "order": 5
+    },
+    {
+      "slug": "web-apps",
+      "label": "Web Apps",
+      "description": "Focused internal, business, productivity, and prototype web applications.",
+      "order": 6
+    },
+    {
+      "slug": "education",
+      "label": "Education & Explainers",
+      "description": "Lessons, interactive teaching labs, technical publications, and long-form explainers.",
+      "order": 7
+    },
+    {
+      "slug": "infrastructure",
+      "label": "Infrastructure & Experiments",
+      "description": "Low-level runtimes, deterministic state machines, WASM/hypervisor work, emulators, and hardware simulations.",
+      "order": 8
+    }
+  ],
+  "tags": [
+    {
+      "slug": "article",
+      "label": "Article",
+      "facet": "artifact"
+    },
+    {
+      "slug": "dataset",
+      "label": "Dataset",
+      "facet": "artifact"
+    },
+    {
+      "slug": "demo",
+      "label": "Demo",
+      "facet": "artifact"
+    },
+    {
+      "slug": "library",
+      "label": "Library",
+      "facet": "artifact"
+    },
+    {
+      "slug": "model",
+      "label": "Model",
+      "facet": "artifact"
+    },
+    {
+      "slug": "tool",
+      "label": "Tool",
+      "facet": "artifact"
+    },
+    {
+      "slug": "browser",
+      "label": "Browser",
+      "facet": "platform"
+    },
+    {
+      "slug": "cli",
+      "label": "CLI",
+      "facet": "platform"
+    },
+    {
+      "slug": "edge",
+      "label": "Edge / Offline",
+      "facet": "platform"
+    },
+    {
+      "slug": "server",
+      "label": "Server",
+      "facet": "platform"
+    },
+    {
+      "slug": "asl",
+      "label": "ASL / Sign Language",
+      "facet": "technique"
+    },
+    {
+      "slug": "computer-vision",
+      "label": "Computer Vision",
+      "facet": "technique"
+    },
+    {
+      "slug": "deterministic",
+      "label": "Deterministic",
+      "facet": "technique"
+    },
+    {
+      "slug": "godot",
+      "label": "Godot",
+      "facet": "technique"
+    },
+    {
+      "slug": "javascript",
+      "label": "JavaScript",
+      "facet": "technique"
+    },
+    {
+      "slug": "mcp",
+      "label": "MCP",
+      "facet": "technique"
+    },
+    {
+      "slug": "no_std",
+      "label": "no_std",
+      "facet": "technique"
+    },
+    {
+      "slug": "onnx",
+      "label": "ONNX",
+      "facet": "technique"
+    },
+    {
+      "slug": "pyodide",
+      "label": "Pyodide",
+      "facet": "technique"
+    },
+    {
+      "slug": "python",
+      "label": "Python",
+      "facet": "technique"
+    },
+    {
+      "slug": "rag",
+      "label": "RAG",
+      "facet": "technique"
+    },
+    {
+      "slug": "rl",
+      "label": "Reinforcement Learning",
+      "facet": "technique"
+    },
+    {
+      "slug": "rust",
+      "label": "Rust",
+      "facet": "technique"
+    },
+    {
+      "slug": "sqlite",
+      "label": "SQLite",
+      "facet": "technique"
+    },
+    {
+      "slug": "static",
+      "label": "Static / No-build",
+      "facet": "technique"
+    },
+    {
+      "slug": "tts",
+      "label": "Text-to-Speech",
+      "facet": "technique"
+    },
+    {
+      "slug": "typescript",
+      "label": "TypeScript",
+      "facet": "technique"
+    },
+    {
+      "slug": "wasm",
+      "label": "WebAssembly",
+      "facet": "technique"
+    },
+    {
+      "slug": "webgpu",
+      "label": "WebGPU",
+      "facet": "technique"
+    },
+    {
+      "slug": "webllm",
+      "label": "WebLLM",
+      "facet": "technique"
+    }
+  ],
+  "repo_categories": {
+    "EuchreGame": {
+      "primary": "games",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "ai_chat_distil_01": {
+      "primary": "ai-ml",
+      "secondary": []
+    },
+    "aom": {
+      "primary": "games",
+      "secondary": []
+    },
+    "apertiasm-en-es": {
+      "primary": "language-learning",
+      "secondary": [
+        "infrastructure"
+      ]
+    },
+    "app-livive-net": {
+      "primary": "uncategorized",
+      "secondary": []
+    },
+    "c3pa-explorer": {
+      "primary": "web-apps",
+      "secondary": []
+    },
+    "c3pa-sentence-label-parser": {
+      "primary": "dev-tools",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "cc-livive-net": {
+      "primary": "ai-ml",
+      "secondary": [
+        "games"
+      ]
+    },
+    "cde": {
+      "primary": "ai-ml",
+      "secondary": []
+    },
+    "ch": {
+      "primary": "web-apps",
+      "secondary": []
+    },
+    "chk-livive-net": {
+      "primary": "games",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "chs-livive-net": {
+      "primary": "games",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "chtbx-livive-net": {
+      "primary": "ai-ml",
+      "secondary": []
+    },
+    "ckpe-livive-net": {
+      "primary": "vision-kinematics",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "cm-livive-net": {
+      "primary": "ai-ml",
+      "secondary": []
+    },
+    "company-hub": {
+      "primary": "web-apps",
+      "secondary": []
+    },
+    "cp-livive-net": {
+      "primary": "web-apps",
+      "secondary": []
+    },
+    "cupcake-livive-net": {
+      "primary": "games",
+      "secondary": []
+    },
+    "dgen-livive-net": {
+      "primary": "ai-ml",
+      "secondary": []
+    },
+    "docker-sql-lessons": {
+      "primary": "education",
+      "secondary": [
+        "dev-tools"
+      ]
+    },
+    "driver-hub-prototype": {
+      "primary": "web-apps",
+      "secondary": []
+    },
+    "executive-assistant": {
+      "primary": "web-apps",
+      "secondary": []
+    },
+    "fast-ttt": {
+      "primary": "games",
+      "secondary": [
+        "dev-tools"
+      ]
+    },
+    "fourcast-livive-net": {
+      "primary": "vision-kinematics",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "game-pending": {
+      "primary": "games",
+      "secondary": []
+    },
+    "gemini-chess": {
+      "primary": "games",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "gemini_bootstrap": {
+      "primary": "dev-tools",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "gm-livive-net": {
+      "primary": "games",
+      "secondary": []
+    },
+    "grail-livive-net": {
+      "primary": "dev-tools",
+      "secondary": [
+        "infrastructure"
+      ]
+    },
+    "hebrew-language-tutor": {
+      "primary": "language-learning",
+      "secondary": []
+    },
+    "herons-fountain": {
+      "primary": "education",
+      "secondary": []
+    },
+    "jpeckenpaugh": {
+      "primary": "uncategorized",
+      "secondary": []
+    },
+    "jpeckenpaugh.github.io": {
+      "primary": "games",
+      "secondary": []
+    },
+    "kor-livive-net": {
+      "primary": "language-learning",
+      "secondary": []
+    },
+    "kpi-livive-net": {
+      "primary": "web-apps",
+      "secondary": []
+    },
+    "lexd-livive-net": {
+      "primary": "vision-kinematics",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "lexd-sl-src": {
+      "primary": "vision-kinematics",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "llw-livive-net": {
+      "primary": "infrastructure",
+      "secondary": []
+    },
+    "lodolite-livive-net": {
+      "primary": "infrastructure",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "lokarta": {
+      "primary": "games",
+      "secondary": []
+    },
+    "lokarta-v2": {
+      "primary": "games",
+      "secondary": []
+    },
+    "lokarta-v3": {
+      "primary": "games",
+      "secondary": []
+    },
+    "lokarta-v4": {
+      "primary": "games",
+      "secondary": []
+    },
+    "lumentera": {
+      "primary": "games",
+      "secondary": []
+    },
+    "mines-livive-net": {
+      "primary": "games",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "mines-sm": {
+      "primary": "ai-ml",
+      "secondary": [
+        "games"
+      ]
+    },
+    "mo-lab-livive-net": {
+      "primary": "ai-ml",
+      "secondary": []
+    },
+    "nexttext": {
+      "primary": "dev-tools",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "oblique-livive-net": {
+      "primary": "dev-tools",
+      "secondary": [
+        "games"
+      ]
+    },
+    "ocr-livive-net": {
+      "primary": "vision-kinematics",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "open-code-workflows": {
+      "primary": "dev-tools",
+      "secondary": []
+    },
+    "p2p-ttt": {
+      "primary": "games",
+      "secondary": [
+        "infrastructure"
+      ]
+    },
+    "pp-livive-net": {
+      "primary": "games",
+      "secondary": []
+    },
+    "pri-livive-net": {
+      "primary": "games",
+      "secondary": []
+    },
+    "python_classes": {
+      "primary": "education",
+      "secondary": []
+    },
+    "qsbc": {
+      "primary": "ai-ml",
+      "secondary": [
+        "dev-tools"
+      ]
+    },
+    "rag-data-synthesizer": {
+      "primary": "ai-ml",
+      "secondary": []
+    },
+    "rag-poc": {
+      "primary": "ai-ml",
+      "secondary": [
+        "web-apps"
+      ]
+    },
+    "rasp-livive-net": {
+      "primary": "ai-ml",
+      "secondary": []
+    },
+    "reflections": {
+      "primary": "uncategorized",
+      "secondary": []
+    },
+    "rigd-livive-net": {
+      "primary": "vision-kinematics",
+      "secondary": [
+        "education"
+      ]
+    },
+    "rj-livive-net": {
+      "primary": "games",
+      "secondary": []
+    },
+    "rl-livive-net": {
+      "primary": "ai-ml",
+      "secondary": [
+        "games"
+      ]
+    },
+    "roblox-api-database": {
+      "primary": "dev-tools",
+      "secondary": []
+    },
+    "robot-motion-studio": {
+      "primary": "vision-kinematics",
+      "secondary": [
+        "web-apps"
+      ]
+    },
+    "seekdepth-game": {
+      "primary": "games",
+      "secondary": []
+    },
+    "seekdepth.org": {
+      "primary": "education",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "sm3": {
+      "primary": "ai-ml",
+      "secondary": []
+    },
+    "snap-cite-livive-net": {
+      "primary": "dev-tools",
+      "secondary": []
+    },
+    "snow-compliance-demo": {
+      "primary": "web-apps",
+      "secondary": [
+        "dev-tools"
+      ]
+    },
+    "snow-cuad": {
+      "primary": "web-apps",
+      "secondary": []
+    },
+    "sprites-livive-net": {
+      "primary": "dev-tools",
+      "secondary": [
+        "games"
+      ]
+    },
+    "tbb-livive-net": {
+      "primary": "education",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "tc-livive-org": {
+      "primary": "education",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "tech-livive-net": {
+      "primary": "education",
+      "secondary": []
+    },
+    "theseus-livive-net": {
+      "primary": "infrastructure",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "threat-sweep": {
+      "primary": "games",
+      "secondary": []
+    },
+    "tool-ops-livive-net": {
+      "primary": "dev-tools",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "trot-livive-net": {
+      "primary": "ai-ml",
+      "secondary": [
+        "education"
+      ]
+    },
+    "umpire-livive-net": {
+      "primary": "infrastructure",
+      "secondary": [
+        "games"
+      ]
+    },
+    "vibe-hindi-language-tutor": {
+      "primary": "language-learning",
+      "secondary": []
+    },
+    "vibe-tic-tac-toe": {
+      "primary": "games",
+      "secondary": []
+    },
+    "vid-factory": {
+      "primary": "web-apps",
+      "secondary": [
+        "ai-ml"
+      ]
+    },
+    "vt-livive-net": {
+      "primary": "games",
+      "secondary": []
+    },
+    "wasm-fb-livive-net": {
+      "primary": "infrastructure",
+      "secondary": [
+        "dev-tools"
+      ]
+    },
+    "wasm-livive-net": {
+      "primary": "education",
+      "secondary": [
+        "infrastructure"
+      ]
+    },
+    "www-livive-net": {
+      "primary": "web-apps",
+      "secondary": []
+    },
+    "wwyd-livive-net": {
+      "primary": "games",
+      "secondary": []
+    },
+    "yds-livive-net": {
+      "primary": "language-learning",
+      "secondary": []
+    }
+  }
+}

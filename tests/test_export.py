@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from grail import db, edges, export  # noqa: E402
+from grail import db, edges, export, taxonomy  # noqa: E402
 from helpers import REPO, build_nexttext_db  # noqa: E402
 
 FIXTURE = Path(__file__).parent / "fixtures" / "nexttext_export_7d.sha256"
@@ -38,6 +38,7 @@ class ExportTest(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = Path(tempfile.mkdtemp(prefix="grail-export-"))
         cls.conn = build_nexttext_db(cls.tmp / "db", ["7d"])
+        taxonomy.build_all(cls.conn, cls.tmp / "db" / "cache", 604800)
         cls.out = cls.tmp / "out"
         cls.manifest = export.export(cls.conn, cls.out)
         cls.entry = cls.manifest["repos"][0]
@@ -59,7 +60,7 @@ class ExportTest(unittest.TestCase):
         self.assertEqual(self.entry["url"], REPO)
         self.assertEqual(self.entry["path"], "repos/nexttext.json")
         self.assertEqual(self.entry["resolutions"], [604800])
-        self.assertEqual(self.manifest["export_schema"], 3)
+        self.assertEqual(self.manifest["export_schema"], 4)
 
     def test_manifest_hashes_file(self):
         data = self.repo_bytes
@@ -76,7 +77,7 @@ class ExportTest(unittest.TestCase):
 
     def test_graph_file(self):
         self.assertTrue(self.graph_path.exists())
-        self.assertEqual(self.graph["export_schema"], 3)
+        self.assertEqual(self.graph["export_schema"], 4)
         self.assertEqual(
             self.graph["window"],
             {"first_ts": 0, "first": "", "last_ts": 0, "last": ""},
@@ -91,11 +92,51 @@ class ExportTest(unittest.TestCase):
 
     def test_repo_file_parses(self):
         self.assertTrue(self.repo_path.exists())
-        self.assertEqual(self.obj["export_schema"], 3)
+        self.assertEqual(self.obj["export_schema"], 4)
         self.assertEqual(self.obj["repo"]["slug"], "nexttext")
         self.assertEqual(self.obj["repo"]["url"], REPO)
         self.assertIsInstance(self.obj["references"], list)
         self.assertIsInstance(self.obj["referenced_by"], list)
+
+    def test_taxonomy_fields(self):
+        categories = self.obj["categories"]
+        self.assertEqual(
+            categories,
+            [
+                {"slug": "dev-tools", "label": "Developer Tools", "primary": True},
+                {"slug": "ai-ml", "label": "AI & Machine Learning", "primary": False},
+            ],
+        )
+        tags = self.obj["tags"]
+        self.assertTrue(tags)
+        self.assertEqual(
+            [(tag["facet"], tag["label"]) for tag in tags],
+            sorted((tag["facet"], tag["label"]) for tag in tags),
+        )
+        for tag in tags:
+            for key in (
+                "slug", "label", "facet", "first_seen_ts", "first_seen",
+                "last_seen_ts", "last_seen", "occurrences", "open",
+            ):
+                self.assertIn(key, tag)
+            self.assertIs(type(tag["open"]), bool)
+
+        manifest_taxonomy = self.manifest["taxonomy"]
+        self.assertEqual(len(manifest_taxonomy["categories"]), 8)
+        self.assertEqual(manifest_taxonomy["categories"][0]["slug"], "games")
+        self.assertEqual(len(manifest_taxonomy["tags"]), 30)
+        self.assertEqual(
+            [(tag["facet"], tag["slug"]) for tag in manifest_taxonomy["tags"]],
+            sorted(
+                (tag["facet"], tag["slug"]) for tag in manifest_taxonomy["tags"]
+            ),
+        )
+
+        node = self.graph["nodes"][0]
+        self.assertEqual(node["categories"], ["dev-tools", "ai-ml"])
+        self.assertEqual(
+            node["tags"], sorted(tag["slug"] for tag in tags if tag["open"])
+        )
 
     def test_resolution_order(self):
         seconds = [r["seconds"] for r in self.obj["resolutions"]]
@@ -238,7 +279,8 @@ class ExportV3SpansTest(unittest.TestCase):
         shutil.rmtree(cls.tmp, ignore_errors=True)
 
     def test_manifest_schema(self):
-        self.assertEqual(self.manifest["export_schema"], 3)
+        self.assertEqual(self.manifest["export_schema"], 4)
+        self.assertEqual(self.manifest["taxonomy"], {"categories": [], "tags": []})
 
     def test_references_have_span_fields(self):
         submodule = [
@@ -294,6 +336,129 @@ class ExportV3SpansTest(unittest.TestCase):
         self.assertEqual((nodes["a"]["out_degree"], nodes["b"]["in_degree"]), (1, 1))
         self.assertEqual(payload["window"]["first_ts"], 100)
         self.assertEqual(payload["window"]["last_ts"], 300)
+
+
+class ExportV4TaxonomyTest(unittest.TestCase):
+    """Synthetic taxonomy: repo facets, manifest block, and graph node slugs."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(prefix="grail-export-v4-"))
+        conn = db.init_db(cls.tmp / "grail.db")
+        db.set_meta(conn, "horizon_ts", "400")
+        ids = {}
+        for name, created in (("alpha", 10), ("beta", 20)):
+            cur = conn.execute(
+                "INSERT INTO repo(host, owner, name, url, clone_url, created_ts, first_seen_ts) "
+                "VALUES('github.com', 'jpeckenpaugh', ?, ?, ?, ?, 1)",
+                (
+                    name,
+                    f"github.com/jpeckenpaugh/{name}",
+                    f"https://github.com/jpeckenpaugh/{name}.git",
+                    created,
+                ),
+            )
+            ids[name] = int(cur.lastrowid)
+            conn.execute(
+                "INSERT INTO anchor(repo_id, resolution_s, sha, tree_sha, state_ts, "
+                "                    period_start_ts, period_end_ts, observed_at, is_genesis) "
+                "VALUES(?, 604800, ?, ?, 300, 300, 400, 1, 0)",
+                (ids[name], name[0] * 40, name[0] * 40),
+            )
+
+        taxonomy.ensure_schema(conn)
+        taxonomy.sync_definitions(conn, taxonomy.load_taxonomy())
+        category_ids = {
+            row["slug"]: int(row["id"])
+            for row in conn.execute("SELECT id, slug FROM category")
+        }
+        tag_ids = {
+            row["slug"]: int(row["id"])
+            for row in conn.execute("SELECT id, slug FROM tag")
+        }
+        conn.execute(
+            "INSERT INTO repo_category(repo_id, category_id, is_primary, source, confidence) "
+            "VALUES(?, ?, 1, 'manual', 1.0)",
+            (ids["alpha"], category_ids["games"]),
+        )
+        conn.execute(
+            "INSERT INTO repo_category(repo_id, category_id, is_primary, source, confidence) "
+            "VALUES(?, ?, 0, 'manual', 1.0)",
+            (ids["alpha"], category_ids["ai-ml"]),
+        )
+        conn.execute(
+            "INSERT INTO repo_tag_span(repo_id, tag_id, first_seen_ts, last_seen_ts, "
+            "       occurrences, is_open, source, confidence) "
+            "VALUES(?, ?, 100, 300, 2, 1, 'rule', 1.0)",
+            (ids["alpha"], tag_ids["wasm"]),
+        )
+        conn.execute(
+            "INSERT INTO repo_tag_span(repo_id, tag_id, first_seen_ts, last_seen_ts, "
+            "       occurrences, is_open, source, confidence) "
+            "VALUES(?, ?, 100, 200, 1, 0, 'rule', 1.0)",
+            (ids["alpha"], tag_ids["rust"]),
+        )
+        conn.commit()
+
+        cls.conn = conn
+        cls.out = cls.tmp / "out"
+        cls.manifest = export.export(conn, cls.out)
+        cls.alpha = json.loads((cls.out / "repos" / "alpha.json").read_bytes())
+        cls.beta = json.loads((cls.out / "repos" / "beta.json").read_bytes())
+        cls.graph = json.loads((cls.out / "graph.json").read_bytes())
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.conn.close()
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_repo_categories_primary_first(self):
+        self.assertEqual(
+            self.alpha["categories"],
+            [
+                {"slug": "games", "label": "Games", "primary": True},
+                {"slug": "ai-ml", "label": "AI & Machine Learning", "primary": False},
+            ],
+        )
+        self.assertEqual(self.beta["categories"], [])
+
+    def test_repo_tags_spans_and_sorting(self):
+        self.assertEqual(
+            [tag["slug"] for tag in self.alpha["tags"]], ["rust", "wasm"]
+        )
+        rust, wasm = self.alpha["tags"]
+        self.assertEqual(rust["facet"], "technique")
+        self.assertEqual(
+            (rust["first_seen_ts"], rust["last_seen_ts"], rust["occurrences"], rust["open"]),
+            (100, 200, 1, False),
+        )
+        self.assertEqual(
+            (wasm["first_seen_ts"], wasm["last_seen_ts"], wasm["occurrences"], wasm["open"]),
+            (100, 300, 2, True),
+        )
+        self.assertEqual(wasm["first_seen"], db.epoch_to_iso(100))
+        self.assertEqual(wasm["last_seen"], db.epoch_to_iso(300))
+        self.assertEqual(self.beta["tags"], [])
+
+    def test_manifest_taxonomy(self):
+        block = self.manifest["taxonomy"]
+        self.assertEqual(
+            [category["slug"] for category in block["categories"]],
+            [category["slug"] for category in sorted(
+                taxonomy.load_taxonomy()["categories"], key=lambda c: (c["order"], c["slug"])
+            )],
+        )
+        self.assertEqual(
+            [(tag["facet"], tag["slug"]) for tag in block["tags"]],
+            sorted((tag["facet"], tag["slug"]) for tag in block["tags"]),
+        )
+
+    def test_graph_nodes_have_facets(self):
+        nodes = {node["slug"]: node for node in self.graph["nodes"]}
+        self.assertEqual(nodes["alpha"]["categories"], ["games", "ai-ml"])
+        self.assertEqual(nodes["alpha"]["tags"], ["wasm"])
+        self.assertEqual(nodes["beta"]["categories"], [])
+        self.assertEqual(nodes["beta"]["tags"], [])
 
 
 if __name__ == "__main__":

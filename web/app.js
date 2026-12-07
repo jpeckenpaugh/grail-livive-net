@@ -8,9 +8,9 @@
  */
 
 const DEFAULT_DATA_BASE = "data/";
-const SUPPORTED_SCHEMAS = [1, 2, 3];
+const SUPPORTED_SCHEMAS = [1, 2, 3, 4];
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
-const VIEWS = ["timeline", "constellation", "graph"];
+const VIEWS = ["browse", "timeline", "constellation", "graph"];
 const COMPONENT_COLORS = [
   "#82c7ff", "#ffcf7a", "#9be3a0", "#f4a7c6", "#c7a8ff", "#ff9f80",
   "#7fe0d4", "#d8df79", "#f0b3ff", "#8eb6ff",
@@ -25,10 +25,20 @@ const state = {
   resSeconds: null,
   asofTs: null,
   compareIndex: null,
-  view: "timeline",
+  view: null,
+  cat: null,
+  tag: null,
   loadSeq: 0,
   repoCache: new Map(),
   repoPromises: new Map(),
+  browse: {
+    loaded: false,
+    loading: false,
+    error: null,
+    entries: [],
+    failures: [],
+    source: null,
+  },
   constellation: {
     loaded: false,
     loading: false,
@@ -36,6 +46,7 @@ const state = {
     failures: [],
   },
   graph: null,
+  graphPromise: null,
   graphLoading: false,
   graphError: null,
   graphAsOfTs: null,
@@ -57,7 +68,9 @@ function init() {
   bindEvents();
   const params = new URLSearchParams(window.location.search);
   state.dataBase = normalizeDataBase(params.get("data"));
-  state.view = normalizeView(params.get("view"));
+  state.view = params.has("view") ? normalizeView(params.get("view")) : null;
+  state.cat = params.get("cat");
+  state.tag = params.get("tag");
   state.graphAsOfTs = parseAsof(params.get("gasof"));
   state.graphCompareTs = parseAsof(params.get("gcompare"));
   setTabs();
@@ -68,9 +81,12 @@ function cacheElements() {
   const ids = [
     "brand-version", "footer-version",
     "meta-repo", "meta-horizon", "meta-tool", "meta-fingerprint",
-    "tab-timeline", "tab-constellation", "tab-graph",
+    "tab-browse", "tab-timeline", "tab-constellation", "tab-graph",
+    "browse-panel", "browse-stats", "browse-status", "browse-scope",
+    "browse-categories", "browse-tags", "browse-list", "browse-list-stats",
     "controls-panel", "repo-select", "res-select", "asof-input", "first-btn", "latest-btn",
     "status", "error-panel", "error-title", "error-detail", "workspace",
+    "repo-taxonomy", "repo-taxonomy-note", "repo-taxonomy-body",
     "timeline", "timeline-axis", "timeline-meta",
     "anchor-detail", "anchor-subtitle",
     "references-count", "references-list", "referenced-by-count", "referenced-by-list",
@@ -80,6 +96,7 @@ function cacheElements() {
     "constellation-status", "constellation-chart",
     "graph-panel", "graph-stats", "graph-status", "graph-chart",
     "graph-asof", "graph-compare", "graph-compare-summary",
+    "graph-cat-filter", "graph-tag-filter",
     "graph-show-unresolved", "graph-hide-mentions",
   ];
   for (const id of ids) {
@@ -115,6 +132,8 @@ function bindEvents() {
 
   els.constellationChart.addEventListener("click", handleConstellationClick);
   els.constellationChart.addEventListener("keydown", handleConstellationKeydown);
+  els.browsePanel.addEventListener("click", handleBrowseClick);
+  els.repoTaxonomy.addEventListener("click", handleScopeLinkClick);
   els.graphChart.addEventListener("pointerover", handleGraphPointer);
   els.graphChart.addEventListener("pointerout", handleGraphPointer);
   els.graphChart.addEventListener("focusin", handleGraphFocus);
@@ -123,6 +142,8 @@ function bindEvents() {
   els.graphChart.addEventListener("keydown", handleGraphKeydown);
   els.graphShowUnresolved.addEventListener("change", handleGraphFilterChange);
   els.graphHideMentions.addEventListener("change", handleGraphFilterChange);
+  els.graphCatFilter.addEventListener("change", () => setScope(els.graphCatFilter.value || null, state.tag));
+  els.graphTagFilter.addEventListener("change", () => setScope(state.cat, els.graphTagFilter.value || null));
   els.graphAsOf.addEventListener("change", handleGraphAsOfChange);
   els.graphCompare.addEventListener("change", handleGraphCompareChange);
 }
@@ -161,18 +182,23 @@ async function loadManifest() {
     validateManifest(manifest, manifestUrl);
 
     state.manifest = manifest;
+    applyUrlScope();
+    if (state.view === null) state.view = taxonomyAvailable() ? "browse" : "timeline";
+    if (!taxonomyAvailable() && state.view === "browse") state.view = "timeline";
     if (!graphAvailable() && state.view === "graph") state.view = "timeline";
     renderHeader();
     populateRepoSelect();
     renderConstellationResolutionOptions();
+    renderGraphTaxonomyOptions();
     updateTabAvailability();
+    if (taxonomyAvailable()) loadBrowseIndex();
 
     const params = new URLSearchParams(window.location.search);
     const wanted = params.get("repo");
     const meta = findRepoMeta(wanted) || manifest.repos[0];
 
     if (!meta) {
-      if (state.view === "timeline") {
+      if (state.view === "timeline" || state.view === "graph" || state.view === "constellation") {
         showError("No repositories in this export", "The manifest loaded successfully but its repos array is empty.");
         return;
       }
@@ -383,7 +409,577 @@ function validateRepo(repo, meta) {
   repo.commits = Array.isArray(repo.commits) ? repo.commits : [];
   repo.references = Array.isArray(repo.references) ? repo.references : [];
   repo.referenced_by = Array.isArray(repo.referenced_by) ? repo.referenced_by : [];
+  repo.categories = normalizeCategories(repo.categories);
+  repo.tags = normalizeTags(repo.tags);
 }
+
+/* -------------------------------------------------------------------------
+ * Taxonomy and browse
+ * ---------------------------------------------------------------------- */
+
+function taxonomyAvailable() {
+  const taxonomy = state.manifest && state.manifest.taxonomy;
+  return Boolean(taxonomy && Array.isArray(taxonomy.categories) && taxonomy.categories.length > 0);
+}
+
+function taxonomyCategories() {
+  const taxonomy = state.manifest && state.manifest.taxonomy;
+  const categories = taxonomy && Array.isArray(taxonomy.categories) ? taxonomy.categories.slice() : [];
+  return categories
+    .filter((category) => category && typeof category.slug === "string")
+    .sort((a, b) => {
+      const orderDiff = Number(a.order || 0) - Number(b.order || 0);
+      if (orderDiff) return orderDiff;
+      return String(a.slug).localeCompare(String(b.slug));
+    });
+}
+
+function taxonomyTags() {
+  const taxonomy = state.manifest && state.manifest.taxonomy;
+  const tags = taxonomy && Array.isArray(taxonomy.tags) ? taxonomy.tags.slice() : [];
+  return tags
+    .filter((tag) => tag && typeof tag.slug === "string")
+    .sort((a, b) => {
+      const facetDiff = String(a.facet || "").localeCompare(String(b.facet || ""));
+      if (facetDiff) return facetDiff;
+      return String(a.slug).localeCompare(String(b.slug));
+    });
+}
+
+function categoryDef(slug) {
+  if (slug === "uncategorized") {
+    return {
+      slug: "uncategorized",
+      label: "Uncategorized",
+      description: "Repositories with no defensible primary category. Visible, never silently dropped.",
+    };
+  }
+  return taxonomyCategories().find((category) => category.slug === slug) || null;
+}
+
+function tagDef(slug) {
+  return taxonomyTags().find((tag) => tag.slug === slug) || null;
+}
+
+function categoryLabel(slug) {
+  const definition = categoryDef(slug);
+  return definition ? definition.label : String(slug || "Uncategorized");
+}
+
+function tagLabel(slug) {
+  const definition = tagDef(slug);
+  return definition ? definition.label : String(slug || "");
+}
+
+function validCategorySlug(slug) {
+  if (!slug) return null;
+  return categoryDef(String(slug)) ? String(slug) : null;
+}
+
+function validTagSlug(slug) {
+  if (!slug) return null;
+  return tagDef(String(slug)) ? String(slug) : null;
+}
+
+function normalizeCategories(value) {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((category, index) => {
+      if (typeof category === "string") {
+        return { slug: category, label: categoryLabel(category), primary: index === 0 };
+      }
+      if (!category || typeof category.slug !== "string") return null;
+      return {
+        slug: category.slug,
+        label: category.label || categoryLabel(category.slug),
+        primary: category.primary === true,
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => {
+      if (a.primary !== b.primary) return a.primary ? -1 : 1;
+      return String(a.label).localeCompare(String(b.label));
+    });
+}
+
+function normalizeTags(value) {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((tag) => {
+      if (typeof tag === "string") {
+        const definition = tagDef(tag);
+        return {
+          slug: tag,
+          label: definition ? definition.label : tag,
+          facet: definition ? definition.facet : "",
+          first_seen_ts: null,
+          last_seen_ts: null,
+          occurrences: null,
+          open: false,
+        };
+      }
+      if (!tag || typeof tag.slug !== "string") return null;
+      return {
+        slug: tag.slug,
+        label: tag.label || tagLabel(tag.slug),
+        facet: tag.facet || (tagDef(tag.slug) || {}).facet || "",
+        first_seen_ts: toFiniteNumber(tag.first_seen_ts) !== null
+          ? toFiniteNumber(tag.first_seen_ts)
+          : parseAsof(tag.first_seen),
+        last_seen_ts: toFiniteNumber(tag.last_seen_ts) !== null
+          ? toFiniteNumber(tag.last_seen_ts)
+          : parseAsof(tag.last_seen),
+        occurrences: toFiniteNumber(tag.occurrences),
+        open: tag.open === true,
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => {
+      const facetDiff = String(a.facet || "").localeCompare(String(b.facet || ""));
+      if (facetDiff) return facetDiff;
+      return String(a.label).localeCompare(String(b.label));
+    });
+}
+
+function repoCategorySlugs(repo) {
+  return normalizeCategories(repo && repo.categories).map((category) => category.slug);
+}
+
+function repoTagSlugs(repo) {
+  return normalizeTags(repo && repo.tags).map((tag) => tag.slug);
+}
+
+function applyUrlScope() {
+  const params = new URLSearchParams(window.location.search);
+  state.cat = validCategorySlug(params.get("cat"));
+  state.tag = validTagSlug(params.get("tag"));
+}
+
+function browseEntryForSlug(slug) {
+  if (!slug) return null;
+  return state.browse.entries.find((entry) => entry.slug === slug) || null;
+}
+
+function entryMatchesScope(entry, cat, tag) {
+  if (!entry) return false;
+  const categories = Array.isArray(entry.categories) ? entry.categories : [];
+  const tags = Array.isArray(entry.tags) ? entry.tags : [];
+  if (cat === "uncategorized") {
+    if (categories.length > 0) return false;
+  } else if (cat && !categories.includes(cat)) {
+    return false;
+  }
+  if (tag && !tags.includes(tag)) return false;
+  return true;
+}
+
+function repoMatchesScope(repo, meta) {
+  if (!state.cat && !state.tag) return true;
+  const entry = browseEntryForSlug(meta && meta.slug);
+  if (entry) return entryMatchesScope(entry, state.cat, state.tag);
+  return entryMatchesScope(
+    {
+      categories: repoCategorySlugs(repo),
+      tags: repoTagSlugs(repo),
+    },
+    state.cat,
+    state.tag
+  );
+}
+
+function setScope(cat, tag, options) {
+  const nextCat = validCategorySlug(cat);
+  const nextTag = validTagSlug(tag);
+  if (state.cat === nextCat && state.tag === nextTag) return;
+  state.cat = nextCat;
+  state.tag = nextTag;
+
+  if (els.graphCatFilter) els.graphCatFilter.value = state.cat || "";
+  if (els.graphTagFilter) els.graphTagFilter.value = state.tag || "";
+
+  populateRepoSelect();
+  renderBrowse();
+  if (state.constellation.loaded) renderConstellation();
+  if (state.graph) renderGraph();
+  syncUrl();
+
+  if (options && options.status) setStatus(options.status);
+}
+
+function handleBrowseClick(event) {
+  const categoryButton = event.target.closest("[data-cat]");
+  if (categoryButton) {
+    const slug = categoryButton.getAttribute("data-cat");
+    setScope(state.cat === slug ? null : slug, state.tag);
+    return;
+  }
+
+  const tagButton = event.target.closest("[data-tag]");
+  if (tagButton) {
+    const slug = tagButton.getAttribute("data-tag");
+    setScope(state.cat, state.tag === slug ? null : slug);
+    return;
+  }
+
+  if (event.target.closest("[data-clear-cat]")) {
+    setScope(null, state.tag);
+    return;
+  }
+  if (event.target.closest("[data-clear-tag]")) {
+    setScope(state.cat, null);
+    return;
+  }
+  if (event.target.closest("[data-clear-scope]")) {
+    setScope(null, null);
+    return;
+  }
+
+  const repoButton = event.target.closest("[data-repo-open]");
+  if (repoButton) {
+    openCatalogRepo(repoButton.getAttribute("data-repo-open"));
+  }
+}
+
+function handleScopeLinkClick(event) {
+  const catLink = event.target.closest("[data-scope-cat]");
+  const tagLink = event.target.closest("[data-scope-tag]");
+  if (!catLink && !tagLink) return;
+  event.preventDefault();
+  if (catLink) {
+    setScope(catLink.getAttribute("data-scope-cat"), null);
+  } else {
+    setScope(null, tagLink.getAttribute("data-scope-tag"));
+  }
+  activateView("browse");
+}
+
+async function loadBrowseIndex() {
+  if (!taxonomyAvailable() || state.browse.loading || state.browse.loaded) return;
+  const browse = state.browse;
+  browse.loading = true;
+  browse.error = null;
+  browse.failures = [];
+  if (state.view === "browse") renderBrowse();
+
+  try {
+    let entries = [];
+    if (graphAvailable()) {
+      const graph = await fetchGraphData();
+      const metaBySlug = new Map(
+        (state.manifest.repos || []).map((meta) => [meta.slug, meta])
+      );
+      entries = (graph.nodes || []).map((node) => {
+        const meta = metaBySlug.get(node.slug) || {};
+        return {
+          slug: node.slug,
+          name: node.name || meta.name || node.slug,
+          url: node.url || meta.url || "",
+          categories: Array.isArray(node.categories) ? node.categories.slice() : [],
+          tags: Array.isArray(node.tags) ? node.tags.slice() : [],
+          indexed: Boolean(node.anchor_sha || node.anchor_state_ts),
+          live: node.live === true || node.is_live === true,
+        };
+      });
+      browse.source = "graph";
+    } else {
+      const metas = Array.isArray(state.manifest.repos) ? state.manifest.repos : [];
+      const loaded = [];
+      const failures = [];
+      await mapLimit(metas, 4, async (meta) => {
+        try {
+          const repo = await fetchVerifiedRepo(meta);
+          loaded.push({
+            slug: meta.slug,
+            name: (repo.repo && repo.repo.name) || meta.name || meta.slug,
+            url: (repo.repo && repo.repo.url) || meta.url || "",
+            categories: repoCategorySlugs(repo),
+            tags: repoTagSlugs(repo),
+            indexed: Array.isArray(repo.resolutions) && repo.resolutions.some((res) => res.anchors.length > 0),
+            live: repo.repo && (repo.repo.live === true || repo.repo.is_live === true),
+          });
+        } catch (error) {
+          failures.push({ meta, error });
+        }
+      });
+      entries = loaded;
+      browse.failures = failures;
+      browse.source = "repos";
+    }
+
+    entries.sort((a, b) => String(a.name || a.slug).localeCompare(String(b.name || b.slug)));
+    state.browse.entries = entries;
+    state.browse.loaded = true;
+    populateRepoSelect();
+    renderBrowse();
+    if (state.constellation.loaded) renderConstellation();
+    if (state.graph && state.view === "graph") renderGraph();
+  } catch (error) {
+    browse.error = error;
+    renderBrowse();
+  } finally {
+    browse.loading = false;
+    renderBrowse();
+  }
+}
+
+function renderBrowse() {
+  if (!els.browsePanel) return;
+  if (!taxonomyAvailable()) {
+    els.browsePanel.hidden = true;
+    return;
+  }
+
+  const browse = state.browse;
+  if (browse.error) {
+    els.browseStats.textContent = "";
+    els.browseStatus.textContent = `Unable to load the browse index: ${errorMessage(browse.error)}`;
+    els.browseCategories.innerHTML = "";
+    els.browseTags.innerHTML = emptyHtml("No taxonomy data", "The browse index could not be verified.");
+    els.browseList.innerHTML = "";
+    renderScopeBar();
+    return;
+  }
+
+  if (!browse.loaded) {
+    els.browseStats.textContent = "";
+    els.browseStatus.textContent = browse.loading
+      ? "Loading and verifying repository taxonomy…"
+      : "Taxonomy is available, but the browse index has not loaded yet.";
+    els.browseCategories.innerHTML = "";
+    els.browseTags.innerHTML = "";
+    els.browseList.innerHTML = "";
+    renderScopeBar();
+    return;
+  }
+
+  const entries = browse.entries;
+  const assignments = entries.reduce((total, entry) => total + entry.categories.length, 0);
+  const uncategorized = entries.filter((entry) => entry.categories.length === 0).length;
+  const multi = entries.filter((entry) => entry.categories.length > 1).length;
+  els.browseStats.textContent =
+    `${pluralCount(entries.length, "repository", "repositories")} · ` +
+    `${pluralCount(assignments, "category assignment")} · ` +
+    `${pluralCount(uncategorized, "uncategorized repository", "uncategorized repositories")} · ` +
+    `${fmtInt(multi)} multi-category`;
+  els.browseStatus.textContent = browse.failures.length
+    ? `${browse.failures.length} repository file${browse.failures.length === 1 ? "" : "s"} could not be verified and are omitted from Browse.`
+    : "";
+
+  renderScopeBar();
+  renderCategoryTiles(entries);
+  renderTagFacets(entries);
+  renderBrowseList(entries);
+}
+
+function renderScopeBar() {
+  if (!els.browseScope) return;
+  const parts = [];
+  if (state.cat) {
+    parts.push(
+      `<span class="scope-pill">Category: <strong>${escapeHtml(categoryLabel(state.cat))}</strong>` +
+      `<button type="button" class="scope-clear" data-clear-cat aria-label="Clear category filter">×</button></span>`
+    );
+  }
+  if (state.tag) {
+    parts.push(
+      `<span class="scope-pill">Tag: <strong>${escapeHtml(tagLabel(state.tag))}</strong>` +
+      `<button type="button" class="scope-clear" data-clear-tag aria-label="Clear tag filter">×</button></span>`
+    );
+  }
+  if (!parts.length) {
+    els.browseScope.innerHTML =
+      '<p class="scope-note">Showing the whole corpus. Select a category tile or tag chip to narrow every view.</p>';
+    return;
+  }
+  els.browseScope.innerHTML =
+    `<div class="scope-pills">${parts.join("")}` +
+    `<button type="button" class="scope-clear scope-clear-all" data-clear-scope>Clear all</button></div>`;
+}
+
+function renderCategoryTiles(entries) {
+  const categories = taxonomyCategories().slice();
+  categories.push({
+    slug: "uncategorized",
+    label: "Uncategorized",
+    description: "Repositories with no defensible primary category. Visible, never silently dropped.",
+  });
+
+  els.browseCategories.innerHTML = categories.map((category) => {
+    const matching = entries.filter((entry) => entryMatchesScope(entry, category.slug, state.tag));
+    const active = state.cat === category.slug;
+    const countLabel = `${fmtInt(matching.length)} ${matching.length === 1 ? "repo" : "repos"}`;
+    return (
+      `<button type="button" class="category-tile${active ? " is-active" : ""}` +
+        `${category.slug === "uncategorized" ? " is-uncategorized" : ""}" ` +
+        `data-cat="${escapeHtml(category.slug)}" aria-pressed="${active ? "true" : "false"}">` +
+        `<span class="category-tile-label">${escapeHtml(category.label)}</span>` +
+        `<span class="category-tile-count">${escapeHtml(countLabel)}</span>` +
+        (category.description
+          ? `<span class="category-tile-desc">${escapeHtml(category.description)}</span>`
+          : "") +
+      "</button>"
+    );
+  }).join("");
+}
+
+function renderTagFacets(entries) {
+  const tags = taxonomyTags();
+  if (!tags.length) {
+    els.browseTags.innerHTML = emptyHtml("No tags", "The taxonomy defines no tags.");
+    return;
+  }
+
+  const groups = new Map();
+  for (const tag of tags) {
+    const facet = String(tag.facet || "other");
+    if (!groups.has(facet)) groups.set(facet, []);
+    groups.get(facet).push(tag);
+  }
+
+  els.browseTags.innerHTML = Array.from(groups.entries()).map(([facet, facetTags]) => {
+    const chips = facetTags.map((tag) => {
+      const count = entries.filter((entry) => entryMatchesScope(entry, state.cat, tag.slug)).length;
+      const active = state.tag === tag.slug;
+      return (
+        `<button type="button" class="chip${active ? " is-active" : ""}" ` +
+          `data-tag="${escapeHtml(tag.slug)}" aria-pressed="${active ? "true" : "false"}">` +
+          `${escapeHtml(tag.label || tag.slug)} <span class="chip-count">${fmtInt(count)}</span>` +
+        "</button>"
+      );
+    }).join("");
+    return (
+      `<div class="tag-facet">` +
+        `<h4 class="tag-facet-title">${escapeHtml(facetLabel(facet))}</h4>` +
+        `<div class="chip-row">${chips}</div>` +
+      "</div>"
+    );
+  }).join("");
+}
+
+function facetLabel(facet) {
+  const labels = { artifact: "Artifact", platform: "Platform", technique: "Technique" };
+  const key = String(facet || "").toLowerCase();
+  if (labels[key]) return labels[key];
+  return key ? key.charAt(0).toUpperCase() + key.slice(1) : "Other";
+}
+
+function renderBrowseList(entries) {
+  const visible = entries.filter((entry) => entryMatchesScope(entry, state.cat, state.tag));
+  const scopeBits = [];
+  if (state.cat) scopeBits.push(categoryLabel(state.cat));
+  if (state.tag) scopeBits.push(tagLabel(state.tag));
+  els.browseListStats.textContent =
+    `${pluralCount(visible.length, "repository", "repositories")}` +
+    (visible.length !== entries.length ? ` of ${fmtInt(entries.length)}` : "") +
+    (scopeBits.length ? ` · ${scopeBits.join(" + ")}` : "") +
+    ` · ${pluralCount(visible.reduce((total, entry) => total + entry.categories.length, 0), "category assignment")}`;
+
+  if (!visible.length) {
+    els.browseList.innerHTML = emptyHtml(
+      "No repositories match this scope",
+      "Clear the category or tag filter to see the full corpus."
+    );
+    return;
+  }
+
+  els.browseList.innerHTML = visible.map((entry) => {
+    const primary = entry.categories.length ? entry.categories[0] : "uncategorized";
+    const categoryText = categoryLabel(primary);
+    const tags = entry.tags.slice(0, 6);
+    const badges = [
+      entry.live ? '<span class="badge badge-live">live</span>' : "",
+      entry.indexed ? '<span class="badge badge-indexed">indexed</span>' : "",
+    ].join("");
+    const tagMarkup = tags.length
+      ? tags.map((slug) => `<span class="browse-tag">${escapeHtml(tagLabel(slug))}</span>`).join("")
+      : '<span class="browse-tag browse-tag-empty">no tags</span>';
+    return (
+      `<button type="button" class="browse-repo" data-repo-open="${escapeHtml(entry.slug)}" ` +
+        `aria-label="Open ${escapeHtml(entry.name)} in Timeline">` +
+        `<span class="browse-repo-main">` +
+          `<span class="browse-repo-name">${escapeHtml(entry.name)}</span>` +
+          `<span class="browse-repo-meta">` +
+            `<span class="browse-category">${escapeHtml(categoryText)}</span>` +
+            badges +
+          "</span>" +
+        "</span>" +
+        `<span class="browse-repo-tags">${tagMarkup}</span>` +
+      "</button>"
+    );
+  }).join("");
+}
+
+function renderRepoPanel() {
+  if (!els.repoTaxonomy) return;
+  if (!taxonomyAvailable() || !state.repo) {
+    els.repoTaxonomy.hidden = true;
+    els.repoTaxonomyBody.innerHTML = "";
+    return;
+  }
+
+  els.repoTaxonomy.hidden = false;
+  const repo = state.repo;
+  const name = (repo.repo && (repo.repo.name || repo.repo.slug)) || state.repoSlug || "Repository";
+  const url = repo.repo && repo.repo.url;
+  const categories = normalizeCategories(repo.categories);
+  const tags = normalizeTags(repo.tags);
+  const primary = categories.find((category) => category.primary) || categories[0] || null;
+
+  els.repoTaxonomyNote.textContent = primary
+    ? `Primary category: ${primary.label}`
+    : "No primary category; this repository is in the Uncategorized bucket.";
+
+  const categoryChips = categories.length
+    ? categories.map((category) => (
+      `<a class="taxonomy-chip category-chip${category.primary ? " is-primary" : ""}" ` +
+        `href="?view=browse&amp;cat=${encodeURIComponent(category.slug)}" ` +
+        `data-scope-cat="${escapeHtml(category.slug)}">` +
+        `${escapeHtml(category.label)}` +
+        `<span class="chip-role">${category.primary ? "primary" : "secondary"}</span>` +
+      "</a>"
+    )).join("")
+    : (
+      `<a class="taxonomy-chip category-chip is-uncategorized" href="?view=browse&amp;cat=uncategorized" ` +
+        `data-scope-cat="uncategorized">Uncategorized<span class="chip-role">bucket</span></a>`
+    );
+
+  const tagChips = tags.length
+    ? tags.map((tag) => (
+      `<a class="taxonomy-chip tag-chip" href="?view=browse&amp;tag=${encodeURIComponent(tag.slug)}" ` +
+        `data-scope-tag="${escapeHtml(tag.slug)}" ` +
+        `title="${escapeHtml(tagSpanLabel(tag) || tag.label)}">` +
+        `${escapeHtml(tag.label)}` +
+        (tag.facet ? `<span class="chip-role">${escapeHtml(tag.facet)}</span>` : "") +
+        (tagSpanLabel(tag) ? `<span class="chip-span">${escapeHtml(tagSpanLabel(tag))}</span>` : "") +
+      "</a>"
+    )).join("")
+    : '<span class="muted taxonomy-empty">No tags observed in this export.</span>';
+
+  els.repoTaxonomyBody.innerHTML =
+    `<p class="repo-taxonomy-name">${escapeHtml(name)}` +
+      (url ? ` <span class="muted">· ${escapeHtml(url)}</span>` : "") +
+    "</p>" +
+    '<div class="taxonomy-group"><h3>Categories</h3><div class="chip-row">' + categoryChips + "</div></div>" +
+    '<div class="taxonomy-group"><h3>Tags</h3><div class="chip-row chip-row-wrap">' + tagChips + "</div></div>";
+}
+
+function tagSpanLabel(tag) {
+  const first = toFiniteNumber(tag && tag.first_seen_ts);
+  const last = toFiniteNumber(tag && tag.last_seen_ts);
+  const occurrences = toFiniteNumber(tag && tag.occurrences);
+  if (first === null && last === null && occurrences === null) return "";
+
+  const parts = [];
+  if (first !== null) {
+    parts.push(`seen ${formatDate(first)}` + (last !== null && last !== first ? ` → ${formatDate(last)}` : ""));
+  } else if (last !== null) {
+    parts.push(`last seen ${formatDate(last)}`);
+  }
+  if (occurrences !== null) parts.push(pluralCount(occurrences, "occurrence"));
+  if (tag && tag.open === true) parts.push("open");
+  return parts.join(" · ");
+}
+
 
 /* -------------------------------------------------------------------------
  * State helpers
@@ -521,9 +1117,29 @@ function renderHeader() {
 }
 
 function populateRepoSelect() {
-  const repos = state.manifest && Array.isArray(state.manifest.repos) ? state.manifest.repos : [];
-  if (repos.length === 0) {
+  const allRepos = state.manifest && Array.isArray(state.manifest.repos) ? state.manifest.repos : [];
+  if (allRepos.length === 0) {
     els.repoSelect.innerHTML = '<option value="">No repositories</option>';
+    els.repoSelect.disabled = true;
+    return;
+  }
+
+  let repos = allRepos;
+  if (taxonomyAvailable() && state.browse.loaded && (state.cat || state.tag)) {
+    const scoped = allRepos.filter((meta) => {
+      const entry = browseEntryForSlug(meta.slug);
+      return entry ? entryMatchesScope(entry, state.cat, state.tag) : true;
+    });
+    const current = allRepos.find((meta) => meta.slug === state.repoSlug);
+    if (current && !scoped.some((meta) => meta.slug === current.slug)) {
+      repos = [current].concat(scoped);
+    } else {
+      repos = scoped;
+    }
+  }
+
+  if (repos.length === 0) {
+    els.repoSelect.innerHTML = '<option value="">No repositories match this scope</option>';
     els.repoSelect.disabled = true;
     return;
   }
@@ -531,7 +1147,14 @@ function populateRepoSelect() {
   els.repoSelect.innerHTML = repos.map((repo) => {
     const label = repo.name || repo.slug;
     const owner = repo.owner ? ` — ${repo.owner}` : "";
-    return `<option value="${escapeHtml(repo.slug)}">${escapeHtml(label + owner)}</option>`;
+    const entry = browseEntryForSlug(repo.slug);
+    const outOfScope = taxonomyAvailable() &&
+      state.browse.loaded &&
+      (state.cat || state.tag) &&
+      entry &&
+      !entryMatchesScope(entry, state.cat, state.tag);
+    const note = outOfScope ? " (outside current filter)" : "";
+    return `<option value="${escapeHtml(repo.slug)}">${escapeHtml(label + owner + note)}</option>`;
   }).join("");
   els.repoSelect.disabled = false;
   if (state.repoSlug) els.repoSelect.value = state.repoSlug;
@@ -564,6 +1187,7 @@ function renderWorkspace() {
   renderAnchorDetail(selected);
   renderDelta(selected);
   renderReferences();
+  renderRepoPanel();
   updateControlState(selected);
   els.workspace.hidden = state.view !== "timeline";
 }
@@ -1015,11 +1639,12 @@ function renderCommitList() {
  * ---------------------------------------------------------------------- */
 
 function normalizeView(value) {
-  return VIEWS.includes(String(value)) ? String(value) : "timeline";
+  const view = String(value || "");
+  return VIEWS.includes(view) ? view : null;
 }
 
 function tabButtons() {
-  return [els.tabTimeline, els.tabConstellation, els.tabGraph].filter(Boolean);
+  return [els.tabBrowse, els.tabTimeline, els.tabConstellation, els.tabGraph].filter(Boolean);
 }
 
 function graphAvailable() {
@@ -1035,9 +1660,12 @@ function graphAvailable() {
 }
 
 function updateTabAvailability() {
-  const available = graphAvailable();
-  els.tabGraph.hidden = !available;
-  if (!available && state.view === "graph") state.view = "timeline";
+  const graphOk = graphAvailable();
+  const browseOk = taxonomyAvailable();
+  els.tabGraph.hidden = !graphOk;
+  els.tabBrowse.hidden = !browseOk;
+  if (!graphOk && state.view === "graph") state.view = browseOk ? "browse" : "timeline";
+  if (!browseOk && state.view === "browse") state.view = "timeline";
   setTabs();
 }
 
@@ -1051,15 +1679,22 @@ function setTabs() {
 }
 
 function applyView() {
-  if (state.view === "graph" && !graphAvailable()) state.view = "timeline";
+  if (state.view === "graph" && !graphAvailable()) state.view = taxonomyAvailable() ? "browse" : "timeline";
+  if (state.view === "browse" && !taxonomyAvailable()) state.view = "timeline";
+  if (state.view === null) state.view = taxonomyAvailable() ? "browse" : "timeline";
   const view = state.view;
   setTabs();
 
+  els.browsePanel.hidden = view !== "browse";
   els.controlsPanel.hidden = view !== "timeline";
   els.workspace.hidden = view !== "timeline" || !state.repo;
   els.constellationPanel.hidden = view !== "constellation";
   els.graphPanel.hidden = view !== "graph";
 
+  if (view === "browse") {
+    if (taxonomyAvailable() && !state.browse.loaded && !state.browse.loading) loadBrowseIndex();
+    renderBrowse();
+  }
   if (view === "constellation") loadConstellation();
   if (view === "graph") loadGraph();
   syncUrl();
@@ -1068,6 +1703,7 @@ function applyView() {
 function activateView(view) {
   if (!VIEWS.includes(view)) return;
   if (view === "graph" && !graphAvailable()) return;
+  if (view === "browse" && !taxonomyAvailable()) return;
   state.view = view;
   if (view === "timeline") ensureTimelineResolution();
   applyView();
@@ -1234,17 +1870,21 @@ function renderConstellation() {
   if (!data.loaded) return;
 
   const resolution = constellationResolution();
-  const repositories = data.repositories;
+  const repositories = data.repositories.filter((item) => repoMatchesScope(item.repo, item.meta));
   const failures = data.failures;
 
   if (!repositories.length) {
-    els.constellationStats.textContent = "";
+    els.constellationStats.textContent = state.cat || state.tag
+      ? `${pluralCount(data.repositories.length, "repository", "repositories")} loaded; none match the current category/tag filter.`
+      : "";
     els.constellationStatus.textContent = failures.length
       ? `${failures.length} repository file${failures.length === 1 ? "" : "s"} could not be loaded.`
       : "No repositories were loaded.";
     els.constellationChart.innerHTML = emptyHtml(
-      "Nothing to plot",
-      "The manifest has no verified repository files that can be placed on the shared time axis."
+      state.cat || state.tag ? "No repositories match" : "Nothing to plot",
+      state.cat || state.tag
+        ? "Clear the Browse category or tag filter to restore the constellation."
+        : "The manifest has no verified repository files that can be placed on the shared time axis."
     );
     return;
   }
@@ -1338,8 +1978,12 @@ function renderConstellation() {
 
   els.constellationChart.innerHTML = `<div class="constellation-scroll">${svg}</div>`;
   els.constellationStats.textContent =
-    `${pluralCount(repositories.length, "repository", "repositories")} · ${pluralCount(anchorCount, "anchor")} · ` +
-    `${plotResolution ? plotResolution.label : "no resolution"}`;
+    `${pluralCount(repositories.length, "repository", "repositories")}` +
+    (state.cat || state.tag ? ` of ${fmtInt(data.repositories.length)}` : "") +
+    ` · ${pluralCount(anchorCount, "anchor")} · ` +
+    `${plotResolution ? plotResolution.label : "no resolution"}` +
+    (state.cat ? ` · ${categoryLabel(state.cat)}` : "") +
+    (state.tag ? ` · ${tagLabel(state.tag)}` : "");
   els.constellationStatus.textContent = failures.length
     ? `${failures.length} repository file${failures.length === 1 ? "" : "s"} could not be verified and are omitted.`
     : "";
@@ -1386,20 +2030,12 @@ function truncate(value, length) {
   return text.length > length ? `${text.slice(0, Math.max(1, length - 1))}…` : text;
 }
 
-async function loadGraph() {
-  if (state.graph || state.graphLoading) return;
-  if (!graphAvailable()) {
-    els.graphStatus.textContent = "This export does not include a graph.";
-    return;
-  }
+async function fetchGraphData() {
+  if (state.graph) return state.graph;
+  if (state.graphPromise) return state.graphPromise;
 
-  state.graphLoading = true;
-  state.graphError = null;
-  els.graphStatus.textContent = "Loading and verifying graph.json…";
-  els.graphChart.innerHTML = "";
-
-  try {
-    const graphMeta = state.manifest.graph;
+  const graphMeta = state.manifest.graph;
+  const promise = (async () => {
     const url = state.dataBase + graphMeta.path;
     const response = await fetch(url, { cache: "no-store" });
     if (!response.ok) {
@@ -1432,12 +2068,48 @@ async function loadGraph() {
 
     validateGraph(graph, graphMeta.path);
     state.graph = graph;
+    return graph;
+  })();
 
-    const params = new URLSearchParams(window.location.search);
-    if (state.graphAsOfTs === null) state.graphAsOfTs = parseAsof(params.get("gasof"));
-    if (state.graphCompareTs === null) state.graphCompareTs = parseAsof(params.get("gcompare"));
-    if (state.graphAsOfTs === null) state.graphAsOfTs = graphHorizonTs();
+  state.graphPromise = promise;
+  try {
+    return await promise;
+  } finally {
+    if (state.graphPromise === promise) state.graphPromise = null;
+  }
+}
 
+function prepareGraphTime() {
+  const params = new URLSearchParams(window.location.search);
+  if (state.graphAsOfTs === null) state.graphAsOfTs = parseAsof(params.get("gasof"));
+  if (state.graphCompareTs === null) state.graphCompareTs = parseAsof(params.get("gcompare"));
+  if (state.graphAsOfTs === null) state.graphAsOfTs = graphHorizonTs();
+}
+
+async function loadGraph() {
+  if (state.graphLoading) return;
+  if (!graphAvailable()) {
+    els.graphStatus.textContent = "This export does not include a graph.";
+    return;
+  }
+
+  if (state.graph) {
+    prepareGraphTime();
+    renderGraphTimeControls();
+    els.graphStatus.textContent = "";
+    renderGraph();
+    syncUrl();
+    return;
+  }
+
+  state.graphLoading = true;
+  state.graphError = null;
+  els.graphStatus.textContent = "Loading and verifying graph.json…";
+  els.graphChart.innerHTML = "";
+
+  try {
+    await fetchGraphData();
+    prepareGraphTime();
     renderGraphTimeControls();
     els.graphStatus.textContent = "";
     renderGraph();
@@ -1466,6 +2138,14 @@ function validateGraph(graph, source) {
     throw new Error(`${source} is missing nodes or edges arrays.`);
   }
   graph.nodes = graph.nodes.filter((node) => node && typeof node.slug === "string");
+  for (const node of graph.nodes) {
+    node.categories = Array.isArray(node.categories)
+      ? node.categories.filter((slug) => typeof slug === "string")
+      : [];
+    node.tags = Array.isArray(node.tags)
+      ? node.tags.filter((slug) => typeof slug === "string")
+      : [];
+  }
   graph.edges = graph.edges.filter((edge) => (
     edge && typeof edge.from_slug === "string" &&
     (typeof edge.to_slug === "string" || typeof edge.to_url === "string")
@@ -1493,6 +2173,34 @@ function graphWindow() {
   if (lastTs === null) lastTs = graphHorizonTs();
 
   return { firstTs, lastTs };
+}
+
+function renderGraphTaxonomyOptions() {
+  if (!els.graphCatFilter || !els.graphTagFilter) return;
+  const available = taxonomyAvailable();
+  if (!available) {
+    els.graphCatFilter.innerHTML = '<option value="">All categories</option>';
+    els.graphTagFilter.innerHTML = '<option value="">All tags</option>';
+    els.graphCatFilter.disabled = true;
+    els.graphTagFilter.disabled = true;
+    return;
+  }
+
+  els.graphCatFilter.innerHTML =
+    '<option value="">All categories</option>' +
+    taxonomyCategories().map((category) => (
+      `<option value="${escapeHtml(category.slug)}">${escapeHtml(category.label)}</option>`
+    )).join("") +
+    '<option value="uncategorized">Uncategorized</option>';
+  els.graphTagFilter.innerHTML =
+    '<option value="">All tags</option>' +
+    taxonomyTags().map((tag) => (
+      `<option value="${escapeHtml(tag.slug)}">${escapeHtml(tag.label)} (${escapeHtml(facetLabel(tag.facet))})</option>`
+    )).join("");
+  els.graphCatFilter.disabled = false;
+  els.graphTagFilter.disabled = false;
+  els.graphCatFilter.value = state.cat || "";
+  els.graphTagFilter.value = state.tag || "";
 }
 
 function renderGraphTimeControls() {
@@ -1553,24 +2261,36 @@ function componentColor(component) {
   return COMPONENT_COLORS[index];
 }
 
+function graphNodeMatchesScope(node) {
+  return entryMatchesScope(
+    { categories: node.categories, tags: node.tags },
+    state.cat,
+    state.tag
+  );
+}
+
 function buildFilteredGraph(graph) {
   const filters = state.graphFilters;
   const asOfTs = state.graphAsOfTs;
   const compareTs = state.graphCompareTs;
   const hasCompare = compareTs !== null;
 
-  const catalogNodes = graph.nodes.slice().sort((a, b) => {
+  const allCatalogNodes = graph.nodes.slice().sort((a, b) => {
     const createdDiff = Number(a.created_ts || 0) - Number(b.created_ts || 0);
     if (createdDiff) return createdDiff;
     return String(a.slug).localeCompare(String(b.slug));
   });
-  const catalogBySlug = new Map(catalogNodes.map((node) => [node.slug, node]));
+  const catalogNodes = allCatalogNodes.filter((node) => graphNodeMatchesScope(node));
+  const catalogBySlug = new Map(allCatalogNodes.map((node) => [node.slug, node]));
+  const visibleBySlug = new Map(catalogNodes.map((node) => [node.slug, node]));
 
   const nodes = catalogNodes.map((node) => ({
     key: `c:${node.slug}`,
     slug: node.slug,
     label: node.name || node.slug,
     created: toFiniteNumber(node.created_ts),
+    categories: Array.isArray(node.categories) ? node.categories : [],
+    tags: Array.isArray(node.tags) ? node.tags : [],
     inDegree: 0,
     outDegree: 0,
     degree: 0,
@@ -1586,7 +2306,7 @@ function buildFilteredGraph(graph) {
   let addedCount = 0;
   let removedCount = 0;
 
-  function targetInCatalog(edge) {
+  function targetIsKnownCatalog(edge) {
     return (
       edge.to_in_catalog !== false &&
       typeof edge.to_slug === "string" &&
@@ -1594,10 +2314,19 @@ function buildFilteredGraph(graph) {
     );
   }
 
+  function targetInCatalog(edge) {
+    return (
+      edge.to_in_catalog !== false &&
+      typeof edge.to_slug === "string" &&
+      visibleBySlug.has(edge.to_slug)
+    );
+  }
+
   function passesVisibility(edge) {
     const type = String(edge.type || "link");
     if (filters.hideMentions && type === "mention") return false;
-    if (!catalogBySlug.has(edge.from_slug)) return false;
+    if (!visibleBySlug.has(edge.from_slug)) return false;
+    if (targetIsKnownCatalog(edge) && !targetInCatalog(edge)) return false;
     if (!targetInCatalog(edge) && !filters.showUnresolved) return false;
     return true;
   }
@@ -1707,6 +2436,8 @@ function buildFilteredGraph(graph) {
     nodes: allNodes,
     edges,
     externalCount: externalByKey.size,
+    totalCatalog: allCatalogNodes.length,
+    visibleCatalog: catalogNodes.length,
     activeAtAsOf,
     activeAtCompare,
     addedCount,
@@ -1725,9 +2456,13 @@ function renderGraph() {
   const nodeByKey = new Map(allNodes.map((node) => [node.key, node]));
 
   if (!allNodes.length) {
-    els.graphStats.textContent = "";
+    els.graphStats.textContent =
+      `${fmtInt(filtered.visibleCatalog)} of ${fmtInt(filtered.totalCatalog)} repositories match the current category/tag filters.`;
     els.graphCompareSummary.textContent = "";
-    els.graphChart.innerHTML = emptyHtml("No graph nodes", "The graph file contains no repositories.");
+    els.graphChart.innerHTML = emptyHtml(
+      "No graph nodes match",
+      "Clear the category or tag filter to see the reference graph."
+    );
     return;
   }
 
@@ -1780,7 +2515,13 @@ function renderGraph() {
     const title = node.external
       ? `${node.label} · unresolved target (not in catalog)`
       : `${node.label} · ${node.inDegree} in / ${node.outDegree} out · component ${node.component}` +
-        (node.degree === 0 ? " · orphan" : "");
+        (node.degree === 0 ? " · orphan" : "") +
+        (node.categories && node.categories.length
+          ? ` · categories: ${node.categories.map(categoryLabel).join(", ")}`
+          : " · uncategorized") +
+        (node.tags && node.tags.length
+          ? ` · tags: ${node.tags.map(tagLabel).join(", ")}`
+          : "");
     const label = node.external || allNodes.length <= 18
       ? `<text class="graph-node-label" x="${point.x.toFixed(2)}" y="${(point.y + nodeRadius + 13).toFixed(2)}" text-anchor="middle">${escapeHtml(truncate(node.label, 16))}</text>`
       : "";
@@ -1801,8 +2542,15 @@ function renderGraph() {
   const externalCount = filtered.externalCount;
   const asOfLabel = state.graphAsOfTs !== null ? ` as of ${formatDateTime(state.graphAsOfTs)}` : "";
 
+  const repoCountText = filtered.visibleCatalog === filtered.totalCatalog
+    ? pluralCount(filtered.totalCatalog, "repository", "repositories")
+    : `${fmtInt(filtered.visibleCatalog)} of ${fmtInt(filtered.totalCatalog)} repositories`;
+  const scopeBits = [];
+  if (state.cat) scopeBits.push(categoryLabel(state.cat));
+  if (state.tag) scopeBits.push(tagLabel(state.tag));
   els.graphStats.textContent =
-    `${pluralCount(graph.nodes.length, "repository", "repositories")} · ` +
+    `${repoCountText}` +
+    (scopeBits.length ? ` (${scopeBits.join(" + ")})` : "") + " · " +
     `${pluralCount(filtered.activeAtAsOf, "active edge")}${asOfLabel} · ` +
     `${pluralCount(orphanCount, "orphan")} · ${pluralCount(componentCount, "component")}` +
     (externalCount ? ` · ${pluralCount(externalCount, "unresolved target", "unresolved targets")}` : "");
@@ -1821,7 +2569,7 @@ function renderGraph() {
 
   els.graphChart.innerHTML =
     `<svg class="graph-svg" viewBox="0 0 ${width} ${height}" role="img" ` +
-      `aria-label="Cross-repository reference graph with ${graph.nodes.length} repositories, ` +
+      `aria-label="Cross-repository reference graph with ${filtered.visibleCatalog} of ${graph.nodes.length} repositories visible, ` +
       `${filtered.activeAtAsOf} active edges${asOfLabel}">` +
       edgeMarkup + nodeMarkup +
     "</svg>";
@@ -2020,6 +2768,18 @@ function syncUrl() {
       url.searchParams.set("gcompare", tsToIso(state.graphCompareTs));
     } else {
       url.searchParams.delete("gcompare");
+    }
+
+    if (state.cat) {
+      url.searchParams.set("cat", state.cat);
+    } else {
+      url.searchParams.delete("cat");
+    }
+
+    if (state.tag) {
+      url.searchParams.set("tag", state.tag);
+    } else {
+      url.searchParams.delete("tag");
     }
 
     url.searchParams.set("view", state.view);

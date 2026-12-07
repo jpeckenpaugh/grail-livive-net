@@ -160,3 +160,26 @@ Gates:
 Result: 89 repos, 2,684 commits, 1,262 anchors, 862 edge occurrences -> 458 spans
 (457 open). Default Graph at horizon: 210 active edges; 84 at 2026-11-06. Export is
 4.5 MB, schema 3.
+
+## v0.2.0 — categories, tags, and Browse (2026-12-06)
+
+Status: shipped 2026-12-06.
+
+| Decision | Choice |
+|---|---|
+| Taxonomy | independent 8-category / 30-tag scheme (`cohorts/taxonomy.json`) |
+| Categories | one primary, optional secondaries; current/editorial |
+| Tags | deterministic rules over every 7d anchor; temporal spans |
+| Coverage | 86/89 categorized, 3 uncategorized, 39 multi-assignment, 684 tag spans |
+| Export | `export_schema: 4` (`docs/EXPORT_CONTRACT_V4.md`) |
+| Client | Browse tab, category/tag scopes, chips, graph filters |
+| Release | `v0.2.0` |
+
+Gates:
+
+1. `cohorts/taxonomy.json` covers every repo (explicit uncategorized allowed).
+2. Tag rules are deterministic and evidence-based; no livive taxonomy inheritance.
+3. Tag spans have first/last/occurrences/open semantics.
+4. Export v4 carries repo categories/tags, manifest taxonomy, and graph node facets.
+5. Browse defaults correctly, scopes the views, and preserves `cat`/`tag` in URLs.
+6. `make build` remains the full-corpus one-command handoff.

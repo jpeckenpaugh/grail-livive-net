@@ -1,4 +1,16 @@
 {
+  "categories": [
+    {
+      "label": "Developer Tools",
+      "primary": true,
+      "slug": "dev-tools"
+    },
+    {
+      "label": "AI & Machine Learning",
+      "primary": false,
+      "slug": "ai-ml"
+    }
+  ],
   "commits": [
     {
       "additions": 21,
@@ -61,7 +73,7 @@
       "ts": 1792323286
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -1030,5 +1042,62 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2025-10-12T05:27:41Z",
+      "first_seen_ts": 1760246861,
+      "label": "Article",
+      "last_seen": "2026-10-18T11:34:46Z",
+      "last_seen_ts": 1792323286,
+      "occurrences": 2,
+      "open": true,
+      "slug": "article"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2025-10-12T05:27:41Z",
+      "first_seen_ts": 1760246861,
+      "label": "Tool",
+      "last_seen": "2026-10-18T11:34:46Z",
+      "last_seen_ts": 1792323286,
+      "occurrences": 2,
+      "open": true,
+      "slug": "tool"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2025-10-12T05:27:41Z",
+      "first_seen_ts": 1760246861,
+      "label": "CLI",
+      "last_seen": "2026-10-18T11:34:46Z",
+      "last_seen_ts": 1792323286,
+      "occurrences": 2,
+      "open": true,
+      "slug": "cli"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2025-10-12T05:27:41Z",
+      "first_seen_ts": 1760246861,
+      "label": "Server",
+      "last_seen": "2026-10-18T11:34:46Z",
+      "last_seen_ts": 1792323286,
+      "occurrences": 2,
+      "open": true,
+      "slug": "server"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2025-10-12T05:27:41Z",
+      "first_seen_ts": 1760246861,
+      "label": "Reinforcement Learning",
+      "last_seen": "2026-10-18T11:34:46Z",
+      "last_seen_ts": 1792323286,
+      "occurrences": 2,
+      "open": true,
+      "slug": "rl"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

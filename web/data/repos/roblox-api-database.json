@@ -1,4 +1,11 @@
 {
+  "categories": [
+    {
+      "label": "Developer Tools",
+      "primary": true,
+      "slug": "dev-tools"
+    }
+  ],
   "commits": [
     {
       "additions": 113669,
@@ -145,7 +152,7 @@
       "ts": 1792323283
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -1390,5 +1397,62 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-06-26T15:16:56Z",
+      "first_seen_ts": 1782487016,
+      "label": "Library",
+      "last_seen": "2026-10-18T11:34:43Z",
+      "last_seen_ts": 1792323283,
+      "occurrences": 2,
+      "open": true,
+      "slug": "library"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-06-26T15:16:56Z",
+      "first_seen_ts": 1782487016,
+      "label": "Tool",
+      "last_seen": "2026-10-18T11:34:43Z",
+      "last_seen_ts": 1792323283,
+      "occurrences": 2,
+      "open": true,
+      "slug": "tool"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-06-26T15:16:56Z",
+      "first_seen_ts": 1782487016,
+      "label": "CLI",
+      "last_seen": "2026-10-18T11:34:43Z",
+      "last_seen_ts": 1792323283,
+      "occurrences": 2,
+      "open": true,
+      "slug": "cli"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-06-26T15:16:56Z",
+      "first_seen_ts": 1782487016,
+      "label": "Python",
+      "last_seen": "2026-10-18T11:34:43Z",
+      "last_seen_ts": 1792323283,
+      "occurrences": 2,
+      "open": true,
+      "slug": "python"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-06-26T15:16:56Z",
+      "first_seen_ts": 1782487016,
+      "label": "Static / No-build",
+      "last_seen": "2026-10-18T11:34:43Z",
+      "last_seen_ts": 1792323283,
+      "occurrences": 2,
+      "open": true,
+      "slug": "static"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

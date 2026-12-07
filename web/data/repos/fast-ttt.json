@@ -1,4 +1,16 @@
 {
+  "categories": [
+    {
+      "label": "Games",
+      "primary": true,
+      "slug": "games"
+    },
+    {
+      "label": "Developer Tools",
+      "primary": false,
+      "slug": "dev-tools"
+    }
+  ],
   "commits": [
     {
       "additions": 1218,
@@ -37,7 +49,7 @@
       "ts": 1792323902
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -1218,5 +1230,95 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-18T11:45:02Z",
+      "first_seen_ts": 1792323902,
+      "label": "Article",
+      "last_seen": "2026-10-18T11:45:02Z",
+      "last_seen_ts": 1792323902,
+      "occurrences": 1,
+      "open": true,
+      "slug": "article"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-18T11:45:02Z",
+      "first_seen_ts": 1792323902,
+      "label": "Demo",
+      "last_seen": "2026-10-18T11:45:02Z",
+      "last_seen_ts": 1792323902,
+      "occurrences": 1,
+      "open": true,
+      "slug": "demo"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-10-18T11:45:02Z",
+      "first_seen_ts": 1792323902,
+      "label": "CLI",
+      "last_seen": "2026-10-18T11:45:02Z",
+      "last_seen_ts": 1792323902,
+      "occurrences": 1,
+      "open": true,
+      "slug": "cli"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-08-18T20:29:40Z",
+      "first_seen_ts": 1787084980,
+      "label": "Server",
+      "last_seen": "2026-10-18T11:45:02Z",
+      "last_seen_ts": 1792323902,
+      "occurrences": 2,
+      "open": true,
+      "slug": "server"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T11:45:02Z",
+      "first_seen_ts": 1792323902,
+      "label": "JavaScript",
+      "last_seen": "2026-10-18T11:45:02Z",
+      "last_seen_ts": 1792323902,
+      "occurrences": 1,
+      "open": true,
+      "slug": "javascript"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-08-18T20:29:40Z",
+      "first_seen_ts": 1787084980,
+      "label": "Python",
+      "last_seen": "2026-10-18T11:45:02Z",
+      "last_seen_ts": 1792323902,
+      "occurrences": 2,
+      "open": true,
+      "slug": "python"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-08-18T20:29:40Z",
+      "first_seen_ts": 1787084980,
+      "label": "SQLite",
+      "last_seen": "2026-10-18T11:45:02Z",
+      "last_seen_ts": 1792323902,
+      "occurrences": 2,
+      "open": true,
+      "slug": "sqlite"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T11:45:02Z",
+      "first_seen_ts": 1792323902,
+      "label": "WebAssembly",
+      "last_seen": "2026-10-18T11:45:02Z",
+      "last_seen_ts": 1792323902,
+      "occurrences": 1,
+      "open": true,
+      "slug": "wasm"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

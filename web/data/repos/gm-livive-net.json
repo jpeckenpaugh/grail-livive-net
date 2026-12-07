@@ -1,4 +1,11 @@
 {
+  "categories": [
+    {
+      "label": "Games",
+      "primary": true,
+      "slug": "games"
+    }
+  ],
   "commits": [
     {
       "additions": 7917,
@@ -37,7 +44,7 @@
       "ts": 1793088311
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -509,5 +516,51 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "platform",
+      "first_seen": "2026-10-27T08:05:11Z",
+      "first_seen_ts": 1793088311,
+      "label": "Edge / Offline",
+      "last_seen": "2026-10-27T08:05:11Z",
+      "last_seen_ts": 1793088311,
+      "occurrences": 1,
+      "open": true,
+      "slug": "edge"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-27T08:05:11Z",
+      "first_seen_ts": 1793088311,
+      "label": "Deterministic",
+      "last_seen": "2026-10-27T08:05:11Z",
+      "last_seen_ts": 1793088311,
+      "occurrences": 1,
+      "open": true,
+      "slug": "deterministic"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-27T08:05:11Z",
+      "first_seen_ts": 1793088311,
+      "label": "Godot",
+      "last_seen": "2026-10-27T08:05:11Z",
+      "last_seen_ts": 1793088311,
+      "occurrences": 1,
+      "open": true,
+      "slug": "godot"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-27T08:05:11Z",
+      "first_seen_ts": 1793088311,
+      "label": "Reinforcement Learning",
+      "last_seen": "2026-10-27T08:05:11Z",
+      "last_seen_ts": 1793088311,
+      "occurrences": 1,
+      "open": true,
+      "slug": "rl"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

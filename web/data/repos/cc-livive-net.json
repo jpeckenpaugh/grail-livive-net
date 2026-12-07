@@ -1,4 +1,16 @@
 {
+  "categories": [
+    {
+      "label": "AI & Machine Learning",
+      "primary": true,
+      "slug": "ai-ml"
+    },
+    {
+      "label": "Games",
+      "primary": false,
+      "slug": "games"
+    }
+  ],
   "commits": [
     {
       "additions": 23,
@@ -409,7 +421,7 @@
       "ts": 1792902299
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -1593,5 +1605,128 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-25T04:24:59Z",
+      "first_seen_ts": 1792902299,
+      "label": "Library",
+      "last_seen": "2026-10-25T04:24:59Z",
+      "last_seen_ts": 1792902299,
+      "occurrences": 1,
+      "open": true,
+      "slug": "library"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-25T04:24:59Z",
+      "first_seen_ts": 1792902299,
+      "label": "Tool",
+      "last_seen": "2026-10-25T04:24:59Z",
+      "last_seen_ts": 1792902299,
+      "occurrences": 1,
+      "open": true,
+      "slug": "tool"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-10-25T04:24:59Z",
+      "first_seen_ts": 1792902299,
+      "label": "Browser",
+      "last_seen": "2026-10-25T04:24:59Z",
+      "last_seen_ts": 1792902299,
+      "occurrences": 1,
+      "open": true,
+      "slug": "browser"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-10-25T04:24:59Z",
+      "first_seen_ts": 1792902299,
+      "label": "CLI",
+      "last_seen": "2026-10-25T04:24:59Z",
+      "last_seen_ts": 1792902299,
+      "occurrences": 1,
+      "open": true,
+      "slug": "cli"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-25T04:24:59Z",
+      "first_seen_ts": 1792902299,
+      "label": "Deterministic",
+      "last_seen": "2026-10-25T04:24:59Z",
+      "last_seen_ts": 1792902299,
+      "occurrences": 1,
+      "open": true,
+      "slug": "deterministic"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-25T04:24:59Z",
+      "first_seen_ts": 1792902299,
+      "label": "JavaScript",
+      "last_seen": "2026-10-25T04:24:59Z",
+      "last_seen_ts": 1792902299,
+      "occurrences": 1,
+      "open": true,
+      "slug": "javascript"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-25T04:24:59Z",
+      "first_seen_ts": 1792902299,
+      "label": "Reinforcement Learning",
+      "last_seen": "2026-10-25T04:24:59Z",
+      "last_seen_ts": 1792902299,
+      "occurrences": 1,
+      "open": true,
+      "slug": "rl"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-25T04:24:59Z",
+      "first_seen_ts": 1792902299,
+      "label": "Rust",
+      "last_seen": "2026-10-25T04:24:59Z",
+      "last_seen_ts": 1792902299,
+      "occurrences": 1,
+      "open": true,
+      "slug": "rust"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-25T04:24:59Z",
+      "first_seen_ts": 1792902299,
+      "label": "Static / No-build",
+      "last_seen": "2026-10-25T04:24:59Z",
+      "last_seen_ts": 1792902299,
+      "occurrences": 1,
+      "open": true,
+      "slug": "static"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-25T04:24:59Z",
+      "first_seen_ts": 1792902299,
+      "label": "WebAssembly",
+      "last_seen": "2026-10-25T04:24:59Z",
+      "last_seen_ts": 1792902299,
+      "occurrences": 1,
+      "open": true,
+      "slug": "wasm"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-25T04:24:59Z",
+      "first_seen_ts": 1792902299,
+      "label": "no_std",
+      "last_seen": "2026-10-25T04:24:59Z",
+      "last_seen_ts": 1792902299,
+      "occurrences": 1,
+      "open": true,
+      "slug": "no_std"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

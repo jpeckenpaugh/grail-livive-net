@@ -16,7 +16,7 @@
       "type": "mention"
     },
     {
-      "confidence": 1.0,
+      "confidence": 1,
       "first_seen": "2025-01-13T09:35:24Z",
       "first_seen_ts": 1736760924,
       "from_slug": "hub-repo",
@@ -91,7 +91,7 @@
       "type": "catalog"
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "horizon": "2026-12-07T05:19:59Z",
   "horizon_ts": 1796620799,
   "nodes": [
@@ -99,64 +99,96 @@
       "anchor_sha": "27d4a792286d2f9287a5ff66fc4bd73b73130ed4",
       "anchor_state": "2026-12-03T01:50:24Z",
       "anchor_state_ts": 1796262624,
+      "categories": [
+        "dev-tools",
+        "infrastructure"
+      ],
       "component": 0,
       "created": "2024-03-04T10:00:00Z",
       "created_ts": 1709546400,
       "in_degree": 1,
+      "live": false,
       "name": "lib-core",
       "orphan": false,
       "out_degree": 2,
       "owner": "jpeckenpaugh",
       "slug": "lib-core",
+      "tags": [
+        "deterministic",
+        "library",
+        "rust"
+      ],
       "url": "github.com/jpeckenpaugh/lib-core"
     },
     {
       "anchor_sha": "e57abcf330c312e10beba0e8417dce62d0ef859e",
       "anchor_state": "2026-12-03T00:20:24Z",
       "anchor_state_ts": 1796257224,
+      "categories": [
+        "dev-tools"
+      ],
       "component": 0,
       "created": "2024-09-16T08:30:00Z",
       "created_ts": 1726475400,
       "in_degree": 2,
+      "live": true,
       "name": "util",
       "orphan": false,
       "out_degree": 1,
       "owner": "jpeckenpaugh",
       "slug": "util",
+      "tags": [
+        "library",
+        "python",
+        "tool"
+      ],
       "url": "github.com/jpeckenpaugh/util"
     },
     {
       "anchor_sha": "33f9d01292136f68663d07a384b2fd769c8da272",
       "anchor_state": "2026-12-05T23:32:29Z",
       "anchor_state_ts": 1796513549,
+      "categories": [
+        "web-apps",
+        "games"
+      ],
       "component": 0,
       "created": "2025-01-10T17:45:00Z",
       "created_ts": 1736531100,
       "in_degree": 2,
+      "live": true,
       "name": "hub-repo",
       "orphan": false,
       "out_degree": 3,
       "owner": "jpeckenpaugh",
       "slug": "hub-repo",
+      "tags": [
+        "browser",
+        "javascript",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/hub-repo"
     },
     {
       "anchor_sha": "4e29f96721ce22747b61320c79a6df30b333c36c",
       "anchor_state": "2026-12-06T20:39:59Z",
       "anchor_state_ts": 1796589599,
+      "categories": [],
       "component": 1,
       "created": "2025-06-22T12:00:00Z",
       "created_ts": 1750593600,
       "in_degree": 0,
+      "live": false,
       "name": "loner",
       "orphan": true,
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "loner",
+      "tags": [],
       "url": "github.com/jpeckenpaugh/loner"
     }
   ],
-  "tool_version": "0.0.5",
+  "tool_version": "0.2.0",
   "window": {
     "first": "2024-03-07T01:50:24Z",
     "first_ts": 1709776224,

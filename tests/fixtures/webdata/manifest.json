@@ -1,15 +1,15 @@
 {
-  "export_schema": 3,
+  "export_schema": 4,
   "graph": {
-    "bytes": 4873,
+    "bytes": 5432,
     "path": "graph.json",
-    "sha256": "ccd7f2c820b153c9cfd53e34e322efd273fa555d1d101788b609ca9ebb271e33"
+    "sha256": "4fa91a385a452b134985bc52c9cb328745cb2aeb2da6dd10d329e44caa393200"
   },
   "horizon": "2026-12-07T05:19:59Z",
   "horizon_ts": 1796620799,
   "repos": [
     {
-      "bytes": 266208,
+      "bytes": 267356,
       "fingerprint": "4db4555f4aa150e767a4e5c72f394093f5c96fc5d113ed2a5cccf30d932271b4",
       "host": "github.com",
       "name": "lib-core",
@@ -19,12 +19,12 @@
         604800,
         2592000
       ],
-      "sha256": "e0e42c4286ff7eeb42f466f32d33fd58a1e6dc486d4a6dc26020f958835c5636",
+      "sha256": "d93d386c667a95234417f00f473f29455c6fd76c06b46e388ca37d0b4be212ed",
       "slug": "lib-core",
       "url": "github.com/jpeckenpaugh/lib-core"
     },
     {
-      "bytes": 215411,
+      "bytes": 216430,
       "fingerprint": "cc962db7e38c47eafde2f9255fbafb5447302f0d4d0cb0f32409921e4aeefc90",
       "host": "github.com",
       "name": "util",
@@ -34,12 +34,12 @@
         604800,
         2592000
       ],
-      "sha256": "b88cb4765072cbe51963b884182f5f0828ee117518b8c0134e984541f638e6df",
+      "sha256": "8588b268d9e12d9f24a78bd77dc2720f3b2f07b08e2d1dfa331b050e4e6b5399",
       "slug": "util",
       "url": "github.com/jpeckenpaugh/util"
     },
     {
-      "bytes": 187219,
+      "bytes": 188325,
       "fingerprint": "1ba30da2d332a723b312923ba397d140f058b79cb290370e89d35f60985aa427",
       "host": "github.com",
       "name": "hub-repo",
@@ -49,12 +49,12 @@
         604800,
         2592000
       ],
-      "sha256": "7f2c962b1eb1b7a61fb51782c1aa9aaf7ed16747ef53f6c79970d1a14824d6b5",
+      "sha256": "92dad91d2f13f3aa6a6484e54512a6ca5dcf73d43243f9a642928ad6aea8db2e",
       "slug": "hub-repo",
       "url": "github.com/jpeckenpaugh/hub-repo"
     },
     {
-      "bytes": 114085,
+      "bytes": 114138,
       "fingerprint": "1aeeb84e8dc65dbca40fe97dd53b1171ff56c5c8bda6afc2634a2e7a6b42d4e6",
       "host": "github.com",
       "name": "loner",
@@ -64,10 +64,80 @@
         604800,
         2592000
       ],
-      "sha256": "186872a706ab29ddd30b270545d7af13737807dd88a20f3e44be1e1dcc42e70e",
+      "sha256": "028c09aa948b6301a75c39a8e7be232f03f2929d3e957d3e23c721de07cce4b2",
       "slug": "loner",
       "url": "github.com/jpeckenpaugh/loner"
     }
   ],
-  "tool_version": "0.0.5"
+  "taxonomy": {
+    "categories": [
+      {
+        "description": "Playable games, puzzles, game engines, and game-design sandboxes.",
+        "label": "Games",
+        "order": 1,
+        "slug": "games"
+      },
+      {
+        "description": "Developer utilities, parsers, data tooling, registries, crawlers, and workflow infrastructure.",
+        "label": "Developer Tools",
+        "order": 3,
+        "slug": "dev-tools"
+      },
+      {
+        "description": "Focused internal, business, productivity, and prototype web applications.",
+        "label": "Web Apps",
+        "order": 6,
+        "slug": "web-apps"
+      },
+      {
+        "description": "Low-level runtimes, deterministic state machines, WASM/hypervisor work, emulators, and hardware simulations.",
+        "label": "Infrastructure & Experiments",
+        "order": 8,
+        "slug": "infrastructure"
+      }
+    ],
+    "tags": [
+      {
+        "facet": "artifact",
+        "label": "Library",
+        "slug": "library"
+      },
+      {
+        "facet": "artifact",
+        "label": "Tool",
+        "slug": "tool"
+      },
+      {
+        "facet": "platform",
+        "label": "Browser",
+        "slug": "browser"
+      },
+      {
+        "facet": "technique",
+        "label": "Deterministic",
+        "slug": "deterministic"
+      },
+      {
+        "facet": "technique",
+        "label": "JavaScript",
+        "slug": "javascript"
+      },
+      {
+        "facet": "technique",
+        "label": "Python",
+        "slug": "python"
+      },
+      {
+        "facet": "technique",
+        "label": "Rust",
+        "slug": "rust"
+      },
+      {
+        "facet": "technique",
+        "label": "WebAssembly",
+        "slug": "wasm"
+      }
+    ]
+  },
+  "tool_version": "0.2.0"
 }

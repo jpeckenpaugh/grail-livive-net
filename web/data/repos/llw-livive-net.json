@@ -1,4 +1,11 @@
 {
+  "categories": [
+    {
+      "label": "Infrastructure & Experiments",
+      "primary": true,
+      "slug": "infrastructure"
+    }
+  ],
   "commits": [
     {
       "additions": 23,
@@ -157,7 +164,7 @@
       "ts": 1796480780
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -1058,5 +1065,106 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-12-05T14:26:20Z",
+      "first_seen_ts": 1796480780,
+      "label": "Library",
+      "last_seen": "2026-12-05T14:26:20Z",
+      "last_seen_ts": 1796480780,
+      "occurrences": 1,
+      "open": true,
+      "slug": "library"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-12-05T14:26:20Z",
+      "first_seen_ts": 1796480780,
+      "label": "Browser",
+      "last_seen": "2026-12-05T14:26:20Z",
+      "last_seen_ts": 1796480780,
+      "occurrences": 1,
+      "open": true,
+      "slug": "browser"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-05T14:26:20Z",
+      "first_seen_ts": 1796480780,
+      "label": "Deterministic",
+      "last_seen": "2026-12-05T14:26:20Z",
+      "last_seen_ts": 1796480780,
+      "occurrences": 1,
+      "open": true,
+      "slug": "deterministic"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-05T14:26:20Z",
+      "first_seen_ts": 1796480780,
+      "label": "JavaScript",
+      "last_seen": "2026-12-05T14:26:20Z",
+      "last_seen_ts": 1796480780,
+      "occurrences": 1,
+      "open": true,
+      "slug": "javascript"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-05T14:26:20Z",
+      "first_seen_ts": 1796480780,
+      "label": "Python",
+      "last_seen": "2026-12-05T14:26:20Z",
+      "last_seen_ts": 1796480780,
+      "occurrences": 1,
+      "open": true,
+      "slug": "python"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-05T14:26:20Z",
+      "first_seen_ts": 1796480780,
+      "label": "Reinforcement Learning",
+      "last_seen": "2026-12-05T14:26:20Z",
+      "last_seen_ts": 1796480780,
+      "occurrences": 1,
+      "open": true,
+      "slug": "rl"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-05T14:26:20Z",
+      "first_seen_ts": 1796480780,
+      "label": "Rust",
+      "last_seen": "2026-12-05T14:26:20Z",
+      "last_seen_ts": 1796480780,
+      "occurrences": 1,
+      "open": true,
+      "slug": "rust"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-05T14:26:20Z",
+      "first_seen_ts": 1796480780,
+      "label": "WebAssembly",
+      "last_seen": "2026-12-05T14:26:20Z",
+      "last_seen_ts": 1796480780,
+      "occurrences": 1,
+      "open": true,
+      "slug": "wasm"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-05T14:26:20Z",
+      "first_seen_ts": 1796480780,
+      "label": "no_std",
+      "last_seen": "2026-12-05T14:26:20Z",
+      "last_seen_ts": 1796480780,
+      "occurrences": 1,
+      "open": true,
+      "slug": "no_std"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

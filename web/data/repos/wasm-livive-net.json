@@ -1,4 +1,16 @@
 {
+  "categories": [
+    {
+      "label": "Education & Explainers",
+      "primary": true,
+      "slug": "education"
+    },
+    {
+      "label": "Infrastructure & Experiments",
+      "primary": false,
+      "slug": "infrastructure"
+    }
+  ],
   "commits": [
     {
       "additions": 2,
@@ -73,7 +85,7 @@
       "ts": 1792330607
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -932,5 +944,172 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "label": "Article",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "slug": "article"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "label": "Demo",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "slug": "demo"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "label": "Model",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "slug": "model"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "label": "Browser",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "slug": "browser"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "label": "Deterministic",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "slug": "deterministic"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "label": "JavaScript",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "slug": "javascript"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "label": "ONNX",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "slug": "onnx"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "label": "Pyodide",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "slug": "pyodide"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "label": "RAG",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "slug": "rag"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "label": "Reinforcement Learning",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "slug": "rl"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "label": "SQLite",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "slug": "sqlite"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "label": "Static / No-build",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "slug": "static"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "label": "WebAssembly",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "slug": "wasm"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "label": "WebGPU",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "slug": "webgpu"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "label": "WebLLM",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "slug": "webllm"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

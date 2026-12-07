@@ -1,4 +1,16 @@
 {
+  "categories": [
+    {
+      "label": "Education & Explainers",
+      "primary": true,
+      "slug": "education"
+    },
+    {
+      "label": "Developer Tools",
+      "primary": false,
+      "slug": "dev-tools"
+    }
+  ],
   "commits": [
     {
       "additions": 225,
@@ -37,7 +49,7 @@
       "ts": 1792323904
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -1132,5 +1144,73 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-08-16T20:55:34Z",
+      "first_seen_ts": 1786913734,
+      "label": "Article",
+      "last_seen": "2026-10-18T11:45:04Z",
+      "last_seen_ts": 1792323904,
+      "occurrences": 2,
+      "open": true,
+      "slug": "article"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-08-16T20:55:34Z",
+      "first_seen_ts": 1786913734,
+      "label": "Tool",
+      "last_seen": "2026-10-18T11:45:04Z",
+      "last_seen_ts": 1792323904,
+      "occurrences": 2,
+      "open": true,
+      "slug": "tool"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-08-16T20:55:34Z",
+      "first_seen_ts": 1786913734,
+      "label": "CLI",
+      "last_seen": "2026-10-18T11:45:04Z",
+      "last_seen_ts": 1792323904,
+      "occurrences": 2,
+      "open": true,
+      "slug": "cli"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-08-16T20:55:34Z",
+      "first_seen_ts": 1786913734,
+      "label": "Server",
+      "last_seen": "2026-10-18T11:45:04Z",
+      "last_seen_ts": 1792323904,
+      "occurrences": 2,
+      "open": true,
+      "slug": "server"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-08-16T20:55:34Z",
+      "first_seen_ts": 1786913734,
+      "label": "Python",
+      "last_seen": "2026-10-18T11:45:04Z",
+      "last_seen_ts": 1792323904,
+      "occurrences": 2,
+      "open": true,
+      "slug": "python"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-08-16T20:55:34Z",
+      "first_seen_ts": 1786913734,
+      "label": "SQLite",
+      "last_seen": "2026-10-18T11:45:04Z",
+      "last_seen_ts": 1792323904,
+      "occurrences": 2,
+      "open": true,
+      "slug": "sqlite"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

@@ -164,3 +164,56 @@ CREATE TABLE IF NOT EXISTS edge_span (
 CREATE INDEX IF NOT EXISTS idx_edge_span_src ON edge_span(src_repo_id, edge_type);
 CREATE INDEX IF NOT EXISTS idx_edge_span_dst ON edge_span(dst_repo_id, edge_type);
 CREATE INDEX IF NOT EXISTS idx_edge_span_active ON edge_span(first_seen_ts, last_seen_ts);
+
+-- Taxonomy (v0.2.0). Categories partition the corpus; tags cross-cut it.
+-- Category assignments are current/editorial. Tag spans are derived from the
+-- repository content at every anchor and are rebuildable.
+CREATE TABLE IF NOT EXISTS category (
+  id          INTEGER PRIMARY KEY,
+  slug        TEXT NOT NULL UNIQUE,
+  label       TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  sort_order  INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_category_order ON category(sort_order, slug);
+
+CREATE TABLE IF NOT EXISTS tag (
+  id    INTEGER PRIMARY KEY,
+  slug  TEXT NOT NULL UNIQUE,
+  label TEXT NOT NULL,
+  facet TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_tag_facet ON tag(facet, slug);
+
+CREATE TABLE IF NOT EXISTS repo_category (
+  repo_id     INTEGER NOT NULL REFERENCES repo(id) ON DELETE CASCADE,
+  category_id INTEGER NOT NULL REFERENCES category(id) ON DELETE CASCADE,
+  is_primary  INTEGER NOT NULL DEFAULT 0,
+  source      TEXT NOT NULL DEFAULT 'manual',
+  confidence  REAL NOT NULL DEFAULT 1.0,
+  PRIMARY KEY (repo_id, category_id)
+);
+CREATE INDEX IF NOT EXISTS idx_repo_category_category
+  ON repo_category(category_id, is_primary);
+CREATE INDEX IF NOT EXISTS idx_repo_category_primary
+  ON repo_category(is_primary, repo_id);
+
+-- Presence span per (repo, tag): min..max anchor state_ts where the tag rule
+-- matched, the number of anchors, and open when the last match is the repo's
+-- latest anchor at the chosen resolution.
+CREATE TABLE IF NOT EXISTS repo_tag_span (
+  id            INTEGER PRIMARY KEY,
+  repo_id       INTEGER NOT NULL REFERENCES repo(id) ON DELETE CASCADE,
+  tag_id        INTEGER NOT NULL REFERENCES tag(id) ON DELETE CASCADE,
+  first_seen_ts INTEGER NOT NULL,
+  last_seen_ts  INTEGER NOT NULL,
+  occurrences   INTEGER NOT NULL,
+  is_open       INTEGER NOT NULL DEFAULT 0,
+  source        TEXT NOT NULL DEFAULT 'rule',
+  confidence    REAL NOT NULL DEFAULT 1.0,
+  UNIQUE (repo_id, tag_id)
+);
+CREATE INDEX IF NOT EXISTS idx_repo_tag_span_tag
+  ON repo_tag_span(tag_id, is_open);
+CREATE INDEX IF NOT EXISTS idx_repo_tag_span_active
+  ON repo_tag_span(first_seen_ts, last_seen_ts);

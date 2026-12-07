@@ -1,4 +1,11 @@
 {
+  "categories": [
+    {
+      "label": "Games",
+      "primary": true,
+      "slug": "games"
+    }
+  ],
   "commits": [
     {
       "additions": 149,
@@ -133,7 +140,7 @@
       "ts": 1792322272
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -1327,5 +1334,84 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-08-18T21:59:59Z",
+      "first_seen_ts": 1787090399,
+      "label": "Demo",
+      "last_seen": "2026-10-18T11:17:52Z",
+      "last_seen_ts": 1792322272,
+      "occurrences": 2,
+      "open": true,
+      "slug": "demo"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-08-18T21:59:59Z",
+      "first_seen_ts": 1787090399,
+      "label": "Browser",
+      "last_seen": "2026-10-18T11:17:52Z",
+      "last_seen_ts": 1792322272,
+      "occurrences": 2,
+      "open": true,
+      "slug": "browser"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-10-18T11:17:52Z",
+      "first_seen_ts": 1792322272,
+      "label": "Server",
+      "last_seen": "2026-10-18T11:17:52Z",
+      "last_seen_ts": 1792322272,
+      "occurrences": 1,
+      "open": true,
+      "slug": "server"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-08-18T21:59:59Z",
+      "first_seen_ts": 1787090399,
+      "label": "JavaScript",
+      "last_seen": "2026-10-18T11:17:52Z",
+      "last_seen_ts": 1792322272,
+      "occurrences": 2,
+      "open": true,
+      "slug": "javascript"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T11:17:52Z",
+      "first_seen_ts": 1792322272,
+      "label": "SQLite",
+      "last_seen": "2026-10-18T11:17:52Z",
+      "last_seen_ts": 1792322272,
+      "occurrences": 1,
+      "open": true,
+      "slug": "sqlite"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-08-18T21:59:59Z",
+      "first_seen_ts": 1787090399,
+      "label": "Static / No-build",
+      "last_seen": "2026-10-18T11:17:52Z",
+      "last_seen_ts": 1792322272,
+      "occurrences": 2,
+      "open": true,
+      "slug": "static"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T11:17:52Z",
+      "first_seen_ts": 1792322272,
+      "label": "WebAssembly",
+      "last_seen": "2026-10-18T11:17:52Z",
+      "last_seen_ts": 1792322272,
+      "occurrences": 1,
+      "open": true,
+      "slug": "wasm"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

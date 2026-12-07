@@ -89,6 +89,16 @@ def fetch_size_map(account: str) -> dict[str, int]:
     }
 
 
+def _print_taxonomy_coverage(cov: dict) -> None:
+    in_use = sum(1 for tag in cov["tags"] if tag["repos"])
+    print(
+        f"taxonomy: {cov['repos']} repos, {cov['categorized']} categorized, "
+        f"{cov['uncategorized']} uncategorized, "
+        f"{cov['multi_assignment']} multi-assignment, "
+        f"{in_use}/{len(cov['tags'])} tags, {cov['tag_spans']} spans"
+    )
+
+
 def _print_edge_counts(conn, counts: dict[str, int] | None = None) -> None:
     if counts is not None:
         total = sum(counts.values())
@@ -314,6 +324,16 @@ def main() -> int:
         counts = edges.build_all(conn, cache, 604800)
         conn.commit()
         _print_edge_counts(conn, counts)
+
+    # Categories and tag spans are derived after edges, before verify/export.
+    try:
+        from grail import taxonomy
+    except ImportError as exc:  # another track supplies grail.taxonomy
+        print(f"warning: taxonomy unavailable ({exc})", file=sys.stderr)
+    else:
+        cov = taxonomy.build_all(conn, cache, 604800)
+        conn.commit()
+        _print_taxonomy_coverage(cov)
 
     errors = verify.check(conn)
     if errors:

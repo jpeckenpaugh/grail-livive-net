@@ -1,4 +1,11 @@
 {
+  "categories": [
+    {
+      "label": "AI & Machine Learning",
+      "primary": true,
+      "slug": "ai-ml"
+    }
+  ],
   "commits": [
     {
       "additions": 67,
@@ -913,7 +920,7 @@
       "ts": 1792322690
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -3997,5 +4004,139 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-07-10T10:30:46Z",
+      "first_seen_ts": 1783679446,
+      "label": "Article",
+      "last_seen": "2026-10-18T11:24:50Z",
+      "last_seen_ts": 1792322690,
+      "occurrences": 2,
+      "open": true,
+      "slug": "article"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-18T11:24:50Z",
+      "first_seen_ts": 1792322690,
+      "label": "Demo",
+      "last_seen": "2026-10-18T11:24:50Z",
+      "last_seen_ts": 1792322690,
+      "occurrences": 1,
+      "open": true,
+      "slug": "demo"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-07-10T10:30:46Z",
+      "first_seen_ts": 1783679446,
+      "label": "Model",
+      "last_seen": "2026-10-18T11:24:50Z",
+      "last_seen_ts": 1792322690,
+      "occurrences": 2,
+      "open": true,
+      "slug": "model"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-07-10T10:30:46Z",
+      "first_seen_ts": 1783679446,
+      "label": "Browser",
+      "last_seen": "2026-10-18T11:24:50Z",
+      "last_seen_ts": 1792322690,
+      "occurrences": 2,
+      "open": true,
+      "slug": "browser"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-07-10T10:30:46Z",
+      "first_seen_ts": 1783679446,
+      "label": "CLI",
+      "last_seen": "2026-10-18T11:24:50Z",
+      "last_seen_ts": 1792322690,
+      "occurrences": 2,
+      "open": true,
+      "slug": "cli"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-07-10T10:30:46Z",
+      "first_seen_ts": 1783679446,
+      "label": "Edge / Offline",
+      "last_seen": "2026-10-18T11:24:50Z",
+      "last_seen_ts": 1792322690,
+      "occurrences": 2,
+      "open": true,
+      "slug": "edge"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-07-10T10:30:46Z",
+      "first_seen_ts": 1783679446,
+      "label": "Deterministic",
+      "last_seen": "2026-10-18T11:24:50Z",
+      "last_seen_ts": 1792322690,
+      "occurrences": 2,
+      "open": true,
+      "slug": "deterministic"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T11:24:50Z",
+      "first_seen_ts": 1792322690,
+      "label": "JavaScript",
+      "last_seen": "2026-10-18T11:24:50Z",
+      "last_seen_ts": 1792322690,
+      "occurrences": 1,
+      "open": true,
+      "slug": "javascript"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-07-10T10:30:46Z",
+      "first_seen_ts": 1783679446,
+      "label": "Python",
+      "last_seen": "2026-10-18T11:24:50Z",
+      "last_seen_ts": 1792322690,
+      "occurrences": 2,
+      "open": true,
+      "slug": "python"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-07-10T10:30:46Z",
+      "first_seen_ts": 1783679446,
+      "label": "SQLite",
+      "last_seen": "2026-10-18T11:24:50Z",
+      "last_seen_ts": 1792322690,
+      "occurrences": 2,
+      "open": true,
+      "slug": "sqlite"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-07-10T10:30:46Z",
+      "first_seen_ts": 1783679446,
+      "label": "Static / No-build",
+      "last_seen": "2026-10-18T11:24:50Z",
+      "last_seen_ts": 1792322690,
+      "occurrences": 2,
+      "open": true,
+      "slug": "static"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-07-10T10:30:46Z",
+      "first_seen_ts": 1783679446,
+      "label": "TypeScript",
+      "last_seen": "2026-10-18T11:24:50Z",
+      "last_seen_ts": 1792322690,
+      "occurrences": 2,
+      "open": true,
+      "slug": "typescript"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

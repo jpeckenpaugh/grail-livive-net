@@ -1,4 +1,5 @@
 {
+  "categories": [],
   "commits": [
     {
       "additions": 40,
@@ -73,7 +74,7 @@
       "ts": 1754481600
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "e42a4ddc53b994fb5e94c11604741f22e71094fb03d0fbe0b9d13131b6aeaad9",
   "horizon": "2026-12-07T05:19:59Z",
   "horizon_ts": 1796620799,
@@ -84,6 +85,7 @@
     "created_ts": 1750593600,
     "host": "github.com",
     "is_fork": false,
+    "live": false,
     "name": "loner",
     "owner": "jpeckenpaugh",
     "slug": "loner",
@@ -3883,5 +3885,6 @@
       "seconds": 2592000
     }
   ],
+  "tags": [],
   "tool_version": "0.0.5"
 }

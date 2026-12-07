@@ -1,4 +1,16 @@
 {
+  "categories": [
+    {
+      "label": "Infrastructure & Experiments",
+      "primary": true,
+      "slug": "infrastructure"
+    },
+    {
+      "label": "AI & Machine Learning",
+      "primary": false,
+      "slug": "ai-ml"
+    }
+  ],
   "commits": [
     {
       "additions": 2912,
@@ -349,7 +361,7 @@
       "ts": 1796250598
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -2026,5 +2038,172 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
+      "label": "Article",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
+      "slug": "article"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
+      "label": "Dataset",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
+      "slug": "dataset"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
+      "label": "Library",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
+      "slug": "library"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
+      "label": "Model",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
+      "slug": "model"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
+      "label": "Browser",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
+      "slug": "browser"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
+      "label": "Deterministic",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
+      "slug": "deterministic"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
+      "label": "JavaScript",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
+      "slug": "javascript"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
+      "label": "Python",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
+      "slug": "python"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
+      "label": "Reinforcement Learning",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
+      "slug": "rl"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
+      "label": "Rust",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
+      "slug": "rust"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
+      "label": "Static / No-build",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
+      "slug": "static"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
+      "label": "Text-to-Speech",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
+      "slug": "tts"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
+      "label": "TypeScript",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
+      "slug": "typescript"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
+      "label": "WebAssembly",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
+      "slug": "wasm"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
+      "label": "no_std",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
+      "slug": "no_std"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

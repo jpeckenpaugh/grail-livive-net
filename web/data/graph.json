@@ -7329,7 +7329,7 @@
       "type": "mention"
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
   "nodes": [
@@ -7337,6 +7337,10 @@
       "anchor_sha": "8afd57be8aed079019761768d9552c54cfe7053f",
       "anchor_state": "2026-10-20T01:49:11Z",
       "anchor_state_ts": 1792460951,
+      "categories": [
+        "dev-tools",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2025-09-29T05:59:31Z",
       "created_ts": 1759125571,
@@ -7346,12 +7350,30 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "nexttext",
+      "tags": [
+        "article",
+        "browser",
+        "cli",
+        "dataset",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "pyodide",
+        "python",
+        "rl",
+        "tool"
+      ],
       "url": "github.com/jpeckenpaugh/nexttext"
     },
     {
       "anchor_sha": "9b49a54345651f533264e57ede6fc82f6fb79c94",
       "anchor_state": "2026-10-18T11:34:46Z",
       "anchor_state_ts": 1792323286,
+      "categories": [
+        "dev-tools",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2025-10-05T19:56:31Z",
       "created_ts": 1759694191,
@@ -7361,12 +7383,22 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "gemini_bootstrap",
+      "tags": [
+        "article",
+        "cli",
+        "rl",
+        "server",
+        "tool"
+      ],
       "url": "github.com/jpeckenpaugh/gemini_bootstrap"
     },
     {
       "anchor_sha": "2e9d71998c7e74565eb034f9e6c39722b49b65ec",
       "anchor_state": "2026-12-02T16:43:07Z",
       "anchor_state_ts": 1796229787,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2025-12-22T07:56:11Z",
       "created_ts": 1766390171,
@@ -7376,12 +7408,22 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "seekdepth-game",
+      "tags": [
+        "browser",
+        "javascript",
+        "python",
+        "static",
+        "typescript"
+      ],
       "url": "github.com/jpeckenpaugh/seekdepth-game"
     },
     {
       "anchor_sha": "d2e70f76dce47f2e4321fb5f4e307f9aa39fb468",
       "anchor_state": "2026-10-18T11:25:12Z",
       "anchor_state_ts": 1792322712,
+      "categories": [
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-01-10T04:35:35Z",
       "created_ts": 1768019735,
@@ -7391,12 +7433,24 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "ai_chat_distil_01",
+      "tags": [
+        "browser",
+        "cli",
+        "javascript",
+        "python",
+        "tool",
+        "tts",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/ai_chat_distil_01"
     },
     {
       "anchor_sha": "2b25257f9f6e3a1395acb8c2ece267dc3431a05f",
       "anchor_state": "2026-01-29T22:55:31Z",
       "anchor_state_ts": 1769727331,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2026-01-26T00:40:08Z",
       "created_ts": 1769388008,
@@ -7406,12 +7460,24 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "lokarta",
+      "tags": [
+        "article",
+        "browser",
+        "cli",
+        "deterministic",
+        "edge",
+        "javascript",
+        "python"
+      ],
       "url": "github.com/jpeckenpaugh/lokarta"
     },
     {
       "anchor_sha": "1b676e58c76f0d4c4b6015fa458fdca21500baa1",
       "anchor_state": "2026-12-03T08:28:10Z",
       "anchor_state_ts": 1796286490,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2026-01-29T22:58:49Z",
       "created_ts": 1769727529,
@@ -7421,12 +7487,24 @@
       "out_degree": 1,
       "owner": "jpeckenpaugh",
       "slug": "jpeckenpaugh.github.io",
+      "tags": [
+        "browser",
+        "cli",
+        "dataset",
+        "javascript",
+        "no_std",
+        "python",
+        "rust"
+      ],
       "url": "github.com/jpeckenpaugh/jpeckenpaugh.github.io"
     },
     {
       "anchor_sha": "f863bd67bddddefc004388ea4df2a6863680bfee",
       "anchor_state": "2026-10-18T11:45:07Z",
       "anchor_state_ts": 1792323907,
+      "categories": [
+        "education"
+      ],
       "component": 0,
       "created": "2026-02-08T02:24:37Z",
       "created_ts": 1770517477,
@@ -7436,12 +7514,19 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "python_classes",
+      "tags": [
+        "python"
+      ],
       "url": "github.com/jpeckenpaugh/python_classes"
     },
     {
       "anchor_sha": "1ec3176b268583277a5dbc7a7fbbd07de0514a03",
       "anchor_state": "2026-10-18T11:37:34Z",
       "anchor_state_ts": 1792323454,
+      "categories": [
+        "language-learning",
+        "infrastructure"
+      ],
       "component": 0,
       "created": "2026-03-02T22:06:04Z",
       "created_ts": 1772489164,
@@ -7451,12 +7536,24 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "apertiasm-en-es",
+      "tags": [
+        "article",
+        "browser",
+        "dataset",
+        "deterministic",
+        "javascript",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/apertiasm-en-es"
     },
     {
       "anchor_sha": "c2a87ec63ad8e4a099fc1d13c92ff4870e3f31bf",
       "anchor_state": "2026-10-18T11:17:42Z",
       "anchor_state_ts": 1792322262,
+      "categories": [
+        "games",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-04-17T07:24:44Z",
       "created_ts": 1776410684,
@@ -7466,12 +7563,33 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "EuchreGame",
+      "tags": [
+        "article",
+        "browser",
+        "cli",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "model",
+        "pyodide",
+        "python",
+        "server",
+        "sqlite",
+        "tool",
+        "typescript",
+        "wasm",
+        "webllm"
+      ],
       "url": "github.com/jpeckenpaugh/EuchreGame"
     },
     {
       "anchor_sha": "a30aac3e8922e74743d6e8f6367b8248731575d5",
       "anchor_state": "2026-12-02T18:26:29Z",
       "anchor_state_ts": 1796235989,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2026-05-11T21:28:15Z",
       "created_ts": 1778534895,
@@ -7481,12 +7599,24 @@
       "out_degree": 2,
       "owner": "jpeckenpaugh",
       "slug": "lumentera",
+      "tags": [
+        "browser",
+        "deterministic",
+        "javascript",
+        "library",
+        "python",
+        "rust",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/lumentera"
     },
     {
       "anchor_sha": "5482df3388d8d9d25241babd702a88c320af030b",
       "anchor_state": "2026-10-18T11:17:43Z",
       "anchor_state_ts": 1792322263,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2026-06-10T22:51:49Z",
       "created_ts": 1781131909,
@@ -7496,12 +7626,25 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "game-pending",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "python",
+        "sqlite",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/game-pending"
     },
     {
       "anchor_sha": "5251c6f4dc9bc715d31d66ef38756bd0e8a75aaa",
       "anchor_state": "2026-10-18T11:34:43Z",
       "anchor_state_ts": 1792323283,
+      "categories": [
+        "dev-tools"
+      ],
       "component": 0,
       "created": "2026-06-24T10:12:07Z",
       "created_ts": 1782295927,
@@ -7511,12 +7654,23 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "roblox-api-database",
+      "tags": [
+        "cli",
+        "library",
+        "python",
+        "static",
+        "tool"
+      ],
       "url": "github.com/jpeckenpaugh/roblox-api-database"
     },
     {
       "anchor_sha": "323f804df19d74162f051d81cbc7aa5adb29b7db",
       "anchor_state": "2026-10-18T11:25:00Z",
       "anchor_state_ts": 1792322700,
+      "categories": [
+        "education",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-07-05T00:02:44Z",
       "created_ts": 1783209764,
@@ -7526,12 +7680,18 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "seekdepth.org",
+      "tags": [
+        "article"
+      ],
       "url": "github.com/jpeckenpaugh/seekdepth.org"
     },
     {
       "anchor_sha": "1db222e354705e500f7658fa786a5c2ba7ce6318",
       "anchor_state": "2026-10-18T11:24:50Z",
       "anchor_state_ts": 1792322690,
+      "categories": [
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-07-06T04:25:30Z",
       "created_ts": 1783311930,
@@ -7541,12 +7701,30 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "sm3",
+      "tags": [
+        "article",
+        "browser",
+        "cli",
+        "demo",
+        "deterministic",
+        "edge",
+        "javascript",
+        "model",
+        "python",
+        "sqlite",
+        "static",
+        "typescript"
+      ],
       "url": "github.com/jpeckenpaugh/sm3"
     },
     {
       "anchor_sha": "38126fcd92fc0f2083dce7f3193abb4b1b71584e",
       "anchor_state": "2026-10-18T11:45:04Z",
       "anchor_state_ts": 1792323904,
+      "categories": [
+        "education",
+        "dev-tools"
+      ],
       "component": 0,
       "created": "2026-08-15T16:48:56Z",
       "created_ts": 1786812536,
@@ -7556,12 +7734,24 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "docker-sql-lessons",
+      "tags": [
+        "article",
+        "cli",
+        "python",
+        "server",
+        "sqlite",
+        "tool"
+      ],
       "url": "github.com/jpeckenpaugh/docker-sql-lessons"
     },
     {
       "anchor_sha": "588103eb2aab7e8386a90885f0a9eccf91579158",
       "anchor_state": "2026-10-18T11:45:02Z",
       "anchor_state_ts": 1792323902,
+      "categories": [
+        "games",
+        "dev-tools"
+      ],
       "component": 0,
       "created": "2026-08-18T20:29:40Z",
       "created_ts": 1787084980,
@@ -7571,12 +7761,25 @@
       "out_degree": 2,
       "owner": "jpeckenpaugh",
       "slug": "fast-ttt",
+      "tags": [
+        "article",
+        "cli",
+        "demo",
+        "javascript",
+        "python",
+        "server",
+        "sqlite",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/fast-ttt"
     },
     {
       "anchor_sha": "f9cdec22938cf578f9c7ced9eef9fc73f615e975",
       "anchor_state": "2026-10-18T11:17:52Z",
       "anchor_state_ts": 1792322272,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2026-08-18T21:19:12Z",
       "created_ts": 1787087952,
@@ -7586,12 +7789,24 @@
       "out_degree": 2,
       "owner": "jpeckenpaugh",
       "slug": "vibe-tic-tac-toe",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "server",
+        "sqlite",
+        "static",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/vibe-tic-tac-toe"
     },
     {
       "anchor_sha": "ec3b689ec7885bc7a1cf4d9eb6b1542a5ff8bd39",
       "anchor_state": "2026-11-09T08:07:13Z",
       "anchor_state_ts": 1794211633,
+      "categories": [
+        "language-learning"
+      ],
       "component": 0,
       "created": "2026-08-19T05:42:25Z",
       "created_ts": 1787118145,
@@ -7601,12 +7816,22 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "vibe-hindi-language-tutor",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static",
+        "tts"
+      ],
       "url": "github.com/jpeckenpaugh/vibe-hindi-language-tutor"
     },
     {
       "anchor_sha": "e7be5b90906ba68d497215ffc33ccc6f394dd3b7",
       "anchor_state": "2026-10-18T11:37:20Z",
       "anchor_state_ts": 1792323440,
+      "categories": [
+        "language-learning"
+      ],
       "component": 0,
       "created": "2026-08-29T03:26:27Z",
       "created_ts": 1787973987,
@@ -7616,12 +7841,27 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "hebrew-language-tutor",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "python",
+        "server",
+        "sqlite",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/hebrew-language-tutor"
     },
     {
       "anchor_sha": "dfa6c391a09e6610357434acfedff32b979aadda",
       "anchor_state": "2026-10-18T11:34:49Z",
       "anchor_state_ts": 1792323289,
+      "categories": [
+        "dev-tools"
+      ],
       "component": 0,
       "created": "2026-08-30T19:09:38Z",
       "created_ts": 1788116978,
@@ -7631,12 +7871,20 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "open-code-workflows",
+      "tags": [
+        "article",
+        "server",
+        "sqlite"
+      ],
       "url": "github.com/jpeckenpaugh/open-code-workflows"
     },
     {
       "anchor_sha": "8437f22eb8a64cea5dfa70160657958348e22cad",
       "anchor_state": "2026-10-18T11:30:02Z",
       "anchor_state_ts": 1792323002,
+      "categories": [
+        "education"
+      ],
       "component": 0,
       "created": "2026-08-31T06:25:59Z",
       "created_ts": 1788157559,
@@ -7646,12 +7894,21 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "herons-fountain",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/herons-fountain"
     },
     {
       "anchor_sha": "edc84d5aeea07d66b4a7354eedde7cc8bd84039b",
       "anchor_state": "2026-09-06T05:19:05Z",
       "anchor_state_ts": 1788671945,
+      "categories": [
+        "web-apps"
+      ],
       "component": 0,
       "created": "2026-09-02T02:54:31Z",
       "created_ts": 1788317671,
@@ -7661,12 +7918,27 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "company-hub",
+      "tags": [
+        "article",
+        "browser",
+        "deterministic",
+        "javascript",
+        "library",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "typescript"
+      ],
       "url": "github.com/jpeckenpaugh/company-hub"
     },
     {
       "anchor_sha": "3f404bfac2312f4431f981466dfd2ec2430bb7b3",
       "anchor_state": "2026-10-18T11:29:49Z",
       "anchor_state_ts": 1792322989,
+      "categories": [
+        "web-apps"
+      ],
       "component": 0,
       "created": "2026-09-02T04:45:46Z",
       "created_ts": 1788324346,
@@ -7676,12 +7948,25 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "executive-assistant",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "javascript",
+        "python",
+        "server",
+        "sqlite",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/executive-assistant"
     },
     {
       "anchor_sha": "fb3f682d4b605945ab3e0f6f967f9e58afaba82c",
       "anchor_state": "2026-10-18T11:29:47Z",
       "anchor_state_ts": 1792322987,
+      "categories": [
+        "web-apps"
+      ],
       "component": 0,
       "created": "2026-09-06T16:57:09Z",
       "created_ts": 1788713829,
@@ -7691,12 +7976,30 @@
       "out_degree": 4,
       "owner": "jpeckenpaugh",
       "slug": "ch",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "typescript",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/ch"
     },
     {
       "anchor_sha": "36963d4b1335cfa51d3d8ce2dfc8136872943908",
       "anchor_state": "2026-10-18T11:17:49Z",
       "anchor_state_ts": 1792322269,
+      "categories": [
+        "games",
+        "infrastructure"
+      ],
       "component": 0,
       "created": "2026-09-07T06:56:36Z",
       "created_ts": 1788764196,
@@ -7706,12 +8009,28 @@
       "out_degree": 2,
       "owner": "jpeckenpaugh",
       "slug": "p2p-ttt",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/p2p-ttt"
     },
     {
       "anchor_sha": "6feda8b03b9932b8386f444f3ad892fdd4035605",
       "anchor_state": "2026-10-18T11:29:52Z",
       "anchor_state_ts": 1792322992,
+      "categories": [
+        "vision-kinematics",
+        "web-apps"
+      ],
       "component": 0,
       "created": "2026-09-08T02:06:21Z",
       "created_ts": 1788833181,
@@ -7721,12 +8040,28 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "robot-motion-studio",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/robot-motion-studio"
     },
     {
       "anchor_sha": "0dd6dee277f012a3f8fb41adf4d599460fa27749",
       "anchor_state": "2026-11-09T08:12:59Z",
       "anchor_state_ts": 1794211979,
+      "categories": [
+        "web-apps",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-09-08T06:23:12Z",
       "created_ts": 1788848592,
@@ -7736,12 +8071,32 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "vid-factory",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "edge",
+        "javascript",
+        "library",
+        "model",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "tts",
+        "wasm",
+        "webgpu",
+        "webllm"
+      ],
       "url": "github.com/jpeckenpaugh/vid-factory"
     },
     {
       "anchor_sha": "6cf88075459f2477f26bbc36fcffb223a16cadb5",
       "anchor_state": "2026-10-18T11:17:50Z",
       "anchor_state_ts": 1792322270,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2026-09-08T09:45:03Z",
       "created_ts": 1788860703,
@@ -7751,12 +8106,23 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "threat-sweep",
+      "tags": [
+        "browser",
+        "demo",
+        "edge",
+        "javascript",
+        "python",
+        "server"
+      ],
       "url": "github.com/jpeckenpaugh/threat-sweep"
     },
     {
       "anchor_sha": "ea3f350e1b15fce4e439b259970e0b432972832c",
       "anchor_state": "2026-09-10T06:24:50Z",
       "anchor_state_ts": 1789021490,
+      "categories": [
+        "games"
+      ],
       "component": 1,
       "created": "2026-09-08T10:22:00Z",
       "created_ts": 1788862920,
@@ -7766,12 +8132,28 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "lokarta-v2",
+      "tags": [
+        "article",
+        "browser",
+        "deterministic",
+        "javascript",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "tool",
+        "typescript"
+      ],
       "url": "github.com/jpeckenpaugh/lokarta-v2"
     },
     {
       "anchor_sha": "e0a2139797741251c0c69862dca3264818b5ab28",
       "anchor_state": "2026-10-18T11:25:19Z",
       "anchor_state_ts": 1792322719,
+      "categories": [
+        "ai-ml",
+        "dev-tools"
+      ],
       "component": 0,
       "created": "2026-09-09T08:49:07Z",
       "created_ts": 1788943747,
@@ -7781,12 +8163,27 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "qsbc",
+      "tags": [
+        "article",
+        "browser",
+        "cli",
+        "dataset",
+        "deterministic",
+        "model",
+        "python",
+        "rl",
+        "server",
+        "tool"
+      ],
       "url": "github.com/jpeckenpaugh/qsbc"
     },
     {
       "anchor_sha": "722b71f0a614b7720b206869526c8dde5f4a9490",
       "anchor_state": "2026-10-18T11:25:16Z",
       "anchor_state_ts": 1792322716,
+      "categories": [
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-09-11T09:59:33Z",
       "created_ts": 1789120773,
@@ -7796,12 +8193,30 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "cde",
+      "tags": [
+        "browser",
+        "cli",
+        "dataset",
+        "deterministic",
+        "edge",
+        "javascript",
+        "model",
+        "python",
+        "rl",
+        "static",
+        "tool",
+        "typescript"
+      ],
       "url": "github.com/jpeckenpaugh/cde"
     },
     {
       "anchor_sha": "c9e513c1b9c2ff82a94914c316c3b2415d13d0c9",
       "anchor_state": "2026-10-21T10:09:28Z",
       "anchor_state_ts": 1792577368,
+      "categories": [
+        "dev-tools",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-09-18T18:50:05Z",
       "created_ts": 1789757405,
@@ -7811,12 +8226,23 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "c3pa-sentence-label-parser",
+      "tags": [
+        "cli",
+        "dataset",
+        "library",
+        "python",
+        "rl",
+        "tool"
+      ],
       "url": "github.com/jpeckenpaugh/c3pa-sentence-label-parser"
     },
     {
       "anchor_sha": "904b2d389d0ccd140234f2ea51a0347bf42a2dff",
       "anchor_state": "2026-11-09T08:13:05Z",
       "anchor_state_ts": 1794211985,
+      "categories": [
+        "web-apps"
+      ],
       "component": 0,
       "created": "2026-09-20T21:03:54Z",
       "created_ts": 1789938234,
@@ -7826,12 +8252,27 @@
       "out_degree": 1,
       "owner": "jpeckenpaugh",
       "slug": "c3pa-explorer",
+      "tags": [
+        "browser",
+        "dataset",
+        "demo",
+        "deterministic",
+        "javascript",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/c3pa-explorer"
     },
     {
       "anchor_sha": "b5fa12584567bfa4de93662d0350fe2136d1f1e6",
       "anchor_state": "2026-10-06T06:31:40Z",
       "anchor_state_ts": 1791268300,
+      "categories": [
+        "games"
+      ],
       "component": 2,
       "created": "2026-09-23T04:44:48Z",
       "created_ts": 1790138688,
@@ -7841,12 +8282,22 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "lokarta-v3",
+      "tags": [
+        "article",
+        "browser",
+        "deterministic",
+        "edge",
+        "javascript"
+      ],
       "url": "github.com/jpeckenpaugh/lokarta-v3"
     },
     {
       "anchor_sha": "58ede0c01750b9e7db63555589f4380a2e90c3dd",
       "anchor_state": "2026-10-18T11:31:55Z",
       "anchor_state_ts": 1792323115,
+      "categories": [
+        "education"
+      ],
       "component": 0,
       "created": "2026-10-04T17:46:51Z",
       "created_ts": 1791136011,
@@ -7856,12 +8307,22 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "tech-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "python",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/tech-livive-net"
     },
     {
       "anchor_sha": "044beaf3f149a5b7dda344c5432dadfecdce7a2c",
       "anchor_state": "2026-10-18T11:17:45Z",
       "anchor_state_ts": 1792322265,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2026-10-06T07:01:39Z",
       "created_ts": 1791270099,
@@ -7871,12 +8332,23 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "lokarta-v4",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript"
+      ],
       "url": "github.com/jpeckenpaugh/lokarta-v4"
     },
     {
       "anchor_sha": "4d4b287f62058118acb3e65040d55407d3fb15cd",
       "anchor_state": "2026-11-09T08:07:13Z",
       "anchor_state_ts": 1794211633,
+      "categories": [
+        "education",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-10-07T07:37:18Z",
       "created_ts": 1791358638,
@@ -7886,12 +8358,27 @@
       "out_degree": 2,
       "owner": "jpeckenpaugh",
       "slug": "tc-livive-org",
+      "tags": [
+        "browser",
+        "dataset",
+        "demo",
+        "deterministic",
+        "javascript",
+        "model",
+        "onnx",
+        "python",
+        "static",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/tc-livive-org"
     },
     {
       "anchor_sha": "8c8cd29d17001010a936a2fcbb49f28a77ae5ecf",
       "anchor_state": "2026-10-20T09:49:36Z",
       "anchor_state_ts": 1792489776,
+      "categories": [
+        "web-apps"
+      ],
       "component": 0,
       "created": "2026-10-07T14:57:26Z",
       "created_ts": 1791385046,
@@ -7901,12 +8388,22 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "driver-hub-prototype",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "server",
+        "typescript"
+      ],
       "url": "github.com/jpeckenpaugh/driver-hub-prototype"
     },
     {
       "anchor_sha": "2f66cd9ea120fa11ae641fe3e69bb459e6ca28be",
       "anchor_state": "2026-10-18T11:25:22Z",
       "anchor_state_ts": 1792322722,
+      "categories": [
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-10-08T04:02:02Z",
       "created_ts": 1791432122,
@@ -7916,12 +8413,22 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "rag-data-synthesizer",
+      "tags": [
+        "dataset",
+        "deterministic",
+        "python",
+        "rag"
+      ],
       "url": "github.com/jpeckenpaugh/rag-data-synthesizer"
     },
     {
       "anchor_sha": "fef6627b5bc5c38aca92fa313bef8a7631cace42",
       "anchor_state": "2026-10-29T02:48:52Z",
       "anchor_state_ts": 1793242132,
+      "categories": [
+        "ai-ml",
+        "web-apps"
+      ],
       "component": 0,
       "created": "2026-10-08T08:55:34Z",
       "created_ts": 1791449734,
@@ -7931,12 +8438,31 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "rag-poc",
+      "tags": [
+        "browser",
+        "dataset",
+        "demo",
+        "edge",
+        "javascript",
+        "model",
+        "onnx",
+        "rag",
+        "rl",
+        "server",
+        "static",
+        "typescript",
+        "webgpu",
+        "webllm"
+      ],
       "url": "github.com/jpeckenpaugh/rag-poc"
     },
     {
       "anchor_sha": "aeb104133567105fbbd8f553f2e73bc087846e4c",
       "anchor_state": "2026-10-18T11:17:39Z",
       "anchor_state_ts": 1792322259,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2026-10-10T02:28:29Z",
       "created_ts": 1791599309,
@@ -7946,12 +8472,24 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "aom",
+      "tags": [
+        "demo",
+        "deterministic",
+        "javascript",
+        "pyodide",
+        "python",
+        "server"
+      ],
       "url": "github.com/jpeckenpaugh/aom"
     },
     {
       "anchor_sha": "7171e2ee1a06cb823e1ede53cc1668a342656ae4",
       "anchor_state": "2026-10-18T11:17:40Z",
       "anchor_state_ts": 1792322260,
+      "categories": [
+        "games",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-10-10T22:16:18Z",
       "created_ts": 1791670578,
@@ -7961,12 +8499,25 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "chk-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "godot",
+        "javascript",
+        "model",
+        "webgpu",
+        "webllm"
+      ],
       "url": "github.com/jpeckenpaugh/chk-livive-net"
     },
     {
       "anchor_sha": "f4558ead813acc24d56cf2d6aed3d872da72c6b3",
       "anchor_state": "2026-10-20T17:46:42Z",
       "anchor_state_ts": 1792518402,
+      "categories": [
+        "dev-tools",
+        "games"
+      ],
       "component": 0,
       "created": "2026-10-12T01:22:40Z",
       "created_ts": 1791768160,
@@ -7976,12 +8527,22 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "oblique-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/oblique-livive-net"
     },
     {
       "anchor_sha": "73a4c335500a601ca6168c001b740bdb590c7ebe",
       "anchor_state": "2026-10-18T11:17:46Z",
       "anchor_state_ts": 1792322266,
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
       "component": 0,
       "created": "2026-10-13T21:26:43Z",
       "created_ts": 1791926803,
@@ -7991,12 +8552,29 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "rl-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "model",
+        "onnx",
+        "pyodide",
+        "python",
+        "rl",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/rl-livive-net"
     },
     {
       "anchor_sha": "1cd974750927be54bbf2ca2c4dcff1bbdabf0b15",
       "anchor_state": "2026-10-23T13:15:03Z",
       "anchor_state_ts": 1792761303,
+      "categories": [
+        "dev-tools",
+        "games"
+      ],
       "component": 0,
       "created": "2026-10-15T16:21:24Z",
       "created_ts": 1792081284,
@@ -8006,12 +8584,22 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "sprites-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/sprites-livive-net"
     },
     {
       "anchor_sha": "c1fbeac3d65f4b8aaff4a1dddeacb36f08151397",
       "anchor_state": "2026-10-18T11:17:47Z",
       "anchor_state_ts": 1792322267,
+      "categories": [
+        "games",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-10-15T18:39:47Z",
       "created_ts": 1792089587,
@@ -8021,12 +8609,28 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "mines-livive-net",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "model",
+        "onnx",
+        "python",
+        "rl",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/mines-livive-net"
     },
     {
       "anchor_sha": "d0c707e0dd35f81d6daf11b416a6ba4c5eb82b09",
       "anchor_state": "2026-10-24T07:12:07Z",
       "anchor_state_ts": 1792825927,
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
       "component": 0,
       "created": "2026-10-15T19:57:09Z",
       "created_ts": 1792094229,
@@ -8036,12 +8640,33 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "mines-sm",
+      "tags": [
+        "browser",
+        "cli",
+        "dataset",
+        "demo",
+        "deterministic",
+        "edge",
+        "javascript",
+        "library",
+        "model",
+        "no_std",
+        "onnx",
+        "rl",
+        "rust",
+        "static",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/mines-sm"
     },
     {
       "anchor_sha": "1969a3c4b8d409ca0416f4529648bc0e75378d87",
       "anchor_state": "2026-10-20T09:45:51Z",
       "anchor_state_ts": 1792489551,
+      "categories": [
+        "web-apps",
+        "dev-tools"
+      ],
       "component": 0,
       "created": "2026-10-15T22:42:31Z",
       "created_ts": 1792104151,
@@ -8051,12 +8676,24 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "snow-compliance-demo",
+      "tags": [
+        "browser",
+        "dataset",
+        "demo",
+        "python",
+        "rl",
+        "sqlite",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/snow-compliance-demo"
     },
     {
       "anchor_sha": "f8651e9ad00b0775e0cffcce64524bb2212df76b",
       "anchor_state": "2026-12-03T05:32:16Z",
       "anchor_state_ts": 1796275936,
+      "categories": [
+        "web-apps"
+      ],
       "component": 0,
       "created": "2026-10-17T01:05:50Z",
       "created_ts": 1792199150,
@@ -8066,12 +8703,22 @@
       "out_degree": 227,
       "owner": "jpeckenpaugh",
       "slug": "www-livive-net",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/www-livive-net"
     },
     {
       "anchor_sha": "fc624c0620bb648ead16def7a893a419fbd6482f",
       "anchor_state": "2026-10-18T11:34:30Z",
       "anchor_state_ts": 1792323270,
+      "categories": [
+        "web-apps"
+      ],
       "component": 0,
       "created": "2026-10-18T00:05:48Z",
       "created_ts": 1792281948,
@@ -8081,12 +8728,21 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "snow-cuad",
+      "tags": [
+        "article",
+        "dataset",
+        "deterministic",
+        "python"
+      ],
       "url": "github.com/jpeckenpaugh/snow-cuad"
     },
     {
       "anchor_sha": "cbb1e2816dc238861f6d946021389fef65dce081",
       "anchor_state": "2026-10-20T21:54:43Z",
       "anchor_state_ts": 1792533283,
+      "categories": [
+        "language-learning"
+      ],
       "component": 0,
       "created": "2026-10-18T08:14:36Z",
       "created_ts": 1792311276,
@@ -8096,12 +8752,29 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "yds-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "model",
+        "onnx",
+        "static",
+        "tts",
+        "typescript",
+        "wasm",
+        "webgpu"
+      ],
       "url": "github.com/jpeckenpaugh/yds-livive-net"
     },
     {
       "anchor_sha": "3114c7e5f94ba361873843eb513576a5ff99b051",
       "anchor_state": "2026-10-18T13:36:47Z",
       "anchor_state_ts": 1792330607,
+      "categories": [
+        "education",
+        "infrastructure"
+      ],
       "component": 0,
       "created": "2026-10-18T11:30:15Z",
       "created_ts": 1792323015,
@@ -8111,12 +8784,32 @@
       "out_degree": 16,
       "owner": "jpeckenpaugh",
       "slug": "wasm-livive-net",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "model",
+        "onnx",
+        "pyodide",
+        "rag",
+        "rl",
+        "sqlite",
+        "static",
+        "wasm",
+        "webgpu",
+        "webllm"
+      ],
       "url": "github.com/jpeckenpaugh/wasm-livive-net"
     },
     {
       "anchor_sha": "fe74135d4443c323a812758784aaf297f6745bb1",
       "anchor_state": "2026-12-01T01:25:59Z",
       "anchor_state_ts": 1796088359,
+      "categories": [
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-10-18T14:42:53Z",
       "created_ts": 1792334573,
@@ -8126,12 +8819,25 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "chtbx-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "model",
+        "python",
+        "static",
+        "tts"
+      ],
       "url": "github.com/jpeckenpaugh/chtbx-livive-net"
     },
     {
       "anchor_sha": "98eb1d6c989205eba0a03f1df8ea718b6c6bbac1",
       "anchor_state": "2026-10-20T21:54:43Z",
       "anchor_state_ts": 1792533283,
+      "categories": [
+        "ai-ml",
+        "education"
+      ],
       "component": 0,
       "created": "2026-10-19T21:52:51Z",
       "created_ts": 1792446771,
@@ -8141,12 +8847,30 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "trot-livive-net",
+      "tags": [
+        "article",
+        "browser",
+        "dataset",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "model",
+        "onnx",
+        "python",
+        "rust",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/trot-livive-net"
     },
     {
       "anchor_sha": "47997942692fa64295325c06db86229c5a13a729",
       "anchor_state": "2026-10-20T21:54:43Z",
       "anchor_state_ts": 1792533283,
+      "categories": [
+        "vision-kinematics",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-10-20T07:29:48Z",
       "created_ts": 1792481388,
@@ -8156,12 +8880,31 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "ocr-livive-net",
+      "tags": [
+        "browser",
+        "cli",
+        "computer-vision",
+        "dataset",
+        "demo",
+        "javascript",
+        "library",
+        "model",
+        "python",
+        "rust",
+        "tool",
+        "typescript",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/ocr-livive-net"
     },
     {
       "anchor_sha": "bb69b37ce21b86bcb05ccd7ef23728abe1439d5e",
       "anchor_state": "2026-10-20T21:54:43Z",
       "anchor_state_ts": 1792533283,
+      "categories": [
+        "vision-kinematics",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-10-20T07:46:43Z",
       "created_ts": 1792482403,
@@ -8171,12 +8914,27 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "fourcast-livive-net",
+      "tags": [
+        "browser",
+        "computer-vision",
+        "demo",
+        "javascript",
+        "library",
+        "model",
+        "onnx",
+        "python",
+        "rust",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/fourcast-livive-net"
     },
     {
       "anchor_sha": "7ee299640bacfca58cf50e9c22c81cc25bf3c933",
       "anchor_state": "2026-10-22T02:53:35Z",
       "anchor_state_ts": 1792637615,
+      "categories": [
+        "dev-tools"
+      ],
       "component": 0,
       "created": "2026-10-21T09:33:57Z",
       "created_ts": 1792575237,
@@ -8186,12 +8944,23 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "snap-cite-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "python",
+        "rl",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/snap-cite-livive-net"
     },
     {
       "anchor_sha": "973ec22e62717e7a6182162fd07c97069e4f2b72",
       "anchor_state": "2026-10-25T11:28:21Z",
       "anchor_state_ts": 1792927701,
+      "categories": [
+        "vision-kinematics",
+        "education"
+      ],
       "component": 0,
       "created": "2026-10-22T00:18:41Z",
       "created_ts": 1792628321,
@@ -8201,12 +8970,26 @@
       "out_degree": 3,
       "owner": "jpeckenpaugh",
       "slug": "rigd-livive-net",
+      "tags": [
+        "asl",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "python",
+        "rl",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/rigd-livive-net"
     },
     {
       "anchor_sha": "7260e4a96cf7889eead2ecb8f40476564a70c6e8",
       "anchor_state": "2026-10-23T07:01:37Z",
       "anchor_state_ts": 1792738897,
+      "categories": [
+        "vision-kinematics",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-10-23T01:44:12Z",
       "created_ts": 1792719852,
@@ -8216,12 +8999,22 @@
       "out_degree": 2,
       "owner": "jpeckenpaugh",
       "slug": "ckpe-livive-net",
+      "tags": [
+        "browser",
+        "computer-vision",
+        "demo",
+        "deterministic",
+        "javascript",
+        "rl",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/ckpe-livive-net"
     },
     {
       "anchor_sha": "cda9ed394c65d660c2656217dba51e5a49456aba",
       "anchor_state": "2026-10-23T08:02:17Z",
       "anchor_state_ts": 1792742537,
+      "categories": [],
       "component": 3,
       "created": "2026-10-23T08:02:17Z",
       "created_ts": 1792742537,
@@ -8231,12 +9024,18 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "jpeckenpaugh",
+      "tags": [
+        "article"
+      ],
       "url": "github.com/jpeckenpaugh/jpeckenpaugh"
     },
     {
       "anchor_sha": "788903a5808676fab07536660e3556126ac3e23a",
       "anchor_state": "2026-11-03T02:39:34Z",
       "anchor_state_ts": 1793673574,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2026-10-23T20:16:09Z",
       "created_ts": 1792786569,
@@ -8246,12 +9045,26 @@
       "out_degree": 2,
       "owner": "jpeckenpaugh",
       "slug": "pp-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "python",
+        "static",
+        "tts",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/pp-livive-net"
     },
     {
       "anchor_sha": "c00e77703d04fce931ac06841459f7aa2535e50d",
       "anchor_state": "2026-10-25T04:24:59Z",
       "anchor_state_ts": 1792902299,
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
       "component": 0,
       "created": "2026-10-24T07:39:46Z",
       "created_ts": 1792827586,
@@ -8261,12 +9074,28 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "cc-livive-net",
+      "tags": [
+        "browser",
+        "cli",
+        "deterministic",
+        "javascript",
+        "library",
+        "no_std",
+        "rl",
+        "rust",
+        "static",
+        "tool",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/cc-livive-net"
     },
     {
       "anchor_sha": "778171e444a7322bcb2ce8461e97df114dbde4f8",
       "anchor_state": "2026-10-24T16:35:10Z",
       "anchor_state_ts": 1792859710,
+      "categories": [
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-10-24T11:51:47Z",
       "created_ts": 1792842707,
@@ -8276,12 +9105,28 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "mo-lab-livive-net",
+      "tags": [
+        "cli",
+        "dataset",
+        "deterministic",
+        "library",
+        "python",
+        "rl",
+        "server",
+        "sqlite",
+        "static",
+        "tool"
+      ],
       "url": "github.com/jpeckenpaugh/mo-lab-livive-net"
     },
     {
       "anchor_sha": "8b26adf1bcf3210c49c64f1b1693f3292cb4d4bc",
       "anchor_state": "2026-10-25T02:25:25Z",
       "anchor_state_ts": 1792895125,
+      "categories": [
+        "vision-kinematics",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-10-25T01:00:35Z",
       "created_ts": 1792890035,
@@ -8291,12 +9136,21 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "lexd-sl-src",
+      "tags": [
+        "article",
+        "asl",
+        "deterministic"
+      ],
       "url": "github.com/jpeckenpaugh/lexd-sl-src"
     },
     {
       "anchor_sha": "70058ca8622d9a81d33765f04ba63fd72f274bc5",
       "anchor_state": "2026-10-25T01:27:49Z",
       "anchor_state_ts": 1792891669,
+      "categories": [
+        "vision-kinematics",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-10-25T01:12:48Z",
       "created_ts": 1792890768,
@@ -8306,12 +9160,21 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "lexd-livive-net",
+      "tags": [
+        "article",
+        "asl",
+        "deterministic",
+        "sqlite"
+      ],
       "url": "github.com/jpeckenpaugh/lexd-livive-net"
     },
     {
       "anchor_sha": "c92f6cdda3e7226ffc2a344f76ba2cfa77176995",
       "anchor_state": "2026-10-27T08:05:11Z",
       "anchor_state_ts": 1793088311,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2026-10-27T07:58:09Z",
       "created_ts": 1793087889,
@@ -8321,12 +9184,21 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "gm-livive-net",
+      "tags": [
+        "deterministic",
+        "edge",
+        "godot",
+        "rl"
+      ],
       "url": "github.com/jpeckenpaugh/gm-livive-net"
     },
     {
       "anchor_sha": "e273914847bc3ade972e97bc738b10b4112f8138",
       "anchor_state": "2026-10-29T04:00:20Z",
       "anchor_state_ts": 1793246420,
+      "categories": [
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-10-27T10:01:11Z",
       "created_ts": 1793095271,
@@ -8336,12 +9208,22 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "dgen-livive-net",
+      "tags": [
+        "browser",
+        "deterministic",
+        "python",
+        "static",
+        "tts"
+      ],
       "url": "github.com/jpeckenpaugh/dgen-livive-net"
     },
     {
       "anchor_sha": "eced39482d2b82fc3f11c5e4615379a9dfe15e36",
       "anchor_state": "2026-10-29T00:45:01Z",
       "anchor_state_ts": 1793234701,
+      "categories": [
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-10-28T10:10:39Z",
       "created_ts": 1793182239,
@@ -8351,12 +9233,25 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "rasp-livive-net",
+      "tags": [
+        "browser",
+        "deterministic",
+        "javascript",
+        "library",
+        "python",
+        "rust",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/rasp-livive-net"
     },
     {
       "anchor_sha": "f9bdfa3fe555217e92d8acb98a33c3b9f0d28541",
       "anchor_state": "2026-11-30T13:52:48Z",
       "anchor_state_ts": 1796046768,
+      "categories": [
+        "infrastructure",
+        "dev-tools"
+      ],
       "component": 0,
       "created": "2026-10-29T09:28:15Z",
       "created_ts": 1793266095,
@@ -8366,12 +9261,32 @@
       "out_degree": 103,
       "owner": "jpeckenpaugh",
       "slug": "wasm-fb-livive-net",
+      "tags": [
+        "article",
+        "browser",
+        "cli",
+        "deterministic",
+        "godot",
+        "javascript",
+        "library",
+        "no_std",
+        "python",
+        "rl",
+        "rust",
+        "server",
+        "sqlite",
+        "static",
+        "tts",
+        "typescript",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/wasm-fb-livive-net"
     },
     {
       "anchor_sha": "33e20ec1d773166204d2eb58959a372cc7e144b2",
       "anchor_state": "2026-11-02T03:36:35Z",
       "anchor_state_ts": 1793590595,
+      "categories": [],
       "component": 4,
       "created": "2026-11-02T03:36:35Z",
       "created_ts": 1793590595,
@@ -8381,12 +9296,22 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "app-livive-net",
+      "tags": [
+        "article",
+        "deterministic",
+        "no_std",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/app-livive-net"
     },
     {
       "anchor_sha": "633d281e87b41a8a587960cb1a3ecddd888dc148",
       "anchor_state": "2026-11-02T06:53:55Z",
       "anchor_state_ts": 1793602435,
+      "categories": [
+        "games",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-11-02T06:07:24Z",
       "created_ts": 1793599644,
@@ -8396,12 +9321,25 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "chs-livive-net",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "model",
+        "static",
+        "wasm",
+        "webgpu",
+        "webllm"
+      ],
       "url": "github.com/jpeckenpaugh/chs-livive-net"
     },
     {
       "anchor_sha": "eb1c769eeb25a29d206ec72ca3cd41df32295368",
       "anchor_state": "2026-11-13T14:43:14Z",
       "anchor_state_ts": 1794580994,
+      "categories": [
+        "language-learning"
+      ],
       "component": 0,
       "created": "2026-11-06T15:04:02Z",
       "created_ts": 1793977442,
@@ -8411,12 +9349,22 @@
       "out_degree": 1,
       "owner": "jpeckenpaugh",
       "slug": "kor-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/kor-livive-net"
     },
     {
       "anchor_sha": "c141d1ed740ea708d37a2b162f97dca35804ee35",
       "anchor_state": "2026-11-10T06:59:01Z",
       "anchor_state_ts": 1794293941,
+      "categories": [
+        "games",
+        "ai-ml"
+      ],
       "component": 5,
       "created": "2026-11-10T06:58:34Z",
       "created_ts": 1794293914,
@@ -8426,12 +9374,23 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "gemini-chess",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "server",
+        "typescript",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/gemini-chess"
     },
     {
       "anchor_sha": "0c6483ed1e10b77bb9fabb667819c25b7e9686df",
       "anchor_state": "2026-12-03T04:15:36Z",
       "anchor_state_ts": 1796271336,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2026-11-11T16:59:16Z",
       "created_ts": 1794416356,
@@ -8441,12 +9400,21 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "cupcake-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/cupcake-livive-net"
     },
     {
       "anchor_sha": "0fb9233a075643b4909fe2c0055e2b2624195e03",
       "anchor_state": "2026-11-30T07:43:12Z",
       "anchor_state_ts": 1796024592,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2026-11-16T04:39:36Z",
       "created_ts": 1794803976,
@@ -8456,12 +9424,20 @@
       "out_degree": 2,
       "owner": "jpeckenpaugh",
       "slug": "pri-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript"
+      ],
       "url": "github.com/jpeckenpaugh/pri-livive-net"
     },
     {
       "anchor_sha": "7f7c69d44c47ce25df83937a46e50250b0079165",
       "anchor_state": "2026-11-18T17:17:29Z",
       "anchor_state_ts": 1795022249,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2026-11-18T17:03:33Z",
       "created_ts": 1795021413,
@@ -8471,12 +9447,20 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "rj-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/rj-livive-net"
     },
     {
       "anchor_sha": "0a556b2883c79babb5037476938a4a863dcfb1d3",
       "anchor_state": "2026-11-25T05:48:13Z",
       "anchor_state_ts": 1795585693,
+      "categories": [
+        "web-apps"
+      ],
       "component": 0,
       "created": "2026-11-25T05:46:18Z",
       "created_ts": 1795585578,
@@ -8486,12 +9470,21 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "kpi-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/kpi-livive-net"
     },
     {
       "anchor_sha": "17c93eeb53b4afac790ef917c87f85a5801203c6",
       "anchor_state": "2026-11-25T17:36:18Z",
       "anchor_state_ts": 1795628178,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2026-11-25T17:07:53Z",
       "created_ts": 1795626473,
@@ -8501,12 +9494,21 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "vt-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/vt-livive-net"
     },
     {
       "anchor_sha": "14ea4ba6366eecbb5f38345849671a380189a294",
       "anchor_state": "2026-11-30T07:49:43Z",
       "anchor_state_ts": 1796024983,
+      "categories": [
+        "games"
+      ],
       "component": 0,
       "created": "2026-11-30T06:58:54Z",
       "created_ts": 1796021934,
@@ -8516,12 +9518,22 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "wwyd-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static"
+      ],
       "url": "github.com/jpeckenpaugh/wwyd-livive-net"
     },
     {
       "anchor_sha": "42f927b9b34c0f627bc57a6b329d83f49627e763",
       "anchor_state": "2026-12-03T03:42:28Z",
       "anchor_state_ts": 1796269348,
+      "categories": [
+        "education",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-11-30T18:23:52Z",
       "created_ts": 1796063032,
@@ -8531,12 +9543,19 @@
       "out_degree": 1,
       "owner": "jpeckenpaugh",
       "slug": "tbb-livive-net",
+      "tags": [
+        "article"
+      ],
       "url": "github.com/jpeckenpaugh/tbb-livive-net"
     },
     {
       "anchor_sha": "010411136056d5e063e1b5779ef5d9784ba9f432",
       "anchor_state": "2026-12-02T22:29:58Z",
       "anchor_state_ts": 1796250598,
+      "categories": [
+        "infrastructure",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-12-02T07:05:00Z",
       "created_ts": 1796195100,
@@ -8546,12 +9565,33 @@
       "out_degree": 12,
       "owner": "jpeckenpaugh",
       "slug": "theseus-livive-net",
+      "tags": [
+        "article",
+        "browser",
+        "dataset",
+        "deterministic",
+        "javascript",
+        "library",
+        "model",
+        "no_std",
+        "python",
+        "rl",
+        "rust",
+        "static",
+        "tts",
+        "typescript",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/theseus-livive-net"
     },
     {
       "anchor_sha": "05cce5194726410ac9f96ccdee83fd66d022d373",
       "anchor_state": "2026-12-03T06:01:51Z",
       "anchor_state_ts": 1796277711,
+      "categories": [
+        "dev-tools",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-12-02T23:23:53Z",
       "created_ts": 1796253833,
@@ -8561,12 +9601,26 @@
       "out_degree": 6,
       "owner": "jpeckenpaugh",
       "slug": "tool-ops-livive-net",
+      "tags": [
+        "cli",
+        "javascript",
+        "library",
+        "mcp",
+        "python",
+        "rl",
+        "server",
+        "sqlite",
+        "tool"
+      ],
       "url": "github.com/jpeckenpaugh/tool-ops-livive-net"
     },
     {
       "anchor_sha": "8bf92b412a798e1f1fef7891bb09809e9d7b72bc",
       "anchor_state": "2026-12-04T11:21:57Z",
       "anchor_state_ts": 1796383317,
+      "categories": [
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-12-04T04:33:18Z",
       "created_ts": 1796358798,
@@ -8576,12 +9630,25 @@
       "out_degree": 1,
       "owner": "jpeckenpaugh",
       "slug": "cm-livive-net",
+      "tags": [
+        "article",
+        "dataset",
+        "deterministic",
+        "library",
+        "mcp",
+        "python",
+        "rag"
+      ],
       "url": "github.com/jpeckenpaugh/cm-livive-net"
     },
     {
       "anchor_sha": "273399fbdcbeb0d64532988961c2c7ecce710e99",
       "anchor_state": "2026-12-04T10:55:20Z",
       "anchor_state_ts": 1796381720,
+      "categories": [
+        "infrastructure",
+        "ai-ml"
+      ],
       "component": 0,
       "created": "2026-12-04T06:57:31Z",
       "created_ts": 1796367451,
@@ -8591,12 +9658,28 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "lodolite-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "edge",
+        "javascript",
+        "library",
+        "model",
+        "no_std",
+        "rust",
+        "static",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/lodolite-livive-net"
     },
     {
       "anchor_sha": "5e29617838f21e3878315b49e0184b57cf7e78d9",
       "anchor_state": "2026-12-05T08:55:41Z",
       "anchor_state_ts": 1796460941,
+      "categories": [
+        "web-apps"
+      ],
       "component": 0,
       "created": "2026-12-04T21:41:04Z",
       "created_ts": 1796420464,
@@ -8606,12 +9689,24 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "cp-livive-net",
+      "tags": [
+        "browser",
+        "javascript",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "typescript"
+      ],
       "url": "github.com/jpeckenpaugh/cp-livive-net"
     },
     {
       "anchor_sha": "460efb62c3610596bf5be2af9f410112ca542f45",
       "anchor_state": "2026-12-05T14:26:20Z",
       "anchor_state_ts": 1796480780,
+      "categories": [
+        "infrastructure"
+      ],
       "component": 0,
       "created": "2026-12-05T08:08:42Z",
       "created_ts": 1796458122,
@@ -8621,12 +9716,27 @@
       "out_degree": 3,
       "owner": "jpeckenpaugh",
       "slug": "llw-livive-net",
+      "tags": [
+        "browser",
+        "deterministic",
+        "javascript",
+        "library",
+        "no_std",
+        "python",
+        "rl",
+        "rust",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/llw-livive-net"
     },
     {
       "anchor_sha": "5637e18b784f3678a713e495674c188d8f0a7160",
       "anchor_state": "2026-12-06T23:19:12Z",
       "anchor_state_ts": 1796599152,
+      "categories": [
+        "infrastructure",
+        "games"
+      ],
       "component": 0,
       "created": "2026-12-06T21:43:58Z",
       "created_ts": 1796593438,
@@ -8636,12 +9746,29 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "slug": "umpire-livive-net",
+      "tags": [
+        "browser",
+        "cli",
+        "deterministic",
+        "javascript",
+        "library",
+        "no_std",
+        "python",
+        "rust",
+        "static",
+        "tool",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/umpire-livive-net"
     },
     {
       "anchor_sha": "3da3713741e410037533c457bbe28bc5be45e027",
       "anchor_state": "2026-12-06T23:48:58Z",
       "anchor_state_ts": 1796600938,
+      "categories": [
+        "dev-tools",
+        "infrastructure"
+      ],
       "component": 0,
       "created": "2026-12-06T22:36:50Z",
       "created_ts": 1796596610,
@@ -8651,12 +9778,25 @@
       "out_degree": 39,
       "owner": "jpeckenpaugh",
       "slug": "grail-livive-net",
+      "tags": [
+        "browser",
+        "cli",
+        "dataset",
+        "deterministic",
+        "javascript",
+        "library",
+        "python",
+        "sqlite",
+        "static",
+        "tool"
+      ],
       "url": "github.com/jpeckenpaugh/grail-livive-net"
     },
     {
       "anchor_sha": "10f099784e8a306ffbf0673f7ad4b102abd1bda6",
       "anchor_state": "2026-12-06T23:50:58Z",
       "anchor_state_ts": 1796601058,
+      "categories": [],
       "component": 0,
       "created": "2026-12-06T23:02:21Z",
       "created_ts": 1796598141,
@@ -8666,10 +9806,21 @@
       "out_degree": 10,
       "owner": "jpeckenpaugh",
       "slug": "reflections",
+      "tags": [
+        "article",
+        "cli",
+        "dataset",
+        "deterministic",
+        "model",
+        "no_std",
+        "static",
+        "tool",
+        "wasm"
+      ],
       "url": "github.com/jpeckenpaugh/reflections"
     }
   ],
-  "tool_version": "0.1.0",
+  "tool_version": "0.2.0",
   "window": {
     "first": "2026-02-03T12:54:15Z",
     "first_ts": 1770123255,

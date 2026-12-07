@@ -191,3 +191,82 @@ nodes, in `nodes[]` order. `manifest.graph.sha256` is the SHA-256 of the exact
 Own-repo references resolve case-insensitively by exact name, then through
 `cohorts/aliases.txt` (`alias target`), then by a unique `<name>-livive-net`
 match. Unresolved names stay as external own-repo edges (`to_slug: null`).
+
+## 10. Categories for a repo
+
+```sql
+SELECT c.slug, c.label, rc.is_primary
+FROM repo_category rc
+JOIN category c ON c.id = rc.category_id
+WHERE rc.repo_id = :repo_id
+ORDER BY rc.is_primary DESC, c.label, c.slug;
+```
+
+JSON: `repos/<slug>.json` → `categories[]` (`slug`, `label`, `primary`),
+primary first and then by `label`. A repo with no rows is uncategorized; it is
+not a silent drop. `category.sort_order` drives the manifest `taxonomy` block.
+
+## 11. Tag spans for a repo
+
+```sql
+SELECT t.slug, t.label, t.facet,
+       s.first_seen_ts, s.last_seen_ts, s.occurrences, s.is_open
+FROM repo_tag_span s
+JOIN tag t ON t.id = s.tag_id
+WHERE s.repo_id = :repo_id
+ORDER BY t.facet, t.label, t.slug;
+```
+
+JSON: `repos/<slug>.json` → `tags[]` with `first_seen`/`last_seen` ISO
+strings and `open` (the tag was observed at the repo's latest anchor at the
+7d resolution). A span is `min..max` over matching anchors and does not imply
+contiguity; `occurrences` is the number of anchors where the rule matched.
+
+## 12. Coverage by category and tag
+
+```sql
+SELECT c.slug, c.label,
+       COUNT(DISTINCT rc.repo_id) AS unique_repos,
+       SUM(rc.is_primary = 1)     AS primary,
+       SUM(rc.is_primary = 0)     AS secondary
+FROM category c
+LEFT JOIN repo_category rc ON rc.category_id = c.id
+GROUP BY c.id
+ORDER BY c.sort_order, c.slug;
+
+SELECT t.slug, t.label, t.facet,
+       COUNT(s.repo_id)                          AS repos,
+       SUM(CASE WHEN s.is_open = 1 THEN 1 ELSE 0 END) AS open
+FROM tag t
+LEFT JOIN repo_tag_span s ON s.tag_id = t.id
+GROUP BY t.id
+ORDER BY t.facet, t.slug;
+
+SELECT (SELECT COUNT(*) FROM repo)
+       - (SELECT COUNT(DISTINCT repo_id) FROM repo_category) AS uncategorized;
+```
+
+JSON: `manifest.json` → `taxonomy.categories[]` and `taxonomy.tags[]` for the
+definitions; per-repo files provide assignments and spans. The CLI
+`grail taxonomy` prints the same coverage report.
+
+## 13. Graph node facets
+
+```sql
+SELECT r.url, c.slug
+FROM repo r
+LEFT JOIN repo_category rc ON rc.repo_id = r.id
+LEFT JOIN category c ON c.id = rc.category_id
+ORDER BY r.url, rc.is_primary DESC, c.label;
+
+SELECT r.url, t.slug
+FROM repo r
+JOIN repo_tag_span s ON s.repo_id = r.id
+JOIN tag t ON t.id = s.tag_id
+WHERE s.is_open = 1
+ORDER BY r.url, t.slug;
+```
+
+JSON: `graph.json` → `nodes[].categories` (primary first) and
+`nodes[].tags` (slugs sorted; tags open at the node's latest anchor). These are
+current facets for local client filtering, not per-anchor graph events.

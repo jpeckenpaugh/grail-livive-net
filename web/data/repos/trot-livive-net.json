@@ -1,4 +1,16 @@
 {
+  "categories": [
+    {
+      "label": "AI & Machine Learning",
+      "primary": true,
+      "slug": "ai-ml"
+    },
+    {
+      "label": "Education & Explainers",
+      "primary": false,
+      "slug": "education"
+    }
+  ],
   "commits": [
     {
       "additions": 21,
@@ -181,7 +193,7 @@
       "ts": 1792533283
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -1168,5 +1180,139 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-20T21:54:43Z",
+      "first_seen_ts": 1792533283,
+      "label": "Article",
+      "last_seen": "2026-10-20T21:54:43Z",
+      "last_seen_ts": 1792533283,
+      "occurrences": 1,
+      "open": true,
+      "slug": "article"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-20T21:54:43Z",
+      "first_seen_ts": 1792533283,
+      "label": "Dataset",
+      "last_seen": "2026-10-20T21:54:43Z",
+      "last_seen_ts": 1792533283,
+      "occurrences": 1,
+      "open": true,
+      "slug": "dataset"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-20T21:54:43Z",
+      "first_seen_ts": 1792533283,
+      "label": "Demo",
+      "last_seen": "2026-10-20T21:54:43Z",
+      "last_seen_ts": 1792533283,
+      "occurrences": 1,
+      "open": true,
+      "slug": "demo"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-20T21:54:43Z",
+      "first_seen_ts": 1792533283,
+      "label": "Library",
+      "last_seen": "2026-10-20T21:54:43Z",
+      "last_seen_ts": 1792533283,
+      "occurrences": 1,
+      "open": true,
+      "slug": "library"
+    },
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-20T21:54:43Z",
+      "first_seen_ts": 1792533283,
+      "label": "Model",
+      "last_seen": "2026-10-20T21:54:43Z",
+      "last_seen_ts": 1792533283,
+      "occurrences": 1,
+      "open": true,
+      "slug": "model"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-10-20T21:54:43Z",
+      "first_seen_ts": 1792533283,
+      "label": "Browser",
+      "last_seen": "2026-10-20T21:54:43Z",
+      "last_seen_ts": 1792533283,
+      "occurrences": 1,
+      "open": true,
+      "slug": "browser"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-20T21:54:43Z",
+      "first_seen_ts": 1792533283,
+      "label": "Deterministic",
+      "last_seen": "2026-10-20T21:54:43Z",
+      "last_seen_ts": 1792533283,
+      "occurrences": 1,
+      "open": true,
+      "slug": "deterministic"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-20T21:54:43Z",
+      "first_seen_ts": 1792533283,
+      "label": "JavaScript",
+      "last_seen": "2026-10-20T21:54:43Z",
+      "last_seen_ts": 1792533283,
+      "occurrences": 1,
+      "open": true,
+      "slug": "javascript"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-20T21:54:43Z",
+      "first_seen_ts": 1792533283,
+      "label": "ONNX",
+      "last_seen": "2026-10-20T21:54:43Z",
+      "last_seen_ts": 1792533283,
+      "occurrences": 1,
+      "open": true,
+      "slug": "onnx"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-20T21:54:43Z",
+      "first_seen_ts": 1792533283,
+      "label": "Python",
+      "last_seen": "2026-10-20T21:54:43Z",
+      "last_seen_ts": 1792533283,
+      "occurrences": 1,
+      "open": true,
+      "slug": "python"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-20T21:54:43Z",
+      "first_seen_ts": 1792533283,
+      "label": "Rust",
+      "last_seen": "2026-10-20T21:54:43Z",
+      "last_seen_ts": 1792533283,
+      "occurrences": 1,
+      "open": true,
+      "slug": "rust"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-20T21:54:43Z",
+      "first_seen_ts": 1792533283,
+      "label": "WebAssembly",
+      "last_seen": "2026-10-20T21:54:43Z",
+      "last_seen_ts": 1792533283,
+      "occurrences": 1,
+      "open": true,
+      "slug": "wasm"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

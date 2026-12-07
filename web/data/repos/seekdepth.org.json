@@ -1,4 +1,16 @@
 {
+  "categories": [
+    {
+      "label": "Education & Explainers",
+      "primary": true,
+      "slug": "education"
+    },
+    {
+      "label": "AI & Machine Learning",
+      "primary": false,
+      "slug": "ai-ml"
+    }
+  ],
   "commits": [
     {
       "additions": 201,
@@ -157,7 +169,7 @@
       "ts": 1792322700
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -940,5 +952,18 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-07-05T06:37:22Z",
+      "first_seen_ts": 1783233442,
+      "label": "Article",
+      "last_seen": "2026-10-18T11:25:00Z",
+      "last_seen_ts": 1792322700,
+      "occurrences": 2,
+      "open": true,
+      "slug": "article"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

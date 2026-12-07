@@ -123,3 +123,19 @@ run exits successfully if there are no real failures.
 `make build` / `make web` use `cohorts/all-public-2026-12-06.txt`, no size cap, and
 `--jobs 3`. `make build-cohort` / `make web-cohort` retain the 26-repo ecosystem loop.
 Forks remain excluded. The three large repos are full-cloned; line stats stay exact.
+
+## D023 — Independent taxonomy, not the portfolio's
+`cohorts/taxonomy.json` is the source of category definitions and assignments. The
+livive categories were treated as candidate evidence only. Eight flat categories,
+one primary per repo, optional secondaries, explicit uncategorized.
+
+## D024 — Tags are content-derived and temporal
+Thirty tags across technique/artifact/platform facets are derived by deterministic
+rules from tree paths, manifests, README text, and selected file content at every 7d
+anchor. Tag spans use the same first/last/occurrences/open semantics as edges.
+Categories are editorial and current in v0.2.0.
+
+## D025 — Browse is a scope, not a fourth graph
+`cat` and `tag` are URL-scoped filters that apply to Browse, Timeline, Constellation,
+and Graph. They never create fake dependency edges; the graph remains the reference
+layer.

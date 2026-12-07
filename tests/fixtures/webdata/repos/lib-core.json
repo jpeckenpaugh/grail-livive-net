@@ -1,4 +1,16 @@
 {
+  "categories": [
+    {
+      "label": "Developer Tools",
+      "primary": true,
+      "slug": "dev-tools"
+    },
+    {
+      "label": "Infrastructure & Experiments",
+      "primary": false,
+      "slug": "infrastructure"
+    }
+  ],
   "commits": [
     {
       "additions": 40,
@@ -73,13 +85,13 @@
       "ts": 1713434400
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5d94642e5a668ac6641f1467f6af5511b80fa06e221abc94ef55b052fcd2c135",
   "horizon": "2026-12-07T05:19:59Z",
   "horizon_ts": 1796620799,
   "referenced_by": [
     {
-      "confidence": 1.0,
+      "confidence": 1,
       "first_seen": "2025-01-13T09:35:24Z",
       "first_seen_ts": 1736760924,
       "from_slug": "hub-repo",
@@ -124,6 +136,7 @@
     "created_ts": 1709546400,
     "host": "github.com",
     "is_fork": false,
+    "live": false,
     "name": "lib-core",
     "owner": "jpeckenpaugh",
     "slug": "lib-core",
@@ -9219,6 +9232,41 @@
       ],
       "label": "30d",
       "seconds": 2592000
+    }
+  ],
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2024-03-07T01:50:24Z",
+      "first_seen_ts": 1709776224,
+      "label": "Library",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 144,
+      "open": true,
+      "slug": "library"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2025-06-01T00:00:00Z",
+      "first_seen_ts": 1748736000,
+      "label": "Deterministic",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 8,
+      "open": true,
+      "slug": "deterministic"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2024-03-07T01:50:24Z",
+      "first_seen_ts": 1709776224,
+      "label": "Rust",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 144,
+      "open": true,
+      "slug": "rust"
     }
   ],
   "tool_version": "0.0.5"

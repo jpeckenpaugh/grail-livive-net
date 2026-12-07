@@ -5,9 +5,9 @@ import json
 import shutil
 from pathlib import Path
 
-from . import db, edges
+from . import db, edges, taxonomy
 
-EXPORT_SCHEMA = 3
+EXPORT_SCHEMA = 4
 
 
 def canonical_bytes(obj) -> bytes:
@@ -251,6 +251,8 @@ def render_repo(conn, repo_url: str, slug: str | None = None) -> dict:
         "commits": _commits(conn, repo_id),
         "references": _references(conn, repo_id, slugs),
         "referenced_by": _referenced_by(conn, repo_id, slugs),
+        "categories": taxonomy.repo_categories(conn, repo_id),
+        "tags": taxonomy.repo_tags(conn, repo_id),
     }
 
 
@@ -317,9 +319,17 @@ def export(conn, out_dir: Path, repo_url: str | None = None) -> dict:
             }
         )
 
-    graph_data = canonical_bytes(
-        edges.graph_payload(conn, horizon_ts, 604800, include_all=True)
-    )
+    graph = edges.graph_payload(conn, horizon_ts, 604800, include_all=True)
+    graph["export_schema"] = EXPORT_SCHEMA
+    facets = taxonomy.all_repo_facets(conn)
+    repo_ids = {
+        str(row["url"]): int(row["id"]) for row in conn.execute("SELECT id, url FROM repo")
+    }
+    for node in graph["nodes"]:
+        repo_facets = facets.get(repo_ids.get(str(node["url"])), {})
+        node["categories"] = list(repo_facets.get("categories", []))
+        node["tags"] = list(repo_facets.get("tags", []))
+    graph_data = canonical_bytes(graph)
     (out_dir / "graph.json").write_bytes(graph_data)
 
     manifest = {
@@ -328,6 +338,7 @@ def export(conn, out_dir: Path, repo_url: str | None = None) -> dict:
         "horizon_ts": horizon_ts,
         "horizon": db.epoch_to_iso(horizon_ts),
         "repos": manifest_repos,
+        "taxonomy": taxonomy.manifest_taxonomy(conn),
         "graph": {
             "path": "graph.json",
             "sha256": hashlib.sha256(graph_data).hexdigest(),

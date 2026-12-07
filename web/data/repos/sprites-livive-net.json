@@ -1,4 +1,16 @@
 {
+  "categories": [
+    {
+      "label": "Developer Tools",
+      "primary": true,
+      "slug": "dev-tools"
+    },
+    {
+      "label": "Games",
+      "primary": false,
+      "slug": "games"
+    }
+  ],
   "commits": [
     {
       "additions": 1,
@@ -73,7 +85,7 @@
       "ts": 1792761303
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -1165,5 +1177,51 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.1.0"
+  "tags": [
+    {
+      "facet": "artifact",
+      "first_seen": "2026-10-23T13:15:03Z",
+      "first_seen_ts": 1792761303,
+      "label": "Demo",
+      "last_seen": "2026-10-23T13:15:03Z",
+      "last_seen_ts": 1792761303,
+      "occurrences": 1,
+      "open": true,
+      "slug": "demo"
+    },
+    {
+      "facet": "platform",
+      "first_seen": "2026-10-23T13:15:03Z",
+      "first_seen_ts": 1792761303,
+      "label": "Browser",
+      "last_seen": "2026-10-23T13:15:03Z",
+      "last_seen_ts": 1792761303,
+      "occurrences": 1,
+      "open": true,
+      "slug": "browser"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-23T13:15:03Z",
+      "first_seen_ts": 1792761303,
+      "label": "JavaScript",
+      "last_seen": "2026-10-23T13:15:03Z",
+      "last_seen_ts": 1792761303,
+      "occurrences": 1,
+      "open": true,
+      "slug": "javascript"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-23T13:15:03Z",
+      "first_seen_ts": 1792761303,
+      "label": "Static / No-build",
+      "last_seen": "2026-10-23T13:15:03Z",
+      "last_seen_ts": 1792761303,
+      "occurrences": 1,
+      "open": true,
+      "slug": "static"
+    }
+  ],
+  "tool_version": "0.2.0"
 }

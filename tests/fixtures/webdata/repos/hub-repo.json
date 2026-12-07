@@ -1,4 +1,16 @@
 {
+  "categories": [
+    {
+      "label": "Web Apps",
+      "primary": true,
+      "slug": "web-apps"
+    },
+    {
+      "label": "Games",
+      "primary": false,
+      "slug": "games"
+    }
+  ],
   "commits": [
     {
       "additions": 40,
@@ -73,7 +85,7 @@
       "ts": 1740419100
     }
   ],
-  "export_schema": 3,
+  "export_schema": 4,
   "fingerprint": "4b6037d8512ffd118680be814d7fb691b4cdbdbfc20e785ccc0567a91cd2d280",
   "horizon": "2026-12-07T05:19:59Z",
   "horizon_ts": 1796620799,
@@ -118,7 +130,7 @@
       "type": "mention"
     },
     {
-      "confidence": 1.0,
+      "confidence": 1,
       "first_seen": "2025-01-13T09:35:24Z",
       "first_seen_ts": 1736760924,
       "last_seen": "2026-12-07T05:19:59Z",
@@ -149,6 +161,7 @@
     "created_ts": 1736531100,
     "host": "github.com",
     "is_fork": false,
+    "live": true,
     "name": "hub-repo",
     "owner": "jpeckenpaugh",
     "slug": "hub-repo",
@@ -6607,6 +6620,41 @@
       ],
       "label": "30d",
       "seconds": 2592000
+    }
+  ],
+  "tags": [
+    {
+      "facet": "platform",
+      "first_seen": "2025-01-13T09:35:24Z",
+      "first_seen_ts": 1736760924,
+      "label": "Browser",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 92,
+      "open": true,
+      "slug": "browser"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2025-01-13T09:35:24Z",
+      "first_seen_ts": 1736760924,
+      "label": "JavaScript",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 92,
+      "open": true,
+      "slug": "javascript"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-26T07:33:20Z",
+      "first_seen_ts": 1793000000,
+      "label": "WebAssembly",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 3,
+      "open": true,
+      "slug": "wasm"
     }
   ],
   "tool_version": "0.0.5"
