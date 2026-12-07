@@ -9,7 +9,7 @@ RESOLUTIONS ?= 3600s,86400s,172800s,604800s,2592000s,7776000s
 
 export PYTHONPATH := src
 
-.PHONY: test demo web web1 clean
+.PHONY: test demo web web1 review clean
 
 test:
 	$(PY) -m unittest discover -s tests -v
@@ -57,6 +57,9 @@ web1:
 	$(PY) -m grail verify --db $(DB)
 	$(PY) -m grail export --db $(DB) --out web/data
 	$(PY) -m grail report --db $(DB) --repo $(REPO) --out docs/nexttext-report.md
+
+review:
+	$(PY) scripts/review.py --db $(DB) --data web/data --json build/review.json
 
 clean:
 	rm -rf build

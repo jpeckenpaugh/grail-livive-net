@@ -190,6 +190,11 @@ docs/TESTING.md             manual and automated test instructions
 docs/nexttext-report.md     generated report (make web)
 ```
 
+## Handoff
+
+Run `make web`, then `make review`; the reviewer reads `build/review.json` and
+the logs instead of rebuilding. See [`docs/HANDOFF.md`](docs/HANDOFF.md).
+
 ## Testing
 
 See [`docs/TESTING.md`](docs/TESTING.md) for the full manual and automated checklist.
