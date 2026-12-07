@@ -1,0 +1,2077 @@
+{
+  "entries": [
+    {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "commits": 18,
+      "first": "2026-04-17T07:24:44Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:17:42Z",
+      "name": "EuchreGame",
+      "primary_category": "games",
+      "slug": "EuchreGame",
+      "tags": [
+        "article",
+        "browser",
+        "cli",
+        "dataset",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "model",
+        "pyodide",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "tool",
+        "typescript",
+        "wasm",
+        "webllm"
+      ],
+      "url": "github.com/jpeckenpaugh/EuchreGame"
+    },
+    {
+      "categories": [
+        "ai-ml"
+      ],
+      "commits": 15,
+      "first": "2026-01-10T04:35:35Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:25:12Z",
+      "name": "ai_chat_distil_01",
+      "primary_category": "ai-ml",
+      "slug": "ai_chat_distil_01",
+      "tags": [
+        "browser",
+        "cli",
+        "deterministic",
+        "javascript",
+        "python",
+        "tool",
+        "tts",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/ai_chat_distil_01"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 29,
+      "first": "2026-10-10T02:28:29Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:17:39Z",
+      "name": "aom",
+      "primary_category": "games",
+      "slug": "aom",
+      "tags": [
+        "demo",
+        "deterministic",
+        "javascript",
+        "pyodide",
+        "python",
+        "server"
+      ],
+      "url": "github.com/jpeckenpaugh/aom"
+    },
+    {
+      "categories": [
+        "infrastructure",
+        "language-learning"
+      ],
+      "commits": 20,
+      "first": "2026-03-02T22:06:04Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:37:34Z",
+      "name": "apertiasm-en-es",
+      "primary_category": "language-learning",
+      "slug": "apertiasm-en-es",
+      "tags": [
+        "article",
+        "browser",
+        "dataset",
+        "deterministic",
+        "javascript",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/apertiasm-en-es"
+    },
+    {
+      "categories": [],
+      "commits": 1,
+      "first": "2026-11-02T03:36:35Z",
+      "has_arch": false,
+      "last": "2026-11-02T03:36:35Z",
+      "name": "app-livive-net",
+      "primary_category": "uncategorized",
+      "slug": "app-livive-net",
+      "tags": [
+        "article",
+        "deterministic",
+        "no_std",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/app-livive-net"
+    },
+    {
+      "categories": [
+        "web-apps"
+      ],
+      "commits": 15,
+      "first": "2026-09-20T21:03:54Z",
+      "has_arch": false,
+      "last": "2026-11-09T08:13:05Z",
+      "name": "c3pa-explorer",
+      "primary_category": "web-apps",
+      "slug": "c3pa-explorer",
+      "tags": [
+        "browser",
+        "dataset",
+        "demo",
+        "deterministic",
+        "javascript",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/c3pa-explorer"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "dev-tools"
+      ],
+      "commits": 9,
+      "first": "2026-09-18T18:50:05Z",
+      "has_arch": false,
+      "last": "2026-10-21T10:09:28Z",
+      "name": "c3pa-sentence-label-parser",
+      "primary_category": "dev-tools",
+      "slug": "c3pa-sentence-label-parser",
+      "tags": [
+        "cli",
+        "dataset",
+        "deterministic",
+        "library",
+        "python",
+        "rl",
+        "tool"
+      ],
+      "url": "github.com/jpeckenpaugh/c3pa-sentence-label-parser"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "commits": 34,
+      "first": "2026-10-24T07:39:46Z",
+      "has_arch": false,
+      "last": "2026-10-25T04:24:59Z",
+      "name": "cc-livive-net",
+      "primary_category": "ai-ml",
+      "slug": "cc-livive-net",
+      "tags": [
+        "browser",
+        "cli",
+        "deterministic",
+        "javascript",
+        "library",
+        "no_std",
+        "rl",
+        "rust",
+        "static",
+        "tool",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/cc-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml"
+      ],
+      "commits": 35,
+      "first": "2026-09-11T09:59:33Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:25:16Z",
+      "name": "cde",
+      "primary_category": "ai-ml",
+      "slug": "cde",
+      "tags": [
+        "browser",
+        "cli",
+        "dataset",
+        "deterministic",
+        "edge",
+        "javascript",
+        "model",
+        "python",
+        "rl",
+        "static",
+        "tool",
+        "typescript"
+      ],
+      "url": "github.com/jpeckenpaugh/cde"
+    },
+    {
+      "categories": [
+        "web-apps"
+      ],
+      "commits": 27,
+      "first": "2026-09-06T16:57:09Z",
+      "has_arch": true,
+      "last": "2026-10-18T11:29:47Z",
+      "name": "ch",
+      "primary_category": "web-apps",
+      "slug": "ch",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "typescript",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/ch"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "commits": 30,
+      "first": "2026-10-10T22:16:18Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:17:40Z",
+      "name": "chk-livive-net",
+      "primary_category": "games",
+      "slug": "chk-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "godot",
+        "javascript",
+        "model",
+        "webgpu",
+        "webllm"
+      ],
+      "url": "github.com/jpeckenpaugh/chk-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "commits": 3,
+      "first": "2026-11-02T06:07:24Z",
+      "has_arch": false,
+      "last": "2026-11-02T06:53:55Z",
+      "name": "chs-livive-net",
+      "primary_category": "games",
+      "slug": "chs-livive-net",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "model",
+        "static",
+        "wasm",
+        "webgpu",
+        "webllm"
+      ],
+      "url": "github.com/jpeckenpaugh/chs-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml"
+      ],
+      "commits": 12,
+      "first": "2026-10-18T14:42:53Z",
+      "has_arch": false,
+      "last": "2026-12-01T01:25:59Z",
+      "name": "chtbx-livive-net",
+      "primary_category": "ai-ml",
+      "slug": "chtbx-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "model",
+        "python",
+        "static",
+        "tts"
+      ],
+      "url": "github.com/jpeckenpaugh/chtbx-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "vision-kinematics"
+      ],
+      "commits": 11,
+      "first": "2026-10-23T01:44:12Z",
+      "has_arch": false,
+      "last": "2026-10-23T07:01:37Z",
+      "name": "ckpe-livive-net",
+      "primary_category": "vision-kinematics",
+      "slug": "ckpe-livive-net",
+      "tags": [
+        "browser",
+        "computer-vision",
+        "demo",
+        "deterministic",
+        "javascript",
+        "rl",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/ckpe-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml"
+      ],
+      "commits": 12,
+      "first": "2026-12-04T04:33:18Z",
+      "has_arch": false,
+      "last": "2026-12-04T11:21:57Z",
+      "name": "cm-livive-net",
+      "primary_category": "ai-ml",
+      "slug": "cm-livive-net",
+      "tags": [
+        "article",
+        "dataset",
+        "deterministic",
+        "library",
+        "mcp",
+        "python",
+        "rag"
+      ],
+      "url": "github.com/jpeckenpaugh/cm-livive-net"
+    },
+    {
+      "categories": [
+        "web-apps"
+      ],
+      "commits": 57,
+      "first": "2026-09-02T02:54:31Z",
+      "has_arch": false,
+      "last": "2026-09-06T05:19:05Z",
+      "name": "company-hub",
+      "primary_category": "web-apps",
+      "slug": "company-hub",
+      "tags": [
+        "article",
+        "browser",
+        "deterministic",
+        "javascript",
+        "library",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "typescript"
+      ],
+      "url": "github.com/jpeckenpaugh/company-hub"
+    },
+    {
+      "categories": [
+        "web-apps"
+      ],
+      "commits": 10,
+      "first": "2026-12-04T21:41:04Z",
+      "has_arch": false,
+      "last": "2026-12-05T08:55:41Z",
+      "name": "cp-livive-net",
+      "primary_category": "web-apps",
+      "slug": "cp-livive-net",
+      "tags": [
+        "browser",
+        "deterministic",
+        "javascript",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "typescript"
+      ],
+      "url": "github.com/jpeckenpaugh/cp-livive-net"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 5,
+      "first": "2026-11-11T16:59:16Z",
+      "has_arch": false,
+      "last": "2026-12-03T04:15:36Z",
+      "name": "cupcake-livive-net",
+      "primary_category": "games",
+      "slug": "cupcake-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/cupcake-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml"
+      ],
+      "commits": 13,
+      "first": "2026-10-27T10:01:11Z",
+      "has_arch": false,
+      "last": "2026-10-29T04:00:20Z",
+      "name": "dgen-livive-net",
+      "primary_category": "ai-ml",
+      "slug": "dgen-livive-net",
+      "tags": [
+        "browser",
+        "deterministic",
+        "python",
+        "static",
+        "tts"
+      ],
+      "url": "github.com/jpeckenpaugh/dgen-livive-net"
+    },
+    {
+      "categories": [
+        "dev-tools",
+        "education"
+      ],
+      "commits": 3,
+      "first": "2026-08-15T16:48:56Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:45:04Z",
+      "name": "docker-sql-lessons",
+      "primary_category": "education",
+      "slug": "docker-sql-lessons",
+      "tags": [
+        "article",
+        "cli",
+        "python",
+        "server",
+        "sqlite",
+        "tool"
+      ],
+      "url": "github.com/jpeckenpaugh/docker-sql-lessons"
+    },
+    {
+      "categories": [
+        "web-apps"
+      ],
+      "commits": 18,
+      "first": "2026-10-07T14:57:26Z",
+      "has_arch": false,
+      "last": "2026-10-20T09:49:36Z",
+      "name": "driver-hub-prototype",
+      "primary_category": "web-apps",
+      "slug": "driver-hub-prototype",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "server",
+        "typescript"
+      ],
+      "url": "github.com/jpeckenpaugh/driver-hub-prototype"
+    },
+    {
+      "categories": [
+        "web-apps"
+      ],
+      "commits": 17,
+      "first": "2026-09-02T04:45:46Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:29:49Z",
+      "name": "executive-assistant",
+      "primary_category": "web-apps",
+      "slug": "executive-assistant",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "python",
+        "server",
+        "sqlite",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/executive-assistant"
+    },
+    {
+      "categories": [
+        "dev-tools",
+        "games"
+      ],
+      "commits": 3,
+      "first": "2026-08-18T20:29:40Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:45:02Z",
+      "name": "fast-ttt",
+      "primary_category": "games",
+      "slug": "fast-ttt",
+      "tags": [
+        "article",
+        "cli",
+        "demo",
+        "javascript",
+        "python",
+        "server",
+        "sqlite",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/fast-ttt"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "vision-kinematics"
+      ],
+      "commits": 6,
+      "first": "2026-10-20T07:46:43Z",
+      "has_arch": false,
+      "last": "2026-10-20T21:54:43Z",
+      "name": "fourcast-livive-net",
+      "primary_category": "vision-kinematics",
+      "slug": "fourcast-livive-net",
+      "tags": [
+        "browser",
+        "computer-vision",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "model",
+        "onnx",
+        "python",
+        "rust",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/fourcast-livive-net"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 36,
+      "first": "2026-06-10T22:51:49Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:17:43Z",
+      "name": "game-pending",
+      "primary_category": "games",
+      "slug": "game-pending",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "python",
+        "sqlite",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/game-pending"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "commits": 2,
+      "first": "2026-11-10T06:58:34Z",
+      "has_arch": false,
+      "last": "2026-11-10T06:59:01Z",
+      "name": "gemini-chess",
+      "primary_category": "games",
+      "slug": "gemini-chess",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "server",
+        "typescript",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/gemini-chess"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "dev-tools"
+      ],
+      "commits": 5,
+      "first": "2025-10-05T19:56:31Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:34:46Z",
+      "name": "gemini_bootstrap",
+      "primary_category": "dev-tools",
+      "slug": "gemini_bootstrap",
+      "tags": [
+        "article",
+        "cli",
+        "rl",
+        "server",
+        "tool"
+      ],
+      "url": "github.com/jpeckenpaugh/gemini_bootstrap"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 3,
+      "first": "2026-10-27T07:58:09Z",
+      "has_arch": false,
+      "last": "2026-10-27T08:05:11Z",
+      "name": "gm-livive-net",
+      "primary_category": "games",
+      "slug": "gm-livive-net",
+      "tags": [
+        "deterministic",
+        "edge",
+        "godot",
+        "rl"
+      ],
+      "url": "github.com/jpeckenpaugh/gm-livive-net"
+    },
+    {
+      "categories": [
+        "dev-tools",
+        "infrastructure"
+      ],
+      "commits": 6,
+      "first": "2026-12-06T22:36:50Z",
+      "has_arch": false,
+      "last": "2026-12-06T23:48:58Z",
+      "name": "grail-livive-net",
+      "primary_category": "dev-tools",
+      "slug": "grail-livive-net",
+      "tags": [
+        "browser",
+        "cli",
+        "dataset",
+        "deterministic",
+        "javascript",
+        "library",
+        "python",
+        "sqlite",
+        "static",
+        "tool"
+      ],
+      "url": "github.com/jpeckenpaugh/grail-livive-net"
+    },
+    {
+      "categories": [
+        "language-learning"
+      ],
+      "commits": 16,
+      "first": "2026-08-29T03:26:27Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:37:20Z",
+      "name": "hebrew-language-tutor",
+      "primary_category": "language-learning",
+      "slug": "hebrew-language-tutor",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "python",
+        "server",
+        "sqlite",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/hebrew-language-tutor"
+    },
+    {
+      "categories": [
+        "education"
+      ],
+      "commits": 22,
+      "first": "2026-08-31T06:25:59Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:30:02Z",
+      "name": "herons-fountain",
+      "primary_category": "education",
+      "slug": "herons-fountain",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/herons-fountain"
+    },
+    {
+      "categories": [],
+      "commits": 1,
+      "first": "2026-10-23T08:02:17Z",
+      "has_arch": false,
+      "last": "2026-10-23T08:02:17Z",
+      "name": "jpeckenpaugh",
+      "primary_category": "uncategorized",
+      "slug": "jpeckenpaugh",
+      "tags": [
+        "article"
+      ],
+      "url": "github.com/jpeckenpaugh/jpeckenpaugh"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 369,
+      "first": "2026-01-29T22:58:49Z",
+      "has_arch": false,
+      "last": "2026-12-03T08:28:10Z",
+      "name": "jpeckenpaugh.github.io",
+      "primary_category": "games",
+      "slug": "jpeckenpaugh.github.io",
+      "tags": [
+        "browser",
+        "cli",
+        "dataset",
+        "deterministic",
+        "edge",
+        "javascript",
+        "no_std",
+        "pyodide",
+        "python",
+        "rust",
+        "tool"
+      ],
+      "url": "github.com/jpeckenpaugh/jpeckenpaugh.github.io"
+    },
+    {
+      "categories": [
+        "language-learning"
+      ],
+      "commits": 27,
+      "first": "2026-11-06T15:04:02Z",
+      "has_arch": false,
+      "last": "2026-11-13T14:43:14Z",
+      "name": "kor-livive-net",
+      "primary_category": "language-learning",
+      "slug": "kor-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/kor-livive-net"
+    },
+    {
+      "categories": [
+        "web-apps"
+      ],
+      "commits": 2,
+      "first": "2026-11-25T05:46:18Z",
+      "has_arch": false,
+      "last": "2026-11-25T05:48:13Z",
+      "name": "kpi-livive-net",
+      "primary_category": "web-apps",
+      "slug": "kpi-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/kpi-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "vision-kinematics"
+      ],
+      "commits": 3,
+      "first": "2026-10-25T01:12:48Z",
+      "has_arch": false,
+      "last": "2026-10-25T01:27:49Z",
+      "name": "lexd-livive-net",
+      "primary_category": "vision-kinematics",
+      "slug": "lexd-livive-net",
+      "tags": [
+        "article",
+        "asl",
+        "deterministic",
+        "sqlite"
+      ],
+      "url": "github.com/jpeckenpaugh/lexd-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "vision-kinematics"
+      ],
+      "commits": 7,
+      "first": "2026-10-25T01:00:35Z",
+      "has_arch": false,
+      "last": "2026-10-25T02:25:25Z",
+      "name": "lexd-sl-src",
+      "primary_category": "vision-kinematics",
+      "slug": "lexd-sl-src",
+      "tags": [
+        "article",
+        "asl",
+        "deterministic"
+      ],
+      "url": "github.com/jpeckenpaugh/lexd-sl-src"
+    },
+    {
+      "categories": [
+        "infrastructure"
+      ],
+      "commits": 13,
+      "first": "2026-12-05T08:08:42Z",
+      "has_arch": false,
+      "last": "2026-12-05T14:26:20Z",
+      "name": "llw-livive-net",
+      "primary_category": "infrastructure",
+      "slug": "llw-livive-net",
+      "tags": [
+        "browser",
+        "deterministic",
+        "javascript",
+        "library",
+        "no_std",
+        "python",
+        "rl",
+        "rust",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/llw-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "infrastructure"
+      ],
+      "commits": 29,
+      "first": "2026-12-04T06:57:31Z",
+      "has_arch": false,
+      "last": "2026-12-04T10:55:20Z",
+      "name": "lodolite-livive-net",
+      "primary_category": "infrastructure",
+      "slug": "lodolite-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "edge",
+        "javascript",
+        "library",
+        "model",
+        "no_std",
+        "rust",
+        "static",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/lodolite-livive-net"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 107,
+      "first": "2026-01-26T00:40:08Z",
+      "has_arch": false,
+      "last": "2026-01-29T22:55:31Z",
+      "name": "lokarta",
+      "primary_category": "games",
+      "slug": "lokarta",
+      "tags": [
+        "article",
+        "browser",
+        "cli",
+        "deterministic",
+        "edge",
+        "javascript",
+        "python"
+      ],
+      "url": "github.com/jpeckenpaugh/lokarta"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 32,
+      "first": "2026-09-08T10:22:00Z",
+      "has_arch": false,
+      "last": "2026-09-10T06:24:50Z",
+      "name": "lokarta-v2",
+      "primary_category": "games",
+      "slug": "lokarta-v2",
+      "tags": [
+        "article",
+        "browser",
+        "deterministic",
+        "javascript",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "tool",
+        "typescript"
+      ],
+      "url": "github.com/jpeckenpaugh/lokarta-v2"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 145,
+      "first": "2026-09-23T04:44:48Z",
+      "has_arch": false,
+      "last": "2026-10-06T06:31:40Z",
+      "name": "lokarta-v3",
+      "primary_category": "games",
+      "slug": "lokarta-v3",
+      "tags": [
+        "article",
+        "browser",
+        "deterministic",
+        "edge",
+        "javascript"
+      ],
+      "url": "github.com/jpeckenpaugh/lokarta-v3"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 172,
+      "first": "2026-10-06T07:01:39Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:17:45Z",
+      "name": "lokarta-v4",
+      "primary_category": "games",
+      "slug": "lokarta-v4",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript"
+      ],
+      "url": "github.com/jpeckenpaugh/lokarta-v4"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 39,
+      "first": "2026-05-11T21:28:15Z",
+      "has_arch": false,
+      "last": "2026-12-02T18:26:29Z",
+      "name": "lumentera",
+      "primary_category": "games",
+      "slug": "lumentera",
+      "tags": [
+        "browser",
+        "deterministic",
+        "javascript",
+        "library",
+        "python",
+        "rust",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/lumentera"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "commits": 22,
+      "first": "2026-10-15T18:39:47Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:17:47Z",
+      "name": "mines-livive-net",
+      "primary_category": "games",
+      "slug": "mines-livive-net",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "model",
+        "onnx",
+        "python",
+        "rl",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/mines-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "commits": 11,
+      "first": "2026-10-15T19:57:09Z",
+      "has_arch": false,
+      "last": "2026-10-24T07:12:07Z",
+      "name": "mines-sm",
+      "primary_category": "ai-ml",
+      "slug": "mines-sm",
+      "tags": [
+        "browser",
+        "cli",
+        "dataset",
+        "demo",
+        "deterministic",
+        "edge",
+        "javascript",
+        "library",
+        "model",
+        "no_std",
+        "onnx",
+        "rl",
+        "rust",
+        "static",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/mines-sm"
+    },
+    {
+      "categories": [
+        "ai-ml"
+      ],
+      "commits": 13,
+      "first": "2026-10-24T11:51:47Z",
+      "has_arch": false,
+      "last": "2026-10-24T16:35:10Z",
+      "name": "mo-lab-livive-net",
+      "primary_category": "ai-ml",
+      "slug": "mo-lab-livive-net",
+      "tags": [
+        "cli",
+        "dataset",
+        "deterministic",
+        "library",
+        "python",
+        "rl",
+        "server",
+        "sqlite",
+        "static",
+        "tool"
+      ],
+      "url": "github.com/jpeckenpaugh/mo-lab-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "dev-tools"
+      ],
+      "commits": 49,
+      "first": "2025-09-29T05:59:31Z",
+      "has_arch": false,
+      "last": "2026-10-20T01:49:11Z",
+      "name": "nexttext",
+      "primary_category": "dev-tools",
+      "slug": "nexttext",
+      "tags": [
+        "article",
+        "browser",
+        "cli",
+        "dataset",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "pyodide",
+        "python",
+        "rl",
+        "tool"
+      ],
+      "url": "github.com/jpeckenpaugh/nexttext"
+    },
+    {
+      "categories": [
+        "dev-tools",
+        "games"
+      ],
+      "commits": 41,
+      "first": "2026-10-12T01:22:40Z",
+      "has_arch": false,
+      "last": "2026-10-20T17:46:42Z",
+      "name": "oblique-livive-net",
+      "primary_category": "dev-tools",
+      "slug": "oblique-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/oblique-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "vision-kinematics"
+      ],
+      "commits": 9,
+      "first": "2026-10-20T07:29:48Z",
+      "has_arch": false,
+      "last": "2026-10-20T21:54:43Z",
+      "name": "ocr-livive-net",
+      "primary_category": "vision-kinematics",
+      "slug": "ocr-livive-net",
+      "tags": [
+        "browser",
+        "cli",
+        "computer-vision",
+        "dataset",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "model",
+        "python",
+        "rust",
+        "tool",
+        "typescript",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/ocr-livive-net"
+    },
+    {
+      "categories": [
+        "dev-tools"
+      ],
+      "commits": 2,
+      "first": "2026-08-30T19:09:38Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:34:49Z",
+      "name": "open-code-workflows",
+      "primary_category": "dev-tools",
+      "slug": "open-code-workflows",
+      "tags": [
+        "article",
+        "deterministic",
+        "server",
+        "sqlite"
+      ],
+      "url": "github.com/jpeckenpaugh/open-code-workflows"
+    },
+    {
+      "categories": [
+        "games",
+        "infrastructure"
+      ],
+      "commits": 17,
+      "first": "2026-09-07T06:56:36Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:17:49Z",
+      "name": "p2p-ttt",
+      "primary_category": "games",
+      "slug": "p2p-ttt",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/p2p-ttt"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 154,
+      "first": "2026-10-23T20:16:09Z",
+      "has_arch": false,
+      "last": "2026-11-03T02:39:34Z",
+      "name": "pp-livive-net",
+      "primary_category": "games",
+      "slug": "pp-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "python",
+        "static",
+        "tts",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/pp-livive-net"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 49,
+      "first": "2026-11-16T04:39:36Z",
+      "has_arch": false,
+      "last": "2026-11-30T07:43:12Z",
+      "name": "pri-livive-net",
+      "primary_category": "games",
+      "slug": "pri-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript"
+      ],
+      "url": "github.com/jpeckenpaugh/pri-livive-net"
+    },
+    {
+      "categories": [
+        "education"
+      ],
+      "commits": 4,
+      "first": "2026-02-08T02:24:37Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:45:07Z",
+      "name": "python_classes",
+      "primary_category": "education",
+      "slug": "python_classes",
+      "tags": [
+        "python"
+      ],
+      "url": "github.com/jpeckenpaugh/python_classes"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "dev-tools"
+      ],
+      "commits": 41,
+      "first": "2026-09-09T08:49:07Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:25:19Z",
+      "name": "qsbc",
+      "primary_category": "ai-ml",
+      "slug": "qsbc",
+      "tags": [
+        "article",
+        "browser",
+        "cli",
+        "dataset",
+        "deterministic",
+        "model",
+        "python",
+        "rl",
+        "server",
+        "tool"
+      ],
+      "url": "github.com/jpeckenpaugh/qsbc"
+    },
+    {
+      "categories": [
+        "ai-ml"
+      ],
+      "commits": 14,
+      "first": "2026-10-08T04:02:02Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:25:22Z",
+      "name": "rag-data-synthesizer",
+      "primary_category": "ai-ml",
+      "slug": "rag-data-synthesizer",
+      "tags": [
+        "dataset",
+        "deterministic",
+        "python",
+        "rag"
+      ],
+      "url": "github.com/jpeckenpaugh/rag-data-synthesizer"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "web-apps"
+      ],
+      "commits": 31,
+      "first": "2026-10-08T08:55:34Z",
+      "has_arch": false,
+      "last": "2026-10-29T02:48:52Z",
+      "name": "rag-poc",
+      "primary_category": "ai-ml",
+      "slug": "rag-poc",
+      "tags": [
+        "browser",
+        "dataset",
+        "demo",
+        "deterministic",
+        "edge",
+        "javascript",
+        "model",
+        "onnx",
+        "rag",
+        "rl",
+        "server",
+        "static",
+        "typescript",
+        "webgpu",
+        "webllm"
+      ],
+      "url": "github.com/jpeckenpaugh/rag-poc"
+    },
+    {
+      "categories": [
+        "ai-ml"
+      ],
+      "commits": 19,
+      "first": "2026-10-28T10:10:39Z",
+      "has_arch": false,
+      "last": "2026-10-29T00:45:01Z",
+      "name": "rasp-livive-net",
+      "primary_category": "ai-ml",
+      "slug": "rasp-livive-net",
+      "tags": [
+        "browser",
+        "deterministic",
+        "javascript",
+        "library",
+        "python",
+        "rust",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/rasp-livive-net"
+    },
+    {
+      "categories": [],
+      "commits": 9,
+      "first": "2026-12-06T23:02:21Z",
+      "has_arch": false,
+      "last": "2026-12-06T23:50:58Z",
+      "name": "reflections",
+      "primary_category": "uncategorized",
+      "slug": "reflections",
+      "tags": [
+        "article",
+        "cli",
+        "dataset",
+        "deterministic",
+        "model",
+        "no_std",
+        "static",
+        "tool",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/reflections"
+    },
+    {
+      "categories": [
+        "education",
+        "vision-kinematics"
+      ],
+      "commits": 37,
+      "first": "2026-10-22T00:18:41Z",
+      "has_arch": false,
+      "last": "2026-10-25T11:28:21Z",
+      "name": "rigd-livive-net",
+      "primary_category": "vision-kinematics",
+      "slug": "rigd-livive-net",
+      "tags": [
+        "asl",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "python",
+        "rl",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/rigd-livive-net"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 3,
+      "first": "2026-11-18T17:03:33Z",
+      "has_arch": false,
+      "last": "2026-11-18T17:17:29Z",
+      "name": "rj-livive-net",
+      "primary_category": "games",
+      "slug": "rj-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/rj-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "games"
+      ],
+      "commits": 63,
+      "first": "2026-10-13T21:26:43Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:17:46Z",
+      "name": "rl-livive-net",
+      "primary_category": "ai-ml",
+      "slug": "rl-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "model",
+        "onnx",
+        "pyodide",
+        "python",
+        "rl",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/rl-livive-net"
+    },
+    {
+      "categories": [
+        "dev-tools"
+      ],
+      "commits": 12,
+      "first": "2026-06-24T10:12:07Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:34:43Z",
+      "name": "roblox-api-database",
+      "primary_category": "dev-tools",
+      "slug": "roblox-api-database",
+      "tags": [
+        "cli",
+        "library",
+        "python",
+        "static",
+        "tool"
+      ],
+      "url": "github.com/jpeckenpaugh/roblox-api-database"
+    },
+    {
+      "categories": [
+        "vision-kinematics",
+        "web-apps"
+      ],
+      "commits": 30,
+      "first": "2026-09-08T02:06:21Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:29:52Z",
+      "name": "robot-motion-studio",
+      "primary_category": "vision-kinematics",
+      "slug": "robot-motion-studio",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/robot-motion-studio"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 63,
+      "first": "2025-12-22T07:56:11Z",
+      "has_arch": false,
+      "last": "2026-12-02T16:43:07Z",
+      "name": "seekdepth-game",
+      "primary_category": "games",
+      "slug": "seekdepth-game",
+      "tags": [
+        "browser",
+        "deterministic",
+        "javascript",
+        "python",
+        "static",
+        "typescript"
+      ],
+      "url": "github.com/jpeckenpaugh/seekdepth-game"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "education"
+      ],
+      "commits": 13,
+      "first": "2026-07-05T00:02:44Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:25:00Z",
+      "name": "seekdepth.org",
+      "primary_category": "education",
+      "slug": "seekdepth.org",
+      "tags": [
+        "article",
+        "deterministic"
+      ],
+      "url": "github.com/jpeckenpaugh/seekdepth.org"
+    },
+    {
+      "categories": [
+        "ai-ml"
+      ],
+      "commits": 76,
+      "first": "2026-07-06T04:25:30Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:24:50Z",
+      "name": "sm3",
+      "primary_category": "ai-ml",
+      "slug": "sm3",
+      "tags": [
+        "article",
+        "browser",
+        "cli",
+        "demo",
+        "deterministic",
+        "edge",
+        "javascript",
+        "model",
+        "python",
+        "sqlite",
+        "static",
+        "typescript"
+      ],
+      "url": "github.com/jpeckenpaugh/sm3"
+    },
+    {
+      "categories": [
+        "dev-tools"
+      ],
+      "commits": 12,
+      "first": "2026-10-21T09:33:57Z",
+      "has_arch": false,
+      "last": "2026-10-22T02:53:35Z",
+      "name": "snap-cite-livive-net",
+      "primary_category": "dev-tools",
+      "slug": "snap-cite-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "python",
+        "rl",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/snap-cite-livive-net"
+    },
+    {
+      "categories": [
+        "dev-tools",
+        "web-apps"
+      ],
+      "commits": 15,
+      "first": "2026-10-15T22:42:31Z",
+      "has_arch": false,
+      "last": "2026-10-20T09:45:51Z",
+      "name": "snow-compliance-demo",
+      "primary_category": "web-apps",
+      "slug": "snow-compliance-demo",
+      "tags": [
+        "browser",
+        "dataset",
+        "demo",
+        "deterministic",
+        "python",
+        "rl",
+        "sqlite",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/snow-compliance-demo"
+    },
+    {
+      "categories": [
+        "web-apps"
+      ],
+      "commits": 17,
+      "first": "2026-10-18T00:05:48Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:34:30Z",
+      "name": "snow-cuad",
+      "primary_category": "web-apps",
+      "slug": "snow-cuad",
+      "tags": [
+        "article",
+        "dataset",
+        "deterministic",
+        "python"
+      ],
+      "url": "github.com/jpeckenpaugh/snow-cuad"
+    },
+    {
+      "categories": [
+        "dev-tools",
+        "games"
+      ],
+      "commits": 6,
+      "first": "2026-10-15T16:21:24Z",
+      "has_arch": false,
+      "last": "2026-10-23T13:15:03Z",
+      "name": "sprites-livive-net",
+      "primary_category": "dev-tools",
+      "slug": "sprites-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/sprites-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "education"
+      ],
+      "commits": 11,
+      "first": "2026-11-30T18:23:52Z",
+      "has_arch": false,
+      "last": "2026-12-03T03:42:28Z",
+      "name": "tbb-livive-net",
+      "primary_category": "education",
+      "slug": "tbb-livive-net",
+      "tags": [
+        "article",
+        "deterministic"
+      ],
+      "url": "github.com/jpeckenpaugh/tbb-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "education"
+      ],
+      "commits": 15,
+      "first": "2026-10-07T07:37:18Z",
+      "has_arch": false,
+      "last": "2026-11-09T08:07:13Z",
+      "name": "tc-livive-org",
+      "primary_category": "education",
+      "slug": "tc-livive-org",
+      "tags": [
+        "browser",
+        "dataset",
+        "demo",
+        "deterministic",
+        "javascript",
+        "model",
+        "onnx",
+        "python",
+        "static",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/tc-livive-org"
+    },
+    {
+      "categories": [
+        "education"
+      ],
+      "commits": 13,
+      "first": "2026-10-04T17:46:51Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:31:55Z",
+      "name": "tech-livive-net",
+      "primary_category": "education",
+      "slug": "tech-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "python",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/tech-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "infrastructure"
+      ],
+      "commits": 29,
+      "first": "2026-12-02T07:05:00Z",
+      "has_arch": false,
+      "last": "2026-12-02T22:29:58Z",
+      "name": "theseus-livive-net",
+      "primary_category": "infrastructure",
+      "slug": "theseus-livive-net",
+      "tags": [
+        "article",
+        "browser",
+        "dataset",
+        "deterministic",
+        "javascript",
+        "library",
+        "model",
+        "no_std",
+        "python",
+        "rl",
+        "rust",
+        "static",
+        "tts",
+        "typescript",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/theseus-livive-net"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 32,
+      "first": "2026-09-08T09:45:03Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:17:50Z",
+      "name": "threat-sweep",
+      "primary_category": "games",
+      "slug": "threat-sweep",
+      "tags": [
+        "browser",
+        "cli",
+        "demo",
+        "deterministic",
+        "edge",
+        "javascript",
+        "python",
+        "rl",
+        "server",
+        "sqlite",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/threat-sweep"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "dev-tools"
+      ],
+      "commits": 25,
+      "first": "2026-12-02T23:23:53Z",
+      "has_arch": false,
+      "last": "2026-12-03T06:01:51Z",
+      "name": "tool-ops-livive-net",
+      "primary_category": "dev-tools",
+      "slug": "tool-ops-livive-net",
+      "tags": [
+        "cli",
+        "deterministic",
+        "javascript",
+        "library",
+        "mcp",
+        "python",
+        "rl",
+        "server",
+        "sqlite",
+        "tool"
+      ],
+      "url": "github.com/jpeckenpaugh/tool-ops-livive-net"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "education"
+      ],
+      "commits": 15,
+      "first": "2026-10-19T21:52:51Z",
+      "has_arch": false,
+      "last": "2026-10-20T21:54:43Z",
+      "name": "trot-livive-net",
+      "primary_category": "ai-ml",
+      "slug": "trot-livive-net",
+      "tags": [
+        "article",
+        "browser",
+        "dataset",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "model",
+        "onnx",
+        "python",
+        "rust",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/trot-livive-net"
+    },
+    {
+      "categories": [
+        "games",
+        "infrastructure"
+      ],
+      "commits": 11,
+      "first": "2026-12-06T21:43:58Z",
+      "has_arch": false,
+      "last": "2026-12-06T23:19:12Z",
+      "name": "umpire-livive-net",
+      "primary_category": "infrastructure",
+      "slug": "umpire-livive-net",
+      "tags": [
+        "browser",
+        "cli",
+        "deterministic",
+        "javascript",
+        "library",
+        "no_std",
+        "python",
+        "rust",
+        "static",
+        "tool",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/umpire-livive-net"
+    },
+    {
+      "categories": [
+        "language-learning"
+      ],
+      "commits": 11,
+      "first": "2026-08-19T05:42:25Z",
+      "has_arch": false,
+      "last": "2026-11-09T08:07:13Z",
+      "name": "vibe-hindi-language-tutor",
+      "primary_category": "language-learning",
+      "slug": "vibe-hindi-language-tutor",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static",
+        "tts"
+      ],
+      "url": "github.com/jpeckenpaugh/vibe-hindi-language-tutor"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 11,
+      "first": "2026-08-18T21:19:12Z",
+      "has_arch": false,
+      "last": "2026-10-18T11:17:52Z",
+      "name": "vibe-tic-tac-toe",
+      "primary_category": "games",
+      "slug": "vibe-tic-tac-toe",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "server",
+        "sqlite",
+        "static",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/vibe-tic-tac-toe"
+    },
+    {
+      "categories": [
+        "ai-ml",
+        "web-apps"
+      ],
+      "commits": 48,
+      "first": "2026-09-08T06:23:12Z",
+      "has_arch": false,
+      "last": "2026-11-09T08:12:59Z",
+      "name": "vid-factory",
+      "primary_category": "web-apps",
+      "slug": "vid-factory",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "edge",
+        "javascript",
+        "library",
+        "model",
+        "python",
+        "server",
+        "sqlite",
+        "static",
+        "tts",
+        "wasm",
+        "webgpu",
+        "webllm"
+      ],
+      "url": "github.com/jpeckenpaugh/vid-factory"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 6,
+      "first": "2026-11-25T17:07:53Z",
+      "has_arch": false,
+      "last": "2026-11-25T17:36:18Z",
+      "name": "vt-livive-net",
+      "primary_category": "games",
+      "slug": "vt-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/vt-livive-net"
+    },
+    {
+      "categories": [
+        "dev-tools",
+        "infrastructure"
+      ],
+      "commits": 75,
+      "first": "2026-10-29T09:28:15Z",
+      "has_arch": false,
+      "last": "2026-11-30T13:52:48Z",
+      "name": "wasm-fb-livive-net",
+      "primary_category": "infrastructure",
+      "slug": "wasm-fb-livive-net",
+      "tags": [
+        "article",
+        "browser",
+        "cli",
+        "deterministic",
+        "godot",
+        "javascript",
+        "library",
+        "no_std",
+        "python",
+        "rl",
+        "rust",
+        "server",
+        "sqlite",
+        "static",
+        "tts",
+        "typescript",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/wasm-fb-livive-net"
+    },
+    {
+      "categories": [
+        "education",
+        "infrastructure"
+      ],
+      "commits": 6,
+      "first": "2026-10-18T11:30:15Z",
+      "has_arch": false,
+      "last": "2026-10-18T13:36:47Z",
+      "name": "wasm-livive-net",
+      "primary_category": "education",
+      "slug": "wasm-livive-net",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "model",
+        "onnx",
+        "pyodide",
+        "rag",
+        "rl",
+        "sqlite",
+        "static",
+        "wasm",
+        "webgpu",
+        "webllm"
+      ],
+      "url": "github.com/jpeckenpaugh/wasm-livive-net"
+    },
+    {
+      "categories": [
+        "web-apps"
+      ],
+      "commits": 82,
+      "first": "2026-10-17T01:05:50Z",
+      "has_arch": false,
+      "last": "2026-12-03T05:32:16Z",
+      "name": "www-livive-net",
+      "primary_category": "web-apps",
+      "slug": "www-livive-net",
+      "tags": [
+        "article",
+        "browser",
+        "demo",
+        "deterministic",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/www-livive-net"
+    },
+    {
+      "categories": [
+        "games"
+      ],
+      "commits": 7,
+      "first": "2026-11-30T06:58:54Z",
+      "has_arch": false,
+      "last": "2026-11-30T07:49:43Z",
+      "name": "wwyd-livive-net",
+      "primary_category": "games",
+      "slug": "wwyd-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "javascript",
+        "static"
+      ],
+      "url": "github.com/jpeckenpaugh/wwyd-livive-net"
+    },
+    {
+      "categories": [
+        "language-learning"
+      ],
+      "commits": 16,
+      "first": "2026-10-18T08:14:36Z",
+      "has_arch": false,
+      "last": "2026-10-20T21:54:43Z",
+      "name": "yds-livive-net",
+      "primary_category": "language-learning",
+      "slug": "yds-livive-net",
+      "tags": [
+        "browser",
+        "demo",
+        "deterministic",
+        "javascript",
+        "model",
+        "onnx",
+        "static",
+        "tts",
+        "typescript",
+        "wasm",
+        "webgpu"
+      ],
+      "url": "github.com/jpeckenpaugh/yds-livive-net"
+    }
+  ],
+  "generated_from": "manifest+repo files",
+  "schema": 1
+}

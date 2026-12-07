@@ -10,7 +10,15 @@
 const DEFAULT_DATA_BASE = "data/";
 const SUPPORTED_SCHEMAS = [1, 2, 3, 4];
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
-const VIEWS = ["browse", "timeline", "constellation", "graph"];
+const VIEWS = ["browse", "timeline", "architecture", "constellation", "graph"];
+const ARCH_LAYERS = ["code", "runtime", "data", "provider", "deployment"];
+const ARCH_LAYER_LABELS = {
+  code: "Code",
+  runtime: "Runtime",
+  data: "Data",
+  provider: "Provider",
+  deployment: "Deployment",
+};
 const COMPONENT_COLORS = [
   "#82c7ff", "#ffcf7a", "#9be3a0", "#f4a7c6", "#c7a8ff", "#ff9f80",
   "#7fe0d4", "#d8df79", "#f0b3ff", "#8eb6ff",
@@ -55,6 +63,34 @@ const state = {
     showUnresolved: false,
     hideMentions: true,
   },
+  search: {
+    available: false,
+    loading: false,
+    loaded: false,
+    entries: [],
+    query: "",
+    open: false,
+    activeIndex: -1,
+  },
+  arch: {
+    index: null,
+    slug: null,
+    error: null,
+    selectedShort: null,
+    urlShort: null,
+    snapshot: null,
+    snapshotError: null,
+    snapshotLoading: false,
+    diff: null,
+    diffError: null,
+    diffLoading: false,
+    hiddenLayers: new Set(),
+    snapshotCache: new Map(),
+    diffCache: new Map(),
+    indexCache: new Map(),
+    snapshotSeq: 0,
+    diffSeq: 0,
+  },
 };
 
 const els = {};
@@ -73,6 +109,9 @@ function init() {
   state.tag = params.get("tag");
   state.graphAsOfTs = parseAsof(params.get("gasof"));
   state.graphCompareTs = parseAsof(params.get("gcompare"));
+  state.arch.urlShort = params.get("archsha");
+  state.search.query = params.get("q") || "";
+  if (els.searchInput) els.searchInput.value = state.search.query;
   setTabs();
   loadManifest();
 }
@@ -81,7 +120,8 @@ function cacheElements() {
   const ids = [
     "brand-version", "footer-version",
     "meta-repo", "meta-horizon", "meta-tool", "meta-fingerprint",
-    "tab-browse", "tab-timeline", "tab-constellation", "tab-graph",
+    "tab-browse", "tab-timeline", "tab-architecture", "tab-constellation", "tab-graph",
+    "global-search", "search-input", "search-status", "search-results",
     "browse-panel", "browse-stats", "browse-status", "browse-scope",
     "browse-categories", "browse-tags", "browse-list", "browse-list-stats",
     "controls-panel", "repo-select", "res-select", "asof-input", "first-btn", "latest-btn",
@@ -92,6 +132,9 @@ function cacheElements() {
     "references-count", "references-list", "referenced-by-count", "referenced-by-list",
     "compare-select", "delta-body",
     "commits-panel", "commits-count", "commit-filter", "commits-shown", "commit-list",
+    "architecture-panel", "arch-stats", "arch-status", "arch-empty", "arch-body",
+    "arch-anchors", "arch-anchor-note", "arch-layers", "arch-graph",
+    "arch-snapshot-note", "arch-node-detail", "arch-diff", "arch-diff-note",
     "constellation-panel", "constellation-res", "constellation-stats",
     "constellation-status", "constellation-chart",
     "graph-panel", "graph-stats", "graph-status", "graph-chart",
@@ -146,6 +189,26 @@ function bindEvents() {
   els.graphTagFilter.addEventListener("change", () => setScope(state.cat, els.graphTagFilter.value || null));
   els.graphAsOf.addEventListener("change", handleGraphAsOfChange);
   els.graphCompare.addEventListener("change", handleGraphCompareChange);
+
+  if (els.searchInput) {
+    els.searchInput.addEventListener("focus", handleSearchFocus);
+    els.searchInput.addEventListener("input", handleSearchInput);
+    els.searchInput.addEventListener("keydown", handleSearchKeydown);
+  }
+  if (els.searchResults) {
+    els.searchResults.addEventListener("mousedown", (event) => event.preventDefault());
+    els.searchResults.addEventListener("click", handleSearchResultClick);
+  }
+  document.addEventListener("keydown", handleGlobalSearchKeydown);
+  document.addEventListener("click", handleDocumentClickForSearch);
+
+  els.archAnchors.addEventListener("click", handleArchAnchorClick);
+  els.archLayers.addEventListener("click", handleArchLayerClick);
+  els.archGraph.addEventListener("pointerover", handleArchNodePointer);
+  els.archGraph.addEventListener("pointerout", handleArchNodePointer);
+  els.archGraph.addEventListener("focusin", handleArchNodeFocus);
+  els.archGraph.addEventListener("focus", handleArchNodeFocus, true);
+  els.archGraph.addEventListener("focusout", handleArchNodeFocus);
 }
 
 function handleGraphFilterChange() {
@@ -192,6 +255,7 @@ async function loadManifest() {
     renderGraphTaxonomyOptions();
     updateTabAvailability();
     if (taxonomyAvailable()) loadBrowseIndex();
+    loadSearchIndex();
 
     const params = new URLSearchParams(window.location.search);
     const wanted = params.get("repo");
@@ -220,6 +284,7 @@ async function loadRepo(meta, options) {
   state.repo = null;
   state.repoSlug = meta.slug;
   state.compareIndex = null;
+  resetArchitectureForRepo(meta, opts.fromUrl === true);
   els.repoSelect.value = meta.slug;
   renderHeader();
   clearError();
@@ -256,6 +321,9 @@ async function loadRepo(meta, options) {
     renderResolutionOptions();
     renderWorkspace();
     renderCommits();
+    await ensureArchitecture(meta, seq);
+    if (seq !== state.loadSeq) return;
+    updateTabAvailability();
     applyView();
 
     const anchorCount = resolution ? currentAnchors().length : 0;
@@ -356,6 +424,231 @@ async function sha256Hex(bytes) {
   }
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+/* -------------------------------------------------------------------------
+ * Global search
+ * ---------------------------------------------------------------------- */
+
+async function loadSearchIndex() {
+  if (state.search.loading || state.search.loaded) return;
+  state.search.loading = true;
+  try {
+    const data = await fetchJson(state.dataBase + "search.json");
+    if (!data || !Array.isArray(data.entries)) {
+      throw new Error("search.json is missing an entries array.");
+    }
+    state.search.entries = data.entries
+      .filter((entry) => entry && typeof entry.slug === "string")
+      .sort((a, b) => {
+        const nameDiff = String(a.name || "").localeCompare(String(b.name || ""));
+        if (nameDiff) return nameDiff;
+        return String(a.slug).localeCompare(String(b.slug));
+      });
+    state.search.available = true;
+    state.search.loaded = true;
+    if (els.globalSearch) els.globalSearch.hidden = false;
+    if (state.search.query) state.search.open = true;
+    renderSearchResults();
+  } catch {
+    // Older exports have no search index. Search is an optional enhancement.
+    state.search.available = false;
+    state.search.loaded = true;
+    state.search.entries = [];
+    if (els.globalSearch) els.globalSearch.hidden = true;
+  } finally {
+    state.search.loading = false;
+  }
+}
+
+function searchHaystack(entry) {
+  const parts = [entry.name, entry.slug, entry.url];
+  for (const category of Array.isArray(entry.categories) ? entry.categories : []) {
+    parts.push(category, categoryLabel(category));
+  }
+  for (const tag of Array.isArray(entry.tags) ? entry.tags : []) {
+    parts.push(tag, tagLabel(tag));
+  }
+  return parts.filter(Boolean).join(" ").toLowerCase();
+}
+
+function searchMatches(query) {
+  const needle = String(query || "").trim().toLowerCase();
+  if (!needle) return [];
+  return state.search.entries.filter((entry) => searchHaystack(entry).includes(needle));
+}
+
+function searchPrimaryCategory(entry) {
+  if (entry.primary_category) return entry.primary_category;
+  const categories = Array.isArray(entry.categories) ? entry.categories : [];
+  return categories[0] || "uncategorized";
+}
+
+function renderSearchResults() {
+  if (!els.searchInput || !els.searchResults || !state.search.available) return;
+
+  const query = state.search.query.trim();
+  const matches = searchMatches(query);
+  const listOpen = state.search.open && Boolean(query);
+  const active = state.search.activeIndex;
+
+  if (!query) {
+    els.searchStatus.textContent = state.search.open
+      ? `Type to search ${state.search.entries.length} repositor${state.search.entries.length === 1 ? "y" : "ies"}.`
+      : "";
+    els.searchResults.hidden = true;
+    els.searchResults.innerHTML = "";
+    els.searchInput.setAttribute("aria-expanded", "false");
+    els.searchInput.removeAttribute("aria-activedescendant");
+    return;
+  }
+
+  if (matches.length === 0) {
+    els.searchStatus.textContent = `No repositories match “${query}”.`;
+    els.searchResults.hidden = true;
+    els.searchResults.innerHTML = "";
+    els.searchInput.setAttribute("aria-expanded", "false");
+    els.searchInput.removeAttribute("aria-activedescendant");
+    return;
+  }
+
+  state.search.activeIndex = active >= 0 && active < matches.length ? active : -1;
+  els.searchStatus.textContent = `${matches.length} match${matches.length === 1 ? "" : "es"} for “${query}”. Use ↑/↓ then Enter.`;
+  els.searchResults.hidden = !listOpen;
+  els.searchResults.innerHTML = matches.map((entry, index) => {
+    const primary = searchPrimaryCategory(entry);
+    const tags = (Array.isArray(entry.tags) ? entry.tags : []).slice(0, 3);
+    const tagMarkup = tags.map((tag) => `<span class="search-tag">${escapeHtml(tagLabel(tag))}</span>`).join("");
+    const archMarkup = entry.has_arch
+      ? '<span class="search-badge search-badge-arch">Architecture</span>'
+      : "";
+    const isActive = index === state.search.activeIndex;
+    return `
+      <li id="search-option-${index}" class="search-result${isActive ? " is-active" : ""}"
+        role="option" aria-selected="${isActive ? "true" : "false"}" data-search-slug="${escapeHtml(entry.slug)}">
+        <span class="search-result-main">
+          <span class="search-result-name">${escapeHtml(entry.name || entry.slug)}</span>
+          <span class="search-result-meta">${escapeHtml(categoryLabel(primary))}</span>
+        </span>
+        <span class="search-result-side">
+          <span class="search-result-tags">${tagMarkup}</span>
+          ${archMarkup}
+        </span>
+      </li>`;
+  }).join("");
+  els.searchInput.setAttribute("aria-expanded", listOpen ? "true" : "false");
+  if (listOpen && state.search.activeIndex >= 0) {
+    els.searchInput.setAttribute("aria-activedescendant", `search-option-${state.search.activeIndex}`);
+  } else {
+    els.searchInput.removeAttribute("aria-activedescendant");
+  }
+}
+
+function setSearchOpen(open) {
+  state.search.open = Boolean(open);
+  if (!state.search.open) state.search.activeIndex = -1;
+  renderSearchResults();
+}
+
+function focusSearch() {
+  if (!els.searchInput || !state.search.available) return;
+  els.searchInput.focus();
+  els.searchInput.select();
+}
+
+function handleSearchFocus() {
+  if (!state.search.available) return;
+  state.search.open = true;
+  renderSearchResults();
+}
+
+function handleSearchInput() {
+  state.search.query = els.searchInput.value;
+  state.search.activeIndex = -1;
+  state.search.open = true;
+  renderSearchResults();
+  syncUrl();
+}
+
+function handleSearchKeydown(event) {
+  if (!state.search.available) return;
+  const matches = searchMatches(state.search.query);
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+    if (!state.search.open) state.search.open = true;
+    if (matches.length > 0) {
+      state.search.activeIndex = (state.search.activeIndex + 1) % matches.length;
+      renderSearchResults();
+    }
+    return;
+  }
+  if (event.key === "ArrowUp") {
+    event.preventDefault();
+    if (!state.search.open) state.search.open = true;
+    if (matches.length > 0) {
+      state.search.activeIndex = state.search.activeIndex <= 0
+        ? matches.length - 1
+        : state.search.activeIndex - 1;
+      renderSearchResults();
+    }
+    return;
+  }
+  if (event.key === "Enter") {
+    if (!state.search.query.trim()) return;
+    event.preventDefault();
+    const chosen = state.search.activeIndex >= 0 ? matches[state.search.activeIndex] : matches[0];
+    if (chosen) openSearchResult(chosen.slug);
+    return;
+  }
+  if (event.key === "Escape") {
+    if (state.search.open) {
+      event.preventDefault();
+      setSearchOpen(false);
+      els.searchInput.blur();
+    }
+  }
+}
+
+function handleGlobalSearchKeydown(event) {
+  if (!state.search.available || !els.searchInput) return;
+  const key = String(event.key || "").toLowerCase();
+  if (key === "escape" && state.search.open) {
+    setSearchOpen(false);
+    return;
+  }
+  const commandK = (event.metaKey || event.ctrlKey) && key === "k";
+  const slash = event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey;
+  if (commandK || (slash && !isEditableTarget(event.target))) {
+    event.preventDefault();
+    focusSearch();
+  }
+}
+
+function handleDocumentClickForSearch(event) {
+  if (!state.search.open || !els.globalSearch) return;
+  if (!els.globalSearch.contains(event.target)) setSearchOpen(false);
+}
+
+function handleSearchResultClick(event) {
+  const row = event.target.closest("[data-search-slug]");
+  if (!row) return;
+  event.preventDefault();
+  openSearchResult(row.getAttribute("data-search-slug"));
+}
+
+function openSearchResult(slug) {
+  const meta = findRepoMeta(String(slug || ""));
+  if (!meta) return;
+  setSearchOpen(false);
+  if (els.searchInput) els.searchInput.blur();
+  state.view = "timeline";
+  loadRepo(meta, { resValue: state.resSeconds, asofTs: state.asofTs });
+}
+
+function isEditableTarget(target) {
+  if (!target || target.nodeType !== 1) return false;
+  const tag = target.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
 }
 
 /* -------------------------------------------------------------------------
@@ -1644,7 +1937,7 @@ function normalizeView(value) {
 }
 
 function tabButtons() {
-  return [els.tabBrowse, els.tabTimeline, els.tabConstellation, els.tabGraph].filter(Boolean);
+  return [els.tabBrowse, els.tabTimeline, els.tabArchitecture, els.tabConstellation, els.tabGraph].filter(Boolean);
 }
 
 function graphAvailable() {
@@ -1662,8 +1955,10 @@ function graphAvailable() {
 function updateTabAvailability() {
   const graphOk = graphAvailable();
   const browseOk = taxonomyAvailable();
+  const archOk = archAvailable();
   els.tabGraph.hidden = !graphOk;
   els.tabBrowse.hidden = !browseOk;
+  els.tabArchitecture.hidden = !archOk;
   if (!graphOk && state.view === "graph") state.view = browseOk ? "browse" : "timeline";
   if (!browseOk && state.view === "browse") state.view = "timeline";
   setTabs();
@@ -1688,6 +1983,7 @@ function applyView() {
   els.browsePanel.hidden = view !== "browse";
   els.controlsPanel.hidden = view !== "timeline";
   els.workspace.hidden = view !== "timeline" || !state.repo;
+  els.architecturePanel.hidden = view !== "architecture";
   els.constellationPanel.hidden = view !== "constellation";
   els.graphPanel.hidden = view !== "graph";
 
@@ -1695,6 +1991,7 @@ function applyView() {
     if (taxonomyAvailable() && !state.browse.loaded && !state.browse.loading) loadBrowseIndex();
     renderBrowse();
   }
+  if (view === "architecture") renderArchitecture();
   if (view === "constellation") loadConstellation();
   if (view === "graph") loadGraph();
   syncUrl();
@@ -1704,6 +2001,7 @@ function activateView(view) {
   if (!VIEWS.includes(view)) return;
   if (view === "graph" && !graphAvailable()) return;
   if (view === "browse" && !taxonomyAvailable()) return;
+  if (view === "architecture" && !archAvailable()) return;
   state.view = view;
   if (view === "timeline") ensureTimelineResolution();
   applyView();
@@ -2660,6 +2958,706 @@ function handleGraphKeydown(event) {
 }
 
 /* -------------------------------------------------------------------------
+ * Architecture
+ * ---------------------------------------------------------------------- */
+
+function resetArchitectureForRepo(meta, keepUrlShort) {
+  state.arch.index = null;
+  state.arch.slug = meta ? meta.slug : null;
+  state.arch.error = null;
+  state.arch.selectedShort = null;
+  if (!keepUrlShort) state.arch.urlShort = null;
+  state.arch.snapshot = null;
+  state.arch.snapshotError = null;
+  state.arch.snapshotLoading = false;
+  state.arch.diff = null;
+  state.arch.diffError = null;
+  state.arch.diffLoading = false;
+  state.arch.hiddenLayers.clear();
+  state.arch.snapshotSeq += 1;
+  state.arch.diffSeq += 1;
+}
+
+function archRepoBase(slug) {
+  return state.dataBase + "arch/" + encodeURIComponent(String(slug || "")) + "/";
+}
+
+function archIndexVerification(meta) {
+  if (!meta) return null;
+  const candidates = [meta.arch];
+  const arch = state.manifest && state.manifest.arch;
+  if (arch && typeof arch === "object") {
+    candidates.push(arch[meta.slug]);
+    if (arch.repos && typeof arch.repos === "object") candidates.push(arch.repos[meta.slug]);
+    if (arch.indexes && typeof arch.indexes === "object") candidates.push(arch.indexes[meta.slug]);
+  }
+  for (const candidate of candidates) {
+    if (!candidate || typeof candidate !== "object") continue;
+    const sha256 = String(candidate.sha256 || "").toLowerCase();
+    if (/^[0-9a-f]{64}$/.test(sha256)) {
+      return { path: candidate.path || null, sha256 };
+    }
+  }
+  return null;
+}
+
+async function fetchVerifiedJson(url, expectedSha256) {
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} ${response.statusText || ""} while fetching ${url}.`.trim());
+  }
+  const bytes = await response.arrayBuffer();
+  const computed = await sha256Hex(bytes);
+  if (computed !== String(expectedSha256).toLowerCase()) {
+    throw new Error(
+      `Integrity check failed for ${url}. Expected sha256 ${expectedSha256} but computed ${computed}.`
+    );
+  }
+  let text;
+  try {
+    text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    throw new Error(`${url} passed the hash check but is not valid UTF-8.`);
+  }
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    throw new Error(`${url} passed the hash check but is not valid JSON: ${errorMessage(error)}`);
+  }
+}
+
+async function ensureArchitecture(meta, seq) {
+  if (!meta) return;
+  const cached = state.arch.indexCache.get(meta.slug);
+  if (cached) {
+    if (seq !== state.loadSeq || state.repoSlug !== meta.slug) return;
+    state.arch.index = cached.index || null;
+    state.arch.error = cached.error || null;
+    state.arch.slug = meta.slug;
+    return;
+  }
+
+  const verification = archIndexVerification(meta);
+  const path = verification && verification.path ? verification.path : `arch/${meta.slug}/index.json`;
+  const url = state.dataBase + path;
+  try {
+    const index = verification && verification.sha256
+      ? await fetchVerifiedJson(url, verification.sha256)
+      : await fetchJson(url);
+    normalizeArchIndex(index, url);
+    state.arch.indexCache.set(meta.slug, { index, error: null });
+    if (seq !== state.loadSeq || state.repoSlug !== meta.slug) return;
+    state.arch.index = index;
+    state.arch.error = null;
+    state.arch.slug = meta.slug;
+  } catch (error) {
+    // No index is a normal state for repositories without architecture data.
+    state.arch.indexCache.set(meta.slug, { index: null, error: errorMessage(error) });
+    if (seq !== state.loadSeq || state.repoSlug !== meta.slug) return;
+    state.arch.index = null;
+    state.arch.error = errorMessage(error);
+    state.arch.slug = meta.slug;
+  }
+}
+
+function normalizeArchIndex(index, source) {
+  if (!index || typeof index !== "object" || Array.isArray(index)) {
+    throw new Error(`${source} is not a JSON object.`);
+  }
+  if (!Array.isArray(index.anchors)) {
+    throw new Error(`${source} is missing an anchors array.`);
+  }
+  index.anchors = index.anchors
+    .filter((anchor) => anchor && typeof anchor.short === "string" && typeof anchor.graph === "string")
+    .map((anchor) => ({
+      ...anchor,
+      reasons: Array.isArray(anchor.reasons) ? anchor.reasons : [],
+      node_count: toFiniteNumber(anchor.node_count),
+      edge_count: toFiniteNumber(anchor.edge_count),
+    }))
+    .sort((a, b) => {
+      const tsDiff = (toFiniteNumber(a.ts) || 0) - (toFiniteNumber(b.ts) || 0);
+      if (tsDiff) return tsDiff;
+      return String(a.short).localeCompare(String(b.short));
+    });
+  return index;
+}
+
+function normalizeArchSnapshot(snapshot, source) {
+  if (!snapshot || typeof snapshot !== "object" || Array.isArray(snapshot)) {
+    throw new Error(`${source} is not a JSON object.`);
+  }
+  snapshot.nodes = Array.isArray(snapshot.nodes) ? snapshot.nodes : [];
+  snapshot.edges = Array.isArray(snapshot.edges) ? snapshot.edges : [];
+  return snapshot;
+}
+
+function archAvailable() {
+  return Boolean(
+    state.arch.index &&
+    state.arch.slug &&
+    state.arch.slug === state.repoSlug
+  );
+}
+
+function archSelectedAnchor() {
+  if (!state.arch.index) return null;
+  const anchors = state.arch.index.anchors;
+  return anchors.find((anchor) => anchor.short === state.arch.selectedShort) || null;
+}
+
+function archNodeFor(key) {
+  if (!state.arch.snapshot || !Array.isArray(state.arch.snapshot.nodes)) return null;
+  return state.arch.snapshot.nodes.find((node) => node.key === key || node.id === key) || null;
+}
+
+function archReasonMarkup(anchor) {
+  if (!Array.isArray(anchor.reasons) || anchor.reasons.length === 0) return "";
+  return anchor.reasons.map((reason) => {
+    const trigger = reason && reason.trigger ? String(reason.trigger) : "reason";
+    const evidence = reason && Array.isArray(reason.evidence) ? reason.evidence.join("\n") : "";
+    return `<span class="arch-reason"${evidence ? ` title="${escapeHtml(evidence)}"` : ""}>${escapeHtml(trigger)}</span>`;
+  }).join("");
+}
+
+function renderArchitecture() {
+  if (!state.arch.index) {
+    renderArchEmpty();
+    return;
+  }
+  const anchors = state.arch.index.anchors;
+  if (anchors.length === 0) {
+    renderArchEmpty("No architecture anchors", "The index exists but contains no usable anchors.");
+    return;
+  }
+
+  els.archBody.hidden = false;
+  els.archEmpty.hidden = true;
+  els.archStatus.textContent = "";
+  els.archEmpty.innerHTML = "";
+
+  const wanted = state.arch.selectedShort || state.arch.urlShort || state.arch.index.latest;
+  const anchor =
+    anchors.find((candidate) => candidate.short === wanted) ||
+    anchors[anchors.length - 1];
+  if (!anchor) {
+    renderArchEmpty();
+    return;
+  }
+  if (state.arch.selectedShort !== anchor.short) {
+    selectArchAnchor(anchor.short, { sync: false });
+  } else {
+    renderArchAnchors();
+    renderArchLayerFilters();
+    renderArchGraph();
+    renderArchDiff();
+    renderArchitectureStats();
+  }
+}
+
+function renderArchEmpty(title, body) {
+  if (!els.archEmpty) return;
+  els.archBody.hidden = true;
+  els.archEmpty.hidden = false;
+  const heading = title || "No architecture data";
+  const slug = state.repoSlug || "this repository";
+  const integrityFailure = state.arch.error && /Integrity check failed/i.test(state.arch.error);
+  const detail = body ||
+    (integrityFailure
+      ? `The architecture index for ${slug} could not be verified: ${state.arch.error}`
+      : `No data/arch/${slug}/index.json was found. This repository was exported without architecture snapshots.`);
+  els.archEmpty.innerHTML = emptyHtml(heading, detail);
+  els.archStats.textContent = "";
+  els.archStatus.textContent = "";
+  els.archAnchors.innerHTML = "";
+  els.archGraph.innerHTML = "";
+  els.archDiff.innerHTML = "";
+  els.archLayers.innerHTML = "";
+}
+
+function renderArchitectureStats() {
+  const index = state.arch.index;
+  if (!index) {
+    els.archStats.textContent = "";
+    return;
+  }
+  const anchor = archSelectedAnchor();
+  const name = (index.repo && (index.repo.name || index.repo.slug)) || state.repoSlug || "repository";
+  const snapshot = state.arch.snapshot;
+  const counts = snapshot && snapshot.stats
+    ? ` · snapshot ${fmtInt((snapshot.nodes || []).length)} nodes / ${fmtInt((snapshot.edges || []).length)} edges`
+    : "";
+  els.archStats.textContent =
+    `${name} · ${index.anchors.length} anchor${index.anchors.length === 1 ? "" : "s"}` +
+    (anchor ? ` · selected ${anchor.short}` : "") +
+    counts;
+}
+
+function renderArchAnchors() {
+  const index = state.arch.index;
+  if (!index) {
+    els.archAnchors.innerHTML = "";
+    return;
+  }
+  const selected = state.arch.selectedShort;
+  els.archAnchorNote.textContent =
+    "Anchors are chronological. Reused anchors share the graph of an earlier snapshot.";
+  els.archAnchors.innerHTML = index.anchors.map((anchor) => {
+    const isSelected = anchor.short === selected;
+    const reused = anchor.kind === "reused";
+    const reusedFrom = anchor.reused_from ? shortShaValue(anchor.reused_from) : "";
+    return `
+      <li class="arch-anchor${isSelected ? " is-selected" : ""}${reused ? " is-reused" : ""}">
+        <button type="button" class="arch-anchor-button" data-arch-short="${escapeHtml(anchor.short)}"
+          aria-current="${isSelected ? "true" : "false"}">
+          <span class="arch-anchor-top">
+            <span class="sha" title="${escapeHtml(anchor.commit || anchor.short)}">${escapeHtml(anchor.short)}</span>
+            <span class="arch-kind arch-kind-${escapeHtml(anchor.kind || "hard")}">${escapeHtml(anchor.kind || "anchor")}</span>
+            ${reused ? '<span class="arch-reused">reused</span>' : ""}
+          </span>
+          <span class="arch-anchor-subject">${escapeHtml(anchor.subject || "(no subject)")}</span>
+          <span class="arch-anchor-meta">
+            ${escapeHtml(formatDateTime(anchor.ts))} ·
+            ${fmtInt(anchor.node_count)} nodes / ${fmtInt(anchor.edge_count)} edges
+          </span>
+          ${reusedFrom ? `<span class="arch-anchor-meta">graph reused from <span class="sha">${escapeHtml(reusedFrom)}</span></span>` : ""}
+          <span class="arch-anchor-reasons">${archReasonMarkup(anchor)}</span>
+        </button>
+      </li>`;
+  }).join("");
+}
+
+function renderArchLayerFilters() {
+  if (!els.archLayers) return;
+  const nodes = state.arch.snapshot && Array.isArray(state.arch.snapshot.nodes)
+    ? state.arch.snapshot.nodes
+    : [];
+  els.archLayers.innerHTML = ARCH_LAYERS.map((layer) => {
+    const count = nodes.filter((node) => node.layer === layer).length;
+    const on = !state.arch.hiddenLayers.has(layer);
+    return `<button type="button" class="arch-layer-toggle${on ? " is-on" : ""}"
+      data-arch-layer="${escapeHtml(layer)}" aria-pressed="${on ? "true" : "false"}">
+      ${escapeHtml(ARCH_LAYER_LABELS[layer])}<span class="count">${fmtInt(count)}</span>
+    </button>`;
+  }).join("");
+}
+
+function selectArchAnchor(short, options) {
+  const opts = options || {};
+  const index = state.arch.index;
+  if (!index) return;
+  const anchor = index.anchors.find((candidate) => candidate.short === short);
+  if (!anchor) return;
+
+  state.arch.selectedShort = anchor.short;
+  state.arch.urlShort = null;
+  state.arch.snapshot = null;
+  state.arch.snapshotError = null;
+  state.arch.snapshotLoading = true;
+  state.arch.diff = null;
+  state.arch.diffError = null;
+  state.arch.diffLoading = Boolean(anchor.diff);
+
+  renderArchAnchors();
+  renderArchLayerFilters();
+  renderArchGraph();
+  renderArchDiff();
+  renderArchitectureStats();
+  if (opts.sync !== false) syncUrl();
+
+  loadArchSnapshot(anchor);
+  loadArchDiff(anchor);
+}
+
+async function loadArchSnapshot(anchor) {
+  const seq = ++state.arch.snapshotSeq;
+  const slug = state.arch.slug;
+  const key = `${slug}:${anchor.graph}`;
+  try {
+    let snapshot;
+    if (state.arch.snapshotCache.has(key)) {
+      snapshot = state.arch.snapshotCache.get(key);
+    } else {
+      const url = archRepoBase(slug) + anchor.graph;
+      snapshot = await fetchJson(url);
+      normalizeArchSnapshot(snapshot, url);
+      state.arch.snapshotCache.set(key, snapshot);
+    }
+    if (seq !== state.arch.snapshotSeq || state.arch.selectedShort !== anchor.short) return;
+    state.arch.snapshot = snapshot;
+    state.arch.snapshotError = null;
+    state.arch.snapshotLoading = false;
+  } catch (error) {
+    if (seq !== state.arch.snapshotSeq || state.arch.selectedShort !== anchor.short) return;
+    state.arch.snapshot = null;
+    state.arch.snapshotError = errorMessage(error);
+    state.arch.snapshotLoading = false;
+  }
+  renderArchLayerFilters();
+  renderArchGraph();
+  renderArchitectureStats();
+}
+
+async function loadArchDiff(anchor) {
+  const seq = ++state.arch.diffSeq;
+  if (!anchor.diff) {
+    state.arch.diff = null;
+    state.arch.diffError = null;
+    state.arch.diffLoading = false;
+    renderArchDiff();
+    return;
+  }
+  const slug = state.arch.slug;
+  const key = `${slug}:${anchor.diff}`;
+  try {
+    let diff;
+    if (state.arch.diffCache.has(key)) {
+      diff = state.arch.diffCache.get(key);
+    } else {
+      const url = archRepoBase(slug) + anchor.diff;
+      diff = await fetchJson(url);
+      if (!diff || typeof diff !== "object" || Array.isArray(diff)) {
+        throw new Error(`${url} is not a JSON object.`);
+      }
+      state.arch.diffCache.set(key, diff);
+    }
+    if (seq !== state.arch.diffSeq || state.arch.selectedShort !== anchor.short) return;
+    state.arch.diff = diff;
+    state.arch.diffError = null;
+    state.arch.diffLoading = false;
+  } catch (error) {
+    if (seq !== state.arch.diffSeq || state.arch.selectedShort !== anchor.short) return;
+    state.arch.diff = null;
+    state.arch.diffError = errorMessage(error);
+    state.arch.diffLoading = false;
+  }
+  renderArchDiff();
+}
+
+function archEdgePath(from, to) {
+  const x1 = from.x + from.w;
+  const y1 = from.y + from.h / 2;
+  const x2 = to.x;
+  const y2 = to.y + to.h / 2;
+  if (x2 >= x1 + 12) {
+    const dx = Math.max(28, (x2 - x1) * 0.5);
+    return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+  }
+  const right = Math.max(x1, to.x + to.w) + 34;
+  return `M ${x1} ${y1} C ${right} ${y1}, ${right} ${y2}, ${x2} ${y2}`;
+}
+
+function archNodeLabel(node) {
+  const label = String(node.label || node.key || node.id || "?");
+  return label.length > 18 ? `${label.slice(0, 17)}…` : label;
+}
+
+function renderArchGraph() {
+  if (!els.archGraph) return;
+  const anchor = archSelectedAnchor();
+  if (!anchor) {
+    els.archGraph.innerHTML = emptyHtml("No snapshot selected", "Select an anchor to render its architecture.");
+    els.archSnapshotNote.textContent = "";
+    return;
+  }
+  if (state.arch.snapshotLoading && !state.arch.snapshot) {
+    els.archSnapshotNote.textContent = `${anchor.short} · loading snapshot…`;
+    els.archGraph.innerHTML = '<p class="section-note">Loading architecture snapshot…</p>';
+    return;
+  }
+  if (state.arch.snapshotError) {
+    els.archSnapshotNote.textContent = `${anchor.short} · snapshot unavailable`;
+    els.archGraph.innerHTML = emptyHtml("Unable to load snapshot", state.arch.snapshotError);
+    return;
+  }
+  const snapshot = state.arch.snapshot;
+  if (!snapshot) {
+    els.archGraph.innerHTML = emptyHtml("No snapshot", "This anchor has no snapshot data.");
+    return;
+  }
+
+  const allNodes = Array.isArray(snapshot.nodes) ? snapshot.nodes : [];
+  const allEdges = Array.isArray(snapshot.edges) ? snapshot.edges : [];
+  const visibleNodes = allNodes.filter((node) => !state.arch.hiddenLayers.has(node.layer));
+  els.archSnapshotNote.textContent =
+    `${anchor.short} · ${formatDateTime(anchor.ts)} · ${anchor.kind || "anchor"} · ` +
+    `${fmtInt(allNodes.length)} nodes / ${fmtInt(allEdges.length)} edges` +
+    (visibleNodes.length !== allNodes.length ? ` (${fmtInt(visibleNodes.length)} shown)` : "");
+
+  if (visibleNodes.length === 0) {
+    els.archGraph.innerHTML = emptyHtml("No visible nodes", "All layers are hidden. Enable a layer filter to show nodes.");
+    return;
+  }
+
+  const padding = 24;
+  const nodeW = 172;
+  const nodeH = 52;
+  const gapX = 46;
+  const gapY = 16;
+  const heading = 34;
+  const groups = new Map(ARCH_LAYERS.map((layer) => [layer, []]));
+  for (const node of visibleNodes) {
+    const layer = groups.has(node.layer) ? node.layer : "provider";
+    groups.get(layer).push(node);
+  }
+  for (const list of groups.values()) {
+    list.sort((a, b) => String(a.key || a.id).localeCompare(String(b.key || b.id)));
+  }
+  const maxRows = Math.max(1, ...Array.from(groups.values(), (list) => list.length));
+  const width = padding * 2 + ARCH_LAYERS.length * nodeW + (ARCH_LAYERS.length - 1) * gapX;
+  const height = padding * 2 + heading + maxRows * nodeH + (maxRows - 1) * gapY;
+
+  const positions = new Map();
+  const columnMarkup = ARCH_LAYERS.map((layer, layerIndex) => {
+    const x = padding + layerIndex * (nodeW + gapX);
+    const headingY = padding + 18;
+    return `<rect class="arch-column" x="${x - 8}" y="${padding}" width="${nodeW + 16}" height="${height - padding * 2}" rx="10"></rect>` +
+      `<text class="arch-column-label" x="${x + nodeW / 2}" y="${headingY}" text-anchor="middle">${escapeHtml(ARCH_LAYER_LABELS[layer])}</text>`;
+  }).join("");
+
+  const nodeMarkup = [];
+  ARCH_LAYERS.forEach((layer, layerIndex) => {
+    const x = padding + layerIndex * (nodeW + gapX);
+    const list = groups.get(layer);
+    list.forEach((node, rowIndex) => {
+      const y = padding + heading + rowIndex * (nodeH + gapY);
+      positions.set(node.key, { x, y, w: nodeW, h: nodeH });
+      const party = node.party === "third" ? "third" : "first";
+      const unresolved = node.status === "unresolved";
+      const classes = [
+        "arch-node",
+        `arch-node-${party}`,
+        `arch-node-layer-${layer}`,
+        unresolved ? "is-unresolved" : "",
+        node.reachable ? "is-reachable" : "",
+        node.deployed ? "is-deployed" : "",
+      ].filter(Boolean).join(" ");
+      const label = archNodeLabel(node);
+      const sub = [node.layer, node.runtime_role || node.status || ""].filter(Boolean).join(" · ");
+      let badges = "";
+      let badgeX = x + nodeW - 20;
+      if (node.deployed) {
+        badges += `<rect class="arch-badge arch-badge-deployed" x="${badgeX - 11}" y="${y + 7}" width="18" height="16" rx="4"></rect>` +
+          `<text class="arch-badge-text" x="${badgeX - 2}" y="${y + 19}" text-anchor="middle">D</text>`;
+        badgeX -= 21;
+      }
+      if (node.reachable) {
+        badges += `<rect class="arch-badge arch-badge-reachable" x="${badgeX - 11}" y="${y + 7}" width="18" height="16" rx="4"></rect>` +
+          `<text class="arch-badge-text" x="${badgeX - 2}" y="${y + 19}" text-anchor="middle">R</text>`;
+      }
+      const title = `${node.label || node.key} — ${node.layer || "layer"} · ${party}-party · ${node.status || "observed"}` +
+        (node.reachable ? " · reachable" : "") + (node.deployed ? " · deployed" : "");
+      nodeMarkup.push(`<g class="${classes}" data-arch-node="${escapeHtml(node.key || node.id)}" tabindex="0" role="button"
+          aria-label="${escapeHtml(title)}">
+        <title>${escapeHtml(title)}</title>
+        <rect x="${x}" y="${y}" width="${nodeW}" height="${nodeH}" rx="8"></rect>
+        <text class="arch-node-label" x="${x + 10}" y="${y + 21}">${escapeHtml(label)}</text>
+        <text class="arch-node-sub" x="${x + 10}" y="${y + 38}">${escapeHtml(sub)}</text>
+        ${badges}
+      </g>`);
+    });
+  });
+
+  const nodeById = new Map(allNodes.map((node) => [node.id, node]));
+  const nodeByKey = new Map(allNodes.map((node) => [node.key, node]));
+  const edgeMarkup = allEdges.map((edge) => {
+    const fromNode = positions.has(edge.from) ? nodeByKey.get(edge.from) : nodeById.get(edge.from);
+    const toNode = nodeByKey.get(edge.to) || nodeById.get(edge.to);
+    if (!fromNode || !toNode || !positions.has(fromNode.key) || !positions.has(toNode.key)) return "";
+    const fromPos = positions.get(fromNode.key);
+    const toPos = positions.get(toNode.key);
+    const party = fromNode.party === "third" ? "third" : "first";
+    const unresolved = toNode.status === "unresolved" || edge.status === "unresolved";
+    const title = `${fromNode.label || fromNode.key} ${edge.type || "→"} ${toNode.label || toNode.key}` +
+      (unresolved ? " (unresolved target)" : "");
+    return `<path class="arch-edge arch-edge-${party}${unresolved ? " is-unresolved" : ""}"
+      d="${archEdgePath(fromPos, toPos)}" data-arch-edge="${escapeHtml(edge.key || edge.id || "")}">
+      <title>${escapeHtml(title)}</title>
+    </path>`;
+  }).join("");
+
+  els.archGraph.innerHTML =
+    `<svg class="arch-svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"
+      role="img" aria-label="Architecture graph with ${visibleNodes.length} nodes and ${allEdges.length} edges">
+      ${columnMarkup}
+      <g class="arch-edges">${edgeMarkup}</g>
+      <g class="arch-nodes">${nodeMarkup.join("")}</g>
+    </svg>`;
+}
+
+function renderArchNodeDetail(node) {
+  if (!els.archNodeDetail) return;
+  if (!node) {
+    els.archNodeDetail.innerHTML =
+      '<p class="section-note">Hover or focus a node to see its details. Dashed nodes are unresolved references; dashed curves point at unresolved targets.</p>';
+    return;
+  }
+  const badges = [
+    node.reachable ? '<span class="arch-flag arch-flag-reachable">reachable</span>' : "",
+    node.deployed ? '<span class="arch-flag arch-flag-deployed">deployed</span>' : "",
+    node.status === "unresolved" ? '<span class="arch-flag arch-flag-unresolved">unresolved</span>' : "",
+  ].filter(Boolean).join("");
+  const reachableFrom = Array.isArray(node.reachable_from) && node.reachable_from.length
+    ? `<p class="arch-detail-line"><span class="muted">reachable from</span> ${node.reachable_from.map((value) => `<span class="sha">${escapeHtml(value)}</span>`).join(", ")}</p>`
+    : "";
+  const attributes = node.attributes && typeof node.attributes === "object"
+    ? Object.entries(node.attributes)
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .slice(0, 10)
+      .map(([key, value]) => `<dt>${escapeHtml(key)}</dt><dd>${escapeHtml(String(value))}</dd>`)
+      .join("")
+    : "";
+  els.archNodeDetail.innerHTML =
+    `<div class="arch-detail-head">
+      <p class="arch-detail-title">${escapeHtml(node.label || node.key)}</p>
+      <p class="arch-detail-key sha">${escapeHtml(node.key || node.id || "")}</p>
+    </div>
+    <div class="arch-detail-flags">${badges}</div>
+    <p class="arch-detail-line">${escapeHtml(node.layer || "—")} · ${escapeHtml(node.party || "—")}-party · ${escapeHtml(node.runtime_role || node.kind || "—")}</p>
+    ${reachableFrom}
+    ${attributes ? `<dl class="arch-detail-attrs">${attributes}</dl>` : ""}`;
+}
+
+function renderArchDiff() {
+  if (!els.archDiff) return;
+  const anchor = archSelectedAnchor();
+  if (!anchor) {
+    els.archDiff.innerHTML = "";
+    els.archDiffNote.textContent = "";
+    return;
+  }
+  if (!anchor.diff) {
+    els.archDiffNote.textContent = "Root anchor";
+    els.archDiff.innerHTML = emptyHtml("No previous anchor", "This anchor has no diff because it is the first architecture anchor.");
+    return;
+  }
+  if (state.arch.diffLoading && !state.arch.diff) {
+    els.archDiffNote.textContent = "Loading diff…";
+    els.archDiff.innerHTML = '<p class="section-note">Loading architecture diff…</p>';
+    return;
+  }
+  if (state.arch.diffError) {
+    els.archDiffNote.textContent = "Diff unavailable";
+    els.archDiff.innerHTML = emptyHtml("Unable to load diff", state.arch.diffError);
+    return;
+  }
+  const diff = state.arch.diff;
+  if (!diff) {
+    els.archDiff.innerHTML = emptyHtml("No diff loaded", "The diff was not available.");
+    return;
+  }
+  els.archDiffNote.textContent = `${diff.a || "?"} → ${diff.b || "?"}`;
+
+  const nodesAdded = Array.isArray(diff.nodes_added) ? diff.nodes_added : [];
+  const nodesRemoved = Array.isArray(diff.nodes_removed) ? diff.nodes_removed : [];
+  const nodesChanged = Array.isArray(diff.nodes_changed) ? diff.nodes_changed : [];
+  const edgesAdded = Array.isArray(diff.edges_added) ? diff.edges_added : [];
+  const edgesRemoved = Array.isArray(diff.edges_removed) ? diff.edges_removed : [];
+  const providersAdded = Array.isArray(diff.providers_added) ? diff.providers_added : [];
+  const providersRemoved = Array.isArray(diff.providers_removed) ? diff.providers_removed : [];
+
+  if ([nodesAdded, nodesRemoved, nodesChanged, edgesAdded, edgesRemoved, providersAdded, providersRemoved]
+    .every((list) => list.length === 0)) {
+    els.archDiff.innerHTML = emptyHtml("No structural change", "This anchor reuses the previous snapshot.");
+    return;
+  }
+
+  const nodeItem = (node) => {
+    const flags = [
+      node.reachable ? "reachable" : "",
+      node.deployed ? "deployed" : "",
+      node.party ? `${node.party}-party` : "",
+      node.layer || "",
+    ].filter(Boolean).join(" · ");
+    return `<li><span class="sha">${escapeHtml(node.key || node.id || "?")}</span>` +
+      (node.label ? ` <span>${escapeHtml(node.label)}</span>` : "") +
+      (flags ? ` <span class="muted">${escapeHtml(flags)}</span>` : "") + "</li>";
+  };
+  const edgeItem = (edge) => {
+    return `<li><span class="sha">${escapeHtml(edge.from || "?")}</span> ` +
+      `<span class="arch-diff-type">${escapeHtml(edge.type || "→")}</span> ` +
+      `<span class="sha">${escapeHtml(edge.to || "?")}</span></li>`;
+  };
+  const listGroup = (title, items, render, className) => {
+    if (items.length === 0) return "";
+    return `<div class="arch-diff-group ${className || ""}">
+      <h4>${escapeHtml(title)} <span class="count">${fmtInt(items.length)}</span></h4>
+      <ul>${items.map(render).join("")}</ul>
+    </div>`;
+  };
+  const changedItems = nodesChanged.map((node) => {
+    const changes = node && node.changes && typeof node.changes === "object"
+      ? Object.entries(node.changes).map(([field, change]) => `${field}: ${change}`).join("; ")
+      : "changed";
+    return `<li><span class="sha">${escapeHtml(node.key || node.id || "?")}</span> <span class="muted">${escapeHtml(changes)}</span></li>`;
+  });
+  const providerItems = providersAdded.map((key) => `<li><span class="sha">${escapeHtml(key)}</span></li>`);
+  const providerRemovedItems = providersRemoved.map((key) => `<li><span class="sha">${escapeHtml(key)}</span></li>`);
+
+  els.archDiff.innerHTML =
+    '<div class="arch-diff-grid">' +
+    listGroup("Nodes added", nodesAdded, nodeItem, "is-added") +
+    listGroup("Nodes removed", nodesRemoved, nodeItem, "is-removed") +
+    (changedItems.length
+      ? `<div class="arch-diff-group"><h4>Nodes changed <span class="count">${fmtInt(changedItems.length)}</span></h4><ul>${changedItems.join("")}</ul></div>`
+      : "") +
+    listGroup("Edges added", edgesAdded, edgeItem, "is-added") +
+    listGroup("Edges removed", edgesRemoved, edgeItem, "is-removed") +
+    (providerItems.length
+      ? `<div class="arch-diff-group is-added"><h4>Providers added <span class="count">${fmtInt(providerItems.length)}</span></h4><ul>${providerItems.join("")}</ul></div>`
+      : "") +
+    (providerRemovedItems.length
+      ? `<div class="arch-diff-group is-removed"><h4>Providers removed <span class="count">${fmtInt(providerRemovedItems.length)}</span></h4><ul>${providerRemovedItems.join("")}</ul></div>`
+      : "") +
+    "</div>";
+}
+
+function handleArchAnchorClick(event) {
+  const button = event.target.closest("[data-arch-short]");
+  if (!button) return;
+  event.preventDefault();
+  selectArchAnchor(button.getAttribute("data-arch-short"));
+}
+
+function handleArchLayerClick(event) {
+  const button = event.target.closest("[data-arch-layer]");
+  if (!button) return;
+  const layer = button.getAttribute("data-arch-layer");
+  if (!ARCH_LAYERS.includes(layer)) return;
+  if (state.arch.hiddenLayers.has(layer)) {
+    state.arch.hiddenLayers.delete(layer);
+  } else {
+    state.arch.hiddenLayers.add(layer);
+  }
+  renderArchLayerFilters();
+  renderArchGraph();
+}
+
+function handleArchNodePointer(event) {
+  const nodeEl = event.target.closest("[data-arch-node]");
+  if (event.type === "pointerover") {
+    if (!nodeEl) return;
+    renderArchNodeDetail(archNodeFor(nodeEl.getAttribute("data-arch-node")));
+    return;
+  }
+  if (!nodeEl) return;
+  const related = event.relatedTarget;
+  if (related && nodeEl.contains(related)) return;
+  renderArchNodeDetail(null);
+}
+
+function handleArchNodeFocus(event) {
+  const nodeEl = event.target.closest("[data-arch-node]");
+  if (event.type === "focusin" || event.type === "focus") {
+    if (nodeEl) renderArchNodeDetail(archNodeFor(nodeEl.getAttribute("data-arch-node")));
+    return;
+  }
+  const related = event.relatedTarget;
+  if (nodeEl && related && nodeEl.contains(related)) return;
+  renderArchNodeDetail(null);
+}
+
+/* -------------------------------------------------------------------------
  * Events
  * ---------------------------------------------------------------------- */
 
@@ -2780,6 +3778,19 @@ function syncUrl() {
       url.searchParams.set("tag", state.tag);
     } else {
       url.searchParams.delete("tag");
+    }
+
+    const query = state.search.query.trim();
+    if (query) {
+      url.searchParams.set("q", query);
+    } else {
+      url.searchParams.delete("q");
+    }
+
+    if (state.view === "architecture" && state.arch.selectedShort) {
+      url.searchParams.set("archsha", state.arch.selectedShort);
+    } else {
+      url.searchParams.delete("archsha");
     }
 
     url.searchParams.set("view", state.view);

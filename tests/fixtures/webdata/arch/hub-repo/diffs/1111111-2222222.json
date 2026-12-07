@@ -1,0 +1,35 @@
+{
+  "a": "1111111",
+  "b": "2222222",
+  "nodes_added": [
+    {
+      "key": "component/poc-browser/db-worker",
+      "label": "db-worker",
+      "layer": "code",
+      "party": "first",
+      "phase": "runtime",
+      "reachable": true,
+      "deployed": false
+    },
+    {
+      "key": "provider/gemma-4-e2b",
+      "label": "Gemma 4 E2B",
+      "layer": "provider",
+      "party": "third",
+      "phase": "runtime",
+      "reachable": true,
+      "deployed": true
+    }
+  ],
+  "nodes_removed": [],
+  "nodes_changed": [],
+  "edges_added": [
+    {"from": "component:poc-browser", "type": "downloads_model", "to": "provider:gemma-4-e2b"},
+    {"from": "component:poc-browser", "type": "spawns", "to": "component:poc-browser/db-worker"},
+    {"from": "component:poc-browser/db-worker", "type": "imports", "to": "provider:sql.js"},
+    {"from": "component:poc-browser/db-worker", "type": "reads", "to": "store:sqlite"}
+  ],
+  "edges_removed": [],
+  "providers_added": ["provider/gemma-4-e2b"],
+  "providers_removed": []
+}

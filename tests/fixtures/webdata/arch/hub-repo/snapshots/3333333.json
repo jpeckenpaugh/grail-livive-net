@@ -1,0 +1,602 @@
+{
+  "arch_schema": 1,
+  "extractor_version": "arch-0.1.0",
+  "ruleset_hash": "sha256:mock-ruleset",
+  "snapshot_id": "hub-repo@3333333/arch-0.1.0",
+  "repo": {
+    "host": "github.com",
+    "owner": "jpeckenpaugh",
+    "name": "hub-repo",
+    "url": "github.com/jpeckenpaugh/hub-repo",
+    "key": "jpeckenpaugh/hub-repo"
+  },
+  "commit": {
+    "sha": "3333333333333333333333333333333333333333",
+    "ts": 1738086300,
+    "time": "2025-01-28T17:45:00Z",
+    "subject": "feat: deploy static browser app",
+    "parents": [
+      "2222222222222222222222222222222222222222"
+    ]
+  },
+  "content_fingerprint": "sha256:mock-content-3333333",
+  "graph_sha256": "sha256:mock-graph-3333333",
+  "reused_from": null,
+  "stats": {
+    "node_count": 13,
+    "edge_count": 15,
+    "by_layer": {
+      "code": 3,
+      "runtime": 2,
+      "data": 1,
+      "provider": 5,
+      "deployment": 2
+    },
+    "by_party": {
+      "first": 8,
+      "third": 5
+    },
+    "by_phase": {
+      "runtime": 11,
+      "build": 2,
+      "dev": 0
+    },
+    "reachable_nodes": 12,
+    "deployed_nodes": 4,
+    "by_runtime_role": {
+      "static": 3,
+      "server": 2,
+      "data": 1,
+      "provider": 5,
+      "build": 2
+    },
+    "evidence_coverage": 1
+  },
+  "nodes": [
+    {
+      "id": "component:poc-browser",
+      "key": "component/poc-browser",
+      "kind": "component",
+      "layer": "code",
+      "party": "first",
+      "phase": "runtime",
+      "label": "poc-browser",
+      "status": "observed",
+      "confidence": 0.95,
+      "reachable": true,
+      "deployed": true,
+      "runtime_role": "static",
+      "reachable_from": [
+        "entrypoint:poc-browser/index.html"
+      ],
+      "attributes": {
+        "entrypoint": "poc-browser/index.html",
+        "deployment": "github-pages"
+      },
+      "evidence": [
+        {
+          "path": "poc-browser/index.html",
+          "line": 1,
+          "rule_id": "path.component"
+        }
+      ]
+    },
+    {
+      "id": "component:backend",
+      "key": "component/backend",
+      "kind": "component",
+      "layer": "code",
+      "party": "first",
+      "phase": "runtime",
+      "label": "backend",
+      "status": "observed",
+      "confidence": 0.95,
+      "reachable": true,
+      "deployed": false,
+      "runtime_role": "server",
+      "reachable_from": [
+        "entrypoint:backend/app.py"
+      ],
+      "attributes": {
+        "framework": "fastapi"
+      },
+      "evidence": [
+        {
+          "path": "backend/app.py",
+          "line": 1,
+          "rule_id": "path.component"
+        }
+      ]
+    },
+    {
+      "id": "runtime:browser",
+      "key": "runtime/browser",
+      "kind": "runtime",
+      "layer": "runtime",
+      "party": "first",
+      "phase": "runtime",
+      "label": "Browser",
+      "status": "observed",
+      "confidence": 0.9,
+      "reachable": true,
+      "deployed": true,
+      "runtime_role": "static",
+      "reachable_from": [
+        "entrypoint:poc-browser/index.html"
+      ],
+      "attributes": {
+        "primitive": "browser"
+      },
+      "evidence": [
+        {
+          "path": "poc-browser/index.html",
+          "line": 1,
+          "rule_id": "html.entrypoint"
+        }
+      ]
+    },
+    {
+      "id": "runtime:python-process",
+      "key": "runtime/python-process",
+      "kind": "runtime",
+      "layer": "runtime",
+      "party": "first",
+      "phase": "runtime",
+      "label": "Python process",
+      "status": "observed",
+      "confidence": 0.9,
+      "reachable": true,
+      "deployed": false,
+      "runtime_role": "server",
+      "reachable_from": [
+        "entrypoint:backend/app.py"
+      ],
+      "attributes": {
+        "primitive": "asgi"
+      },
+      "evidence": [
+        {
+          "path": "backend/app.py",
+          "line": 49,
+          "rule_id": "py.fastapi"
+        }
+      ]
+    },
+    {
+      "id": "store:sqlite",
+      "key": "store/sqlite",
+      "kind": "store",
+      "layer": "data",
+      "party": "first",
+      "phase": "runtime",
+      "label": "SQLite",
+      "status": "observed",
+      "confidence": 0.9,
+      "reachable": true,
+      "deployed": false,
+      "runtime_role": "data",
+      "reachable_from": [
+        "entrypoint:backend/app.py"
+      ],
+      "attributes": {
+        "engine": "sqlite"
+      },
+      "evidence": [
+        {
+          "path": "backend/db/engine.py",
+          "line": 1,
+          "rule_id": "py.sqlalchemy"
+        }
+      ]
+    },
+    {
+      "id": "provider:sql.js",
+      "key": "provider/sql.js",
+      "kind": "provider",
+      "layer": "provider",
+      "party": "third",
+      "phase": "runtime",
+      "label": "sql.js",
+      "status": "observed",
+      "confidence": 0.95,
+      "reachable": true,
+      "deployed": false,
+      "runtime_role": "provider",
+      "reachable_from": [
+        "entrypoint:poc-browser/index.html"
+      ],
+      "attributes": {
+        "package": "sql.js",
+        "version": "1.10.3",
+        "delivery": "esm-cdn",
+        "vendored": false
+      },
+      "evidence": [
+        {
+          "path": "poc-browser/js/db/client.js",
+          "line": 6,
+          "rule_id": "js.import"
+        }
+      ]
+    },
+    {
+      "id": "provider:fastapi",
+      "key": "provider/fastapi",
+      "kind": "provider",
+      "layer": "provider",
+      "party": "third",
+      "phase": "runtime",
+      "label": "FastAPI",
+      "status": "observed",
+      "confidence": 0.95,
+      "reachable": true,
+      "deployed": false,
+      "runtime_role": "provider",
+      "reachable_from": [
+        "entrypoint:backend/app.py"
+      ],
+      "attributes": {
+        "package": "fastapi",
+        "version": "0.115.0"
+      },
+      "evidence": [
+        {
+          "path": "backend/app.py",
+          "line": 24,
+          "rule_id": "py.import"
+        }
+      ]
+    },
+    {
+      "id": "provider:dynamic-loader",
+      "key": "provider/dynamic-loader",
+      "kind": "provider",
+      "layer": "provider",
+      "party": "third",
+      "phase": "runtime",
+      "label": "dynamic model loader",
+      "status": "unresolved",
+      "confidence": 0.3,
+      "reachable": false,
+      "deployed": false,
+      "runtime_role": "provider",
+      "reachable_from": [],
+      "attributes": {
+        "unresolved_reason": "computed import URL",
+        "referenced": "modelUrl"
+      },
+      "evidence": [
+        {
+          "path": "poc-browser/js/model.js",
+          "line": 12,
+          "rule_id": "js.dynamic_import_url"
+        }
+      ]
+    },
+    {
+      "id": "deployment:docker-image",
+      "key": "deployment/docker-image",
+      "kind": "deployment",
+      "layer": "deployment",
+      "party": "first",
+      "phase": "build",
+      "label": "Docker image",
+      "status": "observed",
+      "confidence": 0.9,
+      "reachable": true,
+      "deployed": false,
+      "runtime_role": "build",
+      "reachable_from": [
+        "entrypoint:backend/app.py"
+      ],
+      "attributes": {
+        "file": "Dockerfile"
+      },
+      "evidence": [
+        {
+          "path": "Dockerfile",
+          "line": 1,
+          "rule_id": "docker.image"
+        }
+      ]
+    },
+    {
+      "id": "component:poc-browser/db-worker",
+      "key": "component/poc-browser/db-worker",
+      "kind": "component",
+      "layer": "code",
+      "party": "first",
+      "phase": "runtime",
+      "label": "db-worker",
+      "status": "observed",
+      "confidence": 0.9,
+      "reachable": true,
+      "deployed": false,
+      "runtime_role": "static",
+      "reachable_from": [
+        "entrypoint:poc-browser/index.html"
+      ],
+      "attributes": {
+        "entrypoint": "poc-browser/js/db/worker.js"
+      },
+      "evidence": [
+        {
+          "path": "poc-browser/js/db/worker.js",
+          "line": 1,
+          "rule_id": "js.worker"
+        }
+      ]
+    },
+    {
+      "id": "provider:gemma-4-e2b",
+      "key": "provider/gemma-4-e2b",
+      "kind": "provider",
+      "layer": "provider",
+      "party": "third",
+      "phase": "runtime",
+      "label": "Gemma 4 E2B",
+      "status": "observed",
+      "confidence": 0.9,
+      "reachable": true,
+      "deployed": true,
+      "runtime_role": "provider",
+      "reachable_from": [
+        "entrypoint:poc-browser/index.html"
+      ],
+      "attributes": {
+        "package": "@huggingface/transformers",
+        "version": "4.2.0",
+        "model": "gemma-4-e2b",
+        "delivery": "esm-cdn",
+        "host": "cdn.jsdelivr.net"
+      },
+      "evidence": [
+        {
+          "path": "poc-browser/js/news-ranking/model/gemma.js",
+          "line": 6,
+          "rule_id": "js.dynamic_import_url"
+        }
+      ]
+    },
+    {
+      "id": "provider:currents",
+      "key": "provider/currents",
+      "kind": "provider",
+      "layer": "provider",
+      "party": "third",
+      "phase": "runtime",
+      "label": "Currents API",
+      "status": "observed",
+      "confidence": 0.9,
+      "reachable": true,
+      "deployed": true,
+      "runtime_role": "provider",
+      "reachable_from": [
+        "entrypoint:poc-browser/index.html"
+      ],
+      "attributes": {
+        "protocol": "https",
+        "delivery": "external-api"
+      },
+      "evidence": [
+        {
+          "path": "poc-browser/js/news-ranking/sources/currents.js",
+          "line": 8,
+          "rule_id": "js.fetch_url"
+        }
+      ]
+    },
+    {
+      "id": "deployment:github-pages",
+      "key": "deployment/github-pages",
+      "kind": "deployment",
+      "layer": "deployment",
+      "party": "first",
+      "phase": "build",
+      "label": "GitHub Pages",
+      "status": "observed",
+      "confidence": 0.95,
+      "reachable": true,
+      "deployed": true,
+      "runtime_role": "build",
+      "reachable_from": [
+        "entrypoint:poc-browser/index.html"
+      ],
+      "attributes": {
+        "workflow": ".github/workflows/pages.yml",
+        "output": "_site"
+      },
+      "evidence": [
+        {
+          "path": ".github/workflows/pages.yml",
+          "line": 1,
+          "rule_id": "github_pages.workflow"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge:1111-01",
+      "key": "component/poc-browser--runs_in--runtime/browser",
+      "from": "component:poc-browser",
+      "to": "runtime:browser",
+      "type": "runs_in",
+      "layer": "code",
+      "phase": "runtime",
+      "status": "observed",
+      "confidence": 0.9,
+      "attributes": {}
+    },
+    {
+      "id": "edge:1111-02",
+      "key": "component/poc-browser--imports--provider/sql.js",
+      "from": "component:poc-browser",
+      "to": "provider:sql.js",
+      "type": "imports",
+      "layer": "code",
+      "phase": "runtime",
+      "status": "observed",
+      "confidence": 0.9,
+      "attributes": {}
+    },
+    {
+      "id": "edge:1111-03",
+      "key": "component/poc-browser--loads--provider/dynamic-loader",
+      "from": "component:poc-browser",
+      "to": "provider:dynamic-loader",
+      "type": "loads",
+      "layer": "code",
+      "phase": "runtime",
+      "status": "unresolved",
+      "confidence": 0.3,
+      "attributes": {
+        "unresolved_reason": "computed import URL"
+      }
+    },
+    {
+      "id": "edge:1111-04",
+      "key": "component/backend--runs_in--runtime/python-process",
+      "from": "component:backend",
+      "to": "runtime:python-process",
+      "type": "runs_in",
+      "layer": "code",
+      "phase": "runtime",
+      "status": "observed",
+      "confidence": 0.9,
+      "attributes": {}
+    },
+    {
+      "id": "edge:1111-05",
+      "key": "component/backend--writes--store/sqlite",
+      "from": "component:backend",
+      "to": "store:sqlite",
+      "type": "writes",
+      "layer": "code",
+      "phase": "runtime",
+      "status": "observed",
+      "confidence": 0.9,
+      "attributes": {}
+    },
+    {
+      "id": "edge:1111-06",
+      "key": "component/backend--imports--provider/fastapi",
+      "from": "component:backend",
+      "to": "provider:fastapi",
+      "type": "imports",
+      "layer": "code",
+      "phase": "runtime",
+      "status": "observed",
+      "confidence": 0.95,
+      "attributes": {}
+    },
+    {
+      "id": "edge:1111-07",
+      "key": "runtime/python-process--packaged_by--deployment/docker-image",
+      "from": "runtime:python-process",
+      "to": "deployment:docker-image",
+      "type": "packaged_by",
+      "layer": "runtime",
+      "phase": "build",
+      "status": "observed",
+      "confidence": 0.9,
+      "attributes": {}
+    },
+    {
+      "id": "edge:1111-08",
+      "key": "deployment/docker-image--contains--component/backend",
+      "from": "deployment:docker-image",
+      "to": "component:backend",
+      "type": "contains",
+      "layer": "deployment",
+      "phase": "build",
+      "status": "observed",
+      "confidence": 0.9,
+      "attributes": {}
+    },
+    {
+      "id": "edge:2222-09",
+      "key": "component/poc-browser--spawns--component/poc-browser/db-worker",
+      "from": "component:poc-browser",
+      "to": "component:poc-browser/db-worker",
+      "type": "spawns",
+      "layer": "code",
+      "phase": "runtime",
+      "status": "observed",
+      "confidence": 0.9,
+      "attributes": {}
+    },
+    {
+      "id": "edge:2222-10",
+      "key": "component/poc-browser--downloads_model--provider/gemma-4-e2b",
+      "from": "component:poc-browser",
+      "to": "provider:gemma-4-e2b",
+      "type": "downloads_model",
+      "layer": "code",
+      "phase": "runtime",
+      "status": "observed",
+      "confidence": 0.9,
+      "attributes": {}
+    },
+    {
+      "id": "edge:2222-11",
+      "key": "component/poc-browser/db-worker--imports--provider/sql.js",
+      "from": "component:poc-browser/db-worker",
+      "to": "provider:sql.js",
+      "type": "imports",
+      "layer": "code",
+      "phase": "runtime",
+      "status": "observed",
+      "confidence": 0.9,
+      "attributes": {}
+    },
+    {
+      "id": "edge:2222-12",
+      "key": "component/poc-browser/db-worker--reads--store/sqlite",
+      "from": "component:poc-browser/db-worker",
+      "to": "store:sqlite",
+      "type": "reads",
+      "layer": "code",
+      "phase": "runtime",
+      "status": "observed",
+      "confidence": 0.9,
+      "attributes": {}
+    },
+    {
+      "id": "edge:3333-13",
+      "key": "component/poc-browser--fetches--provider/currents",
+      "from": "component:poc-browser",
+      "to": "provider:currents",
+      "type": "fetches",
+      "layer": "code",
+      "phase": "runtime",
+      "status": "observed",
+      "confidence": 0.9,
+      "attributes": {}
+    },
+    {
+      "id": "edge:3333-14",
+      "key": "deployment/github-pages--deploys--component/poc-browser",
+      "from": "deployment:github-pages",
+      "to": "component:poc-browser",
+      "type": "deploys",
+      "layer": "deployment",
+      "phase": "build",
+      "status": "observed",
+      "confidence": 0.9,
+      "attributes": {}
+    },
+    {
+      "id": "edge:3333-15",
+      "key": "runtime/browser--loads--provider/gemma-4-e2b",
+      "from": "runtime:browser",
+      "to": "provider:gemma-4-e2b",
+      "type": "loads",
+      "layer": "runtime",
+      "phase": "runtime",
+      "status": "observed",
+      "confidence": 0.9,
+      "attributes": {}
+    }
+  ]
+}

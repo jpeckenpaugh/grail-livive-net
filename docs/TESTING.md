@@ -1,4 +1,4 @@
-# Testing GRAIL v0.2.0
+# Testing GRAIL v0.3.0
 
 This document covers the automated suite, the deterministic site build, local
 preview, live-site checks, export hash verification, inspection of the SQLite
@@ -45,11 +45,12 @@ Expected result: every test `ok`, exit status 0. Integration classes are built o
 in temporary directories; they do not touch `build/` or `web/`.
 
 Corpus counts change whenever the cohort, horizon, or edge extraction changes. Read
-them from the crawl summary or `web/data/manifest.json`. For the committed v0.2.0
+them from the crawl summary or `web/data/manifest.json`. For the committed v0.3.0
 snapshot: 89 repos (90 non-fork cohort entries, one empty repo skipped), 2,684
 commits, 1,262 anchors, 862 edge occurrences -> 458 spans (457 open). Taxonomy:
 86/89 categorized, 39 multi-assignment, 3 uncategorized, 30 tags, 684 tag spans.
 Default Graph at the horizon: 210 active edges; as-of 2026-11-06: 84.
+Search index: 89 entries. Architecture (ch): 13 anchors, 12 diffs.
 
 ### Offline mode
 

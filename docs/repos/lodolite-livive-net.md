@@ -2,7 +2,7 @@
 
 - **Repo:** `github.com/jpeckenpaugh/lodolite-livive-net`
 - **Horizon:** 2026-12-06 23:59:59 UTC
-- **Tool:** GRAIL 0.2.0
+- **Tool:** GRAIL 0.3.0
 - **Fingerprint:** `5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1`
 
 ## Summary

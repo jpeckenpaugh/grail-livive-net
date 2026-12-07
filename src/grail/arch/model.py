@@ -31,6 +31,8 @@ NODE_KIND_LAYER = {
 STATUS_ORDER = {"unresolved": 0, "declared": 1, "inferred": 2, "observed": 3}
 PHASE_ORDER = {"dev": 0, "build": 1, "runtime": 2}
 
+RUNTIME_ROLES = ("server", "static", "worker", "build", "dev", "data", "provider")
+
 
 # ---------------------------------------------------------------------------
 # Natural keys and identifiers
@@ -270,10 +272,14 @@ def stats(nodes: list[dict[str, Any]], edges: list[dict[str, Any]], excluded: di
     by_layer = {layer: 0 for layer in LAYER_ORDER}
     by_party = {"first": 0, "third": 0}
     by_phase = {"runtime": 0, "build": 0, "dev": 0}
+    by_runtime_role: dict[str, int] = {}
     for node in nodes:
         by_layer[node["layer"]] = by_layer.get(node["layer"], 0) + 1
         by_party[node["party"]] = by_party.get(node["party"], 0) + 1
         by_phase[node["phase"]] = by_phase.get(node["phase"], 0) + 1
+        role = node.get("runtime_role")
+        if role:
+            by_runtime_role[role] = by_runtime_role.get(role, 0) + 1
 
     edges_with_evidence = sum(1 for edge in edges if edge["evidence"])
     nodes_with_evidence = sum(1 for node in nodes if node["evidence"])
@@ -282,9 +288,14 @@ def stats(nodes: list[dict[str, Any]], edges: list[dict[str, Any]], excluded: di
     return {
         "node_count": node_count,
         "edge_count": edge_count,
+        "reachable_nodes": sum(1 for node in nodes if node.get("reachable")),
+        "deployed_nodes": sum(1 for node in nodes if node.get("deployed")),
         "by_layer": {k: by_layer[k] for k in LAYER_ORDER},
         "by_party": by_party,
         "by_phase": by_phase,
+        "by_runtime_role": {
+            role: count for role, count in sorted(by_runtime_role.items()) if count
+        },
         "evidence_coverage": round(edges_with_evidence / edge_count, 6) if edge_count else 0.0,
         "node_evidence_coverage": round(nodes_with_evidence / node_count, 6) if node_count else 0.0,
         "excluded_by_class": dict(sorted(excluded.items())),

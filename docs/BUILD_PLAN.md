@@ -183,3 +183,23 @@ Gates:
 4. Export v4 carries repo categories/tags, manifest taxonomy, and graph node facets.
 5. Browse defaults correctly, scopes the views, and preserves `cat`/`tag` in URLs.
 6. `make build` remains the full-corpus one-command handoff.
+
+## v0.3.0 — Search and Architecture (2026-12-06)
+
+Status: shipped.
+
+| Decision | Choice |
+|---|---|
+| Search | build-time `web/data/search.json`, client-side substring index |
+| Architecture | `arch-0.1.0` snapshots/anchors/diffs for `ch`, exported to `web/data/arch/ch` |
+| Reachability | nodes marked `reachable` and `deployed`; backend present but not live |
+| Client | Search in header, Architecture tab with layered SVG and diffs |
+| Tests | 144 |
+
+Gates:
+
+1. Search index has one entry per repo, sorted, with category/tag slugs.
+2. Architecture export is deterministic; reused anchors point to reused snapshots.
+3. At latest `ch`, backend is reachable but not deployed; static POC providers are deployed.
+4. Architecture tab hides for repos without an index; v1–v4 compatibility preserved.
+5. `make web` regenerates arch + search; CI diff covers `web/data`.

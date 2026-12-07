@@ -110,7 +110,7 @@ BOUNDARY_PATTERNS: dict[str, tuple[str, ...]] = {
 SCHEMA_PATH_RE = re.compile(r"(^|/)(alembic/versions/|migrations/|schema\.sql$|.*\.sql$)")
 MIGRATION_NAME_RE = re.compile(r"(^|/)alembic/versions/")
 
-CACHE_SCHEMA = 1
+CACHE_SCHEMA = 2
 
 
 # ---------------------------------------------------------------------------

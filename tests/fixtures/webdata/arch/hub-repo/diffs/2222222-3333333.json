@@ -1,0 +1,47 @@
+{
+  "a": "2222222",
+  "b": "3333333",
+  "nodes_added": [
+    {
+      "key": "deployment/github-pages",
+      "label": "GitHub Pages",
+      "layer": "deployment",
+      "party": "first",
+      "phase": "build",
+      "reachable": true,
+      "deployed": true
+    },
+    {
+      "key": "provider/currents",
+      "label": "Currents API",
+      "layer": "provider",
+      "party": "third",
+      "phase": "runtime",
+      "reachable": true,
+      "deployed": true
+    }
+  ],
+  "nodes_removed": [],
+  "nodes_changed": [
+    {
+      "key": "component/poc-browser",
+      "changes": {
+        "deployed": "false → true"
+      }
+    },
+    {
+      "key": "provider/gemma-4-e2b",
+      "changes": {
+        "version": "3.8.0 → 4.2.0"
+      }
+    }
+  ],
+  "edges_added": [
+    {"from": "component:poc-browser", "type": "fetches", "to": "provider:currents"},
+    {"from": "deployment:github-pages", "type": "deploys", "to": "component:poc-browser"},
+    {"from": "runtime:browser", "type": "loads", "to": "provider:gemma-4-e2b"}
+  ],
+  "edges_removed": [],
+  "providers_added": ["provider/currents"],
+  "providers_removed": []
+}

@@ -1,7 +1,7 @@
 # Architecture diff `d5f9bfd` → `d5f9bfd`
 
-- A: `d5f9bfd4a84ea74393ca9f2dc0c27a530eb70ebb` (`sha256:a84bf3bd46757a385c96082b81b9aa93c4eda9fb2afa785bfc1b021b158888c5`)
-- B: `d5f9bfd4a84ea74393ca9f2dc0c27a530eb70ebb` (`sha256:a84bf3bd46757a385c96082b81b9aa93c4eda9fb2afa785bfc1b021b158888c5`)
+- A: `d5f9bfd4a84ea74393ca9f2dc0c27a530eb70ebb` (`sha256:e3c0f29766c69d0c28759247affd1f9962df26388484c5e16ef7b8397efc989f`)
+- B: `d5f9bfd4a84ea74393ca9f2dc0c27a530eb70ebb` (`sha256:e3c0f29766c69d0c28759247affd1f9962df26388484c5e16ef7b8397efc989f`)
 - Comparable: `true` (extractor `arch-0.1.0`, ruleset `sha256:779287d0dc4e4a6bbc04d3e949fbb539039e5adf6cc7214d93ed8190fa3c346d`)
 - Counts: +0/-0/~0 nodes, +0/-0/~0 edges
 - Structural change: **none**

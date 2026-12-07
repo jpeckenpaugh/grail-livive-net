@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import posixpath
 import re
-from collections import Counter
+from collections import Counter, defaultdict, deque
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -307,6 +307,270 @@ def _merge_edge(edges: dict[str, model.Edge], spec: model.EdgeSpec, fact: model.
     edge.evidence.append(evidence)
 
 
+# ---------------------------------------------------------------------------
+# Entrypoints, reachability and deployment status
+# ---------------------------------------------------------------------------
+
+# Edges that propagate runtime presence from an entrypoint.  Deployment-only
+# edges (`requires` on a Docker image, `base_image`, `builds`) are deliberately
+# excluded here and handled by promoting the deployment that starts a reachable
+# component.
+REACHABLE_EDGE_TYPES = frozenset(
+    {
+        "imports",
+        "serves",
+        "spawns_worker",
+        "worker_rpc",
+        "script_src",
+        "stylesheet",
+        "uses_runtime",
+        "fetches",
+        "downloads_model",
+        "jsonp",
+        "reads_file",
+        "writes_file",
+        "reads_table",
+        "writes_table",
+        "sql_read",
+        "sql_write",
+        "seeds",
+        "hosts",
+        "requires",
+        "base_image",
+    }
+)
+DEPLOYED_EDGE_TYPES = REACHABLE_EDGE_TYPES | {"mounts"}
+
+_FASTAPI_RE = re.compile(r"\bFastAPI\s*\(")
+_STATIC_SERVER_RE = re.compile(r"http\.server|HTTPServer|BaseHTTPRequestHandler")
+_MODULE_SCRIPT_RE = re.compile(r"<script[^>]*type\s*=\s*['\"]module['\"]", re.I)
+_DOCKER_ENTRY_RE = re.compile(r"^\s*(?:CMD|ENTRYPOINT)\s+(.+?)\s*$", re.M)
+
+
+def _key_from_id(value: str) -> str:
+    kind, _, slug = value.partition(":")
+    return f"{kind}/{slug}"
+
+
+def _control_plane_script(path: str) -> bool:
+    base = path.rsplit("/", 1)[-1].lower()
+    return base.endswith(".py") and ("/scripts/" in f"/{path}" or path.startswith("scripts/"))
+
+
+def _detect_entrypoints(ctx: ScanContext, *, include_dev: bool, include_docs: bool) -> list[dict[str, Any]]:
+    """Find declared runtime starts in the commit tree, deterministically."""
+    found: dict[str, dict[str, Any]] = {}
+
+    def add(path: str, component: str, role: str) -> None:
+        key = f"entrypoint:{path}"
+        found[key] = {"key": key, "component": component, "runtime_role": role, "path": path}
+
+    for path, entry in sorted(ctx.entries_by_path.items()):
+        path_class = repo.classify_path(path)
+        if repo.is_excluded(path_class, include_dev=include_dev, include_docs=include_docs):
+            continue
+        base = path.rsplit("/", 1)[-1].lower()
+        text: str | None = None
+
+        if base in {"dockerfile", "containerfile"} or base.endswith(".dockerfile"):
+            text = repo.blob_text(ctx.repo_dir, entry)
+            if not text:
+                continue
+            for match in _DOCKER_ENTRY_RE.finditer(text):
+                command = match.group(1)
+                target: str | None = None
+                for token in re.findall(r"[\w./-]+\.py", command):
+                    clean = token.lstrip("./")
+                    if ctx.has_path(clean):
+                        target = ctx.component(clean)
+                        break
+                if target is None and ("uvicorn" in command or "backend" in command):
+                    if ctx.has_path("backend/app.py"):
+                        target = ctx.component("backend/app.py")
+                    elif ctx.has_path("backend"):
+                        target = model.node_key("component", "backend")
+                if target is not None:
+                    add(path, target, "server")
+            continue
+
+        if base == "package.json":
+            text = repo.blob_text(ctx.repo_dir, entry)
+            if not text:
+                continue
+            try:
+                import json
+
+                package = json.loads(text)
+            except ValueError:
+                continue
+            binaries = package.get("bin") or {}
+            if isinstance(binaries, str):
+                binaries = {package.get("name") or "bin": binaries}
+            for value in (binaries.values() if isinstance(binaries, dict) else ()):
+                clean = str(value).lstrip("./")
+                if ctx.has_path(clean):
+                    add(path, ctx.component(clean), "server")
+            continue
+
+        if base.endswith(".py"):
+            text = repo.blob_text(ctx.repo_dir, entry)
+            if not text:
+                continue
+            if _FASTAPI_RE.search(text):
+                add(path, ctx.component(path), "server")
+            elif base == "serve.py" and _STATIC_SERVER_RE.search(text):
+                add(path, ctx.component(path), "static")
+            elif _control_plane_script(path) and "__main__" in text:
+                role = "build" if ctx.component_phase(path) == "build" else "server"
+                add(path, ctx.component(path), role)
+            continue
+
+        if base == "index.html":
+            text = repo.blob_text(ctx.repo_dir, entry)
+            if text and _MODULE_SCRIPT_RE.search(text):
+                add(path, ctx.component(path), "static")
+
+    return [found[key] for key in sorted(found)]
+
+
+def _adjacency(edges: list[dict[str, Any]], allowed: frozenset[str]) -> dict[str, list[tuple[str, str]]]:
+    adjacency: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    for edge in edges:
+        if edge["type"] not in allowed:
+            continue
+        adjacency[_key_from_id(edge["from"])].append((_key_from_id(edge["to"]), edge["type"]))
+    return adjacency
+
+
+def _runtime_role(node: dict[str, Any]) -> str:
+    kind = node["kind"]
+    slug = node["key"].split("/", 1)[1]
+    if kind == "provider":
+        return "provider"
+    if kind in {"store", "table"}:
+        return "data"
+    if kind == "deployment":
+        return "static" if slug in {"github-pages", "cname"} else "build"
+    if kind == "runtime":
+        return {
+            "python-process": "server",
+            "static-server": "static",
+            "web-worker": "worker",
+        }.get(slug, "static")
+    if kind == "component":
+        if node["phase"] == "dev" or slug == "tests":
+            return "dev"
+        if node["phase"] == "build" or slug.endswith("seed-generator"):
+            return "build"
+        if "worker" in slug:
+            return "worker"
+        if slug == "backend" or slug.startswith(("backend/", "api", "server")):
+            return "server"
+        if slug.startswith(("poc-browser", "frontend", "web", "site", "ui")):
+            return "static"
+        evidence_paths = [row.get("path", "") for row in node.get("evidence", [])]
+        if any(path.endswith((".html", ".htm", ".js", ".mjs", ".css")) for path in evidence_paths):
+            return "static"
+        if any(path.endswith(".py") for path in evidence_paths):
+            return "server"
+        return "static"
+    return "static"
+
+
+def _apply_status(
+    node_dicts: list[dict[str, Any]],
+    edge_dicts: list[dict[str, Any]],
+    entrypoints: list[dict[str, Any]],
+) -> None:
+    """Attach ``reachable``/``deployed``/``runtime_role``/``reachable_from``."""
+    adjacency = _adjacency(edge_dicts, REACHABLE_EDGE_TYPES)
+    nodes_by_key = {node["key"]: node for node in node_dicts}
+
+    # Entrypoint roots.  A deployment that starts a reachable component becomes
+    # reachable too, so its build-time requirements (e.g. aiosqlite in a Docker
+    # image) are attributed to the same server entrypoint.
+    sources: dict[str, set[str]] = defaultdict(set)
+    queue: deque[str] = deque()
+    for entrypoint in entrypoints:
+        component = entrypoint["component"]
+        if component not in nodes_by_key:
+            continue
+        source = entrypoint["key"]
+        if source not in sources[component]:
+            sources[component].add(source)
+            queue.append(component)
+
+    entrypoint_edges = [
+        (_key_from_id(edge["from"]), _key_from_id(edge["to"]))
+        for edge in edge_dicts
+        if edge["type"] == "entrypoint"
+    ]
+
+    def propagate(roots: dict[str, set[str]]) -> dict[str, set[str]]:
+        local = {key: set(value) for key, value in roots.items()}
+        pending: deque[str] = deque(key for key in local)
+        while pending:
+            current = pending.popleft()
+            for target, _edge_type in adjacency.get(current, []):
+                before = len(local.get(target, ()))
+                local.setdefault(target, set()).update(local[current])
+                if len(local[target]) != before:
+                    pending.append(target)
+        return local
+
+    sources = propagate(sources)
+
+    # Promote Docker-style deployment surfaces whose entrypoint starts a
+    # reachable component, then propagate their requirement edges.
+    promoted: dict[str, set[str]] = {}
+    changed = True
+    while changed:
+        changed = False
+        for deployment, component in entrypoint_edges:
+            if component not in sources:
+                continue
+            before = len(sources.get(deployment, ()))
+            sources.setdefault(deployment, set()).update(sources[component])
+            if len(sources[deployment]) != before:
+                changed = True
+        merged = propagate(sources)
+        if merged != sources:
+            sources = merged
+            changed = True
+
+    # Deployment surface: the Pages workflow publishes concrete paths into
+    # ``_site``.  Only the copied destinations and their runtime closure are
+    # live; Docker/Compose are build/deployable surfaces, not deployed nodes.
+    deployed_sources: set[str] = set()
+    pages_key = model.node_key("deployment", "github-pages")
+    if pages_key in nodes_by_key:
+        deployed_sources.add(pages_key)
+        deployed_sources.update(
+            _key_from_id(edge["to"])
+            for edge in edge_dicts
+            if edge["type"] in {"hosts", "serves"} and edge["from"] == "deployment:github-pages"
+        )
+    cname_key = model.node_key("deployment", "cname")
+    if cname_key in nodes_by_key:
+        deployed_sources.add(cname_key)
+    deployed = set(deployed_sources)
+    pending = deque(sorted(deployed_sources))
+    deployed_adjacency = _adjacency(edge_dicts, DEPLOYED_EDGE_TYPES)
+    while pending:
+        current = pending.popleft()
+        for target, _edge_type in deployed_adjacency.get(current, []):
+            if target not in deployed:
+                deployed.add(target)
+                pending.append(target)
+
+    for node in node_dicts:
+        key = node["key"]
+        node["runtime_role"] = _runtime_role(node)
+        node["reachable"] = key in sources
+        node["reachable_from"] = sorted(sources.get(key, ()))
+        node["deployed"] = key in deployed
+
+
 def build_graph(
     repo_dir: str | Path,
     rev: str,
@@ -432,6 +696,11 @@ def build_graph(
         if edge.from_key not in nodes or edge.to_key not in nodes:
             continue
         edge_dicts.append(edge.to_dict())
+
+    entrypoints = _detect_entrypoints(
+        ctx, include_dev=include_dev, include_docs=include_docs
+    )
+    _apply_status(node_dicts, edge_dicts, entrypoints)
 
     payload = model.build_payload(
         repo=repo.repo_key(repo_dir),

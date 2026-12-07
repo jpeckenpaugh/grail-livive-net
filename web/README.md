@@ -48,6 +48,12 @@ about the port or path prefix.
   collapsible/filterable commit list.
 - When taxonomy is present, defaults to Browse; otherwise it keeps the previous
   Timeline default and hides Browse.
+- Loads `search.json` once after the manifest for the header search. The search
+  input is hidden when the file is absent, so older exports keep working.
+- Loads `arch/<slug>/index.json` for the selected repository. The Architecture
+  tab is hidden unless that index exists. If a manifest entry supplies an
+  index SHA-256 (under `manifest.arch[slug]`, `manifest.arch.repos[slug]`, or a
+  repo entry's `arch` object), the index bytes are verified before parsing.
 
 ## Views
 
@@ -55,12 +61,50 @@ about the port or path prefix.
 |---|---|
 | `browse` | Category tiles with unique-repo counts, an explicit Uncategorized bucket, tag chips grouped by facet, and a scoped repository list. Select a repository to open it in Timeline. |
 | `timeline` | One repository, with taxonomy chips in the repo panel, anchor detail, deltas, references, and commits. |
+| `architecture` | One repository's architecture anchors, layered snapshot graph, reachable/deployed badges, and a diff against the previous anchor. Visible only when `arch/<slug>/index.json` exists. |
 | `constellation` | Every repository (or the current Browse scope) on one shared time axis. Lanes are ordered by `repo.created_ts`; marks are anchors at the selected resolution; dormancy appears as gaps. Select a lane to open that repo in Timeline. |
 | `graph` | Cross-repository references from `graph.json`, loaded lazily and verified against `manifest.graph.sha256`. Circular layout, curved chords, component colours, and unresolved targets. Hover/focus highlights incident edges; select a node to open the source repository in Timeline. |
 
 Browse is hidden when the manifest has no `taxonomy` object. The Graph tab is
-hidden when the manifest has `export_schema: 1` or no `graph` object. Reference
-panels show empty lists for v1 repository files.
+hidden when the manifest has `export_schema: 1` or no `graph` object. The
+Architecture tab is hidden when the selected repository has no architecture
+index. Reference panels show empty lists for v1 repository files.
+
+### Global search
+
+The header search loads `search.json` once after the manifest. It does a
+case-insensitive substring match over each entry's repository name, slug,
+category slugs and labels, and tag slugs and labels. Rows show the repository
+name, primary category, up to three tags, and an **Architecture** badge when
+`has_arch` is true.
+
+- Press `/` outside an editable field, or `Ctrl+K` / `Cmd+K`, to focus search.
+- `Escape` closes the results; `↑` / `↓` move the active row; `Enter` opens it.
+- Selecting a result opens that repository in Timeline and preserves the
+  current `cat`, `tag`, `res`, and `asof` parameters.
+- The current query is kept in the URL as `q`.
+- If `search.json` is absent, the entire search block is hidden. Empty and
+  no-match states are rendered inline.
+
+### Architecture
+
+`arch/<slug>/index.json` lists chronological anchors. Each anchor has a commit,
+date, kind (`root`, `hard`, or `reused`), reasons, node/edge counts, and a graph
+path. Reused anchors are labelled and share the earlier snapshot. Selecting an
+anchor loads its snapshot and the diff against the previous anchor.
+
+The snapshot is drawn as five SVG columns in layer order: `code`, `runtime`,
+`data`, `provider`, `deployment`. Edges are curves; first-party nodes use a
+solid accent border, third-party nodes use a dashed border, and unresolved
+nodes/edges are more heavily dashed. `R` badges mark reachable nodes and `D`
+badges mark deployed nodes. Hovering or focusing a node shows its key, role,
+party, status, reachability source, and attributes. Layer buttons filter the
+rendered nodes and edges without refetching.
+
+The diff panel reports nodes added/removed/changed, edges added/removed, and
+providers added/removed from `diffs/<a>-<b>.json`. Root anchors have no diff;
+reused anchors with an identical graph show a “No structural change” state.
+The selected anchor is kept in the URL as `archsha`.
 
 ### Browse scope and counts
 
@@ -141,10 +185,12 @@ before.
 | Param | Meaning | Example |
 |---|---|---|
 | `data` | Data directory prefix, trailing slash recommended | `data/` |
-| `view` | Active view | `browse`, `timeline`, `constellation`, or `graph` |
+| `view` | Active view | `browse`, `timeline`, `architecture`, `constellation`, or `graph` |
 | `repo` | Repo slug from the manifest | `hub-repo` |
 | `res` | Resolution in seconds (a label such as `7d` is also accepted) | `604800` |
 | `asof` | Timeline as-of time as ISO-8601 UTC or unix seconds | `2026-10-20T01:49:11Z` |
+| `archsha` | Selected architecture anchor short SHA | `2222222` |
+| `q` | Global search query | `wasm` |
 | `gasof` | Graph as-of time as ISO-8601 UTC or unix seconds | `2026-12-07T05:19:59Z` |
 | `gcompare` | Optional Graph comparison time (same formats) | `2026-11-20T00:00:00Z` |
 | `cat` | Browse category scope: a taxonomy slug or `uncategorized` | `games` |
@@ -152,7 +198,9 @@ before.
 
 `?cat=games&tag=wasm` selects the intersection and survives reload. Invalid or
 unknown scope values are ignored after the manifest loads. The default view is
-`browse` when the manifest contains taxonomy, otherwise `timeline`.
+`browse` when the manifest contains taxonomy, otherwise `timeline`. A deep link
+to `view=architecture` for a repository without an index shows a clear empty
+state and keeps the tab hidden.
 
 ## Fixture notes
 
@@ -170,10 +218,28 @@ Every repo and graph node has v4 category/tag slugs; repo files also carry tag
 spans. `manifest.json` contains the SHA-256 and byte count of every repo file and
 of `graph.json`, computed over the exact canonical bytes.
 
+The fixture also includes global search and architecture mocks:
+
+- `search.json` — one entry per repo, with `has_arch: true` for `hub-repo`.
+- `arch/hub-repo/index.json` — four anchors: a root anchor, two hard anchors,
+  and one reused anchor that shares the third snapshot.
+- `arch/hub-repo/snapshots/` — three snapshots with 9, 11, and 13 nodes. They
+  include a reachable-but-not-deployed backend (`component/backend`), a deployed
+  static component (`component/poc-browser` at the latest anchor), an unresolved
+  dynamic provider, and a first/second/third-party mix across all five layers.
+- `arch/hub-repo/diffs/` — a populated diff for each hard anchor and an empty
+  diff for the reused anchor.
+
+Architecture snapshots and diffs are relative to the repository's `arch/<slug>/`
+directory. They are not listed in the manifest, so the client fetches them
+directly; the optional manifest hash path is supported when present.
+
 ## Files
 
-- `index.html` — static shell, tabs, and accessible controls.
-- `app.js` — fetch, hash verification, state, rendering, URL state.
+- `index.html` — static shell, tabs, search, and accessible controls.
+- `app.js` — fetch, hash verification, state, search, architecture rendering,
+  URL state.
 - `styles.css` — responsive dark/light styling; no external assets.
-- `tests/fixtures/webdata/` — mock v4 manifest, repo files, and graph for local
-  development only (copy to `web/_testdata/` for preview).
+- `tests/fixtures/webdata/` — mock v4 manifest, repo files, graph, search, and
+  architecture data for local development only (copy to `web/_testdata/` for
+  preview).

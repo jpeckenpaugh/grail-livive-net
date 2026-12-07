@@ -10,7 +10,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from grail.arch import anchors, diff, model, repo, scan  # noqa: E402
+from grail.arch import anchors, diff, export, model, repo, scan  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT / "build" / "cache" / "jpeckenpaugh__ch.git"
@@ -446,6 +446,107 @@ class ChAnchorTest(unittest.TestCase):
             payload, reused_from = cached
             self.assertIsNotNone(reused_from)
             self.assertEqual(payload["commit"]["sha"], reused_from)
+
+
+@unittest.skipUnless(REPO.exists(), "ch bare clone not present")
+class ChArchExportTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = Path(cls.tmp.name) / "arch"
+        cls.cache = Path(cls.tmp.name) / "cache"
+        cls.index = export.export_arch(
+            REPO,
+            cls.out,
+            "66dc61a",
+            "fb3f682",
+            cache_dir=cls.cache,
+        )
+        cls.by_short = {item["short"]: item for item in cls.index["anchors"]}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_index_shape_and_anchor_order(self):
+        self.assertEqual(self.index["arch_schema"], model.ARCH_SCHEMA)
+        self.assertEqual(self.index["repo"]["slug"], "ch")
+        self.assertEqual(self.index["repo"]["url"], "github.com/jpeckenpaugh/ch")
+        self.assertEqual(self.index["latest"], self.index["anchors"][-1]["short"])
+        times = [item["ts"] for item in self.index["anchors"]]
+        self.assertEqual(times, sorted(times))
+        for item in self.index["anchors"]:
+            self.assertEqual(
+                set(item),
+                {
+                    "commit", "short", "ts", "time", "subject", "kind", "reasons",
+                    "node_count", "edge_count", "graph", "diff",
+                },
+            )
+            self.assertIn(item["kind"], {"root", "hard", "reused"})
+            if item["kind"] == "root":
+                self.assertEqual(item["reasons"], [{"trigger": "root", "evidence": []}])
+                self.assertIsNone(item["diff"])
+            else:
+                self.assertTrue(item["graph"].startswith("snapshots/"))
+                self.assertTrue(times and item["diff"].startswith("diffs/"))
+
+    def test_snapshot_and_diff_shape(self):
+        first = self.index["anchors"][0]
+        snapshot_path = self.out / first["graph"]
+        payload = json.loads(snapshot_path.read_text(encoding="utf-8"))
+        self.assertEqual(payload["arch_schema"], model.ARCH_SCHEMA)
+        for node in payload["nodes"]:
+            self.assertIn("reachable", node)
+            self.assertIn("deployed", node)
+            self.assertIn("runtime_role", node)
+            self.assertIn("reachable_from", node)
+        self.assertEqual(payload["stats"]["node_count"], first["node_count"])
+
+        for rel in self.index["diffs"]:
+            diff_payload = json.loads((self.out / rel).read_text(encoding="utf-8"))
+            self.assertEqual(
+                set(diff_payload),
+                {
+                    "a", "b", "nodes_added", "nodes_removed", "nodes_changed",
+                    "edges_added", "edges_removed", "providers_added", "providers_removed",
+                },
+            )
+            self.assertEqual(diff_payload["nodes_added"], sorted(
+                diff_payload["nodes_added"], key=lambda item: item["key"]
+            ))
+            self.assertEqual(diff_payload["edges_added"], sorted(
+                diff_payload["edges_added"], key=lambda item: (item["from"], item["type"], item["to"])
+            ))
+            for node in diff_payload["nodes_added"]:
+                self.assertIn("reachable", node)
+                self.assertIn("deployed", node)
+
+    def test_reused_anchors_point_at_reused_snapshot(self):
+        reused = [item for item in self.index["anchors"] if item["kind"] == "reused"]
+        self.assertTrue(reused)
+        for item in reused:
+            self.assertNotEqual(item["graph"], f"snapshots/{item['short']}.json")
+            self.assertTrue((self.out / item["graph"]).exists())
+            reused_graph = json.loads((self.out / item["graph"]).read_text(encoding="utf-8"))
+            self.assertEqual(item["node_count"], reused_graph["stats"]["node_count"])
+            self.assertEqual(item["edge_count"], reused_graph["stats"]["edge_count"])
+        latest = self.index["anchors"][-1]
+        self.assertEqual(latest["kind"], "reused")
+        self.assertEqual(latest["graph"], f"snapshots/{CH_EXPECTED['A8'][:7]}.json")
+
+    def test_export_is_deterministic(self):
+        other = Path(self.tmp.name) / "arch2"
+        export.export_arch(REPO, other, "66dc61a", "fb3f682", cache_dir=self.cache)
+        files = sorted(path.relative_to(self.out) for path in self.out.rglob("*.json"))
+        other_files = sorted(path.relative_to(other) for path in other.rglob("*.json"))
+        self.assertEqual(files, other_files)
+        for rel in files:
+            self.assertEqual(
+                (self.out / rel).read_bytes(),
+                (other / rel).read_bytes(),
+                str(rel),
+            )
 
 
 if __name__ == "__main__":

@@ -42,6 +42,19 @@ web:
 		--reports-dir docs/repos \
 		--jobs $(JOBS) \
 		--fresh
+	@if [ -d build/cache/jpeckenpaugh__ch.git ]; then \
+		$(PY) -m grail arch anchors \
+			--repo build/cache/jpeckenpaugh__ch.git \
+			--from 66dc61a --to fb3f682 \
+			--out docs/arch/ch/anchors.json \
+			--cache-dir build/arch-cache; \
+		$(PY) -m grail arch export \
+			--repo build/cache/jpeckenpaugh__ch.git \
+			--out web/data/arch/ch \
+			--from 66dc61a --to fb3f682 \
+			--cache-dir build/arch-cache; \
+	fi
+	$(PY) -m grail search --db $(DB) --data web/data
 	$(PY) -m grail report --db $(DB) --repo $(REPO) --out docs/nexttext-report.md
 
 # Single-repo build retained for debugging the original vertical slice.

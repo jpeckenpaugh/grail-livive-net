@@ -224,6 +224,88 @@ The detector evaluates all 27 commits from `66dc61a` to `fb3f682` and produces
 Phantom-provider checks pass: Gemma absent before `2bdb210`, GDELT before
 `f837b0b`, Currents before `9710fdf`, Wikipedia before `01dd113`.
 
+## v0.3.0 backend additions
+
+### Reachability, deployment status and runtime roles
+
+Every node now carries:
+
+- `reachable` — reached from a detected entrypoint over runtime edges
+  (`imports`, `serves`, `spawns_worker`, `worker_rpc`, `script_src`,
+  `stylesheet`, `uses_runtime`, `fetches`, `downloads_model`, `jsonp`,
+  `reads_file`/`writes_file`, table/SQL edges, `seeds`, `hosts`, and
+  deployment requirements/base images once the deployment is promoted);
+- `deployed` — on an actual Pages publish path, not merely buildable;
+- `runtime_role` — one of `server`, `static`, `worker`, `build`, `dev`,
+  `data`, `provider`;
+- `reachable_from` — sorted entrypoint keys.
+
+Entrypoint detection covers `FastAPI()` applications, Docker
+`CMD`/`ENTRYPOINT` (uvicorn/backend), a static `serve.py`, module
+`index.html` pages, and control-plane Python scripts with `__main__`.
+Deployment status comes from `deployment/github-pages` `hosts`/`serves`
+edges produced by the Pages workflow's `_site` copy rules. Docker and Compose
+remain build/deployable surfaces, not live surfaces.
+
+For `ch` at the latest anchor, `component/backend` is reachable from
+`entrypoint:backend/app.py` and the Docker entrypoint but not deployed;
+`component/poc-browser` is reachable and deployed from
+`entrypoint:poc-browser/index.html`; static-path providers (`sql.js`, Gemma,
+Currents, GDELT, Wikipedia, Bootstrap) are deployed. `A0` has zero deployed
+nodes and gains the browser path at `A2`/`A5`.
+
+`stats` adds `reachable_nodes`, `deployed_nodes`, and `by_runtime_role`.
+The snapshot cache schema was bumped to invalidate pre-v0.3.0 payloads that
+lack these fields.
+
+### Arch export
+
+```sh
+PYTHONPATH=src python3.14 -m grail arch export \
+  --repo build/cache/jpeckenpaugh__ch.git \
+  --out web/data/arch/ch \
+  --from 66dc61a --to fb3f682 \
+  --cache-dir build/arch-cache
+```
+
+`src/grail/arch/export.py` projects the anchor index into the UI contract:
+
+- `index.json` with chronological anchors (`kind` `root`/`hard`/`reused`),
+  reasons, counts, snapshot path, and diff path;
+- `snapshots/<short>.json` (the scan payload with reachability fields);
+- `diffs/<a>-<b>.json` with added/removed/changed nodes, added/removed edges,
+  and provider additions/removals.
+
+`diff` is relative to the previous non-reused anchor; a reused anchor points
+`graph` at the snapshot it reuses. Output is canonical JSON with no
+wall-clock fields and is regenerated deterministically.
+
+### Search index
+
+```sh
+PYTHONPATH=src python3.14 -m grail search --db build/grail.db --data web/data
+```
+
+`src/grail/search.py` writes `web/data/search.json` (schema 1) from the
+manifest/database, taxonomy categories and tag slugs, commit count and
+first/last timestamps, and `has_arch` based on
+`web/data/arch/<slug>/index.json`. Entries are sorted by name then slug;
+no wall-clock value is written.
+
+### Build integration
+
+`make web` now runs `grail arch anchors` and `grail arch export` for `ch`
+against the local clone in `build/cache`, then `grail search`, after the
+crawl/export and before review. The export uses only local git data.
+
+### Tests
+
+New coverage in `tests/test_arch_scan.py` (reachability at A0/A9, backend not
+deployed, browser/static-provider deployment), `tests/test_arch_anchors.py`
+(export index/snapshot/diff shape, reuse pointing, byte determinism), and
+`tests/test_search.py` (shape, ordering, `has_arch`, determinism, manifest
+slug preference).
+
 ## Limitations / deviations
 
 - Spans are not materialized in SQLite tables yet; the anchor index is the
@@ -247,4 +329,8 @@ Phantom-provider checks pass: Gemma absent before `2bdb210`, GDELT before
 - The provider registry is data in `providers.py`, not a model. Unknown
   packages become `provider:<package>` and unknown hosts become
   `provider:host:<host>`.
+- `ch` has no `CNAME` file, so `deployed` is driven by the Pages workflow's
+  explicit `_site` copy destinations. A CNAME, when present, is itself marked
+  deployed; requiring one would incorrectly mark the live `ch` Pages site as
+  undeployed.
 

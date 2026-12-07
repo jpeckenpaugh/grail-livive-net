@@ -1,0 +1,139 @@
+flowchart LR
+  classDef code fill:#eef4ff,stroke:#315a9c,color:#12233f;
+  classDef runtime fill:#eaf8ee,stroke:#2f7d45,color:#12351f;
+  classDef data fill:#fff6df,stroke:#9a6a12,color:#3d2a06;
+  classDef provider fill:#f3eefc,stroke:#6b45a5,color:#27163f;
+  classDef deployment fill:#fdeef0,stroke:#a33b4a,color:#42151b;
+  classDef first stroke-width:2px;
+  classDef third stroke-dasharray:2 2;
+  n_component_backend["backend"]
+  n_component_backend_auth["backend/auth"]
+  n_component_backend_seed_generator["backend/seed-generator"]
+  n_component_frontend["frontend"]
+  n_runtime_python_process["Python process"]
+  n_store_filesystem["Filesystem"]
+  n_store_sqlite["SQLite"]
+  n_table_access_tokens["access_tokens"]
+  n_table_artifacts["artifacts"]
+  n_table_companies["companies"]
+  n_table_countries["countries"]
+  n_table_industries["industries"]
+  n_table_locations["locations"]
+  n_table_news_articles["news_articles"]
+  n_table_oauth_accounts["oauth_accounts"]
+  n_table_references["references"]
+  n_table_sessions["sessions"]
+  n_table_users["users"]
+  n_provider_aiosqlite["aiosqlite"]
+  n_provider_alembic["Alembic"]
+  n_provider_bootstrap["Bootstrap"]
+  n_provider_bootstrap_icons["Bootstrap Icons"]
+  n_provider_email_validator["email-validator"]
+  n_provider_fastapi["FastAPI"]
+  n_provider_fastapi_users["fastapi-users"]
+  n_provider_fastapi_users_db_sqlalchemy["fastapi-users-db-sqlalchemy"]
+  n_provider_fpdf2["fpdf2"]
+  n_provider_httpx["httpx"]
+  n_provider_httpx_oauth["httpx-oauth"]
+  n_provider_makefun["makefun"]
+  n_provider_pwdlib["pwdlib"]
+  n_provider_pydantic["Pydantic"]
+  n_provider_pyjwt["PyJWT"]
+  n_provider_pytest["pytest"]
+  n_provider_python_3_14_slim["python:3.14-slim"]
+  n_provider_python_multipart["python-multipart"]
+  n_provider_sqlalchemy["SQLAlchemy"]
+  n_provider_uvicorn["Uvicorn"]
+  n_deployment_compose["Docker Compose"]
+  n_deployment_docker_image["Docker image"]
+  class n_component_backend code,first;
+  class n_component_backend_auth code,first;
+  class n_component_backend_seed_generator code,first;
+  class n_component_frontend code,first;
+  class n_runtime_python_process runtime,first;
+  class n_store_filesystem data,first;
+  class n_store_sqlite data,first;
+  class n_table_access_tokens data,first;
+  class n_table_artifacts data,first;
+  class n_table_companies data,first;
+  class n_table_countries data,first;
+  class n_table_industries data,first;
+  class n_table_locations data,first;
+  class n_table_news_articles data,first;
+  class n_table_oauth_accounts data,first;
+  class n_table_references data,first;
+  class n_table_sessions data,first;
+  class n_table_users data,first;
+  class n_provider_aiosqlite provider,third;
+  class n_provider_alembic provider,third;
+  class n_provider_bootstrap provider,third;
+  class n_provider_bootstrap_icons provider,third;
+  class n_provider_email_validator provider,third;
+  class n_provider_fastapi provider,third;
+  class n_provider_fastapi_users provider,third;
+  class n_provider_fastapi_users_db_sqlalchemy provider,third;
+  class n_provider_fpdf2 provider,third;
+  class n_provider_httpx provider,third;
+  class n_provider_httpx_oauth provider,third;
+  class n_provider_makefun provider,third;
+  class n_provider_pwdlib provider,third;
+  class n_provider_pydantic provider,third;
+  class n_provider_pyjwt provider,third;
+  class n_provider_pytest provider,third;
+  class n_provider_python_3_14_slim provider,third;
+  class n_provider_python_multipart provider,third;
+  class n_provider_sqlalchemy provider,third;
+  class n_provider_uvicorn provider,third;
+  class n_deployment_compose deployment,first;
+  class n_deployment_docker_image deployment,first;
+  n_component_backend -->|imports| n_component_backend
+  n_component_backend -->|imports| n_component_backend_auth
+  n_component_backend -->|imports| n_component_backend_seed_generator
+  n_component_backend -->|imports| n_provider_alembic
+  n_component_backend -->|imports| n_provider_fastapi
+  n_component_backend -->|imports| n_provider_fastapi_users_db_sqlalchemy
+  n_component_backend -->|imports| n_provider_fpdf2
+  n_component_backend -->|imports| n_provider_pydantic
+  n_component_backend -->|imports| n_provider_sqlalchemy
+  n_component_backend -->|serves| n_component_frontend
+  n_component_backend -->|uses_runtime| n_store_sqlite
+  n_component_backend_auth -->|imports| n_component_backend
+  n_component_backend_auth -->|imports| n_component_backend_auth
+  n_component_backend_auth -->|imports| n_provider_fastapi
+  n_component_backend_auth -->|imports| n_provider_fastapi_users
+  n_component_backend_auth -->|imports| n_provider_fastapi_users_db_sqlalchemy
+  n_component_backend_auth -->|imports| n_provider_httpx_oauth
+  n_component_backend_auth -->|imports| n_provider_pydantic
+  n_component_backend_auth -->|imports| n_provider_pyjwt
+  n_component_backend_auth -->|imports| n_provider_sqlalchemy
+  n_component_backend_seed_generator -->|imports| n_component_backend
+  n_component_backend_seed_generator -->|imports| n_provider_sqlalchemy
+  n_component_backend_seed_generator -->|writes_table| n_store_sqlite
+  n_component_frontend -->|imports| n_component_frontend
+  n_component_frontend -->|script_src| n_component_frontend
+  n_component_frontend -->|script_src| n_provider_bootstrap
+  n_component_frontend -->|stylesheet| n_provider_bootstrap
+  n_component_frontend -->|stylesheet| n_provider_bootstrap_icons
+  n_deployment_compose -->|builds| n_deployment_docker_image
+  n_deployment_compose -->|exposes| n_runtime_python_process
+  n_deployment_compose -->|mounts| n_component_backend
+  n_deployment_compose -->|mounts| n_component_frontend
+  n_deployment_compose -->|mounts| n_store_filesystem
+  n_deployment_docker_image -->|base_image| n_provider_python_3_14_slim
+  n_deployment_docker_image -->|entrypoint| n_component_backend
+  n_deployment_docker_image -->|exposes| n_runtime_python_process
+  n_deployment_docker_image -->|requires| n_provider_aiosqlite
+  n_deployment_docker_image -->|requires| n_provider_alembic
+  n_deployment_docker_image -->|requires| n_provider_email_validator
+  n_deployment_docker_image -->|requires| n_provider_fastapi
+  n_deployment_docker_image -->|requires| n_provider_fastapi_users
+  n_deployment_docker_image -->|requires| n_provider_fastapi_users_db_sqlalchemy
+  n_deployment_docker_image -->|requires| n_provider_fpdf2
+  n_deployment_docker_image -->|requires| n_provider_httpx
+  n_deployment_docker_image -->|requires| n_provider_httpx_oauth
+  n_deployment_docker_image -->|requires| n_provider_makefun
+  n_deployment_docker_image -->|requires| n_provider_pwdlib
+  n_deployment_docker_image -->|requires| n_provider_pyjwt
+  n_deployment_docker_image -->|requires| n_provider_python_multipart
+  n_deployment_docker_image -->|requires| n_provider_sqlalchemy
+  n_deployment_docker_image -->|requires| n_provider_uvicorn

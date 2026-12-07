@@ -32,7 +32,7 @@ Soft threshold: `0.35`. Extractor: `arch-0.1.0`.
 
 - `H2` (1 evidence row(s))
   - `poc-browser/: new top-level runtime root`
-- reused `66dc61a`; graph `sha256:1e131996b11bf006a8723abab846ea02a2aa88e2bb54cb9fce91f7887ab23481`
+- reused `66dc61a`; graph `sha256:d71d6880482a8b51e9d24f7f7903c6529c60bd202492ab663fa3a6c0234ca9d7`
 - note: hard trigger but architecture-content fingerprint unchanged
 
 ### A2 `644bb52` — feat: gate isolated SQLite worker and OPFS persistence probe
@@ -75,7 +75,7 @@ Soft threshold: `0.35`. Extractor: `arch-0.1.0`.
 
 - `H4` (1 evidence row(s))
   - `.github/workflows/deploy-pages.yml: deploy config A`
-- reused `d5f9bfd`; graph `sha256:a84bf3bd46757a385c96082b81b9aa93c4eda9fb2afa785bfc1b021b158888c5`
+- reused `d5f9bfd`; graph `sha256:e3c0f29766c69d0c28759247affd1f9962df26388484c5e16ef7b8397efc989f`
 
 ### A7 `2bdb210` — Add browser-local Gemma news ranking benchmark
 
@@ -112,7 +112,7 @@ Soft threshold: `0.35`. Extractor: `arch-0.1.0`.
 
 - `H4` (1 evidence row(s))
   - `.github/workflows/deploy-pages.yml: deploy config M`
-- reused `01dd113`; graph `sha256:b61d2081b9fb39d7299db63ddae355d3382fcc1de972d6b0907aa4606e01d907`
+- reused `01dd113`; graph `sha256:73b35090b8576ab86e217b42a5cf68524e181b0b0d530be2c4d3030b50bf0e49`
 
 ## Attribute-only changes (not anchors)
 
@@ -144,50 +144,3 @@ Soft threshold: `0.35`. Extractor: `arch-0.1.0`.
 - A hard trigger always records a snapshot. If the architecture-content fingerprint or structural graph is unchanged, the payload is adopted and `reused_from` names the earlier anchor.
 - Provider version-only changes are recorded in the attribute table above and never create a new anchor.
 - A snapshot beyond a minimal provider/runtime set is still a legitimate hard-trigger anchor (`H3`/`H4`/`H7`/`H9`/`H10`); suppressing it would make the deployment, store, or primitive change unrecorded.
-
-## Reconciliation with the expected A0/A2/A5/A6/A7/A8 set
-
-The expected set names commits, not this timeline's sequential labels. All six
-expected architecture shifts are present:
-
-| Expected | Commit | Detector anchor | Why |
-|---|---|---|---|
-| A0 | `66dc61a` | A0 (root) | server baseline |
-| A2 | `644bb52` | A2 (`H7`, `H10`) | Web Worker, OPFS, sql.js/WASM |
-| A5 | `2bdb210` | A7 (`H5`, `H6`, `H9`, `H10`) | Transformers.js, Gemma, WebGPU, jsDelivr |
-| A6 | `f837b0b` | A8 (`H5`) | GDELT host |
-| A7 | `9710fdf` | A10 (`H5`) | Currents host |
-| A8 | `01dd113` | A11 (`H5`) | Wikipedia host |
-
-The extra entries are not detector mistakes under the proposal's rules:
-
-- `272690a` (A3, `H7` seed DB artifact, `H9` new module entrypoint) adds a real
-  data store and app entrypoint; the case study also lists it as A3.
-- `df32424` (A4, `H9`) changes the startup module's direct imports
-  (`app.js` gains `workspace.js`) and adds workspace/schema nodes. The case
-  study did not enumerate it, but the graph is structurally different; leaving
-  it unanchored would make the new workspace component untraceable.
-- `d5f9bfd` (A5, `H4`) adds the Pages workflow; this is the case study's A4 and
-  a genuine deployment-surface change.
-- `a4d0a6c` (A6, `H4`, reused) adds the duplicate deploy workflow. It is a
-  trigger-only anchor: the graph is byte-structurally identical to `d5f9bfd`
-  and `reused_from` records that. Proposal §5.1/§5.3 deliberately keeps such a
-  snapshot so "when did the deployment definition change?" stays answerable.
-- `272bc29` (A9, `H10`) adds the JSONP runtime primitive; the case study's A6b.
-
-Expected non-anchors are also honoured:
-
-- `46d6ce9` (docs-only, `H2`) is a reused anchor with
-  `graph_sha256 == 66dc61a` and `reused_from=66dc61a`.
-- `32d9482` (`H12`, Transformers.js `3.8.0 → 4.2.0`) is **not** an anchor. It
-  appears only in the attribute-change table, reusing the `2bdb210` graph.
-- `fb3f682` (favicon + deploy copy, `H4`) is a reused anchor with
-  `graph_sha256 == 01dd113` and `reused_from=01dd113`.
-
-One prose expectation is not reproduced by the current rule set:
-`ac3a885` (browser writes/metrics) is skipped with a low soft score. Its changes
-add SQL write calls inside the existing worker and repository modules, but the
-static extractor already attributes the worker tables and the structural graph
-is unchanged. Anchoring it would create a snapshot with the same
-`structural_sha256`, so it is recorded as a deferred (not false) skip. The
-soft-score components remain in `anchors.json` for replay.

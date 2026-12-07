@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "generated_from": "manifest+repo files",
+  "entries": [
+    {
+      "slug": "hub-repo",
+      "name": "hub-repo",
+      "url": "github.com/jpeckenpaugh/hub-repo",
+      "primary_category": "web-apps",
+      "categories": ["games", "web-apps"],
+      "tags": ["browser", "javascript", "wasm"],
+      "has_arch": true,
+      "commits": 6,
+      "first": "2025-01-10T17:45:00Z",
+      "last": "2025-02-24T17:45:00Z"
+    },
+    {
+      "slug": "lib-core",
+      "name": "lib-core",
+      "url": "github.com/jpeckenpaugh/lib-core",
+      "primary_category": "dev-tools",
+      "categories": ["dev-tools", "infrastructure"],
+      "tags": ["deterministic", "library", "rust"],
+      "has_arch": false,
+      "commits": 6,
+      "first": "2024-03-04T10:00:00Z",
+      "last": "2024-04-18T10:00:00Z"
+    },
+    {
+      "slug": "loner",
+      "name": "loner",
+      "url": "github.com/jpeckenpaugh/loner",
+      "primary_category": "uncategorized",
+      "categories": [],
+      "tags": [],
+      "has_arch": false,
+      "commits": 6,
+      "first": "2025-06-22T12:00:00Z",
+      "last": "2025-08-06T12:00:00Z"
+    },
+    {
+      "slug": "util",
+      "name": "util",
+      "url": "github.com/jpeckenpaugh/util",
+      "primary_category": "dev-tools",
+      "categories": ["dev-tools"],
+      "tags": ["library", "python", "tool"],
+      "has_arch": false,
+      "commits": 6,
+      "first": "2024-09-16T08:30:00Z",
+      "last": "2024-10-31T08:30:00Z"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import anchors, diff, model, render, repo, scan
+from . import anchors, diff, export, model, render, repo, scan
 
 
 def _repo_dir(raw: str) -> Path:
@@ -149,6 +149,23 @@ def cmd_diff(args) -> None:
     )
 
 
+def cmd_export(args) -> None:
+    repo_dir = _repo_dir(args.repo)
+    index = export.export_arch(
+        repo_dir,
+        args.out,
+        args.from_rev,
+        args.to_rev,
+        cache_dir=args.cache_dir,
+        include_dev=args.include_dev,
+        include_docs=args.include_docs,
+    )
+    print(
+        f"{index['repo']['slug']}: {len(index['anchors'])} anchors, "
+        f"{len(index['diffs'])} diffs -> {args.out}"
+    )
+
+
 def add_parser(sub) -> argparse.ArgumentParser:
     p = sub.add_parser("arch", help="deterministic architecture graph")
     arch_sub = p.add_subparsers(dest="arch_command", required=True)
@@ -185,4 +202,14 @@ def add_parser(sub) -> argparse.ArgumentParser:
     d.add_argument("--json", default=None, help="write a JSON diff")
     d.add_argument("--cache-dir", default="build/arch-cache", help="snapshot cache directory")
     d.set_defaults(func=cmd_diff)
+
+    e = arch_sub.add_parser("export", help="export anchor snapshots and diffs for the web client")
+    e.add_argument("--repo", required=True, help="path to a local bare clone")
+    e.add_argument("--out", required=True, help="output directory (e.g. web/data/arch/ch)")
+    e.add_argument("--from", dest="from_rev", required=True, help="first commit in the range")
+    e.add_argument("--to", dest="to_rev", required=True, help="last commit in the range")
+    e.add_argument("--cache-dir", default="build/arch-cache", help="snapshot cache directory")
+    e.add_argument("--include-dev", action="store_true", help="include tests/dev tooling")
+    e.add_argument("--include-docs", action="store_true", help="include documentation paths")
+    e.set_defaults(func=cmd_export)
     return p

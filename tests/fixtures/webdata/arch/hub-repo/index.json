@@ -1,0 +1,78 @@
+{
+  "arch_schema": 1,
+  "extractor_version": "arch-0.1.0",
+  "repo": {
+    "slug": "hub-repo",
+    "url": "github.com/jpeckenpaugh/hub-repo",
+    "name": "hub-repo"
+  },
+  "latest": "4444444",
+  "anchors": [
+    {
+      "commit": "1111111111111111111111111111111111111111",
+      "short": "1111111",
+      "ts": 1736531100,
+      "time": "2025-01-10T17:45:00Z",
+      "subject": "initial commit",
+      "kind": "root",
+      "reasons": [
+        {"trigger": "root", "evidence": []}
+      ],
+      "node_count": 9,
+      "edge_count": 8,
+      "graph": "snapshots/1111111.json",
+      "diff": null
+    },
+    {
+      "commit": "2222222222222222222222222222222222222222",
+      "short": "2222222",
+      "ts": 1737308700,
+      "time": "2025-01-19T17:45:00Z",
+      "subject": "feat: add browser SQLite worker",
+      "kind": "hard",
+      "reasons": [
+        {"trigger": "H7", "evidence": ["poc-browser/js/db/worker.js: new sql.js database"]}
+      ],
+      "node_count": 11,
+      "edge_count": 12,
+      "graph": "snapshots/2222222.json",
+      "diff": "diffs/1111111-2222222.json"
+    },
+    {
+      "commit": "3333333333333333333333333333333333333333",
+      "short": "3333333",
+      "ts": 1738086300,
+      "time": "2025-01-28T17:45:00Z",
+      "subject": "feat: deploy static browser app",
+      "kind": "hard",
+      "reasons": [
+        {"trigger": "H4", "evidence": ["poc-browser/index.html: static entrypoint", ".github/workflows/pages.yml: GitHub Pages deployment"]}
+      ],
+      "node_count": 13,
+      "edge_count": 15,
+      "graph": "snapshots/3333333.json",
+      "diff": "diffs/2222222-3333333.json"
+    },
+    {
+      "commit": "4444444444444444444444444444444444444444",
+      "short": "4444444",
+      "ts": 1738863900,
+      "time": "2025-02-06T17:45:00Z",
+      "subject": "docs: describe architecture",
+      "kind": "reused",
+      "reasons": [
+        {"trigger": "H2", "evidence": ["docs/: documentation-only change"]}
+      ],
+      "node_count": 13,
+      "edge_count": 15,
+      "graph": "snapshots/3333333.json",
+      "diff": "diffs/3333333-4444444.json",
+      "reused_from": "3333333333333333333333333333333333333333"
+    }
+  ],
+  "diffs": [
+    "diffs/1111111-2222222.json",
+    "diffs/2222222-3333333.json",
+    "diffs/3333333-4444444.json"
+  ]
+}

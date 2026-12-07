@@ -134,6 +134,68 @@ class GraphSchemaTest(unittest.TestCase):
 
 
 @unittest.skipUnless(REPO.exists(), "ch bare clone not present")
+class ReachabilityTest(unittest.TestCase):
+    def test_every_node_carries_status_fields(self):
+        graph = _GraphCache.get("A9")
+        for node in graph["nodes"]:
+            self.assertIsInstance(node["reachable"], bool)
+            self.assertIsInstance(node["deployed"], bool)
+            self.assertIn(node["runtime_role"], model.RUNTIME_ROLES)
+            self.assertEqual(node["reachable_from"], sorted(node["reachable_from"]))
+            self.assertEqual(bool(node["reachable_from"]), node["reachable"])
+        stats = graph["stats"]
+        self.assertIn("reachable_nodes", stats)
+        self.assertIn("deployed_nodes", stats)
+        self.assertIn("by_runtime_role", stats)
+        self.assertEqual(
+            stats["reachable_nodes"],
+            sum(1 for node in graph["nodes"] if node["reachable"]),
+        )
+        self.assertEqual(
+            stats["deployed_nodes"],
+            sum(1 for node in graph["nodes"] if node["deployed"]),
+        )
+
+    def test_backend_is_reachable_but_not_deployed(self):
+        for anchor in ("A0", "A9"):
+            graph = _GraphCache.get(anchor)
+            backend = next(node for node in graph["nodes"] if node["key"] == "component/backend")
+            self.assertTrue(backend["reachable"], anchor)
+            self.assertFalse(backend["deployed"], anchor)
+            self.assertEqual(backend["runtime_role"], "server")
+            self.assertIn("entrypoint:backend/app.py", backend["reachable_from"])
+            for key in ("provider/fastapi", "provider/sqlalchemy", "provider/aiosqlite", "provider/fpdf2"):
+                provider = next(node for node in graph["nodes"] if node["key"] == key)
+                self.assertTrue(provider["reachable"], f"{key} {anchor}")
+                self.assertFalse(provider["deployed"], f"{key} {anchor}")
+
+    def test_poc_browser_and_static_providers_are_deployed(self):
+        a0 = _GraphCache.get("A0")
+        self.assertEqual(a0["stats"]["deployed_nodes"], 0)
+        self.assertNotIn("component/poc-browser", _keys(a0))
+
+        a9 = _GraphCache.get("A9")
+        poc = next(node for node in a9["nodes"] if node["key"] == "component/poc-browser")
+        self.assertTrue(poc["reachable"])
+        self.assertTrue(poc["deployed"])
+        self.assertIn("entrypoint:poc-browser/index.html", poc["reachable_from"])
+        for key in (
+            "provider/sql.js",
+            "provider/gemma-4-e2b",
+            "provider/currents",
+            "provider/gdelt",
+            "provider/wikipedia",
+        ):
+            provider = next(node for node in a9["nodes"] if node["key"] == key)
+            self.assertTrue(provider["reachable"], key)
+            self.assertTrue(provider["deployed"], key)
+        self.assertGreater(a9["stats"]["deployed_nodes"], 0)
+        self.assertGreaterEqual(a9["stats"]["by_runtime_role"]["static"], 1)
+        self.assertGreaterEqual(a9["stats"]["by_runtime_role"]["provider"], 1)
+        self.assertGreaterEqual(a9["stats"]["by_runtime_role"]["data"], 1)
+
+
+@unittest.skipUnless(REPO.exists(), "ch bare clone not present")
 class A0versusA9Test(unittest.TestCase):
     def test_server_graph_is_additive_not_replaced(self):
         a0 = _GraphCache.get("A0")

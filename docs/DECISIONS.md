@@ -139,3 +139,17 @@ Categories are editorial and current in v0.2.0.
 `cat` and `tag` are URL-scoped filters that apply to Browse, Timeline, Constellation,
 and Graph. They never create fake dependency edges; the graph remains the reference
 layer.
+
+## D026 — Architecture graphs distinguish reachable from deployed
+`reachable` means reachable from a declared entrypoint. `deployed` means included by
+an actual deployment surface. Docker/Compose are build/deployable, not necessarily
+live. This prevents HEAD from claiming the FastAPI backend is the live `ch` runtime.
+
+## D027 — Search is a build-time index
+`web/data/search.json` is generated from the export (name, slug, categories, tags,
+commit counts, arch availability). The client filters it locally; no server search.
+
+## D028 — Architecture is a repo-level tab, not corpus-wide
+Architecture data is exported per repo (`web/data/arch/<slug>`), initially only for
+`ch`. The tab is hidden when no index exists; other repos keep Browse/Timeline/
+Constellation/Graph.

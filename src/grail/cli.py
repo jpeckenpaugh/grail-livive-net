@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import db, edges, export, gitio, indexer, report, taxonomy, verify
+from . import db, edges, export, gitio, indexer, report, search, taxonomy, verify
 from .arch import cli as arch_cli
 
 DEFAULT_DB = "build/grail.db"
@@ -187,6 +187,15 @@ def cmd_export(args):
     )
 
 
+def cmd_search(args):
+    conn = _connect(args)
+    try:
+        payload = search.write(conn, args.data)
+    finally:
+        conn.close()
+    print(f"search: {len(payload['entries'])} entries -> {Path(args.data) / 'search.json'}")
+
+
 def _print_coverage(cov: dict) -> None:
     in_use = sum(1 for tag in cov["tags"] if tag["repos"])
     print(
@@ -274,6 +283,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--out", required=True)
     s.add_argument("--repo", default=None)
     s.set_defaults(func=cmd_export)
+
+    s = sub.add_parser("search", help="write the repository search index")
+    s.add_argument("--db", default=DEFAULT_DB)
+    s.add_argument("--data", default="web/data")
+    s.set_defaults(func=cmd_search)
 
     s = sub.add_parser("edges", help="rebuild the cross-repo reference graph")
     s.add_argument("--db", default=DEFAULT_DB)

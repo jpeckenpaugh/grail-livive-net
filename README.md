@@ -7,10 +7,10 @@ resolutions. SQLite-backed, Python standard library only.
 
 Live client: <https://grail.livive.net/>
 
-## What v0.2.0 is
+## What v0.3.0 is
 
-v0.2.0 adds the **Browse layer**: independent categories and tags over the full
-public corpus, with temporal tag spans. The cohort remains
+v0.3.0 adds **Search** and an **Architecture tab**, on top of the Browse/taxonomy
+layer. The cohort remains
 [`cohorts/all-public-2026-12-06.txt`](cohorts/all-public-2026-12-06.txt) — 90 non-fork
 public repos at horizon `2026-12-06T23:59:59Z`; one empty repo is skipped, so the
 export contains **89 repos**.
@@ -28,8 +28,14 @@ export contains **89 repos**.
   later refinement.
 - **Parallel crawl**: `--jobs 3`, one SQLite shard per repo, deterministic merge.
 - **Temporal edges and graph as-of/compare** remain from v0.0.5/v0.1.0.
+- **Global Search**: one `search.json` index over names, categories, and tags;
+  `/` or Ctrl/Cmd+K focuses, results open the repo Timeline.
+- **Architecture tab** for `ch`: 13 architecture anchors, snapshots, diffs, and
+  Mermaid/SVG graphs. Nodes are marked `reachable` and `deployed`, so the FastAPI
+  backend is visibly present but **not** on the live static path.
+- **Architecture extractor** `arch-0.1.0` in `src/grail/arch/`, with the `ch`
+  case study under `docs/arch/ch/`.
 - Forks are excluded (`dwarf`, `tiny-rs-livive-net`, `arm-js`).
-
 ## Quickstart
 
 Requires Python 3.14 and `git` on `PATH`. Network access is needed to clone the
@@ -43,8 +49,8 @@ make build-cohort # fast 26-repo ecosystem cohort
 `make web` removes only `build/grail.db` (not the clone cache), reads the ordered
 cohort file, clones each repo once into `build/cache/`, ingests at horizon
 `2026-12-06T23:59:59Z`, indexes all six resolutions, extracts edges and tags at every 7d
-anchor, runs `grail verify`, writes the JSON export (including `graph.json`) to
-`web/data/`, and regenerates one report per repo under `docs/repos/`. Because
+anchor, regenerates the `ch` architecture export, writes the search index, runs
+`grail verify`, writes the JSON export to `web/data/`, and regenerates one report per repo under `docs/repos/`. Because
 `build/cache/` survives, a second `make web` reuses the existing clones and makes no
 network requests for them. `make clean` is the full wipe (DB, cache, `__pycache__`).
 
