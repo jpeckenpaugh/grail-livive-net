@@ -1,0 +1,16 @@
+# GRAIL v0.0.5 own-repo aliases.
+# One `alias target` pair per line; blank lines and #-comments are ignored.
+# Aliases only resolve existing references; they never create edges.
+theseus theseus-livive-net
+llw llw-livive-net
+cp cp-livive-net
+lodolite lodolite-livive-net
+mines mines-livive-net
+chk chk-livive-net
+gm gm-livive-net
+chs chs-livive-net
+cc cc-livive-net
+tiny-rs tiny-rs-livive-net
+wasm-fb wasm-fb-livive-net
+pp pp-livive-net
+app app-livive-net

@@ -121,15 +121,21 @@
       "ts": 1796460941
     }
   ],
-  "export_schema": 2,
+  "export_schema": 3,
   "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
   "referenced_by": [
     {
       "confidence": 1.0,
+      "first_seen": "2026-12-05T14:26:20Z",
+      "first_seen_ts": 1796480780,
       "from_slug": "llw-livive-net",
       "from_url": "github.com/jpeckenpaugh/llw-livive-net",
+      "last_seen": "2026-12-05T14:26:20Z",
+      "last_seen_ts": 1796480780,
+      "occurrences": 1,
+      "open": true,
       "path": ".gitmodules",
       "type": "submodule"
     }
@@ -876,5 +882,5 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.0.4"
+  "tool_version": "0.0.5"
 }

@@ -125,7 +125,8 @@ CREATE TABLE IF NOT EXISTS crawl_item (
   PRIMARY KEY (run_id, repo_id, stage)
 );
 
--- Edges are extracted at the latest anchor per repo and are fully rebuildable.
+-- Edges are extracted at every anchor for the chosen resolution. Each row is one
+-- observation; edge_span below groups observations into a presence interval.
 CREATE TABLE IF NOT EXISTS edge (
   id            INTEGER PRIMARY KEY,
   src_repo_id   INTEGER NOT NULL REFERENCES repo(id) ON DELETE CASCADE,
@@ -141,3 +142,25 @@ CREATE TABLE IF NOT EXISTS edge (
 );
 CREATE INDEX IF NOT EXISTS idx_edge_src ON edge(src_repo_id, edge_type);
 CREATE INDEX IF NOT EXISTS idx_edge_dst ON edge(dst_repo_id, edge_type);
+
+-- One presence interval per (source, target, type, evidence path). A span is
+-- min..max over the anchors where the edge was observed; it does not imply
+-- contiguity. Rebuildable from edge + anchor.
+CREATE TABLE IF NOT EXISTS edge_span (
+  id             INTEGER PRIMARY KEY,
+  src_repo_id    INTEGER NOT NULL REFERENCES repo(id) ON DELETE CASCADE,
+  dst_repo_id    INTEGER REFERENCES repo(id) ON DELETE SET NULL,
+  dst_url        TEXT    NOT NULL,
+  edge_type      TEXT    NOT NULL,
+  evidence_path  TEXT    NOT NULL,
+  first_anchor_id INTEGER NOT NULL REFERENCES anchor(id) ON DELETE CASCADE,
+  last_anchor_id  INTEGER NOT NULL REFERENCES anchor(id) ON DELETE CASCADE,
+  first_seen_ts  INTEGER NOT NULL,
+  last_seen_ts   INTEGER NOT NULL,
+  occurrences    INTEGER NOT NULL,
+  is_open        INTEGER NOT NULL DEFAULT 0,
+  UNIQUE (src_repo_id, dst_url, edge_type, evidence_path)
+);
+CREATE INDEX IF NOT EXISTS idx_edge_span_src ON edge_span(src_repo_id, edge_type);
+CREATE INDEX IF NOT EXISTS idx_edge_span_dst ON edge_span(dst_repo_id, edge_type);
+CREATE INDEX IF NOT EXISTS idx_edge_span_active ON edge_span(first_seen_ts, last_seen_ts);

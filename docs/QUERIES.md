@@ -110,54 +110,63 @@ JSON: subtract the same fields from two anchor objects at
 
 ## 7. Outgoing references for a repo
 
+Every edge is a span over the anchors where it was observed (export contract v3).
+
 ```sql
-SELECT COALESCE(dr.name, e.dst_url) AS to_name,
-       e.dst_url                       AS to_url,
-       e.dst_repo_id IS NOT NULL       AS to_in_catalog,
-       e.edge_type                     AS type,
-       e.evidence_path                 AS path,
-       e.confidence
-FROM edge e
-LEFT JOIN repo dr ON dr.id = e.dst_repo_id
-WHERE e.src_repo_id = :repo_id
-ORDER BY to_name, to_url, e.edge_type, e.evidence_path;
+SELECT COALESCE(dr.name, s.dst_url) AS to_name,
+       s.dst_url                       AS to_url,
+       s.dst_repo_id IS NOT NULL       AS to_in_catalog,
+       s.edge_type                     AS type,
+       s.evidence_path                 AS path,
+       s.first_seen_ts, s.last_seen_ts, s.occurrences
+FROM edge_span s
+LEFT JOIN repo dr ON dr.id = s.dst_repo_id
+WHERE s.src_repo_id = :repo_id
+ORDER BY to_name, to_url, s.edge_type, s.evidence_path;
 ```
 
 JSON: `repos/<slug>.json` → `references[]`, already sorted by `to_slug`/`to_url`,
-then `type`, then `path`. Targets outside the current catalog have
-`to_in_catalog: false` and `to_slug: null`.
+then `type`, then `path`. Each entry adds `first_seen_ts`, `first_seen`,
+`last_seen_ts`, `last_seen`, and `occurrences`. Targets outside the current
+catalog have `to_in_catalog: false` and `to_slug: null`.
 
 ## 8. Incoming references for a repo
 
 ```sql
-SELECT sr.name       AS from_name,
-       sr.url        AS from_url,
-       e.edge_type   AS type,
-       e.evidence_path AS path,
-       e.confidence
-FROM edge e
-JOIN repo sr ON sr.id = e.src_repo_id
-WHERE e.dst_repo_id = :repo_id
-ORDER BY sr.name, e.edge_type, e.evidence_path;
+SELECT sr.name          AS from_name,
+       sr.url           AS from_url,
+       s.edge_type      AS type,
+       s.evidence_path  AS path,
+       s.first_seen_ts, s.last_seen_ts, s.occurrences
+FROM edge_span s
+JOIN repo sr ON sr.id = s.src_repo_id
+WHERE s.dst_repo_id = :repo_id
+ORDER BY sr.name, s.edge_type, s.evidence_path;
 ```
 
 JSON: `repos/<slug>.json` → `referenced_by[]`, sorted by `from_slug`, then
-`type`, then `path`.
+`type`, then `path`, with the same span fields.
 
 ## 9. Graph degrees, components, and orphans
 
+An edge span is **active at `:at`** when
+`first_seen_ts <= :at <= last_seen_ts`. The default `:at` is the horizon.
+
 ```sql
--- Degrees restricted to repos in the catalog.
+-- Degrees restricted to repos in the catalog, using spans active at :at.
 WITH catalog AS (
   SELECT id FROM repo
+), active AS (
+  SELECT s.* FROM edge_span s
+  WHERE s.first_seen_ts <= :at AND s.last_seen_ts >= :at
 ), out_deg AS (
-  SELECT e.src_repo_id AS repo_id, COUNT(*) AS n
-  FROM edge e JOIN catalog c ON c.id = e.dst_repo_id
-  GROUP BY e.src_repo_id
+  SELECT a.src_repo_id AS repo_id, COUNT(*) AS n
+  FROM active a JOIN catalog c ON c.id = a.dst_repo_id
+  GROUP BY a.src_repo_id
 ), in_deg AS (
-  SELECT e.dst_repo_id AS repo_id, COUNT(*) AS n
-  FROM edge e JOIN catalog c ON c.id = e.dst_repo_id
-  GROUP BY e.dst_repo_id
+  SELECT a.dst_repo_id AS repo_id, COUNT(*) AS n
+  FROM active a JOIN catalog c ON c.id = a.dst_repo_id
+  GROUP BY a.dst_repo_id
 )
 SELECT r.id,
        COALESCE(out_deg.n, 0) AS out_degree,
@@ -170,7 +179,15 @@ ORDER BY r.created_ts, r.name;
 ```
 
 JSON: `graph.json` → `nodes[]` with `out_degree`, `in_degree`, `component`,
-and `orphan`. `edges[]` is sorted by `from_slug`, `to_slug`, `type`, `path`;
+and `orphan`; the export emits every span so the client can recompute the active
+set for any `:at` from `first_seen_ts <= :at <= last_seen_ts`. Each `edges[]`
+entry carries `first_seen_ts`, `first_seen`, `last_seen_ts`, `last_seen`, and
+`occurrences`. `window` (`first_ts`/`first`/`last_ts`/`last`) covers every span
+in the database. `edges[]` is sorted by `from_slug`, `to_slug`, `type`, `path`;
 `component` ids are assigned over the undirected graph restricted to catalog
 nodes, in `nodes[]` order. `manifest.graph.sha256` is the SHA-256 of the exact
 `graph.json` bytes.
+
+Own-repo references resolve case-insensitively by exact name, then through
+`cohorts/aliases.txt` (`alias target`), then by a unique `<name>-livive-net`
+match. Unresolved names stay as external own-repo edges (`to_slug: null`).

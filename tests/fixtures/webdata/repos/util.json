@@ -73,22 +73,32 @@
       "ts": 1730363400
     }
   ],
-  "export_schema": 2,
+  "export_schema": 3,
   "fingerprint": "c91fe478b72388cb08627fb6c8af4a2220c31d327afc11b06bc594eee95ebb7c",
   "horizon": "2026-12-07T05:19:59Z",
   "horizon_ts": 1796620799,
   "referenced_by": [
     {
       "confidence": 0.7,
+      "first_seen": "2026-11-23T09:35:24Z",
+      "first_seen_ts": 1795426524,
       "from_slug": "hub-repo",
       "from_url": "github.com/jpeckenpaugh/hub-repo",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 3,
       "path": "README.md",
       "type": "link"
     },
     {
       "confidence": 0.4,
+      "first_seen": "2026-11-26T01:50:24Z",
+      "first_seen_ts": 1795657824,
       "from_slug": "lib-core",
       "from_url": "github.com/jpeckenpaugh/lib-core",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 2,
       "path": "docs/links.md",
       "type": "mention"
     }
@@ -96,6 +106,11 @@
   "references": [
     {
       "confidence": 0.9,
+      "first_seen": "2024-09-19T00:20:24Z",
+      "first_seen_ts": 1726705224,
+      "last_seen": "2026-11-26T00:20:24Z",
+      "last_seen_ts": 1795652424,
+      "occurrences": 115,
       "path": "projects.json",
       "to_in_catalog": true,
       "to_slug": "hub-repo",
@@ -7471,5 +7486,5 @@
       "seconds": 2592000
     }
   ],
-  "tool_version": "0.0.4"
+  "tool_version": "0.0.5"
 }

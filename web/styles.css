@@ -20,6 +20,8 @@
   --danger: #ffb4b4;
   --danger-soft: rgba(255, 120, 120, 0.10);
   --danger-line: rgba(255, 140, 140, 0.38);
+  --graph-added: #7ee0a6;
+  --graph-removed: #ff9b9b;
   --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
   --radius: 14px;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -47,6 +49,8 @@
     --danger: #8d1f1f;
     --danger-soft: rgba(180, 30, 30, 0.07);
     --danger-line: rgba(180, 30, 30, 0.32);
+    --graph-added: #137a3a;
+    --graph-removed: #a12a2a;
     --shadow: 0 18px 45px rgba(17, 27, 37, 0.10);
   }
 }
@@ -1059,6 +1063,14 @@ th.num {
   font-size: 0.72rem;
 }
 
+.ref-span {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+
 /* Constellation ----------------------------------------------------------- */
 
 .constellation-panel,
@@ -1131,6 +1143,17 @@ th.num {
 
 .legend-line.legend-weak {
   opacity: 0.55;
+}
+
+.legend-line.legend-added {
+  height: 0;
+  border-top: 2px dashed var(--graph-added);
+  background: transparent;
+}
+
+.legend-line.legend-removed {
+  height: 2px;
+  background: var(--graph-removed);
 }
 
 .legend-node {
@@ -1266,6 +1289,27 @@ th.num {
 
 /* Graph ------------------------------------------------------------------- */
 
+.graph-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.8rem 1.2rem;
+  margin-top: 0.85rem;
+}
+
+.graph-toolbar .field {
+  width: min(240px, 100%);
+}
+
+.graph-compare-summary {
+  margin-top: 0.65rem;
+  line-height: 1.5;
+}
+
+.graph-compare-summary:empty {
+  display: none;
+}
+
 .graph-filters {
   display: flex;
   flex-wrap: wrap;
@@ -1337,6 +1381,20 @@ th.num {
 
 .graph-edge.edge-external {
   stroke-dasharray: 4 3;
+}
+
+.graph-edge.is-added {
+  stroke: var(--graph-added);
+  stroke-width: 2.6;
+  stroke-dasharray: 7 4;
+  opacity: 0.95;
+}
+
+.graph-edge.is-removed {
+  stroke: var(--graph-removed);
+  stroke-width: 2.6;
+  stroke-dasharray: none;
+  opacity: 0.8;
 }
 
 .graph-edge.is-active {
@@ -1469,6 +1527,15 @@ th.num {
   }
 
   .constellation-toolbar .field {
+    width: 100%;
+  }
+
+  .graph-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .graph-toolbar .field {
     width: 100%;
   }
 

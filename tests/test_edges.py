@@ -98,6 +98,56 @@ class ClassifyTest(unittest.TestCase):
         )
 
 
+class AliasResolutionTest(unittest.TestCase):
+    def setUp(self):
+        self.targets = {
+            "nexttext": {"id": 1, "name": "nexttext"},
+            "theseus-livive-net": {"id": 2, "name": "theseus-livive-net"},
+            "foo-livive-net": {"id": 3, "name": "foo-livive-net"},
+        }
+
+    def test_exact_name_is_case_insensitive(self):
+        row = edges.resolve_name("NextText", self.targets, {})
+        self.assertEqual(row["id"], 1)
+
+    def test_explicit_alias_resolves(self):
+        aliases = {"theseus": "theseus-livive-net"}
+        row = edges.resolve_name("theseus", self.targets, aliases)
+        self.assertEqual(row["id"], 2)
+
+    def test_unique_livive_net_suffix_resolves(self):
+        row = edges.resolve_name("foo", self.targets, {})
+        self.assertEqual(row["id"], 3)
+
+    def test_unresolved_name_is_none(self):
+        self.assertIsNone(edges.resolve_name("nope", self.targets, {}))
+
+    def test_alias_target_missing_is_unresolved(self):
+        aliases = {"mines": "mines-livive-net"}
+        self.assertIsNone(edges.resolve_name("mines", self.targets, aliases))
+
+    def test_load_aliases_comments_and_blanks(self):
+        tmp = Path(tempfile.mkdtemp(prefix="grail-aliases-"))
+        try:
+            path = tmp / "aliases.txt"
+            path.write_text(
+                "# comment\ntheseus   theseus-livive-net\n\ncp cp-livive-net # tail\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                edges.load_aliases(path),
+                {
+                    "theseus": "theseus-livive-net",
+                    "cp": "cp-livive-net",
+                },
+            )
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_missing_alias_file_is_empty(self):
+        self.assertEqual(edges.load_aliases(Path("/no/such/aliases.txt")), {})
+
+
 class EnsureSchemaTest(unittest.TestCase):
     def test_is_idempotent(self):
         tmp = Path(tempfile.mkdtemp(prefix="grail-edges-schema-"))
@@ -105,13 +155,151 @@ class EnsureSchemaTest(unittest.TestCase):
             conn = db.init_db(tmp / "grail.db")
             edges.ensure_schema(conn)
             edges.ensure_schema(conn)
-            row = conn.execute(
-                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'edge'"
-            ).fetchone()
-            self.assertIsNotNone(row)
+            for table in ("edge", "edge_span"):
+                row = conn.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
+                    (table,),
+                ).fetchone()
+                self.assertIsNotNone(row, table)
             conn.close()
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
+
+
+class TemporalSpanTest(unittest.TestCase):
+    """Edge occurrences at several anchors become one min..max presence span."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(prefix="grail-spans-"))
+        conn = db.init_db(cls.tmp / "grail.db")
+        ids = {}
+        for name, created in (("a", 50), ("b", 60)):
+            cur = conn.execute(
+                "INSERT INTO repo(host, owner, name, url, clone_url, created_ts, first_seen_ts) "
+                "VALUES('github.com', 'jpeckenpaugh', ?, ?, ?, ?, 1)",
+                (
+                    name,
+                    f"github.com/jpeckenpaugh/{name}",
+                    f"https://github.com/jpeckenpaugh/{name}.git",
+                    created,
+                ),
+            )
+            ids[name] = int(cur.lastrowid)
+        cls.anchor_ids = {}
+        for state_ts in (100, 200, 300):
+            cur = conn.execute(
+                "INSERT INTO anchor(repo_id, resolution_s, sha, tree_sha, state_ts, "
+                "                    period_start_ts, period_end_ts, observed_at, is_genesis) "
+                "VALUES(?, 604800, ?, ?, ?, ?, ?, 1, 0)",
+                (ids["a"], f"{state_ts:040d}", f"{state_ts:040d}", state_ts, state_ts, state_ts),
+            )
+            cls.anchor_ids[state_ts] = int(cur.lastrowid)
+        conn.execute(
+            "INSERT INTO anchor(repo_id, resolution_s, sha, tree_sha, state_ts, "
+            "                   period_start_ts, period_end_ts, observed_at, is_genesis) "
+            "VALUES(?, 604800, ?, ?, 300, 300, 300, 1, 0)",
+            (ids["b"], "b" * 40, "b" * 40),
+        )
+        cls.ids = ids
+
+        rows = [
+            # (state_ts, dst_name, dst_url, type, path)
+            (100, "b", f"github.com/jpeckenpaugh/b", "submodule", ".gitmodules"),
+            (300, "b", f"github.com/jpeckenpaugh/b", "submodule", ".gitmodules"),
+            (200, "b", f"github.com/jpeckenpaugh/b", "link", "README.md"),
+            (300, None, "github.com/jpeckenpaugh/ghost", "mention", "README.md"),
+        ]
+        for state_ts, dst, dst_url, edge_type, path in rows:
+            conn.execute(
+                "INSERT INTO edge(src_repo_id, src_anchor_id, src_sha, dst_repo_id, dst_url, "
+                "                 edge_type, evidence_path, confidence, observed_at) "
+                "VALUES(?, ?, ?, ?, ?, ?, ?, 1.0, ?)",
+                (
+                    ids["a"],
+                    cls.anchor_ids[state_ts],
+                    f"{state_ts:040d}",
+                    ids[dst] if dst else None,
+                    dst_url,
+                    edge_type,
+                    path,
+                    state_ts,
+                ),
+            )
+        edges.build_spans(conn)
+        conn.commit()
+        cls.conn = conn
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.conn.close()
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def _span(self, edge_type, path):
+        return self.conn.execute(
+            "SELECT * FROM edge_span WHERE edge_type = ? AND evidence_path = ?",
+            (edge_type, path),
+        ).fetchone()
+
+    def test_span_presence_interval_and_occurrences(self):
+        span = self._span("submodule", ".gitmodules")
+        self.assertEqual(span["first_seen_ts"], 100)
+        self.assertEqual(span["last_seen_ts"], 300)
+        self.assertEqual(span["occurrences"], 2)
+        self.assertEqual(span["first_anchor_id"], self.anchor_ids[100])
+        self.assertEqual(span["last_anchor_id"], self.anchor_ids[300])
+
+    def test_single_observation_span(self):
+        span = self._span("link", "README.md")
+        self.assertEqual((span["first_seen_ts"], span["last_seen_ts"]), (200, 200))
+        self.assertEqual(span["occurrences"], 1)
+
+    def test_as_of_selects_active_spans(self):
+        at_150 = edges.graph_payload(self.conn, 300, as_of_ts=150)
+        self.assertEqual(
+            [(e["to_url"], e["type"]) for e in at_150["edges"]],
+            [("github.com/jpeckenpaugh/b", "submodule")],
+        )
+        at_200 = edges.graph_payload(self.conn, 300, as_of_ts=200)
+        self.assertEqual(
+            [(e["to_url"], e["type"]) for e in at_200["edges"]],
+            [
+                ("github.com/jpeckenpaugh/b", "link"),
+                ("github.com/jpeckenpaugh/b", "submodule"),
+            ],
+        )
+        at_350 = edges.graph_payload(self.conn, 300, as_of_ts=350)
+        self.assertEqual(len(at_350["edges"]), 2)
+        self.assertTrue(all(e["open"] for e in at_350["edges"]))
+        at_50 = edges.graph_payload(self.conn, 300, as_of_ts=50)
+        self.assertEqual(at_50["edges"], [])
+
+    def test_graph_window_covers_all_spans(self):
+        payload = edges.graph_payload(self.conn, 300)
+        self.assertEqual(
+            payload["window"],
+            {
+                "first_ts": 100,
+                "first": db.epoch_to_iso(100),
+                "last_ts": 300,
+                "last": db.epoch_to_iso(300),
+            },
+        )
+
+    def test_graph_edge_carries_span_fields(self):
+        payload = edges.graph_payload(self.conn, 300, as_of_ts=150)
+        edge = payload["edges"][0]
+        self.assertEqual(edge["first_seen_ts"], 100)
+        self.assertEqual(edge["first_seen"], db.epoch_to_iso(100))
+        self.assertEqual(edge["last_seen_ts"], 300)
+        self.assertEqual(edge["last_seen"], db.epoch_to_iso(300))
+        self.assertEqual(edge["occurrences"], 2)
+
+    def test_active_spans_drive_degrees(self):
+        payload = edges.graph_payload(self.conn, 300, as_of_ts=150)
+        nodes = {n["slug"]: n for n in payload["nodes"]}
+        self.assertEqual(nodes["a"]["out_degree"], 1)
+        self.assertEqual(nodes["b"]["in_degree"], 1)
 
 
 class GraphPayloadTest(unittest.TestCase):
@@ -144,7 +332,7 @@ class GraphPayloadTest(unittest.TestCase):
                 "INSERT INTO anchor(repo_id, resolution_s, sha, tree_sha, state_ts, "
                 "                    period_start_ts, period_end_ts, observed_at, is_genesis) "
                 "VALUES(?, 604800, ?, ?, ?, 0, 10, 1, 1)",
-                (repo_id, f"{name * 40}", f"{name * 40}", created + 10),
+                (repo_id, f"{name * 40}", f"{name * 40}", 100),
             )
         edges.ensure_schema(conn)
         rows = [
@@ -172,9 +360,10 @@ class GraphPayloadTest(unittest.TestCase):
                     path,
                 ),
             )
+        edges.build_spans(conn)
         conn.commit()
         cls.conn = conn
-        cls.payload = edges.graph_payload(conn, 1000)
+        cls.payload = edges.graph_payload(conn, 100)
 
     @classmethod
     def tearDownClass(cls):
@@ -257,7 +446,9 @@ class NexttextEdgesIntegrationTest(unittest.TestCase):
     def test_single_node_orphan_graph(self):
         horizon = int(db.get_meta(self.conn, "horizon_ts"))
         payload = edges.graph_payload(self.conn, horizon)
-        self.assertEqual(payload["export_schema"], 2)
+        self.assertEqual(payload["export_schema"], 3)
+        self.assertEqual(payload["window"]["first_ts"], 0)
+        self.assertEqual(payload["window"]["last_ts"], 0)
         self.assertEqual(payload["nodes"][0]["slug"], "nexttext")
         self.assertEqual(payload["nodes"][0]["out_degree"], 0)
         self.assertEqual(payload["nodes"][0]["in_degree"], 0)

@@ -4429,12 +4429,27 @@
       "ts": 1796286490
     }
   ],
-  "export_schema": 2,
+  "export_schema": 3,
   "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
   "referenced_by": [],
-  "references": [],
+  "references": [
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-02-03T12:54:15Z",
+      "first_seen_ts": 1770123255,
+      "last_seen": "2026-02-03T12:54:15Z",
+      "last_seen_ts": 1770123255,
+      "occurrences": 1,
+      "open": false,
+      "path": "docs/index.html",
+      "to_in_catalog": true,
+      "to_slug": "lokarta",
+      "to_url": "github.com/jpeckenpaugh/lokarta",
+      "type": "link"
+    }
+  ],
   "repo": {
     "created": "2026-01-29T22:58:49Z",
     "created_ts": 1769727529,
@@ -13522,5 +13537,5 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.0.4"
+  "tool_version": "0.0.5"
 }

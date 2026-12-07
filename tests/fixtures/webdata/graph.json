@@ -2,8 +2,13 @@
   "edges": [
     {
       "confidence": 0.4,
+      "first_seen": "2026-11-16T09:35:24Z",
+      "first_seen_ts": 1794821724,
       "from_slug": "hub-repo",
       "from_url": "github.com/jpeckenpaugh/hub-repo",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 4,
       "path": "docs/notes.md",
       "to_in_catalog": false,
       "to_slug": null,
@@ -12,8 +17,13 @@
     },
     {
       "confidence": 1.0,
+      "first_seen": "2025-01-13T09:35:24Z",
+      "first_seen_ts": 1736760924,
       "from_slug": "hub-repo",
       "from_url": "github.com/jpeckenpaugh/hub-repo",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 92,
       "path": ".gitmodules",
       "to_in_catalog": true,
       "to_slug": "lib-core",
@@ -22,8 +32,13 @@
     },
     {
       "confidence": 0.7,
+      "first_seen": "2026-11-23T09:35:24Z",
+      "first_seen_ts": 1795426524,
       "from_slug": "hub-repo",
       "from_url": "github.com/jpeckenpaugh/hub-repo",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 3,
       "path": "README.md",
       "to_in_catalog": true,
       "to_slug": "util",
@@ -32,8 +47,13 @@
     },
     {
       "confidence": 0.9,
+      "first_seen": "2024-03-07T01:50:24Z",
+      "first_seen_ts": 1709776224,
       "from_slug": "lib-core",
       "from_url": "github.com/jpeckenpaugh/lib-core",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 144,
       "path": "projects.json",
       "to_in_catalog": true,
       "to_slug": "hub-repo",
@@ -42,8 +62,13 @@
     },
     {
       "confidence": 0.4,
+      "first_seen": "2026-11-26T01:50:24Z",
+      "first_seen_ts": 1795657824,
       "from_slug": "lib-core",
       "from_url": "github.com/jpeckenpaugh/lib-core",
+      "last_seen": "2026-12-07T05:19:59Z",
+      "last_seen_ts": 1796620799,
+      "occurrences": 2,
       "path": "docs/links.md",
       "to_in_catalog": true,
       "to_slug": "util",
@@ -52,8 +77,13 @@
     },
     {
       "confidence": 0.9,
+      "first_seen": "2024-09-19T00:20:24Z",
+      "first_seen_ts": 1726705224,
       "from_slug": "util",
       "from_url": "github.com/jpeckenpaugh/util",
+      "last_seen": "2026-11-26T00:20:24Z",
+      "last_seen_ts": 1795652424,
+      "occurrences": 115,
       "path": "projects.json",
       "to_in_catalog": true,
       "to_slug": "hub-repo",
@@ -61,7 +91,7 @@
       "type": "catalog"
     }
   ],
-  "export_schema": 2,
+  "export_schema": 3,
   "horizon": "2026-12-07T05:19:59Z",
   "horizon_ts": 1796620799,
   "nodes": [
@@ -126,5 +156,11 @@
       "url": "github.com/jpeckenpaugh/loner"
     }
   ],
-  "tool_version": "0.0.4"
+  "tool_version": "0.0.5",
+  "window": {
+    "first": "2024-03-07T01:50:24Z",
+    "first_ts": 1709776224,
+    "last": "2026-12-07T05:19:59Z",
+    "last_ts": 1796620799
+  }
 }

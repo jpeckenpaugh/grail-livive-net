@@ -409,57 +409,99 @@
       "ts": 1792902299
     }
   ],
-  "export_schema": 2,
+  "export_schema": 3,
   "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
   "referenced_by": [
     {
       "confidence": 0.4,
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
       "from_slug": "theseus-livive-net",
       "from_url": "github.com/jpeckenpaugh/theseus-livive-net",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
       "path": "README.md",
       "type": "mention"
     },
     {
       "confidence": 0.4,
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
       "from_slug": "theseus-livive-net",
       "from_url": "github.com/jpeckenpaugh/theseus-livive-net",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
       "path": "web/library/docs/project-readme.html",
       "type": "mention"
     },
     {
       "confidence": 0.4,
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
       "from_slug": "theseus-livive-net",
       "from_url": "github.com/jpeckenpaugh/theseus-livive-net",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
       "path": "web/library/docs/project-readme.md",
       "type": "mention"
     },
     {
       "confidence": 1.0,
+      "first_seen": "2026-12-02T22:29:58Z",
+      "first_seen_ts": 1796250598,
       "from_slug": "theseus-livive-net",
       "from_url": "github.com/jpeckenpaugh/theseus-livive-net",
+      "last_seen": "2026-12-02T22:29:58Z",
+      "last_seen_ts": 1796250598,
+      "occurrences": 1,
+      "open": true,
       "path": ".gitmodules",
       "type": "submodule"
     },
     {
       "confidence": 0.9,
+      "first_seen": "2026-11-10T00:37:21Z",
+      "first_seen_ts": 1794271041,
       "from_slug": "www-livive-net",
       "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 2,
+      "open": true,
       "path": "projects.json",
       "type": "catalog"
     },
     {
       "confidence": 0.7,
+      "first_seen": "2026-11-10T00:37:21Z",
+      "first_seen_ts": 1794271041,
       "from_slug": "www-livive-net",
       "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 2,
+      "open": true,
       "path": "p/cc-livive-net/index.html",
       "type": "link"
     },
     {
       "confidence": 0.4,
+      "first_seen": "2026-11-10T00:37:21Z",
+      "first_seen_ts": 1794271041,
       "from_slug": "www-livive-net",
       "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 2,
+      "open": true,
       "path": "index.html",
       "type": "mention"
     }
@@ -1551,5 +1593,5 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.0.4"
+  "tool_version": "0.0.5"
 }

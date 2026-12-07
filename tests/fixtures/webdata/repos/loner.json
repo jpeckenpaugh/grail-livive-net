@@ -73,7 +73,7 @@
       "ts": 1754481600
     }
   ],
-  "export_schema": 2,
+  "export_schema": 3,
   "fingerprint": "e42a4ddc53b994fb5e94c11604741f22e71094fb03d0fbe0b9d13131b6aeaad9",
   "horizon": "2026-12-07T05:19:59Z",
   "horizon_ts": 1796620799,
@@ -3883,5 +3883,5 @@
       "seconds": 2592000
     }
   ],
-  "tool_version": "0.0.4"
+  "tool_version": "0.0.5"
 }

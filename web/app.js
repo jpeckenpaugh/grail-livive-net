@@ -8,7 +8,7 @@
  */
 
 const DEFAULT_DATA_BASE = "data/";
-const SUPPORTED_SCHEMAS = [1, 2];
+const SUPPORTED_SCHEMAS = [1, 2, 3];
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 const VIEWS = ["timeline", "constellation", "graph"];
 const COMPONENT_COLORS = [
@@ -38,6 +38,8 @@ const state = {
   graph: null,
   graphLoading: false,
   graphError: null,
+  graphAsOfTs: null,
+  graphCompareTs: null,
   graphFilters: {
     showUnresolved: false,
     hideMentions: true,
@@ -56,6 +58,8 @@ function init() {
   const params = new URLSearchParams(window.location.search);
   state.dataBase = normalizeDataBase(params.get("data"));
   state.view = normalizeView(params.get("view"));
+  state.graphAsOfTs = parseAsof(params.get("gasof"));
+  state.graphCompareTs = parseAsof(params.get("gcompare"));
   setTabs();
   loadManifest();
 }
@@ -75,11 +79,14 @@ function cacheElements() {
     "constellation-panel", "constellation-res", "constellation-stats",
     "constellation-status", "constellation-chart",
     "graph-panel", "graph-stats", "graph-status", "graph-chart",
+    "graph-asof", "graph-compare", "graph-compare-summary",
     "graph-show-unresolved", "graph-hide-mentions",
   ];
   for (const id of ids) {
     els[id.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = document.getElementById(id);
   }
+  // "graph-asof" would camel-case to graphAsof; keep the explicit AsOf spelling.
+  els.graphAsOf = document.getElementById("graph-asof");
 }
 
 function bindEvents() {
@@ -116,12 +123,28 @@ function bindEvents() {
   els.graphChart.addEventListener("keydown", handleGraphKeydown);
   els.graphShowUnresolved.addEventListener("change", handleGraphFilterChange);
   els.graphHideMentions.addEventListener("change", handleGraphFilterChange);
+  els.graphAsOf.addEventListener("change", handleGraphAsOfChange);
+  els.graphCompare.addEventListener("change", handleGraphCompareChange);
 }
 
 function handleGraphFilterChange() {
   state.graphFilters.showUnresolved = els.graphShowUnresolved.checked;
   state.graphFilters.hideMentions = els.graphHideMentions.checked;
   if (state.graph) renderGraph();
+}
+
+function handleGraphAsOfChange() {
+  const parsed = inputToTs(els.graphAsOf.value);
+  state.graphAsOfTs = parsed === null ? graphHorizonTs() : parsed;
+  if (state.graphAsOfTs !== null) els.graphAsOf.value = tsToInput(state.graphAsOfTs);
+  if (state.graph) renderGraph();
+  syncUrl();
+}
+
+function handleGraphCompareChange() {
+  state.graphCompareTs = inputToTs(els.graphCompare.value);
+  if (state.graph) renderGraph();
+  syncUrl();
 }
 
 /* -------------------------------------------------------------------------
@@ -788,6 +811,8 @@ function renderReferenceList(entries, direction) {
       target = `<span class="ref-target">${escapeHtml(label)}</span>`;
     }
 
+    const span = referenceSpan(entry);
+
     return (
       '<li class="ref-item">' +
         '<div class="ref-main">' +
@@ -795,11 +820,30 @@ function renderReferenceList(entries, direction) {
           `<span class="badge ref-badge ref-${escapeHtml(type)}">${escapeHtml(type)}</span>` +
         "</div>" +
         (path ? `<div class="ref-evidence">Evidence: ${path}</div>` : "") +
+        (span ? `<div class="ref-span">${span}</div>` : "") +
       "</li>"
     );
   }).join("");
 
   return `<ul class="ref-list">${items}</ul>`;
+}
+
+function referenceSpan(entry) {
+  const first = toFiniteNumber(entry.first_seen_ts);
+  const last = toFiniteNumber(entry.last_seen_ts);
+  const occurrences = toFiniteNumber(entry.occurrences);
+
+  if (first === null && last === null && occurrences === null) return "";
+
+  const range = first === null && last === null
+    ? ""
+    : `Seen ${escapeHtml(formatDateTime(first))} → ${escapeHtml(formatDateTime(last))}`;
+  const count = occurrences === null
+    ? ""
+    : `${escapeHtml(pluralCount(occurrences, "occurrence"))}`;
+
+  if (range && count) return `${range} · ${count}`;
+  return range || count;
 }
 
 function pluralCount(count, noun, plural) {
@@ -1388,12 +1432,23 @@ async function loadGraph() {
 
     validateGraph(graph, graphMeta.path);
     state.graph = graph;
+
+    const params = new URLSearchParams(window.location.search);
+    if (state.graphAsOfTs === null) state.graphAsOfTs = parseAsof(params.get("gasof"));
+    if (state.graphCompareTs === null) state.graphCompareTs = parseAsof(params.get("gcompare"));
+    if (state.graphAsOfTs === null) state.graphAsOfTs = graphHorizonTs();
+
+    renderGraphTimeControls();
     els.graphStatus.textContent = "";
     renderGraph();
+    syncUrl();
   } catch (error) {
     state.graphError = error;
     els.graphStatus.textContent = "";
     els.graphStats.textContent = "";
+    els.graphCompareSummary.textContent = "";
+    els.graphAsOf.disabled = true;
+    els.graphCompare.disabled = true;
     els.graphChart.innerHTML = emptyHtml("Unable to load the graph", errorMessage(error));
   } finally {
     state.graphLoading = false;
@@ -1417,6 +1472,80 @@ function validateGraph(graph, source) {
   ));
 }
 
+function graphHorizonTs() {
+  const graphValue = toFiniteNumber(state.graph && state.graph.horizon_ts);
+  if (graphValue !== null) return graphValue;
+  return repoHorizonTs();
+}
+
+function graphWindow() {
+  const graph = state.graph;
+  const win = graph && graph.window && typeof graph.window === "object" ? graph.window : null;
+  let firstTs = win ? toFiniteNumber(win.first_ts) : null;
+  let lastTs = win ? toFiniteNumber(win.last_ts) : null;
+
+  if (firstTs === null && graph && Array.isArray(graph.nodes)) {
+    const created = graph.nodes
+      .map((node) => toFiniteNumber(node.created_ts))
+      .filter((value) => value !== null);
+    if (created.length) firstTs = Math.min(...created);
+  }
+  if (lastTs === null) lastTs = graphHorizonTs();
+
+  return { firstTs, lastTs };
+}
+
+function renderGraphTimeControls() {
+  const win = graphWindow();
+  if (state.graphAsOfTs === null) state.graphAsOfTs = graphHorizonTs();
+
+  els.graphAsOf.value = state.graphAsOfTs === null ? "" : tsToInput(state.graphAsOfTs);
+  els.graphCompare.value = state.graphCompareTs === null ? "" : tsToInput(state.graphCompareTs);
+  els.graphAsOf.disabled = !state.graph;
+  els.graphCompare.disabled = !state.graph;
+
+  if (win.firstTs !== null) {
+    els.graphAsOf.min = tsToInput(win.firstTs);
+    els.graphCompare.min = tsToInput(win.firstTs);
+  } else {
+    els.graphAsOf.removeAttribute("min");
+    els.graphCompare.removeAttribute("min");
+  }
+  els.graphAsOf.removeAttribute("max");
+  els.graphCompare.removeAttribute("max");
+}
+
+function edgeActiveAt(edge, ts) {
+  const value = toFiniteNumber(ts);
+  if (value === null) return true;
+
+  const first = toFiniteNumber(edge.first_seen_ts);
+  const last = toFiniteNumber(edge.last_seen_ts);
+  if (first !== null && value < first) return false;
+  if (edge.open === true) return true;
+  if (last !== null && value > last) return false;
+  return true;
+}
+
+function edgeSpanLabel(edge) {
+  const first = toFiniteNumber(edge.first_seen_ts);
+  const last = toFiniteNumber(edge.last_seen_ts);
+  const occurrences = toFiniteNumber(edge.occurrences);
+
+  let span;
+  if (first === null && last === null) {
+    span = "active at all times (v2 edge)";
+  } else if (edge.open === true) {
+    span = `seen since ${formatDateTime(first)} · open at horizon`;
+  } else {
+    span = `seen ${formatDateTime(first)} → ${formatDateTime(last)}`;
+  }
+  if (occurrences !== null) {
+    span += ` · ${pluralCount(occurrences, "occurrence")}`;
+  }
+  return span;
+}
+
 function componentColor(component) {
   const number = toFiniteNumber(component);
   if (number === null) return "var(--muted)";
@@ -1426,6 +1555,10 @@ function componentColor(component) {
 
 function buildFilteredGraph(graph) {
   const filters = state.graphFilters;
+  const asOfTs = state.graphAsOfTs;
+  const compareTs = state.graphCompareTs;
+  const hasCompare = compareTs !== null;
+
   const catalogNodes = graph.nodes.slice().sort((a, b) => {
     const createdDiff = Number(a.created_ts || 0) - Number(b.created_ts || 0);
     if (createdDiff) return createdDiff;
@@ -1448,19 +1581,31 @@ function buildFilteredGraph(graph) {
   const externalByKey = new Map();
   const edges = [];
 
-  for (const edge of graph.edges) {
-    const type = String(edge.type || "link");
-    if (filters.hideMentions && type === "mention") continue;
-    if (!catalogBySlug.has(edge.from_slug)) continue;
+  let activeAtAsOf = 0;
+  let activeAtCompare = 0;
+  let addedCount = 0;
+  let removedCount = 0;
 
-    const targetInCatalog =
+  function targetInCatalog(edge) {
+    return (
       edge.to_in_catalog !== false &&
       typeof edge.to_slug === "string" &&
-      catalogBySlug.has(edge.to_slug);
-    if (!targetInCatalog && !filters.showUnresolved) continue;
+      catalogBySlug.has(edge.to_slug)
+    );
+  }
 
+  function passesVisibility(edge) {
+    const type = String(edge.type || "link");
+    if (filters.hideMentions && type === "mention") return false;
+    if (!catalogBySlug.has(edge.from_slug)) return false;
+    if (!targetInCatalog(edge) && !filters.showUnresolved) return false;
+    return true;
+  }
+
+  function addEdge(edge, status) {
+    const type = String(edge.type || "link");
     let toKey;
-    if (targetInCatalog) {
+    if (targetInCatalog(edge)) {
       toKey = `c:${edge.to_slug}`;
     } else {
       const target = String(edge.to_slug || edge.to_url || "(unknown target)");
@@ -1484,20 +1629,51 @@ function buildFilteredGraph(graph) {
 
     const fromNode = nodeByKey.get(`c:${edge.from_slug}`);
     const toNode = nodeByKey.get(toKey);
-    if (!fromNode || !toNode) continue;
-    fromNode.outDegree += 1;
-    fromNode.degree += 1;
-    toNode.inDegree += 1;
-    toNode.degree += 1;
-    edges.push({ edge, fromKey: fromNode.key, toKey, type });
+    if (!fromNode || !toNode) return;
+
+    // Removed edges are shown for comparison but never contribute to the
+    // current as-of degrees, components, or orphan status.
+    if (status !== "removed") {
+      fromNode.outDegree += 1;
+      fromNode.degree += 1;
+      toNode.inDegree += 1;
+      toNode.degree += 1;
+    }
+    edges.push({ edge, fromKey: fromNode.key, toKey, type, status });
+  }
+
+  for (const edge of graph.edges) {
+    if (!passesVisibility(edge)) continue;
+
+    const activeNow = edgeActiveAt(edge, asOfTs);
+    const activeBaseline = hasCompare ? edgeActiveAt(edge, compareTs) : activeNow;
+    if (activeNow) activeAtAsOf += 1;
+    if (hasCompare && activeBaseline) activeAtCompare += 1;
+
+    if (!hasCompare) {
+      if (activeNow) addEdge(edge, "active");
+      continue;
+    }
+
+    let status = "active";
+    if (activeNow && !activeBaseline) {
+      status = "added";
+      addedCount += 1;
+    } else if (!activeNow && activeBaseline) {
+      status = "removed";
+      removedCount += 1;
+    } else if (!activeNow) {
+      continue;
+    }
+    addEdge(edge, status);
   }
 
   const allNodes = nodes.concat(
     Array.from(externalByKey.values()).sort((a, b) => String(a.label).localeCompare(String(b.label)))
   );
 
-  // Components are recomputed over the filtered edge set so colouring reflects
-  // what is actually on screen, not the unfiltered export.
+  // Components are recomputed over the as-of edge set so colouring reflects
+  // what is actually on screen now. Removed comparison ghosts are excluded.
   const parent = new Map(allNodes.map((node) => [node.key, node.key]));
   function find(key) {
     let root = key;
@@ -1514,7 +1690,9 @@ function buildFilteredGraph(graph) {
     const rootB = find(b);
     if (rootA !== rootB) parent.set(rootB, rootA);
   }
-  for (const { fromKey, toKey } of edges) union(fromKey, toKey);
+  for (const { fromKey, toKey, status } of edges) {
+    if (status !== "removed") union(fromKey, toKey);
+  }
 
   const componentIds = new Map();
   let nextComponent = 0;
@@ -1525,7 +1703,16 @@ function buildFilteredGraph(graph) {
     nextComponent = Math.max(nextComponent, node.component + 1);
   }
 
-  return { nodes: allNodes, edges, externalCount: externalByKey.size };
+  return {
+    nodes: allNodes,
+    edges,
+    externalCount: externalByKey.size,
+    activeAtAsOf,
+    activeAtCompare,
+    addedCount,
+    removedCount,
+    hasCompare,
+  };
 }
 
 function renderGraph() {
@@ -1539,6 +1726,7 @@ function renderGraph() {
 
   if (!allNodes.length) {
     els.graphStats.textContent = "";
+    els.graphCompareSummary.textContent = "";
     els.graphChart.innerHTML = emptyHtml("No graph nodes", "The graph file contains no repositories.");
     return;
   }
@@ -1557,7 +1745,7 @@ function renderGraph() {
     });
   });
 
-  const edgeMarkup = edges.map(({ edge, fromKey, toKey, type }) => {
+  const edgeMarkup = edges.map(({ edge, fromKey, toKey, type, status }) => {
     const from = position.get(fromKey);
     const to = position.get(toKey);
     if (!from || !to) return "";
@@ -1567,13 +1755,17 @@ function renderGraph() {
     const color = fromNode && fromNode.component !== null
       ? componentColor(fromNode.component)
       : "var(--muted)";
+    const compareClass = status === "added" ? " is-added" : status === "removed" ? " is-removed" : "";
+    const compareTitle = status === "added" ? " · added" : status === "removed" ? " · removed" : "";
+    const style = compareClass ? "" : ` style="stroke:${color}"`;
     const title = `${edge.from_slug} → ${edge.to_slug || edge.to_url || "unresolved"} · ${type}` +
-      (edge.path ? ` · ${edge.path}` : "");
+      (edge.path ? ` · ${edge.path}` : "") + compareTitle + ` · ${edgeSpanLabel(edge)}`;
     return (
-      `<path class="graph-edge edge-${escapeHtml(safeClass(type))}" data-from="${escapeHtml(fromKey)}" ` +
-        `data-to="${escapeHtml(toKey)}" data-edge-from="${escapeHtml(fromKey)}" ` +
-        `d="M ${from.x.toFixed(2)} ${from.y.toFixed(2)} Q ${controlX.toFixed(2)} ${controlY.toFixed(2)} ${to.x.toFixed(2)} ${to.y.toFixed(2)}" ` +
-        `style="stroke:${color}"><title>${escapeHtml(title)}</title></path>`
+      `<path class="graph-edge edge-${escapeHtml(safeClass(type))}${compareClass}" ` +
+        `data-from="${escapeHtml(fromKey)}" data-to="${escapeHtml(toKey)}" ` +
+        `data-edge-from="${escapeHtml(fromKey)}" ` +
+        `d="M ${from.x.toFixed(2)} ${from.y.toFixed(2)} Q ${controlX.toFixed(2)} ${controlY.toFixed(2)} ${to.x.toFixed(2)} ${to.y.toFixed(2)}"` +
+        `${style}><title>${escapeHtml(title)}</title></path>`
     );
   }).join("");
 
@@ -1607,14 +1799,30 @@ function renderGraph() {
   const componentCount = new Set(allNodes.map((node) => node.component)).size;
   const orphanCount = allNodes.filter((node) => node.degree === 0).length;
   const externalCount = filtered.externalCount;
+  const asOfLabel = state.graphAsOfTs !== null ? ` as of ${formatDateTime(state.graphAsOfTs)}` : "";
 
   els.graphStats.textContent =
-    `${pluralCount(graph.nodes.length, "repository", "repositories")} · ${pluralCount(edges.length, "edge")} · ` +
+    `${pluralCount(graph.nodes.length, "repository", "repositories")} · ` +
+    `${pluralCount(filtered.activeAtAsOf, "active edge")}${asOfLabel} · ` +
     `${pluralCount(orphanCount, "orphan")} · ${pluralCount(componentCount, "component")}` +
     (externalCount ? ` · ${pluralCount(externalCount, "unresolved target", "unresolved targets")}` : "");
+
+  if (filtered.hasCompare && state.graphCompareTs !== null) {
+    els.graphCompareSummary.textContent =
+      `Compare (A) ${formatDateTime(state.graphCompareTs)}: ${pluralCount(filtered.activeAtCompare, "active edge")} · ` +
+      `As of (B) ${formatDateTime(state.graphAsOfTs)}: ${pluralCount(filtered.activeAtAsOf, "active edge")} · ` +
+      `Added (B−A): ${fmtSigned(filtered.addedCount)} · Removed (A−B): ${fmtSigned(-filtered.removedCount)}`;
+  } else {
+    els.graphCompareSummary.textContent = state.graphAsOfTs === null
+      ? ""
+      : `As of ${formatDateTime(state.graphAsOfTs)}: ${pluralCount(filtered.activeAtAsOf, "active edge")}. ` +
+        "Set a comparison date to highlight additions and removals.";
+  }
+
   els.graphChart.innerHTML =
     `<svg class="graph-svg" viewBox="0 0 ${width} ${height}" role="img" ` +
-      `aria-label="Cross-repository reference graph with ${graph.nodes.length} repositories">` +
+      `aria-label="Cross-repository reference graph with ${graph.nodes.length} repositories, ` +
+      `${filtered.activeAtAsOf} active edges${asOfLabel}">` +
       edgeMarkup + nodeMarkup +
     "</svg>";
 }
@@ -1800,6 +2008,18 @@ function syncUrl() {
       url.searchParams.set("asof", tsToIso(state.asofTs));
     } else {
       url.searchParams.delete("asof");
+    }
+
+    if (state.graphAsOfTs !== null && Number.isFinite(state.graphAsOfTs)) {
+      url.searchParams.set("gasof", tsToIso(state.graphAsOfTs));
+    } else {
+      url.searchParams.delete("gasof");
+    }
+
+    if (state.graphCompareTs !== null && Number.isFinite(state.graphCompareTs)) {
+      url.searchParams.set("gcompare", tsToIso(state.graphCompareTs));
+    } else {
+      url.searchParams.delete("gcompare");
     }
 
     url.searchParams.set("view", state.view);

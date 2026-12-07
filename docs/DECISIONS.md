@@ -56,6 +56,8 @@ and supersedes the API cohort; the API path remains the fallback. This freezes t
 26-repo scope and makes the graph reproducible independent of later repo creation.
 
 ## D015 — Edges are extracted at the latest 7d anchor
+
+Superseded for v0.0.5 by D017 (every 7d anchor, span fields).
 Cross-repo references are read from each repo's state at the **latest anchor at
 `604800s` (7d)** — the horizon state — via `edges.build_all(conn, cache, 604800)`.
 The crawler calls it after ingest/index and before `verify`, then prints internal
@@ -68,4 +70,41 @@ superseded for v0.0.4).
 cloning; oversized entries are printed as skipped. `--max-size-kb 0` disables the
 cap, so the entire file is attempted. The cap protects the build from multi-GB
 repos without silently dropping them from the record.
+
+## D017 — Edges are temporal spans, extracted at every 7d anchor
+Supersedes D015's single-anchor extraction for v0.0.5. `edges.build_all` scans
+**every** anchor at the edge resolution (`604800s`) and records each edge as a
+presence interval: `first_seen_ts`/`first_seen` (earliest anchor where it appeared),
+`last_seen_ts`/`last_seen` (latest), and `occurrences` (number of anchors where it
+was observed). The span is a min..max interval, not a claim of contiguity: an edge
+that appears, disappears, and reappears reports one span plus a lower occurrence
+count. Contiguous sub-spans are deferred. Graph node degrees stay defined at the
+latest anchor (the horizon); any other date is recomputed from the active spans,
+where an edge is active at `T` when `first_seen_ts <= T <= last_seen_ts`. This is
+what powers the Graph as-of and compare views (D015 kept the horizon state as one
+point in that history). Sorting and the `manifest.graph.sha256` byte hash are
+unchanged.
+
+## D018 — Alias resolution is an explicit file, applied after exact names
+Own-repo names found in text are often short forms. Resolution order is: (1) exact
+repo name, case-insensitive; (2) an explicit `alias target` pair from
+`cohorts/aliases.txt` (`#` comments, blank lines ignored); (3) a unique repo whose
+name is `<alias>-livive-net`; (4) unresolved (`to_slug: null`,
+`to_in_catalog: false`). The alias file is an input to reference resolution only:
+it never creates an edge, and self references are still dropped. Keeping the map in
+the cohort directory makes the catalog's vocabulary reviewable and reproducible
+instead of encoding per-repo special cases in code.
+
+## D019 — Builds preserve the clone cache
+`make web` removes only the database (`rm -f build/grail.db`) and leaves
+`build/cache/*.git` in place. The crawler already runs with `--fresh`, which deletes
+the DB, so a rebuild still starts from a clean index; only the expensive bare clones
+are reused. `ensure_clone` touches the network only on first use or an explicit
+`--refresh`, so a second `make web` skips cloning entirely. `make clean` remains the
+full wipe (DB, clone cache, `__pycache__`). CI mirrors this with
+`actions/cache@v4` on `build/cache`, keyed by
+`hashFiles('cohorts/*.txt','scripts/crawl_first_public.py')` with a
+`grail-clones-` restore prefix; the DB and `web/data` are deliberately not cached,
+so the committed export is always rebuilt from the cohort inputs rather than from a
+stale index.
 

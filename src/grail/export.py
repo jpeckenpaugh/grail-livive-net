@@ -7,7 +7,7 @@ from pathlib import Path
 
 from . import db, edges
 
-EXPORT_SCHEMA = 2
+EXPORT_SCHEMA = 3
 
 
 def canonical_bytes(obj) -> bytes:
@@ -159,21 +159,22 @@ def _resolutions(conn, repo_id: int, horizon_ts: int) -> list[dict]:
     return result
 
 
-def _has_edge_table(conn) -> bool:
+def _has_span_table(conn) -> bool:
     row = conn.execute(
-        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'edge'"
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'edge_span'"
     ).fetchone()
     return row is not None
 
 
 def _references(conn, repo_id: int, slugs: dict[str, str]) -> list[dict]:
-    if not _has_edge_table(conn):
+    if not _has_span_table(conn):
         return []
     rows = conn.execute(
-        "SELECT e.dst_repo_id, e.dst_url, e.edge_type, e.evidence_path, e.confidence, "
+        "SELECT s.dst_repo_id, s.dst_url, s.edge_type, s.evidence_path, "
+        "       s.first_seen_ts, s.last_seen_ts, s.occurrences, s.is_open, "
         "       dr.url AS dst_repo_url "
-        "FROM edge e LEFT JOIN repo dr ON dr.id = e.dst_repo_id "
-        "WHERE e.src_repo_id = ?",
+        "FROM edge_span s LEFT JOIN repo dr ON dr.id = s.dst_repo_id "
+        "WHERE s.src_repo_id = ?",
         (repo_id,),
     ).fetchall()
     result = [
@@ -185,7 +186,8 @@ def _references(conn, repo_id: int, slugs: dict[str, str]) -> list[dict]:
             "to_in_catalog": r["dst_repo_id"] is not None,
             "type": r["edge_type"],
             "path": r["evidence_path"],
-            "confidence": float(r["confidence"]),
+            "confidence": float(edges.edge_confidence(str(r["edge_type"]))),
+            **edges.span_fields(r),
         }
         for r in rows
     ]
@@ -201,12 +203,13 @@ def _references(conn, repo_id: int, slugs: dict[str, str]) -> list[dict]:
 
 
 def _referenced_by(conn, repo_id: int, slugs: dict[str, str]) -> list[dict]:
-    if not _has_edge_table(conn):
+    if not _has_span_table(conn):
         return []
     rows = conn.execute(
-        "SELECT e.edge_type, e.evidence_path, e.confidence, sr.url AS src_url "
-        "FROM edge e JOIN repo sr ON sr.id = e.src_repo_id "
-        "WHERE e.dst_repo_id = ?",
+        "SELECT s.edge_type, s.evidence_path, "
+        "       s.first_seen_ts, s.last_seen_ts, s.occurrences, s.is_open, sr.url AS src_url "
+        "FROM edge_span s JOIN repo sr ON sr.id = s.src_repo_id "
+        "WHERE s.dst_repo_id = ?",
         (repo_id,),
     ).fetchall()
     result = [
@@ -215,7 +218,8 @@ def _referenced_by(conn, repo_id: int, slugs: dict[str, str]) -> list[dict]:
             "from_url": r["src_url"],
             "type": r["edge_type"],
             "path": r["evidence_path"],
-            "confidence": float(r["confidence"]),
+            "confidence": float(edges.edge_confidence(str(r["edge_type"]))),
+            **edges.span_fields(r),
         }
         for r in rows
     ]
@@ -313,7 +317,9 @@ def export(conn, out_dir: Path, repo_url: str | None = None) -> dict:
             }
         )
 
-    graph_data = canonical_bytes(edges.graph_payload(conn, horizon_ts, 604800))
+    graph_data = canonical_bytes(
+        edges.graph_payload(conn, horizon_ts, 604800, include_all=True)
+    )
     (out_dir / "graph.json").write_bytes(graph_data)
 
     manifest = {

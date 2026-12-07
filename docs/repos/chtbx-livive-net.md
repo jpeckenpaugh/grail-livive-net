@@ -2,7 +2,7 @@
 
 - **Repo:** `github.com/jpeckenpaugh/chtbx-livive-net`
 - **Horizon:** 2026-12-06 23:59:59 UTC
-- **Tool:** GRAIL 0.0.4
+- **Tool:** GRAIL 0.0.5
 - **Fingerprint:** `467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6`
 
 ## Summary

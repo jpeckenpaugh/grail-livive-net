@@ -1,15 +1,15 @@
 {
-  "export_schema": 2,
+  "export_schema": 3,
   "graph": {
-    "bytes": 124449,
+    "bytes": 194974,
     "path": "graph.json",
-    "sha256": "0f6c6f2332a3447d822b59a2ef682596a00eb2aab22d03de8d78022e50e66293"
+    "sha256": "78b5d0b4b19d534d6cd5009638baacb3c620735a00b8e71cea8ce8b45b475059"
   },
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
   "repos": [
     {
-      "bytes": 64754,
+      "bytes": 65754,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "nexttext",
@@ -23,12 +23,12 @@
         2592000,
         7776000
       ],
-      "sha256": "11b173d7ee8fed2fc50cc3f4564c1789e90a940c078c9cf3bca7f87755a1cc6f",
+      "sha256": "f3abb01e14859e400365d6e939817699399141d40d4cfa11c8e31178623b0a07",
       "slug": "nexttext",
       "url": "github.com/jpeckenpaugh/nexttext"
     },
     {
-      "bytes": 27051,
+      "bytes": 28051,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "gemini_bootstrap",
@@ -42,12 +42,12 @@
         2592000,
         7776000
       ],
-      "sha256": "33c60b5e8e493cfc85bca972cce20130b33c3148e79e5226011d3c9a4965fa8c",
+      "sha256": "6e3ec630238631bb63463ad9d2b44c05a2a519cf3db677db1bd57435670f273e",
       "slug": "gemini_bootstrap",
       "url": "github.com/jpeckenpaugh/gemini_bootstrap"
     },
     {
-      "bytes": 50210,
+      "bytes": 50810,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "seekdepth-game",
@@ -61,12 +61,12 @@
         2592000,
         7776000
       ],
-      "sha256": "dcc4f220097c1498361f66d075f7f2a531e677c60db27036ab50781785b70af5",
+      "sha256": "cf74a284fd104af70a10a0b9c2922136ec774099221adb44c12c8c530e8e4f80",
       "slug": "seekdepth-game",
       "url": "github.com/jpeckenpaugh/seekdepth-game"
     },
     {
-      "bytes": 46873,
+      "bytes": 47873,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "ai_chat_distil_01",
@@ -80,12 +80,12 @@
         2592000,
         7776000
       ],
-      "sha256": "909bae049e6ff69d6ef3b99c08080068855eb8913c1a6e5657784fb65b3775a8",
+      "sha256": "d2bdc724b7e4f31eed98d8b3b89bdd5dc3d44a74d794da0e9570c51e4f47c015",
       "slug": "ai_chat_distil_01",
       "url": "github.com/jpeckenpaugh/ai_chat_distil_01"
     },
     {
-      "bytes": 65439,
+      "bytes": 66445,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "lokarta",
@@ -99,12 +99,12 @@
         2592000,
         7776000
       ],
-      "sha256": "35bed505d22f02f50b1fcb34a9138edf18a812ace78c3716e4bf6a0690f5c881",
+      "sha256": "78322a55b1b93c3184fcba5762f61571bca4d45c76e7472d9a7f8ebf5e0cc258",
       "slug": "lokarta",
       "url": "github.com/jpeckenpaugh/lokarta"
     },
     {
-      "bytes": 356225,
+      "bytes": 356628,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "jpeckenpaugh.github.io",
@@ -118,12 +118,12 @@
         2592000,
         7776000
       ],
-      "sha256": "a2df6489ef418b2a378df034d174ea348364a28eb1c746177453b40c39f37b15",
+      "sha256": "56b8a7a5e409e75e1cd7bdac216f334d611022cc39676424f03250d806a149c0",
       "slug": "jpeckenpaugh.github.io",
       "url": "github.com/jpeckenpaugh/jpeckenpaugh.github.io"
     },
     {
-      "bytes": 22676,
+      "bytes": 23676,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "python_classes",
@@ -137,12 +137,12 @@
         2592000,
         7776000
       ],
-      "sha256": "d165c9720bde2c5554a16d733e62d5f26a828f636f1baca322b6ebe0ba5d5ada",
+      "sha256": "b777fae01cd7c08ed1c9dfa2e7bfc68d6a94e719630b23860030eebd1c144419",
       "slug": "python_classes",
       "url": "github.com/jpeckenpaugh/python_classes"
     },
     {
-      "bytes": 29832,
+      "bytes": 30832,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "apertiasm-en-es",
@@ -156,12 +156,12 @@
         2592000,
         7776000
       ],
-      "sha256": "f5084169f327af7030b369aac43ade168182952b497dd3a5f90f5be4975c4197",
+      "sha256": "92404457b633edd047687370d0605a26519dbbfb02a1c50d22c2c82a8df8507b",
       "slug": "apertiasm-en-es",
       "url": "github.com/jpeckenpaugh/apertiasm-en-es"
     },
     {
-      "bytes": 64840,
+      "bytes": 65840,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "EuchreGame",
@@ -175,12 +175,12 @@
         2592000,
         7776000
       ],
-      "sha256": "0b29ccfa6405d411a3846547a94d3a392b01982ca348c638067923dac3a18274",
+      "sha256": "b9cdc2a825831e61e0aff49fd65b79ecfe8b47ac176073bbe25fda0cdfe6f39d",
       "slug": "EuchreGame",
       "url": "github.com/jpeckenpaugh/EuchreGame"
     },
     {
-      "bytes": 80043,
+      "bytes": 81043,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "game-pending",
@@ -194,12 +194,12 @@
         2592000,
         7776000
       ],
-      "sha256": "330e4b73b047198a7801753769327a7c15add1264ba76fccedceb8d1b6ea94db",
+      "sha256": "3d7d506e17e1e9ab4851480fe9d9c48e59297873df327f217fbc4c559d09131e",
       "slug": "game-pending",
       "url": "github.com/jpeckenpaugh/game-pending"
     },
     {
-      "bytes": 41934,
+      "bytes": 44534,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "mines-sm",
@@ -213,12 +213,12 @@
         2592000,
         7776000
       ],
-      "sha256": "53a493c5801dcb17faf5de9be72dcf35cacfc1128e7da1fc17ff382274e71718",
+      "sha256": "d8fd54e0763887e0db9b1b61d518dfbc0c6d842ba19404bd8b5d470d4d63bb76",
       "slug": "mines-sm",
       "url": "github.com/jpeckenpaugh/mines-sm"
     },
     {
-      "bytes": 136731,
+      "bytes": 182731,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "www-livive-net",
@@ -232,12 +232,12 @@
         2592000,
         7776000
       ],
-      "sha256": "8cf23bbfd359196656b7de9a908b0a55fb492a23520e9548221a73de8b174628",
+      "sha256": "c01ccf2cdde71257fd90c42b5d7812fa83c1e2243c728c3215a6a854b0854861",
       "slug": "www-livive-net",
       "url": "github.com/jpeckenpaugh/www-livive-net"
     },
     {
-      "bytes": 38024,
+      "bytes": 40024,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "chtbx-livive-net",
@@ -251,12 +251,12 @@
         2592000,
         7776000
       ],
-      "sha256": "e051a0a5c7a330589bf4ca887e466dc204d5e0a794e497a2ff941bc4e53a473d",
+      "sha256": "dd246f751a2caabb73f218ed4deccaf9011440ca484650381379bf8064dad1b7",
       "slug": "chtbx-livive-net",
       "url": "github.com/jpeckenpaugh/chtbx-livive-net"
     },
     {
-      "bytes": 108338,
+      "bytes": 109338,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "pp-livive-net",
@@ -270,12 +270,12 @@
         2592000,
         7776000
       ],
-      "sha256": "bce75902f5ef4d697c10feb7d37e2bf1b1e3b78e0c21e1a93b125c2db19bd028",
+      "sha256": "9c072e484333ac1cae38288c1f50f3cec7ea03ae9e2121079ef288043faebd11",
       "slug": "pp-livive-net",
       "url": "github.com/jpeckenpaugh/pp-livive-net"
     },
     {
-      "bytes": 41711,
+      "bytes": 43111,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "cc-livive-net",
@@ -289,12 +289,12 @@
         2592000,
         7776000
       ],
-      "sha256": "b4ad552432bc9813e284ca852a4f5d4b04ea190405f9f1511bf60ff3d6476ade",
+      "sha256": "cdb20f8c3e499244894e63f7a94a1a9b7afcaf1f6c3d73a6c27ea7b6486d84ae",
       "slug": "cc-livive-net",
       "url": "github.com/jpeckenpaugh/cc-livive-net"
     },
     {
-      "bytes": 13195,
+      "bytes": 13795,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "gm-livive-net",
@@ -308,12 +308,12 @@
         2592000,
         7776000
       ],
-      "sha256": "f460f15234a662c448610a9c3626842031357a9e20dd21960b49e06255a6a936",
+      "sha256": "080d3ee23deed6326467fffed392220de60d6a8dfd826fe5e01fcc0675417575",
       "slug": "gm-livive-net",
       "url": "github.com/jpeckenpaugh/gm-livive-net"
     },
     {
-      "bytes": 27909,
+      "bytes": 28709,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "dgen-livive-net",
@@ -327,12 +327,12 @@
         2592000,
         7776000
       ],
-      "sha256": "b374c14cb072b21de7bcc83f9e992844b23d4e150f0b843a4aea16adb579be79",
+      "sha256": "defd549ebab20fd6312e7a2a94c34e116505bfb44473ac24a2510b76a698f546",
       "slug": "dgen-livive-net",
       "url": "github.com/jpeckenpaugh/dgen-livive-net"
     },
     {
-      "bytes": 27414,
+      "bytes": 28214,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "rasp-livive-net",
@@ -346,12 +346,12 @@
         2592000,
         7776000
       ],
-      "sha256": "94847fa2a8e60f2768af68e9bd331ba95267c61e3b0c14565a7d4a61db2eb30f",
+      "sha256": "a2e13e156f5c6f380eb3728728febc9c4c0dd0d7fe32110cf510804d208dc8b4",
       "slug": "rasp-livive-net",
       "url": "github.com/jpeckenpaugh/rasp-livive-net"
     },
     {
-      "bytes": 165760,
+      "bytes": 187160,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "wasm-fb-livive-net",
@@ -365,7 +365,7 @@
         2592000,
         7776000
       ],
-      "sha256": "dba03939158e08482013632fae6363734dbbeab0c7cd1cfde95bee497cc549f0",
+      "sha256": "ed1236b40a12ce8580a29c0e4a42f1934e238ac12ef035763ffc9a9432ef6207",
       "slug": "wasm-fb-livive-net",
       "url": "github.com/jpeckenpaugh/wasm-fb-livive-net"
     },
@@ -384,12 +384,12 @@
         2592000,
         7776000
       ],
-      "sha256": "8f1ec55dbaf3d3dbd54a695dc3bdc9b7746305e3efa83084c949c81c9de583b2",
+      "sha256": "4b877725121d8f50e3268093415d28f735daff33e23124d15d52022a9c8c4bbc",
       "slug": "app-livive-net",
       "url": "github.com/jpeckenpaugh/app-livive-net"
     },
     {
-      "bytes": 13291,
+      "bytes": 14091,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "chs-livive-net",
@@ -403,12 +403,12 @@
         2592000,
         7776000
       ],
-      "sha256": "719d8ef8f0c08e0275ea2c06d060da895c04f1bbd610f7320131f9a8e854b0ab",
+      "sha256": "3c729a59d650185a8b7a659ff3815fd0fd467f53b286e831fb0cd3e787747664",
       "slug": "chs-livive-net",
       "url": "github.com/jpeckenpaugh/chs-livive-net"
     },
     {
-      "bytes": 44698,
+      "bytes": 45698,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "tiny-rs-livive-net",
@@ -422,12 +422,12 @@
         2592000,
         7776000
       ],
-      "sha256": "a53f5755ff84860de4ca815e6f8ec9c09459565deb0183db68eea77f62e1b248",
+      "sha256": "70b06f803dcb8bf6a332098b4dd09c369a501dff0d264927847840034bc34653",
       "slug": "tiny-rs-livive-net",
       "url": "github.com/jpeckenpaugh/tiny-rs-livive-net"
     },
     {
-      "bytes": 51637,
+      "bytes": 54416,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "theseus-livive-net",
@@ -441,12 +441,12 @@
         2592000,
         7776000
       ],
-      "sha256": "6f38d0bd45178180ebd19ffa176421e30b3b9684b1c2de831777286a55382cb5",
+      "sha256": "ead7e9f0368bc4166fe78e3c9f5ae4e3f63e0b3dbaaffe2c05dba95248a709de",
       "slug": "theseus-livive-net",
       "url": "github.com/jpeckenpaugh/theseus-livive-net"
     },
     {
-      "bytes": 26528,
+      "bytes": 27128,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "lodolite-livive-net",
@@ -460,12 +460,12 @@
         2592000,
         7776000
       ],
-      "sha256": "31975833f088956cafec4caf96cafb3f41ec2d5ca311824e98c40c959beed86c",
+      "sha256": "07adc6381cadc54feeb527418ac1decd97afacb2995189512cc019053917992c",
       "slug": "lodolite-livive-net",
       "url": "github.com/jpeckenpaugh/lodolite-livive-net"
     },
     {
-      "bytes": 22996,
+      "bytes": 23196,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "cp-livive-net",
@@ -479,12 +479,12 @@
         2592000,
         7776000
       ],
-      "sha256": "b3ac85e4517b62b7c3db463ebfbb1e4467eb6ea88967f77d7b3b710c0565b48e",
+      "sha256": "4ecb29217f5c7dd64eb9382f8337f79712eb1a9031f92fe67dcd3033e6c134d3",
       "slug": "cp-livive-net",
       "url": "github.com/jpeckenpaugh/cp-livive-net"
     },
     {
-      "bytes": 26320,
+      "bytes": 26920,
       "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
       "host": "github.com",
       "name": "llw-livive-net",
@@ -498,10 +498,10 @@
         2592000,
         7776000
       ],
-      "sha256": "a4d2b86cb52469f547ba0f8d310867c8a8dd17145483c19803ce369dd47a3a4d",
+      "sha256": "102f31a91fd05f8bd93d594ff92f1ab0cd20d0e4ec534b13460303aa2c0abd81",
       "slug": "llw-livive-net",
       "url": "github.com/jpeckenpaugh/llw-livive-net"
     }
   ],
-  "tool_version": "0.0.4"
+  "tool_version": "0.0.5"
 }

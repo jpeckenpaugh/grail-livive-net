@@ -164,11 +164,14 @@ def cmd_edges(args):
     try:
         resolution = db.parse_resolution(args.resolution)
         counts = edges.build_all(conn, Path(args.cache), resolution)
+        spans = edges.counts_by_type(conn, "edge_span")
     finally:
         conn.close()
     total = sum(counts.values())
     detail = ", ".join(f"{name}={count}" for name, count in counts.items())
-    print(f"edges: {total} total ({detail})")
+    span_total = sum(spans.values())
+    span_detail = ", ".join(f"{name}={count}" for name, count in spans.items())
+    print(f"edges: {total} occurrences ({detail}); {span_total} spans ({span_detail})")
 
 
 def cmd_export(args):

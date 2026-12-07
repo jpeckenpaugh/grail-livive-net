@@ -1285,29 +1285,60 @@
       "ts": 1769727331
     }
   ],
-  "export_schema": 2,
+  "export_schema": 3,
   "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
   "referenced_by": [
     {
+      "confidence": 0.7,
+      "first_seen": "2026-02-03T12:54:15Z",
+      "first_seen_ts": 1770123255,
+      "from_slug": "jpeckenpaugh.github.io",
+      "from_url": "github.com/jpeckenpaugh/jpeckenpaugh.github.io",
+      "last_seen": "2026-02-03T12:54:15Z",
+      "last_seen_ts": 1770123255,
+      "occurrences": 1,
+      "open": false,
+      "path": "docs/index.html",
+      "type": "link"
+    },
+    {
       "confidence": 0.9,
+      "first_seen": "2026-12-03T05:32:16Z",
+      "first_seen_ts": 1796275936,
       "from_slug": "www-livive-net",
       "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 1,
+      "open": true,
       "path": "projects.json",
       "type": "catalog"
     },
     {
       "confidence": 0.7,
+      "first_seen": "2026-12-03T05:32:16Z",
+      "first_seen_ts": 1796275936,
       "from_slug": "www-livive-net",
       "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 1,
+      "open": true,
       "path": "p/lokarta-classic/index.html",
       "type": "link"
     },
     {
       "confidence": 0.4,
+      "first_seen": "2026-12-03T05:32:16Z",
+      "first_seen_ts": 1796275936,
       "from_slug": "www-livive-net",
       "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 1,
+      "open": true,
       "path": "index.html",
       "type": "mention"
     }
@@ -2513,5 +2544,5 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.0.4"
+  "tool_version": "0.0.5"
 }

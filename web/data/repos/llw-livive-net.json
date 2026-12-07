@@ -157,7 +157,7 @@
       "ts": 1796480780
     }
   ],
-  "export_schema": 2,
+  "export_schema": 3,
   "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
@@ -165,6 +165,12 @@
   "references": [
     {
       "confidence": 1.0,
+      "first_seen": "2026-12-05T14:26:20Z",
+      "first_seen_ts": 1796480780,
+      "last_seen": "2026-12-05T14:26:20Z",
+      "last_seen_ts": 1796480780,
+      "occurrences": 1,
+      "open": true,
       "path": ".gitmodules",
       "to_in_catalog": true,
       "to_slug": "cp-livive-net",
@@ -173,6 +179,12 @@
     },
     {
       "confidence": 1.0,
+      "first_seen": "2026-12-05T14:26:20Z",
+      "first_seen_ts": 1796480780,
+      "last_seen": "2026-12-05T14:26:20Z",
+      "last_seen_ts": 1796480780,
+      "occurrences": 1,
+      "open": true,
       "path": ".gitmodules",
       "to_in_catalog": true,
       "to_slug": "lodolite-livive-net",
@@ -181,6 +193,12 @@
     },
     {
       "confidence": 1.0,
+      "first_seen": "2026-12-05T14:26:20Z",
+      "first_seen_ts": 1796480780,
+      "last_seen": "2026-12-05T14:26:20Z",
+      "last_seen_ts": 1796480780,
+      "occurrences": 1,
+      "open": true,
       "path": ".gitmodules",
       "to_in_catalog": true,
       "to_slug": "wasm-fb-livive-net",
@@ -1013,5 +1031,5 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.0.4"
+  "tool_version": "0.0.5"
 }

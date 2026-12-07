@@ -27,6 +27,16 @@ jobs:
         with:
           python-version: '3.14'
 
+      # Reuse the bare clones across runs; make web only deletes build/grail.db,
+      # so build/cache survives. Keyed on the cohort inputs, never the DB/export.
+      - name: Restore clone cache
+        uses: actions/cache@v4
+        with:
+          path: build/cache
+          key: grail-clones-${{ hashFiles('cohorts/*.txt','scripts/crawl_first_public.py') }}
+          restore-keys: |
+            grail-clones-
+
       - name: Build deterministic site data
         run: make web
 

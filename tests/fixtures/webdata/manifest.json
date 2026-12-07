@@ -1,15 +1,15 @@
 {
-  "export_schema": 2,
+  "export_schema": 3,
   "graph": {
-    "bytes": 3642,
+    "bytes": 4873,
     "path": "graph.json",
-    "sha256": "7ed0aff4fbb8ff63815c09f360e3f43c3a0929a6b6f1a9157fc867135694ec70"
+    "sha256": "ccd7f2c820b153c9cfd53e34e322efd273fa555d1d101788b609ca9ebb271e33"
   },
   "horizon": "2026-12-07T05:19:59Z",
   "horizon_ts": 1796620799,
   "repos": [
     {
-      "bytes": 265665,
+      "bytes": 266208,
       "fingerprint": "4db4555f4aa150e767a4e5c72f394093f5c96fc5d113ed2a5cccf30d932271b4",
       "host": "github.com",
       "name": "lib-core",
@@ -19,12 +19,12 @@
         604800,
         2592000
       ],
-      "sha256": "805491851788c7963da3ef1a32d003d9ebf769171bdd767cafd469d164e6280f",
+      "sha256": "e0e42c4286ff7eeb42f466f32d33fd58a1e6dc486d4a6dc26020f958835c5636",
       "slug": "lib-core",
       "url": "github.com/jpeckenpaugh/lib-core"
     },
     {
-      "bytes": 214869,
+      "bytes": 215411,
       "fingerprint": "cc962db7e38c47eafde2f9255fbafb5447302f0d4d0cb0f32409921e4aeefc90",
       "host": "github.com",
       "name": "util",
@@ -34,12 +34,12 @@
         604800,
         2592000
       ],
-      "sha256": "8943cfa9934ef2cc98b89d9536a131985e330a135d45bde164e45d505f6d23e4",
+      "sha256": "b88cb4765072cbe51963b884182f5f0828ee117518b8c0134e984541f638e6df",
       "slug": "util",
       "url": "github.com/jpeckenpaugh/util"
     },
     {
-      "bytes": 186314,
+      "bytes": 187219,
       "fingerprint": "1ba30da2d332a723b312923ba397d140f058b79cb290370e89d35f60985aa427",
       "host": "github.com",
       "name": "hub-repo",
@@ -49,7 +49,7 @@
         604800,
         2592000
       ],
-      "sha256": "4e57841b532ba7bcf1d7d94b2a1baa3ea34ff3a53d98df99d3a97b4ba1154204",
+      "sha256": "7f2c962b1eb1b7a61fb51782c1aa9aaf7ed16747ef53f6c79970d1a14824d6b5",
       "slug": "hub-repo",
       "url": "github.com/jpeckenpaugh/hub-repo"
     },
@@ -64,10 +64,10 @@
         604800,
         2592000
       ],
-      "sha256": "078c2eba917a79709c33a894ec0ebc1374146a60c6c5be6c47cf33888ce9b5d4",
+      "sha256": "186872a706ab29ddd30b270545d7af13737807dd88a20f3e44be1e1dcc42e70e",
       "slug": "loner",
       "url": "github.com/jpeckenpaugh/loner"
     }
   ],
-  "tool_version": "0.0.4"
+  "tool_version": "0.0.5"
 }

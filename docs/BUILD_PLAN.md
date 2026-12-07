@@ -90,3 +90,44 @@ Result: 26 repos, 1,183 commits, 470 anchors, 357 raw edges (6 submodule, 74
 catalog, 87 link, 188 mention, 2 external), 3 components, 2 orphans. Default Graph
 view: 26 repos, 57 edges. Export: 1.7 MB, schema 2.
 
+## v0.0.5 — temporal edges and cache-preserving builds
+
+Status: shipped 2026-12-06.
+
+| Decision | Choice |
+|---|---|
+| Edges | extracted at **every** 7d anchor, not only the horizon state |
+| Edge shape | presence span: `first_seen`/`last_seen`/`occurrences` (D017) |
+| Aliases | `cohorts/aliases.txt` `alias target` map (D018) |
+| Graph UI | as-of filter and compare between two timestamps |
+| Build cache | `make web` removes only the DB; clones survive (D019) |
+| CI cache | `actions/cache@v4` over `build/cache`, keyed on cohort inputs |
+| Export | `export_schema: 3`, `docs/EXPORT_CONTRACT_V3.md` |
+| Release | `v0.0.5` |
+
+Gates:
+
+1. `edges.build_all(conn, cache, 604800)` walks every 7d anchor and writes one edge
+   row per (source, target, type, path) with a min/max presence span and an
+   occurrence count; a re-seen edge extends its span, it does not duplicate.
+2. `graph.json` carries `export_schema: 3` and a `window` whose bounds contain every
+   edge span; per-repo `references`/`referenced_by` entries carry the same span
+   fields. An edge is active at `T` when `first_seen_ts <= T` and either `open` is
+   true or `T <= last_seen_ts`.
+3. `cohorts/aliases.txt` resolves short names before falling back to the
+   `<alias>-livive-net` convention; aliases only resolve existing references and
+   never create edges, and self references are still dropped.
+4. The Graph view filters edges by as-of time and diffs two timestamps using spans;
+   degrees remain computed at the latest anchor.
+5. `make web` deletes only `build/grail.db`; `build/cache/*.git` survives and a
+   second run reuses the clones. `make clean` is still a full wipe.
+6. CI (`ci.yml` and `pages.yml`) restores `build/cache` with `actions/cache@v4`
+   before `make web`; the DB and `web/data` are never cached.
+7. The export stays deterministic (`manifest.graph.sha256` covers `graph.json`) and
+   CI still runs `git diff --exit-code -- web/data docs/repos docs/nexttext-report.md`.
+
+Result: 26 repos, 1,183 commits, 470 anchors, 750 edge occurrences -> 355 spans
+(354 open), 57 active edges at the horizon, 18 active at 2026-11-06, `+39` added
+between the two. 2 orphans, 3 components at the horizon; 13 components at the
+earlier date. Export: schema 3.
+

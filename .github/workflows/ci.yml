@@ -21,6 +21,17 @@ jobs:
       - name: Run tests
         run: make test
 
+      # Reuse the bare clones across runs. The crawler's --fresh flag rebuilds
+      # the DB, but build/cache/*.git is safe to keep: a cache hit skips the
+      # network entirely. Keyed on the cohort inputs, not on the DB or export.
+      - name: Restore clone cache
+        uses: actions/cache@v4
+        with:
+          path: build/cache
+          key: grail-clones-${{ hashFiles('cohorts/*.txt','scripts/crawl_first_public.py') }}
+          restore-keys: |
+            grail-clones-
+
       - name: Build the web data
         run: make web
 

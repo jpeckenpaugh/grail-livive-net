@@ -1,4 +1,4 @@
-# Testing GRAIL v0.0.4
+# Testing GRAIL v0.0.5
 
 This document covers the automated suite, the deterministic site build, local
 preview, live-site checks, export hash verification, inspection of the SQLite
@@ -44,16 +44,12 @@ The exact test count is whatever the run reports; do not hardcode it here.
 Expected result: every test `ok`, exit status 0. Integration classes are built once
 in temporary directories; they do not touch `build/` or `web/`.
 
-Reference counts for the committed v0.0.4 export (useful for spot checks):
-
-| Metric | Value |
-|---|---:|
-| Repos | 26 |
-| Commits | 1,183 |
-| Anchors | 470 |
-| Raw edges | 357 (submodule 6, catalog 74, link 87, mention 188, external 2) |
-| Catalog nodes / components / orphans | 26 / 3 / 2 |
-| Default Graph view | 26 repos · 57 edges · 2 orphans · 3 components |
+Corpus counts change whenever the cohort, horizon, or edge extraction changes. Read
+them from the crawl summary or `web/data/manifest.json`. For the committed v0.0.5
+snapshot: 26 repos, 1,183 commits, 470 anchors, 750 edge occurrences -> 355 spans
+(354 open). Default Graph at the horizon: 57 active edges, 2 orphans, 3 components.
+As-of 2026-11-06: 18 active edges, 11 orphans, 13 components. Compare 2026-11-06 ->
+horizon: `+39` added, `0` removed.
 
 ### Offline mode
 
@@ -72,32 +68,58 @@ in CI.
 make web
 ```
 
-The target is intentionally destructive and starts from a clean `build/`:
+The target rebuilds the DB but preserves the clone cache:
 
-1. `rm -rf build`
+1. `rm -f build/grail.db` — the DB only. `build/cache/*.git` is left in place.
+   The crawler also receives `--fresh`, which deletes the DB if present.
 2. `scripts/crawl_first_public.py --cohort-file cohorts/ecosystem-2026-12-06.txt`
-   — reads the 26 ordered repo URLs (comments/duplicates skipped); the size cap
+   — reads the ordered repo URLs (comments/duplicates skipped); the size cap
    (`--max-size-kb`, default 100,000 KB, `0` disables) drops oversized entries and
    prints them.
-3. One **full bare clone per repo** into `build/cache/`; no refetch per resolution.
+3. One **full bare clone per repo** into `build/cache/`; an existing clone is reused
+   (pass `--refresh` to fetch). No refetch per resolution.
 4. Ingest each repo at horizon `2026-12-06T23:59:59Z`, with per-repo failure
    isolation and a commit per repo.
 5. Index at **3600s, 86400s, 172800s, 604800s, 2592000s, 7776000s**
    (1h, 1d, 2d, 7d, 30d, 90d) using the per-(repo, SHA) metric cache.
-6. `edges.build_all(conn, cache, 604800)` — extract cross-repo edges at the latest
-   7d anchor; the crawler prints internal and external own-repo counts.
+6. `edges.build_all(conn, cache, 604800)` — extract cross-repo edges at **every**
+   7d anchor and record `first_seen`/`last_seen`/`occurrences`; the crawler prints
+   internal and external own-repo counts.
 7. `grail verify` — check invariants; prints `OK fingerprint=<64 hex>`.
-8. `grail export` — write `web/data/` (manifest, `graph.json`, per-repo files).
+8. `grail export` — write `web/data/` (manifest, `graph.json` with window and
+   spans, per-repo files).
 9. Per-repo reports — regenerate `docs/repos/<slug>.md`.
+
+`make clean` remains the full wipe: it removes all of `build/` (DB and clone cache)
+and `__pycache__` directories.
+
+### Clone-cache reuse check
+
+Run the build twice and confirm the second run does not re-clone:
+
+```sh
+make web
+make web
+```
+
+On the second run `build/cache/` is already populated, so the crawler should reuse
+each `<owner>__<name>.git` rather than hitting the network for them. Watch the crawl
+output: a reused clone takes a fraction of the time and there should be no fresh
+clone traffic for a repo that already exists. If you want to confirm independently,
+record `ls -l build/cache` (or the mtimes) before the second run — they should not
+change. Deleting `build/grail.db` alone must not delete any `.git` directory.
+
+If a repo was force-pushed or you need new commits, run
+`python3.14 scripts/crawl_first_public.py --refresh ...` (or `make clean` first).
 
 Files produced or refreshed:
 
 | Path | What it is |
 |---|---|
 | `build/grail.db` | SQLite index (not committed; `build/` is ignored) |
-| `build/cache/<owner>__<name>.git` | local bare clones (not committed) |
+| `build/cache/<owner>__<name>.git` | local bare clones (not committed; reused across `make web`) |
 | `web/data/manifest.json` | export index: repos, horizon, resolutions, sha256, bytes, fingerprint |
-| `web/data/graph.json` | ecosystem nodes and typed edges |
+| `web/data/graph.json` | ecosystem nodes, `window`, and typed edges with spans |
 | `web/data/repos/<slug>.json` | one repo export: anchors, metrics, languages, commits, references |
 | `docs/repos/<slug>.md` | generated markdown report per repo (committed) |
 
@@ -134,17 +156,32 @@ What to check:
    metrics (files, bytes, LOC, languages, commits).
 5. The timeline/periods tile without gaps from the first public commit to the
    horizon, and the dormancy around 2026 is visible at wide resolutions.
-6. The **constellation** view renders 26 lanes on one shared axis and lets you open
-   a lane in Timeline. The **graph** view defaults to
-   `26 repositories · 57 edges · 2 orphans · 3 components` (unresolved targets and
-   `mention` edges hidden). Unchecking **Hide mention edges** raises the edge count
-   to 357; enabling **Show unresolved targets** adds the external own-repo nodes.
-7. A repo's panel shows its `references` and `referenced_by` lists from the export.
-8. The as-of lookup, `2026-01-01` resolves to the first
-   settled 7d anchor (the 2025-09-29 state).
-9. Opening DevTools → Network confirms `data/manifest.json` is fetched first, then
-   `data/graph.json` and the selected repo's `data/repos/<slug>.json`; there should
-   be no failed requests.
+6. The **constellation** view renders one lane per cohort repo on one shared axis
+   and lets you open a lane in Timeline. The **graph** view shows catalog nodes and
+   typed edges; unchecking **Hide mention edges** and enabling **Show unresolved
+   targets** changes the edge/node counts as labeled by the panel (read the counts
+   from the panel rather than a fixed number).
+7. The **graph as-of** control filters to edges active at the chosen timestamp:
+   moving it earlier should drop edges that did not exist yet (`first_seen` after
+   the timestamp) and later edges that had not appeared.
+8. **Graph compare** two timestamps and confirm the added/removed edge lists match
+   the per-edge `first_seen`/`last_seen` spans: an edge is active at `T` when
+   `first_seen_ts <= T <= last_seen_ts`.
+9. Hover or select an edge: the panel shows `first_seen`, `last_seen`, and
+   `occurrences`. A span is a presence interval, so an edge that disappeared and
+   reappeared still reports one span with a lower occurrence count — that is
+   expected for v0.0.5.
+10. **Alias resolution**: references written with a short name resolve to the
+    catalog repo when `cohorts/aliases.txt` maps it (or when the name matches
+    exactly, or uniquely matches `<name>-livive-net`). Unresolvable names are shown
+    as unresolved own-repo targets and are not counted as catalog edges.
+11. A repo's panel shows its `references` and `referenced_by` lists from the export,
+    each with span fields.
+12. The as-of lookup, `2026-01-01` resolves to the first
+    settled 7d anchor (the 2025-09-29 state).
+13. Opening DevTools → Network confirms `data/manifest.json` is fetched first, then
+    `data/graph.json` and the selected repo's `data/repos/<slug>.json`; there should
+    be no failed requests.
 
 Stop the server with `Ctrl-C`.
 
@@ -239,6 +276,54 @@ print("graph.json: sha256 OK")
 PY
 ```
 
+### Span and alias checks
+
+`graph.json` must carry a `window` and every edge must carry a well-formed span.
+This script checks the invariants without assuming any particular totals:
+
+```sh
+python3.14 - <<'PY'
+import json
+from pathlib import Path
+
+g = json.loads(Path("web/data/graph.json").read_text())
+assert g.get("export_schema") == 3, g.get("export_schema")
+w = g["window"]
+assert w["first_ts"] <= w["last_ts"], w
+for e in g["edges"]:
+    assert e["first_seen_ts"] <= e["last_seen_ts"], e
+    assert e["occurrences"] >= 1, e
+    assert w["first_ts"] <= e["first_seen_ts"] and e["last_seen_ts"] <= w["last_ts"], e
+print(f"graph window OK; {len(g['edges'])} edges carry valid spans")
+PY
+```
+
+Alias resolution is data-driven, so verify it through the export rather than a
+hardcoded expectation. A reference that used a short name should have a catalog
+target (`to_in_catalog: true`) when `cohorts/aliases.txt` maps it (or the name is
+exact / uniquely `<name>-livive-net`); otherwise it stays unresolved
+(`to_slug: null`, `to_in_catalog: false`). Spot-check one known alias from the file:
+
+```sh
+python3.14 - <<'PY'
+import json
+from pathlib import Path
+
+alias, target = None, None
+for line in Path("cohorts/aliases.txt").read_text().splitlines():
+    line = line.split("#", 1)[0].strip()
+    if line:
+        alias, target = line.split()[:2]
+        break
+if alias is None:
+    print("no aliases.txt entries; nothing to check")
+else:
+    g = json.loads(Path("web/data/graph.json").read_text())
+    hits = [e for e in g["edges"] if str(e.get("to_slug", "")).lower() == target.lower()]
+    print(f"alias {alias!r} -> {target!r}: {len(hits)} edge(s) resolved at the horizon")
+PY
+```
+
 ## 6. Inspecting the SQLite artifact
 
 `make web` (or `make demo`) leaves `build/grail.db`. Use the `sqlite3` CLI if you
@@ -258,7 +343,9 @@ Expected highlights:
   total from the query (or the crawler summary), not from a hardcoded number.
 - The anchor-count query returns six rows, for `3600, 86400, 172800, 604800,
   2592000, 7776000`, with the count generally shrinking as the resolution grows.
-- `edge` holds the cross-repo edges extracted at the latest 7d anchor.
+- `edge` holds one row per temporal cross-repo edge; its span is derived from the
+  7d anchors where it was observed, and `first_seen`/`last_seen`/`occurrences`
+  surface in the export. Read the totals from the query or crawl summary.
 - `meta` contains `schema_version`, `tool_version`, and `horizon_ts` (which should be
   the epoch for `2026-12-06T23:59:59Z`).
 

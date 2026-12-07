@@ -15,7 +15,7 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-block">
-        <p class="brand">GRAIL <span class="brand-version" id="brand-version">0.0.4</span></p>
+        <p class="brand">GRAIL <span class="brand-version" id="brand-version">0.0.5</span></p>
         <p class="tagline">Deterministic repository anchor index</p>
       </div>
 
@@ -205,6 +205,18 @@
 
       <p id="graph-status" class="section-note graph-status" role="status" aria-live="polite"></p>
 
+      <div class="graph-toolbar">
+        <div class="field">
+          <label for="graph-asof">As of (UTC)</label>
+          <input id="graph-asof" type="datetime-local" step="1" disabled>
+        </div>
+        <div class="field">
+          <label for="graph-compare">Compare to (UTC)</label>
+          <input id="graph-compare" type="datetime-local" step="1" disabled>
+        </div>
+      </div>
+      <p id="graph-compare-summary" class="section-note graph-compare-summary" role="status" aria-live="polite"></p>
+
       <div class="graph-filters" role="group" aria-labelledby="graph-filters-label">
         <span id="graph-filters-label" class="field-label">Filters</span>
         <label class="checkbox-field">
@@ -222,10 +234,12 @@
       <div class="graph-legend" aria-label="Graph legend">
         <span class="legend-item"><span class="legend-line legend-strong"></span> submodule / catalog</span>
         <span class="legend-item"><span class="legend-line legend-weak"></span> link / mention</span>
+        <span class="legend-item"><span class="legend-line legend-added"></span> added in comparison</span>
+        <span class="legend-item"><span class="legend-line legend-removed"></span> removed in comparison</span>
         <span class="legend-item"><span class="legend-node legend-external"></span> unresolved target</span>
         <span class="legend-item"><span class="legend-node legend-catalog"></span> catalog repository</span>
       </div>
-      <p class="section-note graph-hint">Node size reflects catalog in-degree and colour reflects component. Hover or focus a node to highlight its edges; select a repository to open it in Timeline.</p>
+      <p class="section-note graph-hint">Edges are active when <code>first_seen_ts &lt;= T &lt;= last_seen_ts</code>. Node size reflects catalog in-degree, colour reflects component, and both are recomputed for the selected as-of time. Hover or focus a node to highlight its edges; select a repository to open it in Timeline.</p>
     </section>
 
     <noscript>
@@ -234,7 +248,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>GRAIL <span id="footer-version">0.0.4</span> · Repository files are SHA-256 verified in your browser before display.</p>
+    <p>GRAIL <span id="footer-version">0.0.5</span> · Repository files are SHA-256 verified in your browser before display.</p>
   </footer>
 </body>
 </html>

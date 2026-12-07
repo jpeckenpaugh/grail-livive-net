@@ -23,10 +23,13 @@ demo:
 	$(PY) -m grail timeline --db $(DB) --resolution 7d
 	$(PY) -m grail report --db $(DB) --repo $(REPO) --out docs/nexttext-report.md
 
-# Build the v0.0.4 ecosystem cohort deterministically: ordered cohort file, one
-# local clone per repo, six resolutions, 7d edges, verify, JSON export, reports.
+# Build the ecosystem cohort deterministically: ordered cohort file, one local
+# clone per repo, six resolutions, 7d edges, verify, JSON export, reports.
+# Only the DB is removed here so build/cache/*.git survives between runs; the
+# crawler's --fresh flag still deletes/recreates the DB. Use `make clean` for a
+# full wipe (DB + clone cache).
 web:
-	rm -rf build
+	rm -f $(DB)
 	$(PY) scripts/crawl_first_public.py \
 		--cohort-file $(COHORT) \
 		--horizon $(HORIZON) \
