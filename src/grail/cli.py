@@ -15,7 +15,7 @@ DEFAULT_CACHE = "build/cache"
 def _connect(args):
     p = Path(args.db)
     if not p.exists():
-        raise SystemExit(f"database not found: {p} (run `grail init` first)")
+        raise SystemExit(f"database not found: {p} (run `grail-xkv8 init` first)")
     return db.connect(p)
 
 
@@ -58,7 +58,7 @@ def cmd_index(args):
     conn = _connect(args)
     horizon = db.get_meta(conn, "horizon_ts")
     if not horizon:
-        raise SystemExit("no horizon set; run `grail add` first")
+        raise SystemExit("no horizon set; run `grail-xkv8 add` first")
     horizon_ts = int(horizon)
     resolutions = [db.parse_resolution(r) for r in args.resolution]
     repo = _resolve_repo(conn, args.repo)
@@ -230,7 +230,10 @@ def cmd_taxonomy(args):
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="grail", description="Git Repository Anchor Index Layer")
+    p = argparse.ArgumentParser(
+        prog="grail-xkv8",
+        description="GRAIL XKV8 builder (build-time excavator/indexer)",
+    )
     sub = p.add_subparsers(dest="command", required=True)
 
     s = sub.add_parser("init", help="create the SQLite database")
@@ -313,6 +316,14 @@ def main(argv: list[str] | None = None) -> int:
         args.resolution = ["7d"]
     args.func(args)
     return 0
+
+
+def main_deprecated(argv: list[str] | None = None) -> int:
+    print(
+        "grail: deprecated builder command name; use `grail-xkv8` (builder) or `grail-cli` (read-only query client)",
+        file=sys.stderr,
+    )
+    return main(argv)
 
 
 if __name__ == "__main__":

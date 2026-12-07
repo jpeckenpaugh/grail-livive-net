@@ -234,7 +234,7 @@ def render_repo(conn, repo_url: str, slug: str | None = None) -> dict:
 
     horizon_raw = db.get_meta(conn, "horizon_ts")
     if horizon_raw is None:
-        raise SystemExit("no horizon set; run `grail add` first")
+        raise SystemExit("no horizon set; run `grail-xkv8 add` first")
     horizon_ts = int(horizon_raw)
 
     slugs = _slugs(conn.execute("SELECT * FROM repo").fetchall())
@@ -287,7 +287,7 @@ def export(conn, out_dir: Path, repo_url: str | None = None) -> dict:
 
     horizon_raw = db.get_meta(conn, "horizon_ts")
     if horizon_raw is None:
-        raise SystemExit("no horizon set; run `grail add` first")
+        raise SystemExit("no horizon set; run `grail-xkv8 add` first")
     horizon_ts = int(horizon_raw)
 
     repos_dir = out_dir / "repos"

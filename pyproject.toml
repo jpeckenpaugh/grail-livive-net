@@ -6,7 +6,8 @@ requires-python = ">=3.14"
 license = { text = "MIT" }
 
 [project.scripts]
-grail = "grail.cli:main"
+grail-xkv8 = "grail.cli:main"
+grail = "grail.cli:main_deprecated"
 
 [tool.grail]
 schema = "schema.sql"
