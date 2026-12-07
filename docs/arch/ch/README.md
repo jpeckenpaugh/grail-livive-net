@@ -38,6 +38,8 @@ anchor; its graph is reused from `2bdb210`.
 
 ## Regenerate
 
+Builder commands below use the legacy/current entrypoint (`python -m grail ...`; module/package still `grail`; target command: `grail-xkv8`).
+
 ```sh
 PYTHONPATH=src python3.14 -m grail arch anchors \
   --repo build/cache/jpeckenpaugh__ch.git \

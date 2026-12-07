@@ -19,13 +19,13 @@ LOC excludes `vendor/`, `node_modules/`, `third_party/`, `dist/`, `build/`, `tar
 `direct_deps` counts entries in `pyproject.toml`, `requirements*.txt`, `package.json`, and `Cargo.toml`. It is a surface metric, not a dependency graph.
 
 ## D007 — Determinism is a logical fingerprint
-`grail verify` hashes ordered natural-key rows across repos, commits, bursts, anchors, metrics, and languages. Row ids, `observed_at`, `first_seen_ts`, and run metadata are excluded so two builds of the same input match.
+`grail-xkv8` verify (legacy/current builder entrypoint: `python -m grail verify`; module/package still `grail`) hashes ordered natural-key rows across repos, commits, bursts, anchors, metrics, and languages. Row ids, `observed_at`, `first_seen_ts`, and run metadata are excluded so two builds of the same input match.
 
 ## D008 — v0.0.1 has no edges or ranking
 The graph is a single repo family in isolation. Cross-repo reference extraction, edge typing, and centrality are build 2. `verify` treats the degenerate graph as valid.
 
 ## D009 — Rebuilds are destructive per (repo, resolution)
-`index` deletes and rebuilds anchors for the requested repo and resolution inside one transaction. Multiple resolutions can coexist. Commits and repo identity are append-only.
+`grail-xkv8 index` (`python -m grail index`, legacy/current builder entrypoint) deletes and rebuilds anchors for the requested repo and resolution inside one transaction. Multiple resolutions can coexist. Commits and repo identity are append-only.
 
 ## D010 — Python 3.14, stdlib only
 No third-party dependencies, so `make test` works on a clean machine with `git` and `python3.14`. LOC counting is implemented in-tree rather than depending on `tokei`.

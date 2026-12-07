@@ -2,7 +2,7 @@
 
 Status: implemented core (`arch-0.1.0`), static snapshot extraction only.
 Date: 2026-12-06.
-Scope: `src/grail/arch/`, the `grail arch` CLI group, and `ch` anchor artifacts.
+Scope: `src/grail/arch/`, the `grail-xkv8` builder arch CLI group (legacy/current entrypoint: `python -m grail arch ...`; module/package still `grail`), and `ch` anchor artifacts.
 
 This is the first implementation of `docs/ARCH_EXTRACTOR_PROPOSAL.md`.  It
 implements the deterministic static graph at an explicit commit, evidence rows,
@@ -14,6 +14,8 @@ as-of span queries, or annotation layers; those remain follow-up work from the
 proposal.
 
 ## Usage
+
+Builder command (legacy/current entrypoint; target command: `grail-xkv8`):
 
 ```sh
 PYTHONPATH=src python3.14 -m grail arch scan \
@@ -283,7 +285,7 @@ wall-clock fields and is regenerated deterministically.
 ### Search index
 
 ```sh
-PYTHONPATH=src python3.14 -m grail search --db build/grail.db --data web/data
+PYTHONPATH=src python3.14 -m grail search --db build/grail.db --data web/data  # legacy/current entrypoint; target: grail-xkv8
 ```
 
 `src/grail/search.py` writes `web/data/search.json` (schema 1) from the
@@ -294,8 +296,8 @@ no wall-clock value is written.
 
 ### Build integration
 
-`make web` now runs `grail arch anchors` and `grail arch export` for `ch`
-against the local clone in `build/cache`, then `grail search`, after the
+`make web` now runs `grail-xkv8` arch anchors/export for `ch` (via legacy/current `python -m grail ...` Makefile invocations)
+against the local clone in `build/cache`, then `grail-xkv8` search (`python -m grail search`), after the
 crawl/export and before review. The export uses only local git data.
 
 ### Tests

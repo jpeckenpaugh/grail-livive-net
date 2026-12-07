@@ -47,7 +47,7 @@ corpus, explicit uncategorized bucket.
   - derive tags at every 7d anchor from tree/README/manifests;
   - build tag spans with open semantics;
   - report coverage by category and tag.
-- CLI `taxonomy` command; crawler calls it after edges.
+- Builder CLI `taxonomy` command (`grail-xkv8 taxonomy`, legacy/current entrypoint: `python -m grail taxonomy`); crawler calls it after edges.
 - Export v4: repo `categories` and `tags`, manifest `taxonomy`, graph node
   `categories`/`tags`.
 - Tests: tag rule units, span shape, export v4, coverage.

@@ -87,8 +87,8 @@ The target rebuilds the DB but preserves the clone cache:
 6. `edges.build_all(conn, cache, 604800)` — extract cross-repo edges at **every**
    7d anchor and record `first_seen`/`last_seen`/`occurrences`; the crawler prints
    internal and external own-repo counts.
-7. `grail verify` — check invariants; prints `OK fingerprint=<64 hex>`.
-8. `grail export` — write `web/data/` (manifest, `graph.json` with window and
+7. `grail-xkv8` verify (legacy/current entrypoint: `python -m grail verify`) — check invariants; prints `OK fingerprint=<64 hex>`.
+8. `grail-xkv8` export (legacy/current entrypoint: `python -m grail export`) — write `web/data/` (manifest, `graph.json` with window and
    spans, per-repo files).
 9. Per-repo reports — regenerate `docs/repos/<slug>.md`.
 
@@ -366,7 +366,7 @@ PY
 To confirm the database is internally consistent, rerun:
 
 ```sh
-PYTHONPATH=src python3.14 -m grail verify --db build/grail.db
+PYTHONPATH=src python3.14 -m grail verify --db build/grail.db  # legacy/current builder entrypoint; target: grail-xkv8
 ```
 
 It prints `OK fingerprint=<64 hex>`. Corrupting a period (for example with an

@@ -910,6 +910,8 @@ independent of the repo-graph and taxonomy pipelines. It may share
 
 ### 6.1 CLI
 
+Legacy/current builder entrypoint (module/package still `grail`; target command: `grail-xkv8 arch ...`):
+
 ```
 python -m grail.arch scan   --repo ch --rev <sha|date> --out build/arch/ch/<sha>.json
 python -m grail.arch anchors --repo ch --since <date> [--json]

@@ -1,11 +1,19 @@
 # grail-livive-net
 
-**GRAIL — Git Repository Anchor Index Layer.** A deterministic, appliance-shaped
-crawler that indexes a GitHub repository from its oldest public commit, collapsing
-activity bursts into anchored states and answering as-of queries at selectable time
-resolutions. SQLite-backed, Python standard library only.
+**GRAIL — Git Repository Anchor Index Layer** is a deterministic, appliance-shaped
+indexing system for Git repositories: it captures history from the oldest public
+commit, collapses activity bursts into anchored states, and answers as-of queries at
+selectable time resolutions. SQLite-backed, Python standard library only.
 
 Live client: <https://grail.livive.net/>
+
+## Naming
+
+- **GRAIL** — the system/architecture/concept: the indexed vessel, its contracts, and query model.
+- **grail-xkv8** — the Python excavator/builder/indexer (build-time deterministic producer). Legacy/current invocation: `python -m grail ...` (module/package still `grail`; console command target: `grail-xkv8`; Makefile/scripts still use the module form intentionally).
+- **grail-cli** — the Rust read-only command-line interface client (runtime query over an excavated GRAIL DB/export).
+
+Agent paths: (1) run `grail-xkv8` deterministically to build artifacts; (2) run `grail-cli` read-only against compiled/excavated GRAIL; (3) revise tooling code/docs/tests.
 
 ## What v0.4.0 is
 

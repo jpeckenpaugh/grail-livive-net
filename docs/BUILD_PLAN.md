@@ -18,7 +18,7 @@ Status: approved and executed 2026-12-06.
 
 | Phase | Work | Gate |
 |---|---|---|
-| 0. Bootstrap | Package skeleton, schema, CLI, Makefile, tests | `make test` runs; `grail init` creates a DB |
+| 0. Bootstrap | Package skeleton, schema, CLI, Makefile, tests | `make test` runs; `grail-xkv8 init` (legacy/current: `python -m grail init`) creates a DB |
 | 1. Ingest | Bare partial clone; commit walk; numstat | 49 commits; first `2025-09-29`, last `2026-10-20` |
 | 2. Sessionize | Hysteresis; anchors; period sealing | 7d → 2 anchors; 2d → 3; 1d → 4; periods tile |
 | 3. Metrics | Files/bytes/LOC/languages/tests/docs/deps | Metrics match `git ls-tree`; vendored/generated excluded |

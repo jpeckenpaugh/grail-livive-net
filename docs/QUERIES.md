@@ -6,6 +6,8 @@ SQLite source. In the JSON, `R` is a resolution in seconds (for example
 `604800`) and the matching object is
 `resolutions[seconds == R]`.
 
+> Naming: **GRAIL** is the system/artifact. `grail-xkv8` is the builder (legacy/current entrypoint: `python -m grail ...`). `grail-cli` is the read-only runtime query client over excavated GRAIL DB/export.
+
 ## 1. Repo as-of a time at a resolution
 
 ```sql
@@ -247,8 +249,8 @@ SELECT (SELECT COUNT(*) FROM repo)
 ```
 
 JSON: `manifest.json` → `taxonomy.categories[]` and `taxonomy.tags[]` for the
-definitions; per-repo files provide assignments and spans. The CLI
-`grail taxonomy` prints the same coverage report.
+definitions; per-repo files provide assignments and spans. The builder CLI
+(`grail-xkv8 taxonomy`, legacy/current entrypoint: `python -m grail taxonomy`) prints the same coverage report.
 
 ## 13. Graph node facets
 

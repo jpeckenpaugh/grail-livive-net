@@ -1,6 +1,6 @@
 # Rename / Split: `grail-xkv8` (builder) and `grail-cli` (query client)
 
-Status: proposed (naming decided, migration not started)
+Status: naming decided; migration partially applied (2026-12-07)
 Date: 2026-12-07
 
 ## Summary
@@ -72,14 +72,14 @@ Today the name `grail` is overloaded and points at the Python builder.
 
 ### Current Rust read-only client seed
 
-- `grail-rs/` crate (created 2026-12-07, milestone 1) — pure-Rust, zero-dep, read-only CLI over canonical `web/data` exports.
-- Binary currently named `grail-rs`; this is the seed that should become `grail-cli`.
+- `grail-cli/` crate/binary (milestone 1) — pure-Rust, zero-dep, read-only CLI over canonical `web/data` exports. Former `grail-rs` name is obsolete.
 
 ### Name collision to avoid
 
 - **Do not use `grail-agent`** for the builder. “Agent” is overloaded (AI agent = consumer of GRAIL).
 - **Do not keep `grail` meaning the builder** once the runtime CLI is introduced; that makes the maintenance pipeline look primary.
 - **Do not call both tools `grail`** in docs without a qualifier during transition.
+- **Prefer `grail-cli` (not `grail-rs`)** for the Rust read-only client name in docs/code.
 
 ## Target state
 
@@ -124,18 +124,19 @@ grail-cli doctor --data web/data
 - Use **GRAIL Builder / `grail-xkv8`** and **GRAIL CLI / `grail-cli`** in new docs.
 - Stop calling the Python builder “the CLI” without qualification.
 
-### Phase 1 — Rename the Rust read-only client to `grail-cli`
+### Phase 1 — Rename the Rust read-only client to `grail-cli` (done for seed)
 
-- Rename `grail-rs/` package/binary to `grail-cli` (directory can become `grail-cli/` or `cli/`).
-- Update help banner: “GRAIL CLI (read-only query/analysis client)”.
-- Keep `grail-rs` as a temporary alias only if needed.
-- Add/keep `capabilities`, `manual`, `doctor` as agent-facing contract.
+- Renamed `grail-rs/` package/binary to `grail-cli/` (`grail-cli`).
+- Help banner: “GRAIL CLI (read-only query/analysis client)”.
+- `grail-rs` name is obsolete (no temporary alias kept).
+- Add/keep `capabilities`, `manual`, `doctor` as agent-facing contract (follow-up as needed).
 
-### Phase 2 — Introduce `grail-xkv8` as Python builder entrypoint
+### Phase 2 — Introduce `grail-xkv8` as Python builder entrypoint (partially done)
 
-- Add console script `grail-xkv8 = "grail.cli:main"` (or renamed module).
-- Keep `grail = ...` as a temporary deprecated alias that prints a warning pointing to `grail-xkv8` (builder) vs `grail` (query CLI), then remove after migration.
-- Update `Makefile`, scripts, CI, README, docs to invoke `grail-xkv8`.
+- Console script `grail-xkv8 = "grail.cli:main"` is primary. (done)
+- `grail = ...` remains as a temporary deprecated console alias that prints a warning pointing to `grail-xkv8`. (done)
+- Python module/package remains `grail` (`python -m grail ...` still works). (current/intentional)
+- Makefile/scripts/CI/docs still invoke `python -m grail` in places; migrate invocations deliberately when ready (not this docs-only pass).
 
 ### Phase 3 — Rename Python package/module (optional, higher churn)
 
@@ -152,13 +153,13 @@ grail-cli doctor --data web/data
 
 - No behavior changes during rename phases except command names/warnings.
 - Keep `build/grail.db` path stable initially to avoid breaking scripts.
-- Do not make the read-only `grail` CLI write DB/files or fetch git.
+- Do not make the read-only `grail-cli` write DB/files or fetch git.
 - Do not reuse “agent” for builder naming.
 - Preserve deterministic build/export behavior and existing tests.
 
 ## Open decisions
 
-1. Rust crate layout: rename `grail-rs/` dir to `grail-cli/` (recommended) or `cli/`?
+1. Rust crate layout: ~~rename `grail-rs/` dir to `grail-cli/`~~ resolved (`grail-cli/`).
 2. Python compatibility alias period: keep deprecated `grail` builder alias for one release or until docs/CI are migrated.
 3. Internal Python module rename (`grail` -> `grail_xkv8`): defer or do.
 4. Artifact rename (`grail.db` -> `xkv8.db`/other): likely not worth it; treat as “grail index artifact”.

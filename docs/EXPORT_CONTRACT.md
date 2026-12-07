@@ -1,13 +1,15 @@
 # Export Contract — `export_schema: 1`
 
-This file is the interface between `grail export` (SQLite → JSON) and the static client.
+This file is the interface between the `grail-xkv8` builder export (SQLite → JSON) and the static client.
 Both sides must implement it exactly. Extend only by adding fields; never rename or
 change types within a major schema.
 
-## Command
+## Command (builder)
+
+Legacy/current entrypoint (module/package still `grail`; target command: `grail-xkv8`):
 
 ```
-grail export --db <path> --out <dir> [--repo <url-or-name>]
+python -m grail export --db <path> --out <dir> [--repo <url-or-name>]
 ```
 
 Writes:
