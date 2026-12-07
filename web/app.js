@@ -8,8 +8,13 @@
  */
 
 const DEFAULT_DATA_BASE = "data/";
-const EXPECTED_SCHEMA = 1;
+const SUPPORTED_SCHEMAS = [1, 2];
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+const VIEWS = ["timeline", "constellation", "graph"];
+const COMPONENT_COLORS = [
+  "#82c7ff", "#ffcf7a", "#9be3a0", "#f4a7c6", "#c7a8ff", "#ff9f80",
+  "#7fe0d4", "#d8df79", "#f0b3ff", "#8eb6ff",
+];
 
 const state = {
   dataBase: DEFAULT_DATA_BASE,
@@ -20,7 +25,23 @@ const state = {
   resSeconds: null,
   asofTs: null,
   compareIndex: null,
+  view: "timeline",
   loadSeq: 0,
+  repoCache: new Map(),
+  repoPromises: new Map(),
+  constellation: {
+    loaded: false,
+    loading: false,
+    repositories: [],
+    failures: [],
+  },
+  graph: null,
+  graphLoading: false,
+  graphError: null,
+  graphFilters: {
+    showUnresolved: false,
+    hideMentions: true,
+  },
 };
 
 const els = {};
@@ -29,8 +50,13 @@ document.addEventListener("DOMContentLoaded", init);
 
 function init() {
   cacheElements();
+  state.graphFilters.showUnresolved = els.graphShowUnresolved.checked;
+  state.graphFilters.hideMentions = els.graphHideMentions.checked;
   bindEvents();
-  state.dataBase = normalizeDataBase(new URLSearchParams(window.location.search).get("data"));
+  const params = new URLSearchParams(window.location.search);
+  state.dataBase = normalizeDataBase(params.get("data"));
+  state.view = normalizeView(params.get("view"));
+  setTabs();
   loadManifest();
 }
 
@@ -38,12 +64,18 @@ function cacheElements() {
   const ids = [
     "brand-version", "footer-version",
     "meta-repo", "meta-horizon", "meta-tool", "meta-fingerprint",
-    "repo-select", "res-select", "asof-input", "first-btn", "latest-btn",
+    "tab-timeline", "tab-constellation", "tab-graph",
+    "controls-panel", "repo-select", "res-select", "asof-input", "first-btn", "latest-btn",
     "status", "error-panel", "error-title", "error-detail", "workspace",
     "timeline", "timeline-axis", "timeline-meta",
     "anchor-detail", "anchor-subtitle",
+    "references-count", "references-list", "referenced-by-count", "referenced-by-list",
     "compare-select", "delta-body",
     "commits-panel", "commits-count", "commit-filter", "commits-shown", "commit-list",
+    "constellation-panel", "constellation-res", "constellation-stats",
+    "constellation-status", "constellation-chart",
+    "graph-panel", "graph-stats", "graph-status", "graph-chart",
+    "graph-show-unresolved", "graph-hide-mentions",
   ];
   for (const id of ids) {
     els[id.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = document.getElementById(id);
@@ -59,6 +91,37 @@ function bindEvents() {
   els.timeline.addEventListener("click", handleTimelineClick);
   els.compareSelect.addEventListener("change", handleCompareChange);
   els.commitFilter.addEventListener("input", renderCommitList);
+
+  for (const tab of tabButtons()) {
+    tab.addEventListener("click", () => activateView(tab.dataset.view));
+    tab.addEventListener("keydown", handleTabKeydown);
+  }
+
+  els.constellationRes.addEventListener("change", handleConstellationResolutionChange);
+
+  const references = document.getElementById("references-list");
+  const referencedBy = document.getElementById("referenced-by-list");
+  for (const list of [references, referencedBy]) {
+    if (!list) continue;
+    list.addEventListener("click", handleReferenceClick);
+  }
+
+  els.constellationChart.addEventListener("click", handleConstellationClick);
+  els.constellationChart.addEventListener("keydown", handleConstellationKeydown);
+  els.graphChart.addEventListener("pointerover", handleGraphPointer);
+  els.graphChart.addEventListener("pointerout", handleGraphPointer);
+  els.graphChart.addEventListener("focusin", handleGraphFocus);
+  els.graphChart.addEventListener("focusout", handleGraphFocus);
+  els.graphChart.addEventListener("click", handleGraphClick);
+  els.graphChart.addEventListener("keydown", handleGraphKeydown);
+  els.graphShowUnresolved.addEventListener("change", handleGraphFilterChange);
+  els.graphHideMentions.addEventListener("change", handleGraphFilterChange);
+}
+
+function handleGraphFilterChange() {
+  state.graphFilters.showUnresolved = els.graphShowUnresolved.checked;
+  state.graphFilters.hideMentions = els.graphHideMentions.checked;
+  if (state.graph) renderGraph();
 }
 
 /* -------------------------------------------------------------------------
@@ -75,15 +138,22 @@ async function loadManifest() {
     validateManifest(manifest, manifestUrl);
 
     state.manifest = manifest;
+    if (!graphAvailable() && state.view === "graph") state.view = "timeline";
     renderHeader();
     populateRepoSelect();
+    renderConstellationResolutionOptions();
+    updateTabAvailability();
 
     const params = new URLSearchParams(window.location.search);
     const wanted = params.get("repo");
     const meta = findRepoMeta(wanted) || manifest.repos[0];
 
     if (!meta) {
-      showError("No repositories in this export", "The manifest loaded successfully but its repos array is empty.");
+      if (state.view === "timeline") {
+        showError("No repositories in this export", "The manifest loaded successfully but its repos array is empty.");
+        return;
+      }
+      applyView();
       return;
     }
 
@@ -106,45 +176,8 @@ async function loadRepo(meta, options) {
   clearError();
 
   try {
-    const repoUrl = state.dataBase + meta.path;
     setStatus(`Fetching ${meta.path}…`);
-
-    const response = await fetch(repoUrl, { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status} ${response.statusText || ""} while fetching ${repoUrl}.`.trim());
-    }
-
-    const bytes = await response.arrayBuffer();
-    if (seq !== state.loadSeq) return;
-
-    setStatus("Verifying SHA-256…");
-    const computed = await sha256Hex(bytes);
-    if (seq !== state.loadSeq) return;
-
-    const expected = String(meta.sha256 || "").toLowerCase();
-    if (!/^[0-9a-f]{64}$/.test(expected) || computed !== expected) {
-      throw new Error(
-        `Integrity check failed for ${meta.path}. ` +
-        `Expected sha256 ${expected || "(missing from manifest)"} but computed ${computed}. ` +
-        "The file was not parsed or displayed."
-      );
-    }
-
-    let text;
-    try {
-      text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-    } catch {
-      throw new Error(`${meta.path} passed the hash check but is not valid UTF-8.`);
-    }
-
-    let repo;
-    try {
-      repo = JSON.parse(text);
-    } catch (error) {
-      throw new Error(`${meta.path} passed the hash check but is not valid JSON: ${errorMessage(error)}`);
-    }
-
-    validateRepo(repo, meta);
+    const repo = await fetchVerifiedRepo(meta);
     if (seq !== state.loadSeq) return;
 
     state.repo = repo;
@@ -172,10 +205,9 @@ async function loadRepo(meta, options) {
     els.asofInput.value = state.asofTs === null ? "" : tsToInput(state.asofTs);
 
     renderResolutionOptions();
-    els.workspace.hidden = false;
     renderWorkspace();
     renderCommits();
-    syncUrl();
+    applyView();
 
     const anchorCount = resolution ? currentAnchors().length : 0;
     setStatus(
@@ -186,8 +218,72 @@ async function loadRepo(meta, options) {
     );
   } catch (error) {
     if (seq === state.loadSeq) {
-      showError("Unable to load repository", errorMessage(error));
+      if (state.view === "timeline") {
+        showError("Unable to load repository", errorMessage(error));
+      } else {
+        setStatus(`Unable to load repository ${meta.path}: ${errorMessage(error)}`);
+        applyView();
+      }
     }
+  }
+}
+
+function repoCacheKey(meta) {
+  return `${meta.slug}:${String(meta.sha256 || "").toLowerCase()}`;
+}
+
+async function fetchVerifiedRepo(meta) {
+  const key = repoCacheKey(meta);
+  if (state.repoCache.has(key)) {
+    setStatus(`Using cached ${meta.path}.`);
+    return state.repoCache.get(key);
+  }
+  if (state.repoPromises.has(key)) return state.repoPromises.get(key);
+
+  const promise = (async () => {
+    const repoUrl = state.dataBase + meta.path;
+    const response = await fetch(repoUrl, { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} ${response.statusText || ""} while fetching ${repoUrl}.`.trim());
+    }
+
+    const bytes = await response.arrayBuffer();
+    setStatus("Verifying SHA-256…");
+    const computed = await sha256Hex(bytes);
+    const expected = String(meta.sha256 || "").toLowerCase();
+    if (!/^[0-9a-f]{64}$/.test(expected) || computed !== expected) {
+      throw new Error(
+        `Integrity check failed for ${meta.path}. ` +
+        `Expected sha256 ${expected || "(missing from manifest)"} but computed ${computed}. ` +
+        "The file was not parsed or displayed."
+      );
+    }
+
+    let text;
+    try {
+      text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    } catch {
+      throw new Error(`${meta.path} passed the hash check but is not valid UTF-8.`);
+    }
+
+    let repo;
+    try {
+      repo = JSON.parse(text);
+    } catch (error) {
+      throw new Error(`${meta.path} passed the hash check but is not valid JSON: ${errorMessage(error)}`);
+    }
+
+    validateRepo(repo, meta);
+    return repo;
+  })();
+
+  state.repoPromises.set(key, promise);
+  try {
+    const repo = await promise;
+    state.repoCache.set(key, repo);
+    return repo;
+  } finally {
+    state.repoPromises.delete(key);
   }
 }
 
@@ -221,8 +317,11 @@ function validateManifest(manifest, source) {
   if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) {
     throw new Error(`${source} is not a JSON object.`);
   }
-  if (manifest.export_schema !== EXPECTED_SCHEMA) {
-    throw new Error(`Unsupported export_schema in ${source}: ${manifest.export_schema}. Expected ${EXPECTED_SCHEMA}.`);
+  if (!SUPPORTED_SCHEMAS.includes(Number(manifest.export_schema))) {
+    throw new Error(
+      `Unsupported export_schema in ${source}: ${manifest.export_schema}. ` +
+      `Expected one of ${SUPPORTED_SCHEMAS.join(", ")}.`
+    );
   }
   if (!Array.isArray(manifest.repos)) {
     throw new Error(`${source} is missing a repos array.`);
@@ -241,9 +340,10 @@ function validateRepo(repo, meta) {
   if (!repo || typeof repo !== "object" || Array.isArray(repo)) {
     throw new Error(`${meta.path} is not a JSON object.`);
   }
-  if (repo.export_schema !== EXPECTED_SCHEMA) {
+  if (!SUPPORTED_SCHEMAS.includes(Number(repo.export_schema))) {
     throw new Error(
-      `Unsupported export_schema in ${meta.path}: ${repo.export_schema}. Expected ${EXPECTED_SCHEMA}.`
+      `Unsupported export_schema in ${meta.path}: ${repo.export_schema}. ` +
+      `Expected one of ${SUPPORTED_SCHEMAS.join(", ")}.`
     );
   }
   if (!repo.repo || typeof repo.repo !== "object") {
@@ -258,6 +358,8 @@ function validateRepo(repo, meta) {
     res.anchors = Array.isArray(res.anchors) ? res.anchors : [];
   }
   repo.commits = Array.isArray(repo.commits) ? repo.commits : [];
+  repo.references = Array.isArray(repo.references) ? repo.references : [];
+  repo.referenced_by = Array.isArray(repo.referenced_by) ? repo.referenced_by : [];
 }
 
 /* -------------------------------------------------------------------------
@@ -433,13 +535,14 @@ function renderWorkspace() {
     return;
   }
 
-  els.workspace.hidden = false;
   const selected = selection();
 
   renderTimeline(selected);
   renderAnchorDetail(selected);
   renderDelta(selected);
+  renderReferences();
   updateControlState(selected);
+  els.workspace.hidden = state.view !== "timeline";
 }
 
 function updateControlState(selected) {
@@ -650,6 +753,60 @@ function renderAnchorDetail(selected) {
     languageTable;
 }
 
+function renderReferences() {
+  const references = state.repo && Array.isArray(state.repo.references) ? state.repo.references : [];
+  const referencedBy = state.repo && Array.isArray(state.repo.referenced_by) ? state.repo.referenced_by : [];
+
+  els.referencesCount.textContent = pluralCount(references.length, "reference");
+  els.referencedByCount.textContent = pluralCount(referencedBy.length, "reference");
+  els.referencesList.innerHTML = renderReferenceList(references, "outgoing");
+  els.referencedByList.innerHTML = renderReferenceList(referencedBy, "incoming");
+}
+
+function renderReferenceList(entries, direction) {
+  if (!entries.length) {
+    return emptyHtml(
+      direction === "outgoing" ? "No outgoing references" : "No incoming references",
+      "This repository file contains an empty list, or the export predates reference edges."
+    );
+  }
+
+  const items = entries.map((entry) => {
+    const type = String(entry.type || "link");
+    const path = entry.path ? `<code class="ref-path" title="${escapeHtml(entry.path)}">${escapeHtml(entry.path)}</code>` : "";
+    const slug = direction === "outgoing" ? entry.to_slug : entry.from_slug;
+    const url = direction === "outgoing" ? entry.to_url : entry.from_url;
+    const inCatalog = direction === "outgoing" ? entry.to_in_catalog !== false : Boolean(slug);
+    const label = slug || url || "(unresolved target)";
+
+    let target;
+    if (slug && inCatalog && findRepoMeta(slug)) {
+      target =
+        `<a class="ref-link" href="?view=timeline&amp;repo=${encodeURIComponent(slug)}" ` +
+        `data-repo-link="${escapeHtml(slug)}">${escapeHtml(label)}</a>`;
+    } else {
+      target = `<span class="ref-target">${escapeHtml(label)}</span>`;
+    }
+
+    return (
+      '<li class="ref-item">' +
+        '<div class="ref-main">' +
+          target +
+          `<span class="badge ref-badge ref-${escapeHtml(type)}">${escapeHtml(type)}</span>` +
+        "</div>" +
+        (path ? `<div class="ref-evidence">Evidence: ${path}</div>` : "") +
+      "</li>"
+    );
+  }).join("");
+
+  return `<ul class="ref-list">${items}</ul>`;
+}
+
+function pluralCount(count, noun, plural) {
+  const word = count === 1 ? noun : (plural || `${noun}s`);
+  return `${fmtInt(count)} ${word}`;
+}
+
 function renderDelta(selected) {
   const anchors = currentAnchors();
 
@@ -810,6 +967,743 @@ function renderCommitList() {
 }
 
 /* -------------------------------------------------------------------------
+ * Views, constellation, and graph
+ * ---------------------------------------------------------------------- */
+
+function normalizeView(value) {
+  return VIEWS.includes(String(value)) ? String(value) : "timeline";
+}
+
+function tabButtons() {
+  return [els.tabTimeline, els.tabConstellation, els.tabGraph].filter(Boolean);
+}
+
+function graphAvailable() {
+  const manifest = state.manifest;
+  return Boolean(
+    manifest &&
+    Number(manifest.export_schema) >= 2 &&
+    manifest.graph &&
+    typeof manifest.graph === "object" &&
+    typeof manifest.graph.path === "string" &&
+    /^[0-9a-f]{64}$/i.test(String(manifest.graph.sha256 || ""))
+  );
+}
+
+function updateTabAvailability() {
+  const available = graphAvailable();
+  els.tabGraph.hidden = !available;
+  if (!available && state.view === "graph") state.view = "timeline";
+  setTabs();
+}
+
+function setTabs() {
+  for (const tab of tabButtons()) {
+    const active = tab.dataset.view === state.view;
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-selected", active ? "true" : "false");
+    tab.tabIndex = active ? 0 : -1;
+  }
+}
+
+function applyView() {
+  if (state.view === "graph" && !graphAvailable()) state.view = "timeline";
+  const view = state.view;
+  setTabs();
+
+  els.controlsPanel.hidden = view !== "timeline";
+  els.workspace.hidden = view !== "timeline" || !state.repo;
+  els.constellationPanel.hidden = view !== "constellation";
+  els.graphPanel.hidden = view !== "graph";
+
+  if (view === "constellation") loadConstellation();
+  if (view === "graph") loadGraph();
+  syncUrl();
+}
+
+function activateView(view) {
+  if (!VIEWS.includes(view)) return;
+  if (view === "graph" && !graphAvailable()) return;
+  state.view = view;
+  if (view === "timeline") ensureTimelineResolution();
+  applyView();
+}
+
+function handleTabKeydown(event) {
+  const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+  if (!keys.includes(event.key)) return;
+  event.preventDefault();
+  const tabs = tabButtons().filter((tab) => !tab.hidden);
+  const current = tabs.indexOf(event.currentTarget);
+  if (current < 0) return;
+  let next = current;
+  if (event.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+  if (event.key === "ArrowRight") next = (current + 1) % tabs.length;
+  if (event.key === "Home") next = 0;
+  if (event.key === "End") next = tabs.length - 1;
+  const target = tabs[next];
+  target.focus();
+  activateView(target.dataset.view);
+}
+
+function ensureTimelineResolution() {
+  if (!state.repo) return;
+  const resolution = resolveResolution(repoResolutions(), state.resSeconds);
+  if (resolution && Number(resolution.seconds) !== Number(state.resSeconds)) {
+    state.resSeconds = Number(resolution.seconds);
+    state.compareIndex = null;
+    state.asofTs = latestAnchorTs(resolution);
+    els.asofInput.value = state.asofTs === null ? "" : tsToInput(state.asofTs);
+  }
+  renderResolutionOptions();
+  renderWorkspace();
+}
+
+async function openCatalogRepo(slug) {
+  const meta = findRepoMeta(String(slug || ""));
+  if (!meta) return;
+  state.view = "timeline";
+  applyView();
+  await loadRepo(meta, { resValue: state.resSeconds, asofTs: null });
+}
+
+function handleReferenceClick(event) {
+  const link = event.target.closest("a[data-repo-link]");
+  if (!link) return;
+  event.preventDefault();
+  openCatalogRepo(link.getAttribute("data-repo-link"));
+}
+
+function availableResolutions() {
+  const metas = state.manifest && Array.isArray(state.manifest.repos) ? state.manifest.repos : [];
+  const seconds = new Set();
+  for (const meta of metas) {
+    if (!Array.isArray(meta.resolutions)) continue;
+    for (const value of meta.resolutions) {
+      const number = toFiniteNumber(value);
+      if (number !== null && number > 0) seconds.add(number);
+    }
+  }
+  return Array.from(seconds).sort((a, b) => a - b).map((value) => ({
+    seconds: value,
+    label: secondsLabel(value),
+  }));
+}
+
+function constellationResolution() {
+  const resolutions = availableResolutions();
+  if (!resolutions.length) return null;
+  return resolveResolution(resolutions, state.resSeconds) || resolutions[0];
+}
+
+function renderConstellationResolutionOptions() {
+  const resolutions = availableResolutions();
+  if (!resolutions.length) {
+    els.constellationRes.innerHTML = '<option value="">No resolutions</option>';
+    els.constellationRes.disabled = true;
+    return;
+  }
+  const selected = constellationResolution();
+  els.constellationRes.innerHTML = resolutions.map((res) => (
+    `<option value="${escapeHtml(String(res.seconds))}">${escapeHtml(res.label)}</option>`
+  )).join("");
+  els.constellationRes.disabled = false;
+  if (selected) els.constellationRes.value = String(selected.seconds);
+}
+
+function handleConstellationResolutionChange() {
+  const seconds = Number(els.constellationRes.value);
+  if (!Number.isFinite(seconds)) return;
+  state.resSeconds = seconds;
+  state.compareIndex = null;
+  renderConstellation();
+  syncUrl();
+}
+
+async function loadConstellation() {
+  const data = state.constellation;
+  if (!state.manifest || data.loading || data.loaded) return;
+
+  data.loading = true;
+  data.failures = [];
+  els.constellationStatus.textContent = "Loading and verifying repository files…";
+
+  try {
+    const metas = Array.isArray(state.manifest.repos) ? state.manifest.repos : [];
+    const loaded = [];
+    const failures = [];
+    let done = 0;
+
+    await mapLimit(metas, 4, async (meta) => {
+      try {
+        const repo = await fetchVerifiedRepo(meta);
+        loaded.push({ meta, repo });
+      } catch (error) {
+        failures.push({ meta, error });
+      }
+      done += 1;
+      els.constellationStatus.textContent =
+        `Verified ${done} of ${metas.length} repository files…`;
+    });
+
+    loaded.sort((a, b) => {
+      const createdDiff = repositoryCreatedTs(a.repo) - repositoryCreatedTs(b.repo);
+      if (createdDiff) return createdDiff;
+      return String(a.meta.slug).localeCompare(String(b.meta.slug));
+    });
+
+    data.repositories = loaded;
+    data.failures = failures;
+    data.loaded = true;
+    renderConstellation();
+  } catch (error) {
+    els.constellationStatus.textContent = `Unable to load the constellation: ${errorMessage(error)}`;
+    els.constellationChart.innerHTML = emptyHtml("Unable to load repositories", errorMessage(error));
+  } finally {
+    data.loading = false;
+  }
+}
+
+function repositoryCreatedTs(repo) {
+  const value = toFiniteNumber(repo && repo.repo && repo.repo.created_ts);
+  return value === null ? Number.MAX_SAFE_INTEGER : value;
+}
+
+async function mapLimit(items, limit, worker) {
+  let cursor = 0;
+  async function run() {
+    while (cursor < items.length) {
+      const index = cursor;
+      cursor += 1;
+      await worker(items[index], index);
+    }
+  }
+  const workers = [];
+  for (let index = 0; index < Math.min(limit, items.length); index += 1) {
+    workers.push(run());
+  }
+  await Promise.all(workers);
+}
+
+function renderConstellation() {
+  const data = state.constellation;
+  if (!data.loaded) return;
+
+  const resolution = constellationResolution();
+  const repositories = data.repositories;
+  const failures = data.failures;
+
+  if (!repositories.length) {
+    els.constellationStats.textContent = "";
+    els.constellationStatus.textContent = failures.length
+      ? `${failures.length} repository file${failures.length === 1 ? "" : "s"} could not be loaded.`
+      : "No repositories were loaded.";
+    els.constellationChart.innerHTML = emptyHtml(
+      "Nothing to plot",
+      "The manifest has no verified repository files that can be placed on the shared time axis."
+    );
+    return;
+  }
+
+  renderConstellationResolutionOptions();
+  const plotResolution = resolution || constellationResolution();
+
+  let start = Number.MAX_SAFE_INTEGER;
+  let end = toFiniteNumber(state.manifest && state.manifest.horizon_ts);
+  let anchorCount = 0;
+  for (const item of repositories) {
+    const created = toFiniteNumber(item.repo && item.repo.repo && item.repo.repo.created_ts);
+    if (created !== null) start = Math.min(start, created);
+    if (end === null) {
+      const repoHorizon = toFiniteNumber(item.repo && item.repo.horizon_ts);
+      if (repoHorizon !== null) end = repoHorizon;
+    }
+  }
+  if (start === Number.MAX_SAFE_INTEGER) start = 0;
+  if (end === null || end <= start) end = start + 1;
+
+  const laneHeight = 30;
+  const top = 72;
+  const left = 208;
+  const right = 30;
+  const width = 1080;
+  const plotWidth = width - left - right;
+  const height = top + repositories.length * laneHeight + 20;
+  const span = Math.max(1, end - start);
+  const xFor = (ts) => left + clamp(((Number(ts) - start) / span) * plotWidth, 0, plotWidth);
+
+  const ticks = monthTicks(start, end);
+  const tickMarkup = ticks.map((tick) => {
+    const x = xFor(tick.ts);
+    const klass = tick.year ? "const-tick const-tick-year" : "const-tick";
+    const label = tick.label
+      ? `<text class="const-tick-label${tick.year ? " is-year" : ""}" x="${x.toFixed(2)}" y="${top - 34}" ` +
+        `transform="rotate(-45 ${x.toFixed(2)} ${top - 34})">${escapeHtml(tick.label)}</text>`
+      : "";
+    return `<line class="${klass}" x1="${x.toFixed(2)}" y1="${top - 10}" x2="${x.toFixed(2)}" y2="${height - 10}"></line>${label}`;
+  }).join("");
+
+  const lanes = repositories.map((item, index) => {
+    const repo = item.repo;
+    const meta = item.meta;
+    const slug = String((repo.repo && repo.repo.slug) || meta.slug || "");
+    const name = String((repo.repo && repo.repo.name) || meta.name || slug);
+    const laneY = top + index * laneHeight + laneHeight / 2;
+    const created = toFiniteNumber(repo.repo && repo.repo.created_ts);
+    const laneStart = created === null ? start : created;
+    const resolutionEntry = plotResolution
+      ? (repo.resolutions || []).find((res) => Number(res.seconds) === Number(plotResolution.seconds))
+      : null;
+    const anchors = resolutionEntry && Array.isArray(resolutionEntry.anchors)
+      ? resolutionEntry.anchors.slice().sort((a, b) => Number(a.state_ts || 0) - Number(b.state_ts || 0))
+      : [];
+
+    const marks = anchors.map((anchor) => {
+      const ts = toFiniteNumber(anchor.state_ts);
+      if (ts === null) return "";
+      anchorCount += 1;
+      const x = xFor(ts);
+      const title = `${name} · ${formatDateTime(ts)} · ${shortSha(anchor)} · ${fmtInt(anchor.commits)} commits`;
+      return (
+        `<circle class="const-mark" cx="${x.toFixed(2)}" cy="${laneY.toFixed(1)}" r="3.3">` +
+        `<title>${escapeHtml(title)}</title></circle>`
+      );
+    }).join("");
+
+    return (
+      `<g class="const-lane" role="button" tabindex="0" data-slug="${escapeHtml(slug)}" ` +
+        `aria-label="Open ${escapeHtml(name)} in Timeline, created ${escapeHtml(formatDate(created))}">` +
+        `<rect class="const-lane-hit" x="0" y="${(laneY - laneHeight / 2).toFixed(1)}" width="${width}" height="${laneHeight}"></rect>` +
+        `<text class="const-lane-label" x="8" y="${(laneY + 4).toFixed(1)}">${escapeHtml(truncate(name, 26))}</text>` +
+        `<line class="const-lane-line" x1="${xFor(laneStart).toFixed(2)}" y1="${laneY.toFixed(1)}" ` +
+          `x2="${xFor(end).toFixed(2)}" y2="${laneY.toFixed(1)}"></line>` +
+        marks +
+      `</g>`
+    );
+  }).join("");
+
+  const horizonX = xFor(end);
+  const svg =
+    `<svg class="constellation-svg" viewBox="0 0 ${width} ${height}" role="img" ` +
+      `aria-label="Shared anchor timeline for ${repositories.length} repositories">` +
+      tickMarkup +
+      `<line class="const-horizon" x1="${horizonX.toFixed(2)}" y1="${top - 10}" x2="${horizonX.toFixed(2)}" y2="${height - 10}"></line>` +
+      `<text class="const-horizon-label" x="${(horizonX - 6).toFixed(2)}" y="${top - 46}" text-anchor="end">horizon</text>` +
+      lanes +
+    "</svg>";
+
+  els.constellationChart.innerHTML = `<div class="constellation-scroll">${svg}</div>`;
+  els.constellationStats.textContent =
+    `${pluralCount(repositories.length, "repository", "repositories")} · ${pluralCount(anchorCount, "anchor")} · ` +
+    `${plotResolution ? plotResolution.label : "no resolution"}`;
+  els.constellationStatus.textContent = failures.length
+    ? `${failures.length} repository file${failures.length === 1 ? "" : "s"} could not be verified and are omitted.`
+    : "";
+}
+
+function monthTicks(start, end) {
+  const ticks = [];
+  const date = new Date(start * 1000);
+  date.setUTCDate(1);
+  date.setUTCHours(0, 0, 0, 0);
+  if (date.getTime() / 1000 <= start) date.setUTCMonth(date.getUTCMonth() + 1);
+
+  let guard = 0;
+  while (date.getTime() / 1000 <= end && guard < 1200) {
+    const month = date.getUTCMonth();
+    const year = date.getUTCFullYear();
+    ticks.push({
+      ts: Math.floor(date.getTime() / 1000),
+      year: month === 0,
+      label: month === 0 ? String(year) : (month % 3 === 0 ? date.toLocaleString("en-US", { month: "short", timeZone: "UTC" }) : ""),
+    });
+    date.setUTCMonth(date.getUTCMonth() + 1);
+    guard += 1;
+  }
+  return ticks;
+}
+
+function handleConstellationClick(event) {
+  const lane = event.target.closest("[data-slug]");
+  if (!lane) return;
+  openCatalogRepo(lane.getAttribute("data-slug"));
+}
+
+function handleConstellationKeydown(event) {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const lane = event.target.closest("[data-slug]");
+  if (!lane) return;
+  event.preventDefault();
+  openCatalogRepo(lane.getAttribute("data-slug"));
+}
+
+function truncate(value, length) {
+  const text = String(value || "");
+  return text.length > length ? `${text.slice(0, Math.max(1, length - 1))}…` : text;
+}
+
+async function loadGraph() {
+  if (state.graph || state.graphLoading) return;
+  if (!graphAvailable()) {
+    els.graphStatus.textContent = "This export does not include a graph.";
+    return;
+  }
+
+  state.graphLoading = true;
+  state.graphError = null;
+  els.graphStatus.textContent = "Loading and verifying graph.json…";
+  els.graphChart.innerHTML = "";
+
+  try {
+    const graphMeta = state.manifest.graph;
+    const url = state.dataBase + graphMeta.path;
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} ${response.statusText || ""} while fetching ${url}.`.trim());
+    }
+    const bytes = await response.arrayBuffer();
+    const computed = await sha256Hex(bytes);
+    const expected = String(graphMeta.sha256 || "").toLowerCase();
+    if (!/^[0-9a-f]{64}$/.test(expected) || computed !== expected) {
+      throw new Error(
+        `Integrity check failed for ${graphMeta.path}. ` +
+        `Expected sha256 ${expected || "(missing from manifest)"} but computed ${computed}. ` +
+        "The graph was not parsed or displayed."
+      );
+    }
+
+    let text;
+    try {
+      text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    } catch {
+      throw new Error(`${graphMeta.path} passed the hash check but is not valid UTF-8.`);
+    }
+
+    let graph;
+    try {
+      graph = JSON.parse(text);
+    } catch (error) {
+      throw new Error(`${graphMeta.path} passed the hash check but is not valid JSON: ${errorMessage(error)}`);
+    }
+
+    validateGraph(graph, graphMeta.path);
+    state.graph = graph;
+    els.graphStatus.textContent = "";
+    renderGraph();
+  } catch (error) {
+    state.graphError = error;
+    els.graphStatus.textContent = "";
+    els.graphStats.textContent = "";
+    els.graphChart.innerHTML = emptyHtml("Unable to load the graph", errorMessage(error));
+  } finally {
+    state.graphLoading = false;
+  }
+}
+
+function validateGraph(graph, source) {
+  if (!graph || typeof graph !== "object" || Array.isArray(graph)) {
+    throw new Error(`${source} is not a JSON object.`);
+  }
+  if (!SUPPORTED_SCHEMAS.includes(Number(graph.export_schema))) {
+    throw new Error(`Unsupported export_schema in ${source}: ${graph.export_schema}.`);
+  }
+  if (!Array.isArray(graph.nodes) || !Array.isArray(graph.edges)) {
+    throw new Error(`${source} is missing nodes or edges arrays.`);
+  }
+  graph.nodes = graph.nodes.filter((node) => node && typeof node.slug === "string");
+  graph.edges = graph.edges.filter((edge) => (
+    edge && typeof edge.from_slug === "string" &&
+    (typeof edge.to_slug === "string" || typeof edge.to_url === "string")
+  ));
+}
+
+function componentColor(component) {
+  const number = toFiniteNumber(component);
+  if (number === null) return "var(--muted)";
+  const index = Math.abs(Math.trunc(number)) % COMPONENT_COLORS.length;
+  return COMPONENT_COLORS[index];
+}
+
+function buildFilteredGraph(graph) {
+  const filters = state.graphFilters;
+  const catalogNodes = graph.nodes.slice().sort((a, b) => {
+    const createdDiff = Number(a.created_ts || 0) - Number(b.created_ts || 0);
+    if (createdDiff) return createdDiff;
+    return String(a.slug).localeCompare(String(b.slug));
+  });
+  const catalogBySlug = new Map(catalogNodes.map((node) => [node.slug, node]));
+
+  const nodes = catalogNodes.map((node) => ({
+    key: `c:${node.slug}`,
+    slug: node.slug,
+    label: node.name || node.slug,
+    created: toFiniteNumber(node.created_ts),
+    inDegree: 0,
+    outDegree: 0,
+    degree: 0,
+    component: null,
+    external: false,
+  }));
+  const nodeByKey = new Map(nodes.map((node) => [node.key, node]));
+  const externalByKey = new Map();
+  const edges = [];
+
+  for (const edge of graph.edges) {
+    const type = String(edge.type || "link");
+    if (filters.hideMentions && type === "mention") continue;
+    if (!catalogBySlug.has(edge.from_slug)) continue;
+
+    const targetInCatalog =
+      edge.to_in_catalog !== false &&
+      typeof edge.to_slug === "string" &&
+      catalogBySlug.has(edge.to_slug);
+    if (!targetInCatalog && !filters.showUnresolved) continue;
+
+    let toKey;
+    if (targetInCatalog) {
+      toKey = `c:${edge.to_slug}`;
+    } else {
+      const target = String(edge.to_slug || edge.to_url || "(unknown target)");
+      toKey = `x:${target}`;
+      if (!externalByKey.has(toKey)) {
+        const externalNode = {
+          key: toKey,
+          slug: null,
+          label: target,
+          created: null,
+          inDegree: 0,
+          outDegree: 0,
+          degree: 0,
+          component: null,
+          external: true,
+        };
+        externalByKey.set(toKey, externalNode);
+        nodeByKey.set(toKey, externalNode);
+      }
+    }
+
+    const fromNode = nodeByKey.get(`c:${edge.from_slug}`);
+    const toNode = nodeByKey.get(toKey);
+    if (!fromNode || !toNode) continue;
+    fromNode.outDegree += 1;
+    fromNode.degree += 1;
+    toNode.inDegree += 1;
+    toNode.degree += 1;
+    edges.push({ edge, fromKey: fromNode.key, toKey, type });
+  }
+
+  const allNodes = nodes.concat(
+    Array.from(externalByKey.values()).sort((a, b) => String(a.label).localeCompare(String(b.label)))
+  );
+
+  // Components are recomputed over the filtered edge set so colouring reflects
+  // what is actually on screen, not the unfiltered export.
+  const parent = new Map(allNodes.map((node) => [node.key, node.key]));
+  function find(key) {
+    let root = key;
+    while (parent.get(root) !== root) root = parent.get(root);
+    while (parent.get(key) !== key) {
+      const next = parent.get(key);
+      parent.set(key, root);
+      key = next;
+    }
+    return root;
+  }
+  function union(a, b) {
+    const rootA = find(a);
+    const rootB = find(b);
+    if (rootA !== rootB) parent.set(rootB, rootA);
+  }
+  for (const { fromKey, toKey } of edges) union(fromKey, toKey);
+
+  const componentIds = new Map();
+  let nextComponent = 0;
+  for (const node of allNodes) {
+    const root = find(node.key);
+    if (!componentIds.has(root)) componentIds.set(root, nextComponent);
+    node.component = componentIds.get(root);
+    nextComponent = Math.max(nextComponent, node.component + 1);
+  }
+
+  return { nodes: allNodes, edges, externalCount: externalByKey.size };
+}
+
+function renderGraph() {
+  const graph = state.graph;
+  if (!graph) return;
+
+  const filtered = buildFilteredGraph(graph);
+  const allNodes = filtered.nodes;
+  const edges = filtered.edges;
+  const nodeByKey = new Map(allNodes.map((node) => [node.key, node]));
+
+  if (!allNodes.length) {
+    els.graphStats.textContent = "";
+    els.graphChart.innerHTML = emptyHtml("No graph nodes", "The graph file contains no repositories.");
+    return;
+  }
+
+  const width = 760;
+  const height = 760;
+  const centerX = width / 2;
+  const centerY = height / 2;
+  const radius = 272;
+  const position = new Map();
+  allNodes.forEach((node, index) => {
+    const angle = -Math.PI / 2 + (index / allNodes.length) * Math.PI * 2;
+    position.set(node.key, {
+      x: centerX + Math.cos(angle) * radius,
+      y: centerY + Math.sin(angle) * radius,
+    });
+  });
+
+  const edgeMarkup = edges.map(({ edge, fromKey, toKey, type }) => {
+    const from = position.get(fromKey);
+    const to = position.get(toKey);
+    if (!from || !to) return "";
+    const controlX = centerX + (from.x + to.x - centerX * 2) * 0.10;
+    const controlY = centerY + (from.y + to.y - centerY * 2) * 0.10;
+    const fromNode = nodeByKey.get(fromKey);
+    const color = fromNode && fromNode.component !== null
+      ? componentColor(fromNode.component)
+      : "var(--muted)";
+    const title = `${edge.from_slug} → ${edge.to_slug || edge.to_url || "unresolved"} · ${type}` +
+      (edge.path ? ` · ${edge.path}` : "");
+    return (
+      `<path class="graph-edge edge-${escapeHtml(safeClass(type))}" data-from="${escapeHtml(fromKey)}" ` +
+        `data-to="${escapeHtml(toKey)}" data-edge-from="${escapeHtml(fromKey)}" ` +
+        `d="M ${from.x.toFixed(2)} ${from.y.toFixed(2)} Q ${controlX.toFixed(2)} ${controlY.toFixed(2)} ${to.x.toFixed(2)} ${to.y.toFixed(2)}" ` +
+        `style="stroke:${color}"><title>${escapeHtml(title)}</title></path>`
+    );
+  }).join("");
+
+  const nodeMarkup = allNodes.map((node) => {
+    const point = position.get(node.key);
+    const nodeRadius = node.external
+      ? 5
+      : Math.max(4, 4 + Math.sqrt(Math.max(0, node.inDegree)) * 3);
+    const fill = node.external ? "var(--muted)" : componentColor(node.component);
+    const classes = `graph-node${node.external ? " is-external" : ""}` +
+      (node.degree === 0 ? " is-orphan" : "");
+    const title = node.external
+      ? `${node.label} · unresolved target (not in catalog)`
+      : `${node.label} · ${node.inDegree} in / ${node.outDegree} out · component ${node.component}` +
+        (node.degree === 0 ? " · orphan" : "");
+    const label = node.external || allNodes.length <= 18
+      ? `<text class="graph-node-label" x="${point.x.toFixed(2)}" y="${(point.y + nodeRadius + 13).toFixed(2)}" text-anchor="middle">${escapeHtml(truncate(node.label, 16))}</text>`
+      : "";
+    const attrs = node.external
+      ? `tabindex="0" role="img" aria-label="${escapeHtml(title)}"`
+      : `tabindex="0" role="button" data-slug="${escapeHtml(node.slug)}" aria-label="Open ${escapeHtml(node.label)} in Timeline"`;
+    return (
+      `<g class="${classes}" data-node-key="${escapeHtml(node.key)}" ${attrs}>` +
+        `<circle class="graph-node-dot" cx="${point.x.toFixed(2)}" cy="${point.y.toFixed(2)}" ` +
+          `r="${nodeRadius.toFixed(2)}" style="fill:${fill}"></circle>` +
+        `<title>${escapeHtml(title)}</title>${label}` +
+      `</g>`
+    );
+  }).join("");
+
+  const componentCount = new Set(allNodes.map((node) => node.component)).size;
+  const orphanCount = allNodes.filter((node) => node.degree === 0).length;
+  const externalCount = filtered.externalCount;
+
+  els.graphStats.textContent =
+    `${pluralCount(graph.nodes.length, "repository", "repositories")} · ${pluralCount(edges.length, "edge")} · ` +
+    `${pluralCount(orphanCount, "orphan")} · ${pluralCount(componentCount, "component")}` +
+    (externalCount ? ` · ${pluralCount(externalCount, "unresolved target", "unresolved targets")}` : "");
+  els.graphChart.innerHTML =
+    `<svg class="graph-svg" viewBox="0 0 ${width} ${height}" role="img" ` +
+      `aria-label="Cross-repository reference graph with ${graph.nodes.length} repositories">` +
+      edgeMarkup + nodeMarkup +
+    "</svg>";
+}
+
+function safeClass(value) {
+  return String(value || "link").replace(/[^a-z0-9_-]/gi, "") || "link";
+}
+
+function highlightGraph(key) {
+  const svg = els.graphChart.querySelector("svg");
+  if (!svg) return;
+
+  const nodeElements = svg.querySelectorAll("[data-node-key]");
+  const edgeElements = svg.querySelectorAll("[data-from][data-to]");
+
+  if (!key) {
+    for (const element of nodeElements) element.classList.remove("is-active", "is-dimmed");
+    for (const element of edgeElements) element.classList.remove("is-active", "is-dimmed");
+    return;
+  }
+
+  const neighbors = new Set();
+  for (const edge of edgeElements) {
+    if (edge.getAttribute("data-from") === key) neighbors.add(edge.getAttribute("data-to"));
+    if (edge.getAttribute("data-to") === key) neighbors.add(edge.getAttribute("data-from"));
+  }
+
+  for (const node of nodeElements) {
+    const nodeKey = node.getAttribute("data-node-key");
+    const active = nodeKey === key;
+    const incident = neighbors.has(nodeKey);
+    node.classList.toggle("is-active", active);
+    node.classList.toggle("is-dimmed", !active && !incident);
+  }
+
+  for (const edge of edgeElements) {
+    const active = edge.getAttribute("data-from") === key || edge.getAttribute("data-to") === key;
+    edge.classList.toggle("is-active", active);
+    edge.classList.toggle("is-dimmed", !active);
+  }
+}
+
+function handleGraphPointer(event) {
+  const node = event.target.closest("[data-node-key]");
+  if (event.type === "pointerout") {
+    const related = event.relatedTarget;
+    if (node && related && node.contains(related)) return;
+    if (!node) return;
+    highlightGraph(null);
+    return;
+  }
+  highlightGraph(node ? node.getAttribute("data-node-key") : null);
+}
+
+function handleGraphFocus(event) {
+  const node = event.target.closest("[data-node-key]");
+  if (event.type === "focusout") {
+    if (event.relatedTarget && els.graphChart.contains(event.relatedTarget)) return;
+    highlightGraph(null);
+    return;
+  }
+  highlightGraph(node ? node.getAttribute("data-node-key") : null);
+}
+
+function handleGraphClick(event) {
+  const node = event.target.closest("[data-node-key]");
+  if (node) {
+    const slug = node.getAttribute("data-slug");
+    if (slug) openCatalogRepo(slug);
+    return;
+  }
+  const edge = event.target.closest("[data-edge-from]");
+  if (edge) {
+    const fromKey = edge.getAttribute("data-edge-from");
+    if (fromKey && fromKey.startsWith("c:")) openCatalogRepo(fromKey.slice(2));
+  }
+}
+
+function handleGraphKeydown(event) {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const node = event.target.closest("[data-node-key]");
+  if (!node) return;
+  const slug = node.getAttribute("data-slug");
+  if (!slug) return;
+  event.preventDefault();
+  openCatalogRepo(slug);
+}
+
+/* -------------------------------------------------------------------------
  * Events
  * ---------------------------------------------------------------------- */
 
@@ -907,6 +1801,8 @@ function syncUrl() {
     } else {
       url.searchParams.delete("asof");
     }
+
+    url.searchParams.set("view", state.view);
 
     window.history.replaceState(null, "", url);
   } catch {

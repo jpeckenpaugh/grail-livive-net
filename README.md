@@ -7,24 +7,26 @@ resolutions. SQLite-backed, Python standard library only.
 
 Live client: <https://grail.livive.net/>
 
-## What v0.0.3 is
+## What v0.0.4 is
 
-v0.0.3 expands the vertical slice to the **first 10 public, non-fork repositories**
-created under `jpeckenpaugh`, oldest first, each indexed at six resolutions. It
-sessionizes each history into anchors, measures each anchor, verifies the corpus,
-and exports a deterministic JSON catalog that the static client loads.
+v0.0.4 expands the vertical slice into the **26-repo ecosystem cohort** frozen in
+[`cohorts/ecosystem-2026-12-06.txt`](cohorts/ecosystem-2026-12-06.txt): the original
+ten creation-order repos plus the `*-livive-net` and app repos. Each repo is indexed
+at six resolutions across the horizon, and cross-repo references are extracted at the
+**latest 7d anchor** (the state at the horizon) to build the ecosystem graph that the
+constellation and graph views render.
 
-The build is still deliberately narrow:
-
-- **Ten repositories** (creation order; 100 MB size cap for this first cohort).
+- **26 ordered repositories** from the cohort file (with a size cap; see below).
 - **Six fixed resolutions**: 1h, 1d, 2d, 7d, 30d, 90d.
-- **No** cross-repo edges, no centrality or ranking, and no multi-repo discovery
-  beyond the account-level cohort selection.
+- **Cross-repo edges** (`submodule`, `link`, `mention`, `catalog`, `external`) at
+  the latest 7d anchor, enabling constellation/graph views and per-repo references.
 - One **full local clone per repo**; no re-fetches across resolutions.
+- **Deterministic export** including `graph.json` (see
+  [`docs/EXPORT_CONTRACT_V2.md`](docs/EXPORT_CONTRACT_V2.md)).
 
-Cohort: `nexttext`, `gemini_bootstrap`, `seekdepth-game`, `ai_chat_distil_01`,
-`lokarta`, `jpeckenpaugh.github.io`, `python_classes`, `apertiasm-en-es`,
-`EuchreGame`, `game-pending`.
+The cohort file is the source of order; `--max-size-kb` (default 100,000 KB, `0`
+disables the cap) still skips oversized entries before cloning and prints them in
+the crawl summary.
 
 ## Quickstart
 
@@ -36,11 +38,13 @@ make test
 make web
 ```
 
-`make web` performs a clean rebuild: it removes `build/`, selects the 10-repo cohort
-with one GitHub API request, clones each repo once into `build/cache/`, ingests at
-horizon `2026-11-06T23:59:59Z`, indexes all six resolutions, runs `grail verify`,
-writes the JSON export to `web/data/`, and regenerates one report per repo under
-`docs/repos/`. `make web1` retains the original single-repo `nexttext` build.
+`make web` performs a clean rebuild: it removes `build/`, reads the ordered cohort
+file, clones each repo once into `build/cache/`, ingests at horizon
+`2026-12-06T23:59:59Z`, indexes all six resolutions, extracts 7d edges, runs
+`grail verify`, writes the JSON export (including `graph.json`) to `web/data/`, and
+regenerates one report per repo under `docs/repos/`. The crawl summary printed at
+the end reports repo/commit/anchor/edge counts and any entries skipped by the size
+cap. `make web1` retains the single-repo `nexttext` build.
 
 To preview the static client locally:
 
@@ -57,14 +61,18 @@ The committed export lives in `web/data/`:
 
 ```
 web/data/manifest.json        index of repos, horizon, resolutions, SHA-256 hashes
-web/data/repos/<slug>.json   one repo: anchors, metrics, languages, commits
+web/data/graph.json           ecosystem nodes and typed cross-repo edges
+web/data/repos/<slug>.json    one repo: anchors, metrics, languages, commits, references
 ```
 
-The format is specified in [`docs/EXPORT_CONTRACT.md`](docs/EXPORT_CONTRACT.md).
-`manifest.json` records the SHA-256 of each repo file; the client verifies the hash
-before parsing. The export is deterministic — no wall-clock fields, canonical JSON,
-and one trailing newline — so rebuilding the same DB with the same code produces
-byte-identical files. CI rebuilds the export and fails if the committed files differ.
+The base format is specified in [`docs/EXPORT_CONTRACT.md`](docs/EXPORT_CONTRACT.md);
+the v2 additions (graph, references, referenced_by) are in
+[`docs/EXPORT_CONTRACT_V2.md`](docs/EXPORT_CONTRACT_V2.md).
+`manifest.json` records the SHA-256 of each repo file and of `graph.json`; the client
+verifies each hash before parsing. The export is deterministic — no wall-clock
+fields, canonical JSON, and one trailing newline — so rebuilding the same DB with the
+same code produces byte-identical files. CI rebuilds the export and fails if the
+committed files differ.
 
 You can also run the pieces by hand:
 
@@ -72,7 +80,7 @@ You can also run the pieces by hand:
 export PYTHONPATH=src
 python3.14 -m grail init   --db build/grail.db
 python3.14 -m grail add    --db build/grail.db \
-    --url github.com/jpeckenpaugh/nexttext --horizon 2026-11-06T23:59:59Z
+    --url github.com/jpeckenpaugh/nexttext --horizon 2026-12-06T23:59:59Z
 python3.14 -m grail index  --db build/grail.db \
     --resolution 3600s --resolution 86400s --resolution 172800s \
     --resolution 604800s --resolution 2592000s --resolution 7776000s
@@ -117,9 +125,13 @@ git (one full bare clone/repo) -> gitio -> indexer/sessionize -> metrics -> SQLi
 - `src/grail/indexer.py`, `sessionize.py` — commit walk, bursts, anchors, periods.
 - `src/grail/metrics.py` — files, bytes, LOC, languages, tests, docs, dependencies.
 - `src/grail/verify.py` — invariant checks and the logical fingerprint.
+- `src/grail/edges.py` — cross-repo reference extraction at the latest 7d anchor.
 - `src/grail/report.py`, `db.py` — report rendering, persistence, and JSON export support.
-- `scripts/crawl_first_public.py` — one API cohort request, one clone per repo, six resolutions.
-- `web/` — static client (`index.html`, `app.js`, `styles.css`) plus generated `data/`.
+- `scripts/crawl_first_public.py` — cohort-file or API cohort, one clone per repo,
+  six resolutions, edges.
+- `cohorts/ecosystem-2026-12-06.txt` — ordered v0.0.4 repo list.
+- `web/` — static client (`index.html`, `app.js`, `styles.css`) plus generated `data/`
+  (timeline, constellation, and graph views).
 - `docs/repos/` — generated per-repo reports.
 - `schema.sql` — SQLite schema.
 
@@ -130,14 +142,16 @@ excluded, so two builds of the same input match.
 ## Layout
 
 ```
-Makefile                    test, demo, web, clean targets
+Makefile                    test, demo, web, web1, clean targets
 schema.sql                  SQLite schema
-src/grail/                  CLI, git I/O, indexer, metrics, sessionize, verify, report
+cohorts/                    ordered cohort files (ecosystem-2026-12-06.txt)
+src/grail/                  CLI, git I/O, indexer, metrics, sessionize, verify, report, edges
 tests/                      unit + integration tests
 web/                        static client, generated data/, CNAME, .nojekyll
 docs/BUILD_PLAN.md          build plan and gates
 docs/DECISIONS.md           design decisions and thresholds
-docs/EXPORT_CONTRACT.md     JSON export contract
+docs/EXPORT_CONTRACT.md     JSON export contract (v1 base)
+docs/EXPORT_CONTRACT_V2.md  graph/references additions
 docs/TESTING.md             manual and automated test instructions
 docs/nexttext-report.md     generated report (make web)
 ```

@@ -5,9 +5,9 @@ import json
 import shutil
 from pathlib import Path
 
-from . import db
+from . import db, edges
 
-EXPORT_SCHEMA = 1
+EXPORT_SCHEMA = 2
 
 
 def canonical_bytes(obj) -> bytes:
@@ -159,6 +159,70 @@ def _resolutions(conn, repo_id: int, horizon_ts: int) -> list[dict]:
     return result
 
 
+def _has_edge_table(conn) -> bool:
+    row = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'edge'"
+    ).fetchone()
+    return row is not None
+
+
+def _references(conn, repo_id: int, slugs: dict[str, str]) -> list[dict]:
+    if not _has_edge_table(conn):
+        return []
+    rows = conn.execute(
+        "SELECT e.dst_repo_id, e.dst_url, e.edge_type, e.evidence_path, e.confidence, "
+        "       dr.url AS dst_repo_url "
+        "FROM edge e LEFT JOIN repo dr ON dr.id = e.dst_repo_id "
+        "WHERE e.src_repo_id = ?",
+        (repo_id,),
+    ).fetchall()
+    result = [
+        {
+            "to_slug": (
+                slugs.get(str(r["dst_repo_url"])) if r["dst_repo_id"] is not None else None
+            ),
+            "to_url": r["dst_url"],
+            "to_in_catalog": r["dst_repo_id"] is not None,
+            "type": r["edge_type"],
+            "path": r["evidence_path"],
+            "confidence": float(r["confidence"]),
+        }
+        for r in rows
+    ]
+    result.sort(
+        key=lambda r: (
+            r["to_slug"] or "",
+            r["to_url"] or "",
+            r["type"],
+            r["path"],
+        )
+    )
+    return result
+
+
+def _referenced_by(conn, repo_id: int, slugs: dict[str, str]) -> list[dict]:
+    if not _has_edge_table(conn):
+        return []
+    rows = conn.execute(
+        "SELECT e.edge_type, e.evidence_path, e.confidence, sr.url AS src_url "
+        "FROM edge e JOIN repo sr ON sr.id = e.src_repo_id "
+        "WHERE e.dst_repo_id = ?",
+        (repo_id,),
+    ).fetchall()
+    result = [
+        {
+            "from_slug": slugs.get(str(r["src_url"])),
+            "from_url": r["src_url"],
+            "type": r["edge_type"],
+            "path": r["evidence_path"],
+            "confidence": float(r["confidence"]),
+        }
+        for r in rows
+    ]
+    result.sort(key=lambda r: (r["from_slug"] or "", r["type"], r["path"]))
+    return result
+
+
 def render_repo(conn, repo_url: str, slug: str | None = None) -> dict:
     repo = conn.execute("SELECT * FROM repo WHERE url = ?", (repo_url,)).fetchone()
     if not repo:
@@ -169,6 +233,9 @@ def render_repo(conn, repo_url: str, slug: str | None = None) -> dict:
         raise SystemExit("no horizon set; run `grail add` first")
     horizon_ts = int(horizon_raw)
 
+    slugs = _slugs(conn.execute("SELECT * FROM repo").fetchall())
+    repo_id = int(repo["id"])
+
     return {
         "export_schema": EXPORT_SCHEMA,
         "tool_version": db.TOOL_VERSION,
@@ -176,8 +243,10 @@ def render_repo(conn, repo_url: str, slug: str | None = None) -> dict:
         "horizon_ts": horizon_ts,
         "horizon": db.epoch_to_iso(horizon_ts),
         "fingerprint": db.logical_hash(conn),
-        "resolutions": _resolutions(conn, repo["id"], horizon_ts),
-        "commits": _commits(conn, repo["id"]),
+        "resolutions": _resolutions(conn, repo_id, horizon_ts),
+        "commits": _commits(conn, repo_id),
+        "references": _references(conn, repo_id, slugs),
+        "referenced_by": _referenced_by(conn, repo_id, slugs),
     }
 
 
@@ -244,12 +313,20 @@ def export(conn, out_dir: Path, repo_url: str | None = None) -> dict:
             }
         )
 
+    graph_data = canonical_bytes(edges.graph_payload(conn, horizon_ts, 604800))
+    (out_dir / "graph.json").write_bytes(graph_data)
+
     manifest = {
         "export_schema": EXPORT_SCHEMA,
         "tool_version": db.TOOL_VERSION,
         "horizon_ts": horizon_ts,
         "horizon": db.epoch_to_iso(horizon_ts),
         "repos": manifest_repos,
+        "graph": {
+            "path": "graph.json",
+            "sha256": hashlib.sha256(graph_data).hexdigest(),
+            "bytes": len(graph_data),
+        },
     }
     (out_dir / "manifest.json").write_bytes(canonical_bytes(manifest))
     return manifest

@@ -1,0 +1,130 @@
+{
+  "edges": [
+    {
+      "confidence": 0.4,
+      "from_slug": "hub-repo",
+      "from_url": "github.com/jpeckenpaugh/hub-repo",
+      "path": "docs/notes.md",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/external-tool",
+      "type": "mention"
+    },
+    {
+      "confidence": 1.0,
+      "from_slug": "hub-repo",
+      "from_url": "github.com/jpeckenpaugh/hub-repo",
+      "path": ".gitmodules",
+      "to_in_catalog": true,
+      "to_slug": "lib-core",
+      "to_url": "github.com/jpeckenpaugh/lib-core",
+      "type": "submodule"
+    },
+    {
+      "confidence": 0.7,
+      "from_slug": "hub-repo",
+      "from_url": "github.com/jpeckenpaugh/hub-repo",
+      "path": "README.md",
+      "to_in_catalog": true,
+      "to_slug": "util",
+      "to_url": "github.com/jpeckenpaugh/util",
+      "type": "link"
+    },
+    {
+      "confidence": 0.9,
+      "from_slug": "lib-core",
+      "from_url": "github.com/jpeckenpaugh/lib-core",
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "hub-repo",
+      "to_url": "github.com/jpeckenpaugh/hub-repo",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.4,
+      "from_slug": "lib-core",
+      "from_url": "github.com/jpeckenpaugh/lib-core",
+      "path": "docs/links.md",
+      "to_in_catalog": true,
+      "to_slug": "util",
+      "to_url": "github.com/jpeckenpaugh/util",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "from_slug": "util",
+      "from_url": "github.com/jpeckenpaugh/util",
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "hub-repo",
+      "to_url": "github.com/jpeckenpaugh/hub-repo",
+      "type": "catalog"
+    }
+  ],
+  "export_schema": 2,
+  "horizon": "2026-12-07T05:19:59Z",
+  "horizon_ts": 1796620799,
+  "nodes": [
+    {
+      "anchor_sha": "27d4a792286d2f9287a5ff66fc4bd73b73130ed4",
+      "anchor_state": "2026-12-03T01:50:24Z",
+      "anchor_state_ts": 1796262624,
+      "component": 0,
+      "created": "2024-03-04T10:00:00Z",
+      "created_ts": 1709546400,
+      "in_degree": 1,
+      "name": "lib-core",
+      "orphan": false,
+      "out_degree": 2,
+      "owner": "jpeckenpaugh",
+      "slug": "lib-core",
+      "url": "github.com/jpeckenpaugh/lib-core"
+    },
+    {
+      "anchor_sha": "e57abcf330c312e10beba0e8417dce62d0ef859e",
+      "anchor_state": "2026-12-03T00:20:24Z",
+      "anchor_state_ts": 1796257224,
+      "component": 0,
+      "created": "2024-09-16T08:30:00Z",
+      "created_ts": 1726475400,
+      "in_degree": 2,
+      "name": "util",
+      "orphan": false,
+      "out_degree": 1,
+      "owner": "jpeckenpaugh",
+      "slug": "util",
+      "url": "github.com/jpeckenpaugh/util"
+    },
+    {
+      "anchor_sha": "33f9d01292136f68663d07a384b2fd769c8da272",
+      "anchor_state": "2026-12-05T23:32:29Z",
+      "anchor_state_ts": 1796513549,
+      "component": 0,
+      "created": "2025-01-10T17:45:00Z",
+      "created_ts": 1736531100,
+      "in_degree": 2,
+      "name": "hub-repo",
+      "orphan": false,
+      "out_degree": 3,
+      "owner": "jpeckenpaugh",
+      "slug": "hub-repo",
+      "url": "github.com/jpeckenpaugh/hub-repo"
+    },
+    {
+      "anchor_sha": "4e29f96721ce22747b61320c79a6df30b333c36c",
+      "anchor_state": "2026-12-06T20:39:59Z",
+      "anchor_state_ts": 1796589599,
+      "component": 1,
+      "created": "2025-06-22T12:00:00Z",
+      "created_ts": 1750593600,
+      "in_degree": 0,
+      "name": "loner",
+      "orphan": true,
+      "out_degree": 0,
+      "owner": "jpeckenpaugh",
+      "slug": "loner",
+      "url": "github.com/jpeckenpaugh/loner"
+    }
+  ],
+  "tool_version": "0.0.4"
+}

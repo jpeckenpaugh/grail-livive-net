@@ -1,0 +1,3887 @@
+{
+  "commits": [
+    {
+      "additions": 40,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-06-22T12:00:00Z",
+      "message": "initial commit",
+      "sha": "ebff62ab83a74d0d76d753049b0977e87c1637aa",
+      "short": "ebff62ab",
+      "ts": 1750593600
+    },
+    {
+      "additions": 113,
+      "deletions": 9,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-07-01T12:00:00Z",
+      "message": "docs: describe layout",
+      "sha": "c0330c70f1581843f601ca44412dac99fd9b5b89",
+      "short": "c0330c70",
+      "ts": 1751371200
+    },
+    {
+      "additions": 186,
+      "deletions": 18,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-07-10T12:00:00Z",
+      "message": "feat: add core loop",
+      "sha": "de73c327cf0a3c18d89a10956d9e58bc047a91db",
+      "short": "de73c327",
+      "ts": 1752148800
+    },
+    {
+      "additions": 259,
+      "deletions": 27,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-07-19T12:00:00Z",
+      "message": "fix: handle empty input",
+      "sha": "50ee0a305730d3fe29c23a1b8ed4dca2f7c87832",
+      "short": "50ee0a30",
+      "ts": 1752926400
+    },
+    {
+      "additions": 332,
+      "deletions": 36,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-07-28T12:00:00Z",
+      "message": "test: cover edges",
+      "sha": "a332e2e9e7ffc0bc09582ccad2a604e163453d45",
+      "short": "a332e2e9",
+      "ts": 1753704000
+    },
+    {
+      "additions": 405,
+      "deletions": 45,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2025-08-06T12:00:00Z",
+      "message": "chore: tidy metadata",
+      "sha": "fde4dc8fe5eb3b0d2b4d426aea910343ff6c783d",
+      "short": "fde4dc8f",
+      "ts": 1754481600
+    }
+  ],
+  "export_schema": 2,
+  "fingerprint": "e42a4ddc53b994fb5e94c11604741f22e71094fb03d0fbe0b9d13131b6aeaad9",
+  "horizon": "2026-12-07T05:19:59Z",
+  "horizon_ts": 1796620799,
+  "referenced_by": [],
+  "references": [],
+  "repo": {
+    "created": "2025-06-22T12:00:00Z",
+    "created_ts": 1750593600,
+    "host": "github.com",
+    "is_fork": false,
+    "name": "loner",
+    "owner": "jpeckenpaugh",
+    "slug": "loner",
+    "url": "github.com/jpeckenpaugh/loner"
+  },
+  "resolutions": [
+    {
+      "anchors": [
+        {
+          "commits": 7,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 14000,
+              "files": 5,
+              "loc": 500,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 13136,
+            "ci_workflows": 0,
+            "dir_depth_max": 2,
+            "direct_deps": 1,
+            "docs_bytes": 2200,
+            "files": 8,
+            "generated_files": 1,
+            "has_agents_md": true,
+            "largest_file_bytes": 1200,
+            "loc": 265,
+            "readme_bytes": 800,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 40
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-06-29T12:00:00Z",
+          "period_end_ts": 1751198400,
+          "period_start": "2025-06-22T12:00:00Z",
+          "period_start_ts": 1750593600,
+          "sha": "c689bec523037a78461bdf136e4d0227976f8d03",
+          "short": "c689bec5",
+          "state": "2025-06-25T03:50:24Z",
+          "state_ts": 1750823424,
+          "tree_sha": "4aa65942b439d885101c08a1f36ba392fe8ccb3f"
+        },
+        {
+          "commits": 18,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 14311,
+              "files": 6,
+              "loc": 517,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 14687,
+            "ci_workflows": 1,
+            "dir_depth_max": 3,
+            "direct_deps": 2,
+            "docs_bytes": 2301,
+            "files": 11,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1237,
+            "loc": 294,
+            "readme_bytes": 809,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 47
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-07-06T12:00:00Z",
+          "period_end_ts": 1751803200,
+          "period_start": "2025-06-29T12:00:00Z",
+          "period_start_ts": 1751198400,
+          "sha": "a63716337ff881cf9365d43c459059f707066a4a",
+          "short": "a6371633",
+          "state": "2025-07-02T03:50:24Z",
+          "state_ts": 1751428224,
+          "tree_sha": "4835aed5b7b443a837ffc459da5d4f353ee7573f"
+        },
+        {
+          "commits": 29,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 14622,
+              "files": 7,
+              "loc": 534,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 16238,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 2402,
+            "files": 14,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1274,
+            "loc": 323,
+            "readme_bytes": 818,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 54
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-07-13T12:00:00Z",
+          "period_end_ts": 1752408000,
+          "period_start": "2025-07-06T12:00:00Z",
+          "period_start_ts": 1751803200,
+          "sha": "96aae6393cfbd3062a7204d52a79cad28e0607d1",
+          "short": "96aae639",
+          "state": "2025-07-09T03:50:24Z",
+          "state_ts": 1752033024,
+          "tree_sha": "c249021ed780189ee43d4c77897409451999a9bb"
+        },
+        {
+          "commits": 9,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 14933,
+              "files": 5,
+              "loc": 551,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 17789,
+            "ci_workflows": 3,
+            "dir_depth_max": 2,
+            "direct_deps": 4,
+            "docs_bytes": 2503,
+            "files": 17,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1311,
+            "loc": 352,
+            "readme_bytes": 827,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 61
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-07-20T12:00:00Z",
+          "period_end_ts": 1753012800,
+          "period_start": "2025-07-13T12:00:00Z",
+          "period_start_ts": 1752408000,
+          "sha": "3772e7cd6e261c7cf66f237e49ac88dbab120227",
+          "short": "3772e7cd",
+          "state": "2025-07-16T03:50:24Z",
+          "state_ts": 1752637824,
+          "tree_sha": "9d1c13e533b688104cb73258fe1edc364e09d3c4"
+        },
+        {
+          "commits": 20,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 15244,
+              "files": 6,
+              "loc": 568,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 19340,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 5,
+            "docs_bytes": 2604,
+            "files": 20,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1348,
+            "loc": 381,
+            "readme_bytes": 836,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 68
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-07-27T12:00:00Z",
+          "period_end_ts": 1753617600,
+          "period_start": "2025-07-20T12:00:00Z",
+          "period_start_ts": 1753012800,
+          "sha": "3b4528038c3347811c6391a9461c6924d9c729aa",
+          "short": "3b452803",
+          "state": "2025-07-23T03:50:24Z",
+          "state_ts": 1753242624,
+          "tree_sha": "5c79d76fc78937299d27804f690952be4858d281"
+        },
+        {
+          "commits": 31,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 15555,
+              "files": 7,
+              "loc": 585,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 20891,
+            "ci_workflows": 1,
+            "dir_depth_max": 4,
+            "direct_deps": 1,
+            "docs_bytes": 2705,
+            "files": 23,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 1385,
+            "loc": 410,
+            "readme_bytes": 845,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 75
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-08-03T12:00:00Z",
+          "period_end_ts": 1754222400,
+          "period_start": "2025-07-27T12:00:00Z",
+          "period_start_ts": 1753617600,
+          "sha": "77b8c2d04b8a9cfc1b2e028b999e20ef3986a614",
+          "short": "77b8c2d0",
+          "state": "2025-07-30T03:50:24Z",
+          "state_ts": 1753847424,
+          "tree_sha": "69d51a511408673387d490fd2445e4197f8cb12e"
+        },
+        {
+          "commits": 11,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 15866,
+              "files": 5,
+              "loc": 602,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 22442,
+            "ci_workflows": 2,
+            "dir_depth_max": 2,
+            "direct_deps": 2,
+            "docs_bytes": 2806,
+            "files": 26,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1422,
+            "loc": 439,
+            "readme_bytes": 854,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 82
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-08-10T12:00:00Z",
+          "period_end_ts": 1754827200,
+          "period_start": "2025-08-03T12:00:00Z",
+          "period_start_ts": 1754222400,
+          "sha": "6f772841501deed3db1c5d25c45c10708b9f33c2",
+          "short": "6f772841",
+          "state": "2025-08-06T03:50:24Z",
+          "state_ts": 1754452224,
+          "tree_sha": "4f183d2543536c1a4b377d4ec0c27eadcc7e92c7"
+        },
+        {
+          "commits": 22,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 16177,
+              "files": 6,
+              "loc": 619,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 23993,
+            "ci_workflows": 3,
+            "dir_depth_max": 3,
+            "direct_deps": 3,
+            "docs_bytes": 2907,
+            "files": 29,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1459,
+            "loc": 468,
+            "readme_bytes": 863,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 89
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-08-17T12:00:00Z",
+          "period_end_ts": 1755432000,
+          "period_start": "2025-08-10T12:00:00Z",
+          "period_start_ts": 1754827200,
+          "sha": "24f1c522f25c5fd35b69ba0dacc30ba92c42473f",
+          "short": "24f1c522",
+          "state": "2025-08-13T03:50:24Z",
+          "state_ts": 1755057024,
+          "tree_sha": "c778bca3b8c0398085cc8f369fdfa08a21990d61"
+        },
+        {
+          "commits": 2,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 16488,
+              "files": 7,
+              "loc": 636,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 25544,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 4,
+            "docs_bytes": 3008,
+            "files": 32,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1496,
+            "loc": 497,
+            "readme_bytes": 872,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 96
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-08-24T12:00:00Z",
+          "period_end_ts": 1756036800,
+          "period_start": "2025-08-17T12:00:00Z",
+          "period_start_ts": 1755432000,
+          "sha": "5ef4d46a39da1f2033570c1d1bcb988ea83841f2",
+          "short": "5ef4d46a",
+          "state": "2025-08-20T03:50:24Z",
+          "state_ts": 1755661824,
+          "tree_sha": "67c10ed62d743e4afc58886f1699d6848f220470"
+        },
+        {
+          "commits": 13,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 16799,
+              "files": 5,
+              "loc": 653,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 27095,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 5,
+            "docs_bytes": 3109,
+            "files": 35,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1533,
+            "loc": 526,
+            "readme_bytes": 881,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 103
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-08-31T12:00:00Z",
+          "period_end_ts": 1756641600,
+          "period_start": "2025-08-24T12:00:00Z",
+          "period_start_ts": 1756036800,
+          "sha": "1c08a6e446b74e6e83e3b615105b125469ab8504",
+          "short": "1c08a6e4",
+          "state": "2025-08-27T03:50:24Z",
+          "state_ts": 1756266624,
+          "tree_sha": "74a21ff630af8a7eda604826f120edd222995245"
+        },
+        {
+          "commits": 24,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 17110,
+              "files": 6,
+              "loc": 670,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 28646,
+            "ci_workflows": 2,
+            "dir_depth_max": 3,
+            "direct_deps": 1,
+            "docs_bytes": 3210,
+            "files": 38,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 1570,
+            "loc": 555,
+            "readme_bytes": 890,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 110
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-09-07T12:00:00Z",
+          "period_end_ts": 1757246400,
+          "period_start": "2025-08-31T12:00:00Z",
+          "period_start_ts": 1756641600,
+          "sha": "a882838cfd460d923672eb682e95ab76458cfaae",
+          "short": "a882838c",
+          "state": "2025-09-03T03:50:24Z",
+          "state_ts": 1756871424,
+          "tree_sha": "f1735b02b928dab475431bca022546eaf516da55"
+        },
+        {
+          "commits": 4,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 17421,
+              "files": 7,
+              "loc": 687,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 30197,
+            "ci_workflows": 3,
+            "dir_depth_max": 4,
+            "direct_deps": 2,
+            "docs_bytes": 3311,
+            "files": 41,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1607,
+            "loc": 584,
+            "readme_bytes": 899,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 117
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-09-14T12:00:00Z",
+          "period_end_ts": 1757851200,
+          "period_start": "2025-09-07T12:00:00Z",
+          "period_start_ts": 1757246400,
+          "sha": "b22a7094bd1738474b06fa2b44eef01b2c6ecdf4",
+          "short": "b22a7094",
+          "state": "2025-09-10T03:50:24Z",
+          "state_ts": 1757476224,
+          "tree_sha": "49714fd2a53ebb64998734f5bbbb6bbe5dced5b3"
+        },
+        {
+          "commits": 15,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 17732,
+              "files": 5,
+              "loc": 704,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 31748,
+            "ci_workflows": 0,
+            "dir_depth_max": 2,
+            "direct_deps": 3,
+            "docs_bytes": 3412,
+            "files": 44,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1644,
+            "loc": 613,
+            "readme_bytes": 908,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 124
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-09-21T12:00:00Z",
+          "period_end_ts": 1758456000,
+          "period_start": "2025-09-14T12:00:00Z",
+          "period_start_ts": 1757851200,
+          "sha": "e55325cb146926e51518c6fa20373bc16c5d850b",
+          "short": "e55325cb",
+          "state": "2025-09-17T03:50:24Z",
+          "state_ts": 1758081024,
+          "tree_sha": "bd9ea46ea21f39a3381024c1fcaccc0c6f40e191"
+        },
+        {
+          "commits": 26,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 18043,
+              "files": 6,
+              "loc": 721,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 33299,
+            "ci_workflows": 1,
+            "dir_depth_max": 3,
+            "direct_deps": 4,
+            "docs_bytes": 3513,
+            "files": 47,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1681,
+            "loc": 642,
+            "readme_bytes": 917,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 131
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-09-28T12:00:00Z",
+          "period_end_ts": 1759060800,
+          "period_start": "2025-09-21T12:00:00Z",
+          "period_start_ts": 1758456000,
+          "sha": "88b2f37ebe6801564b31496f37dacba369a97ec5",
+          "short": "88b2f37e",
+          "state": "2025-09-24T03:50:24Z",
+          "state_ts": 1758685824,
+          "tree_sha": "e312c5c820f171372ae87f9c0c540267e658285d"
+        },
+        {
+          "commits": 6,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 18354,
+              "files": 7,
+              "loc": 738,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 14170,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 5,
+            "docs_bytes": 3614,
+            "files": 10,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1718,
+            "loc": 671,
+            "readme_bytes": 926,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 138
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-10-05T12:00:00Z",
+          "period_end_ts": 1759665600,
+          "period_start": "2025-09-28T12:00:00Z",
+          "period_start_ts": 1759060800,
+          "sha": "d961bd1bc00041cc9514e25d619e99f36c5190bc",
+          "short": "d961bd1b",
+          "state": "2025-10-01T03:50:24Z",
+          "state_ts": 1759290624,
+          "tree_sha": "889e0ea9b5a42bc486eb259eae14f0bb2fb39b7f"
+        },
+        {
+          "commits": 17,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 18665,
+              "files": 5,
+              "loc": 755,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 15721,
+            "ci_workflows": 3,
+            "dir_depth_max": 2,
+            "direct_deps": 1,
+            "docs_bytes": 3715,
+            "files": 13,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 1755,
+            "loc": 700,
+            "readme_bytes": 935,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 145
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-10-12T12:00:00Z",
+          "period_end_ts": 1760270400,
+          "period_start": "2025-10-05T12:00:00Z",
+          "period_start_ts": 1759665600,
+          "sha": "8c659a043b3bcffd85b4bcea151f45673ca21baa",
+          "short": "8c659a04",
+          "state": "2025-10-08T03:50:24Z",
+          "state_ts": 1759895424,
+          "tree_sha": "2c144bc6f2d95ef7e7a637a4726b574c9a66a15a"
+        },
+        {
+          "commits": 28,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 18976,
+              "files": 6,
+              "loc": 772,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 17272,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 2,
+            "docs_bytes": 3816,
+            "files": 16,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1792,
+            "loc": 729,
+            "readme_bytes": 944,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 152
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-10-19T12:00:00Z",
+          "period_end_ts": 1760875200,
+          "period_start": "2025-10-12T12:00:00Z",
+          "period_start_ts": 1760270400,
+          "sha": "8fed09b09b17dd2afd1a474a3fd6eda669c8569a",
+          "short": "8fed09b0",
+          "state": "2025-10-15T03:50:24Z",
+          "state_ts": 1760500224,
+          "tree_sha": "732de0e6e5aba806755f1456ef03677bb592d3fa"
+        },
+        {
+          "commits": 8,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 19287,
+              "files": 7,
+              "loc": 789,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 18823,
+            "ci_workflows": 1,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 3917,
+            "files": 19,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1829,
+            "loc": 758,
+            "readme_bytes": 953,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 159
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-10-26T12:00:00Z",
+          "period_end_ts": 1761480000,
+          "period_start": "2025-10-19T12:00:00Z",
+          "period_start_ts": 1760875200,
+          "sha": "eb21025c3bf6e3086dd4448ddf3b915817497a90",
+          "short": "eb21025c",
+          "state": "2025-10-22T03:50:24Z",
+          "state_ts": 1761105024,
+          "tree_sha": "7ff82c69b3754ddf3b22768a842005f1efaf84fd"
+        },
+        {
+          "commits": 14,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 22086,
+              "files": 7,
+              "loc": 942,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 32782,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 2,
+            "docs_bytes": 4826,
+            "files": 46,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2162,
+            "loc": 1019,
+            "readme_bytes": 1034,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 222
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-12-28T12:00:00Z",
+          "period_end_ts": 1766923200,
+          "period_start": "2025-12-21T12:00:00Z",
+          "period_start_ts": 1766318400,
+          "sha": "2a140ea51dda6f1813c3114d028ac152fede66a5",
+          "short": "2a140ea5",
+          "state": "2025-12-24T03:50:24Z",
+          "state_ts": 1766548224,
+          "tree_sha": "d9713e18e20fafcf75a1b6c5f4f26f0222812864"
+        },
+        {
+          "commits": 25,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 22397,
+              "files": 5,
+              "loc": 959,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 13653,
+            "ci_workflows": 3,
+            "dir_depth_max": 2,
+            "direct_deps": 3,
+            "docs_bytes": 4927,
+            "files": 9,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2199,
+            "loc": 1048,
+            "readme_bytes": 1043,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 229
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-01-04T12:00:00Z",
+          "period_end_ts": 1767528000,
+          "period_start": "2025-12-28T12:00:00Z",
+          "period_start_ts": 1766923200,
+          "sha": "d71e2e97e83ab918892bfe5f19e977db9677f117",
+          "short": "d71e2e97",
+          "state": "2025-12-31T03:50:24Z",
+          "state_ts": 1767153024,
+          "tree_sha": "075405312c7c9f99441b149399926e24eedb59c4"
+        },
+        {
+          "commits": 5,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 22708,
+              "files": 6,
+              "loc": 976,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 15204,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 4,
+            "docs_bytes": 5028,
+            "files": 12,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 2236,
+            "loc": 1077,
+            "readme_bytes": 1052,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 236
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-01-11T12:00:00Z",
+          "period_end_ts": 1768132800,
+          "period_start": "2026-01-04T12:00:00Z",
+          "period_start_ts": 1767528000,
+          "sha": "5e91453267774d397940d756d4abccfbb1f6cd13",
+          "short": "5e914532",
+          "state": "2026-01-07T03:50:24Z",
+          "state_ts": 1767757824,
+          "tree_sha": "c1123968242b19f5672f098ef3d9915d7362c7a3"
+        },
+        {
+          "commits": 16,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 23019,
+              "files": 7,
+              "loc": 993,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 16755,
+            "ci_workflows": 1,
+            "dir_depth_max": 4,
+            "direct_deps": 5,
+            "docs_bytes": 5129,
+            "files": 15,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2273,
+            "loc": 1106,
+            "readme_bytes": 1061,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 243
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-01-18T12:00:00Z",
+          "period_end_ts": 1768737600,
+          "period_start": "2026-01-11T12:00:00Z",
+          "period_start_ts": 1768132800,
+          "sha": "57762e4416b4be0c88a0bd346ffec655ac36bc1b",
+          "short": "57762e44",
+          "state": "2026-01-14T03:50:24Z",
+          "state_ts": 1768362624,
+          "tree_sha": "31fe862f67758ff203014ceaf3f343a29fdc3a1e"
+        },
+        {
+          "commits": 27,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 23330,
+              "files": 5,
+              "loc": 1010,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 18306,
+            "ci_workflows": 2,
+            "dir_depth_max": 2,
+            "direct_deps": 1,
+            "docs_bytes": 5230,
+            "files": 18,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 2310,
+            "loc": 1135,
+            "readme_bytes": 1070,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 250
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-01-25T12:00:00Z",
+          "period_end_ts": 1769342400,
+          "period_start": "2026-01-18T12:00:00Z",
+          "period_start_ts": 1768737600,
+          "sha": "9fd2fd5b391f941baf8a50317680b9da5cd10de8",
+          "short": "9fd2fd5b",
+          "state": "2026-01-21T03:50:24Z",
+          "state_ts": 1768967424,
+          "tree_sha": "9be5aff4687139511718f8fe21f0add929cfaf0d"
+        },
+        {
+          "commits": 7,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 23641,
+              "files": 6,
+              "loc": 1027,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 19857,
+            "ci_workflows": 3,
+            "dir_depth_max": 3,
+            "direct_deps": 2,
+            "docs_bytes": 5331,
+            "files": 21,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2347,
+            "loc": 1164,
+            "readme_bytes": 1079,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 257
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-02-01T12:00:00Z",
+          "period_end_ts": 1769947200,
+          "period_start": "2026-01-25T12:00:00Z",
+          "period_start_ts": 1769342400,
+          "sha": "b5973d356c8c05dd87d99b95de381bc195e7c3d2",
+          "short": "b5973d35",
+          "state": "2026-01-28T03:50:24Z",
+          "state_ts": 1769572224,
+          "tree_sha": "36150c850c1b27015e40e4187b9a1179e590bf3b"
+        },
+        {
+          "commits": 18,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 23952,
+              "files": 7,
+              "loc": 1044,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 21408,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 5432,
+            "files": 24,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2384,
+            "loc": 1193,
+            "readme_bytes": 1088,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 264
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-02-08T12:00:00Z",
+          "period_end_ts": 1770552000,
+          "period_start": "2026-02-01T12:00:00Z",
+          "period_start_ts": 1769947200,
+          "sha": "d04955d86cf939d923c0595d8ef4b7f563387490",
+          "short": "d04955d8",
+          "state": "2026-02-04T03:50:24Z",
+          "state_ts": 1770177024,
+          "tree_sha": "0ef4655fb8188747d4eb087a164cb7799f166e6f"
+        },
+        {
+          "commits": 29,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 24263,
+              "files": 5,
+              "loc": 1061,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 22959,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 4,
+            "docs_bytes": 5533,
+            "files": 27,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2421,
+            "loc": 1222,
+            "readme_bytes": 1097,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 271
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-02-15T12:00:00Z",
+          "period_end_ts": 1771156800,
+          "period_start": "2026-02-08T12:00:00Z",
+          "period_start_ts": 1770552000,
+          "sha": "5593a8ee5acf75be5bfcddff91d2f1e99a7181b1",
+          "short": "5593a8ee",
+          "state": "2026-02-11T03:50:24Z",
+          "state_ts": 1770781824,
+          "tree_sha": "18072156136b605e21640917e33c8976c84110e3"
+        },
+        {
+          "commits": 9,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 24574,
+              "files": 6,
+              "loc": 1078,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 24510,
+            "ci_workflows": 2,
+            "dir_depth_max": 3,
+            "direct_deps": 5,
+            "docs_bytes": 5634,
+            "files": 30,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2458,
+            "loc": 1251,
+            "readme_bytes": 1106,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 278
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-02-22T12:00:00Z",
+          "period_end_ts": 1771761600,
+          "period_start": "2026-02-15T12:00:00Z",
+          "period_start_ts": 1771156800,
+          "sha": "c91dad1a3f76256d5e369dbf7cfa4a87b5729576",
+          "short": "c91dad1a",
+          "state": "2026-02-18T03:50:24Z",
+          "state_ts": 1771386624,
+          "tree_sha": "9a3878d2e3969efc5e3ca412d3047d985f743150"
+        },
+        {
+          "commits": 20,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 24885,
+              "files": 7,
+              "loc": 1095,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 26061,
+            "ci_workflows": 3,
+            "dir_depth_max": 4,
+            "direct_deps": 1,
+            "docs_bytes": 5735,
+            "files": 33,
+            "generated_files": 1,
+            "has_agents_md": true,
+            "largest_file_bytes": 2495,
+            "loc": 1280,
+            "readme_bytes": 1115,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 285
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-03-01T12:00:00Z",
+          "period_end_ts": 1772366400,
+          "period_start": "2026-02-22T12:00:00Z",
+          "period_start_ts": 1771761600,
+          "sha": "520abcc34d9fe4f8108bfb928f466a347a2fd65d",
+          "short": "520abcc3",
+          "state": "2026-02-25T03:50:24Z",
+          "state_ts": 1771991424,
+          "tree_sha": "e3a6ad6e7a0c490735bfb572841a71f6274ff99b"
+        },
+        {
+          "commits": 31,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 25196,
+              "files": 5,
+              "loc": 1112,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 27612,
+            "ci_workflows": 0,
+            "dir_depth_max": 2,
+            "direct_deps": 2,
+            "docs_bytes": 5836,
+            "files": 36,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2532,
+            "loc": 1309,
+            "readme_bytes": 1124,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 292
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-03-08T12:00:00Z",
+          "period_end_ts": 1772971200,
+          "period_start": "2026-03-01T12:00:00Z",
+          "period_start_ts": 1772366400,
+          "sha": "8251023e6768862b4662ecbb56cdf6f2204388d4",
+          "short": "8251023e",
+          "state": "2026-03-04T03:50:24Z",
+          "state_ts": 1772596224,
+          "tree_sha": "84ecc5a8e4b2460f11151409e6d4793e88ba0ad4"
+        },
+        {
+          "commits": 11,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 25507,
+              "files": 6,
+              "loc": 1129,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 29163,
+            "ci_workflows": 1,
+            "dir_depth_max": 3,
+            "direct_deps": 3,
+            "docs_bytes": 5937,
+            "files": 39,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2569,
+            "loc": 1338,
+            "readme_bytes": 1133,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 299
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-03-15T12:00:00Z",
+          "period_end_ts": 1773576000,
+          "period_start": "2026-03-08T12:00:00Z",
+          "period_start_ts": 1772971200,
+          "sha": "851484e24feac58ac0860b20b3bc2a6757f27c24",
+          "short": "851484e2",
+          "state": "2026-03-11T03:50:24Z",
+          "state_ts": 1773201024,
+          "tree_sha": "aad852631ebb825951ed48462dbc75b9ee4db273"
+        },
+        {
+          "commits": 22,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 25818,
+              "files": 7,
+              "loc": 1146,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 30714,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 4,
+            "docs_bytes": 6038,
+            "files": 42,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2606,
+            "loc": 1367,
+            "readme_bytes": 1142,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 306
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-03-22T12:00:00Z",
+          "period_end_ts": 1774180800,
+          "period_start": "2026-03-15T12:00:00Z",
+          "period_start_ts": 1773576000,
+          "sha": "06ce348bbd62328657f80f4be92dbd2b91c3001b",
+          "short": "06ce348b",
+          "state": "2026-03-18T03:50:24Z",
+          "state_ts": 1773805824,
+          "tree_sha": "826de902cd277db4b3510b706fa87b4bd79ccc21"
+        },
+        {
+          "commits": 2,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 26129,
+              "files": 5,
+              "loc": 1163,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 32265,
+            "ci_workflows": 3,
+            "dir_depth_max": 2,
+            "direct_deps": 5,
+            "docs_bytes": 6139,
+            "files": 45,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2643,
+            "loc": 1396,
+            "readme_bytes": 1151,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 313
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-03-29T12:00:00Z",
+          "period_end_ts": 1774785600,
+          "period_start": "2026-03-22T12:00:00Z",
+          "period_start_ts": 1774180800,
+          "sha": "93b33c73438623d2a809ea19a2b04f835a72fe50",
+          "short": "93b33c73",
+          "state": "2026-03-25T03:50:24Z",
+          "state_ts": 1774410624,
+          "tree_sha": "3435f048b3550e3b05c12e279085b54ec39f0ade"
+        },
+        {
+          "commits": 13,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 26440,
+              "files": 6,
+              "loc": 1180,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 13136,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 1,
+            "docs_bytes": 6240,
+            "files": 8,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 2680,
+            "loc": 1425,
+            "readme_bytes": 1160,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 320
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-04-05T12:00:00Z",
+          "period_end_ts": 1775390400,
+          "period_start": "2026-03-29T12:00:00Z",
+          "period_start_ts": 1774785600,
+          "sha": "bee22b16888ed0654b880be98b4ffd41fba79780",
+          "short": "bee22b16",
+          "state": "2026-04-01T03:50:24Z",
+          "state_ts": 1775015424,
+          "tree_sha": "afab0100bddc121db387834d23039ee47473f67b"
+        },
+        {
+          "commits": 24,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 26751,
+              "files": 7,
+              "loc": 1197,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 14687,
+            "ci_workflows": 1,
+            "dir_depth_max": 4,
+            "direct_deps": 2,
+            "docs_bytes": 6341,
+            "files": 11,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2717,
+            "loc": 1454,
+            "readme_bytes": 1169,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 327
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-04-12T12:00:00Z",
+          "period_end_ts": 1775995200,
+          "period_start": "2026-04-05T12:00:00Z",
+          "period_start_ts": 1775390400,
+          "sha": "51c48b9f28c1e6eb583f51d7fb69ccf0306110ba",
+          "short": "51c48b9f",
+          "state": "2026-04-08T03:50:24Z",
+          "state_ts": 1775620224,
+          "tree_sha": "06b9f13f7f1c1c97018e1e04ca2023dac3212993"
+        },
+        {
+          "commits": 4,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 27062,
+              "files": 5,
+              "loc": 1214,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 16238,
+            "ci_workflows": 2,
+            "dir_depth_max": 2,
+            "direct_deps": 3,
+            "docs_bytes": 6442,
+            "files": 14,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 2754,
+            "loc": 1483,
+            "readme_bytes": 1178,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 334
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-04-19T12:00:00Z",
+          "period_end_ts": 1776600000,
+          "period_start": "2026-04-12T12:00:00Z",
+          "period_start_ts": 1775995200,
+          "sha": "bc3337f79ca8a1034502bf7001615d91b630ec68",
+          "short": "bc3337f7",
+          "state": "2026-04-15T03:50:24Z",
+          "state_ts": 1776225024,
+          "tree_sha": "b717aa121c9764e8d8f1e1a72fbdcd5b0dc2fe58"
+        },
+        {
+          "commits": 15,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 27373,
+              "files": 6,
+              "loc": 1231,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 17789,
+            "ci_workflows": 3,
+            "dir_depth_max": 3,
+            "direct_deps": 4,
+            "docs_bytes": 6543,
+            "files": 17,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2791,
+            "loc": 1512,
+            "readme_bytes": 1187,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 341
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-04-26T12:00:00Z",
+          "period_end_ts": 1777204800,
+          "period_start": "2026-04-19T12:00:00Z",
+          "period_start_ts": 1776600000,
+          "sha": "e378ffcad160b9b03a95fe951b610449f15fbcbc",
+          "short": "e378ffca",
+          "state": "2026-04-22T03:50:24Z",
+          "state_ts": 1776829824,
+          "tree_sha": "986596363dc4292d1b055d010c35db5f9f3f0aa6"
+        },
+        {
+          "commits": 26,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 27684,
+              "files": 7,
+              "loc": 1248,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 19340,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 5,
+            "docs_bytes": 6644,
+            "files": 20,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2828,
+            "loc": 1541,
+            "readme_bytes": 1196,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 348
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-05-03T12:00:00Z",
+          "period_end_ts": 1777809600,
+          "period_start": "2026-04-26T12:00:00Z",
+          "period_start_ts": 1777204800,
+          "sha": "4361d955246be87441cceb72afa484e34b78001e",
+          "short": "4361d955",
+          "state": "2026-04-29T03:50:24Z",
+          "state_ts": 1777434624,
+          "tree_sha": "8e0a9b813769edc2df99f729a4009b27777f546d"
+        },
+        {
+          "commits": 6,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 27995,
+              "files": 5,
+              "loc": 1265,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 20891,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 1,
+            "docs_bytes": 6745,
+            "files": 23,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 2865,
+            "loc": 1570,
+            "readme_bytes": 1205,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 355
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-05-10T12:00:00Z",
+          "period_end_ts": 1778414400,
+          "period_start": "2026-05-03T12:00:00Z",
+          "period_start_ts": 1777809600,
+          "sha": "bbc423086696fcb9377d14e7d1469c73bf773c1c",
+          "short": "bbc42308",
+          "state": "2026-05-06T03:50:24Z",
+          "state_ts": 1778039424,
+          "tree_sha": "799c6a36b7435d889c776ae7cd5a130ca0149c93"
+        },
+        {
+          "commits": 17,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 28306,
+              "files": 6,
+              "loc": 1282,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 22442,
+            "ci_workflows": 2,
+            "dir_depth_max": 3,
+            "direct_deps": 2,
+            "docs_bytes": 6846,
+            "files": 26,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2902,
+            "loc": 1599,
+            "readme_bytes": 1214,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 362
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-05-17T12:00:00Z",
+          "period_end_ts": 1779019200,
+          "period_start": "2026-05-10T12:00:00Z",
+          "period_start_ts": 1778414400,
+          "sha": "c57ec2bec5f76a4eb693f37eb7b3f206f709f092",
+          "short": "c57ec2be",
+          "state": "2026-05-13T03:50:24Z",
+          "state_ts": 1778644224,
+          "tree_sha": "c5d62fd502d59f469cb4c8ef4f12714292a2d202"
+        },
+        {
+          "commits": 28,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 28617,
+              "files": 7,
+              "loc": 1299,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 23993,
+            "ci_workflows": 3,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 6947,
+            "files": 29,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2939,
+            "loc": 1628,
+            "readme_bytes": 1223,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 369
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-05-24T12:00:00Z",
+          "period_end_ts": 1779624000,
+          "period_start": "2026-05-17T12:00:00Z",
+          "period_start_ts": 1779019200,
+          "sha": "393c460edc3ad125d52c6e00814824a7bf687062",
+          "short": "393c460e",
+          "state": "2026-05-20T03:50:24Z",
+          "state_ts": 1779249024,
+          "tree_sha": "8d9931510b84961ca164277b070e59f83559b7b7"
+        },
+        {
+          "commits": 8,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 28928,
+              "files": 5,
+              "loc": 1316,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 25544,
+            "ci_workflows": 0,
+            "dir_depth_max": 2,
+            "direct_deps": 4,
+            "docs_bytes": 7048,
+            "files": 32,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2976,
+            "loc": 1657,
+            "readme_bytes": 1232,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 376
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-05-31T12:00:00Z",
+          "period_end_ts": 1780228800,
+          "period_start": "2026-05-24T12:00:00Z",
+          "period_start_ts": 1779624000,
+          "sha": "c81012ffa5d626a21ed5a261e15210a76fcc48e7",
+          "short": "c81012ff",
+          "state": "2026-05-27T03:50:24Z",
+          "state_ts": 1779853824,
+          "tree_sha": "0a193f1b7d2e84f66e5c79d66f9da22217e17439"
+        },
+        {
+          "commits": 19,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 29239,
+              "files": 6,
+              "loc": 1333,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 27095,
+            "ci_workflows": 1,
+            "dir_depth_max": 3,
+            "direct_deps": 5,
+            "docs_bytes": 7149,
+            "files": 35,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 3013,
+            "loc": 1686,
+            "readme_bytes": 1241,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 383
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-06-07T12:00:00Z",
+          "period_end_ts": 1780833600,
+          "period_start": "2026-05-31T12:00:00Z",
+          "period_start_ts": 1780228800,
+          "sha": "f7300a1e72d29811f5a07aee900ee65f0eaaae4a",
+          "short": "f7300a1e",
+          "state": "2026-06-03T03:50:24Z",
+          "state_ts": 1780458624,
+          "tree_sha": "64b7cc4735134c941fde6e9b0e20526a6b7742e4"
+        },
+        {
+          "commits": 30,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 29550,
+              "files": 7,
+              "loc": 1350,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 28646,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 1,
+            "docs_bytes": 7250,
+            "files": 38,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 3050,
+            "loc": 1715,
+            "readme_bytes": 1250,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 390
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-06-14T12:00:00Z",
+          "period_end_ts": 1781438400,
+          "period_start": "2026-06-07T12:00:00Z",
+          "period_start_ts": 1780833600,
+          "sha": "8f4cf35432e1bc1e5dcb5ee8ff7199e96e056bbd",
+          "short": "8f4cf354",
+          "state": "2026-06-10T03:50:24Z",
+          "state_ts": 1781063424,
+          "tree_sha": "e42b55648749d28b45450c30c437ada545faa3a6"
+        },
+        {
+          "commits": 10,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 29861,
+              "files": 5,
+              "loc": 1367,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 30197,
+            "ci_workflows": 3,
+            "dir_depth_max": 2,
+            "direct_deps": 2,
+            "docs_bytes": 7351,
+            "files": 41,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3087,
+            "loc": 1744,
+            "readme_bytes": 1259,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 397
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-06-21T12:00:00Z",
+          "period_end_ts": 1782043200,
+          "period_start": "2026-06-14T12:00:00Z",
+          "period_start_ts": 1781438400,
+          "sha": "c5367a66659631494144f9508b39b16c06d275ba",
+          "short": "c5367a66",
+          "state": "2026-06-17T03:50:24Z",
+          "state_ts": 1781668224,
+          "tree_sha": "c7ca7b21e0f39e0437e26b57bc6d7322b7088c9a"
+        },
+        {
+          "commits": 21,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 30172,
+              "files": 6,
+              "loc": 1384,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 31748,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 3,
+            "docs_bytes": 7452,
+            "files": 44,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3124,
+            "loc": 1773,
+            "readme_bytes": 1268,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 404
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-06-28T12:00:00Z",
+          "period_end_ts": 1782648000,
+          "period_start": "2026-06-21T12:00:00Z",
+          "period_start_ts": 1782043200,
+          "sha": "c106c747b69f00b0e7da9c33e1afe6a24952013d",
+          "short": "c106c747",
+          "state": "2026-06-24T03:50:24Z",
+          "state_ts": 1782273024,
+          "tree_sha": "3057e23ae442d8dba8e31361d88c8f8170da7938"
+        },
+        {
+          "commits": 32,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 30483,
+              "files": 7,
+              "loc": 1401,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 33299,
+            "ci_workflows": 1,
+            "dir_depth_max": 4,
+            "direct_deps": 4,
+            "docs_bytes": 7553,
+            "files": 47,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3161,
+            "loc": 1802,
+            "readme_bytes": 1277,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 411
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-07-05T12:00:00Z",
+          "period_end_ts": 1783252800,
+          "period_start": "2026-06-28T12:00:00Z",
+          "period_start_ts": 1782648000,
+          "sha": "f787a11ff1cb5f1b479df57c9e399c4e07924ecf",
+          "short": "f787a11f",
+          "state": "2026-07-01T03:50:24Z",
+          "state_ts": 1782877824,
+          "tree_sha": "257b8a484db600915b4a7446abedd555a22946da"
+        },
+        {
+          "commits": 12,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 30794,
+              "files": 5,
+              "loc": 1418,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 14170,
+            "ci_workflows": 2,
+            "dir_depth_max": 2,
+            "direct_deps": 5,
+            "docs_bytes": 7654,
+            "files": 10,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3198,
+            "loc": 1831,
+            "readme_bytes": 1286,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 418
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-07-12T12:00:00Z",
+          "period_end_ts": 1783857600,
+          "period_start": "2026-07-05T12:00:00Z",
+          "period_start_ts": 1783252800,
+          "sha": "f4857766334994069ac6ff0a9e4a0cfc8a513939",
+          "short": "f4857766",
+          "state": "2026-07-08T03:50:24Z",
+          "state_ts": 1783482624,
+          "tree_sha": "5bc1dfe7dbca565f7dc548a4fdc3ebec4f8a4ec1"
+        },
+        {
+          "commits": 23,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 31105,
+              "files": 6,
+              "loc": 1435,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 15721,
+            "ci_workflows": 3,
+            "dir_depth_max": 3,
+            "direct_deps": 1,
+            "docs_bytes": 7755,
+            "files": 13,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 3235,
+            "loc": 1860,
+            "readme_bytes": 1295,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 425
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-07-19T12:00:00Z",
+          "period_end_ts": 1784462400,
+          "period_start": "2026-07-12T12:00:00Z",
+          "period_start_ts": 1783857600,
+          "sha": "4ff45ca45e198a16a3ebd8591002f74a069594a1",
+          "short": "4ff45ca4",
+          "state": "2026-07-15T03:50:24Z",
+          "state_ts": 1784087424,
+          "tree_sha": "df0c404e99e911a380cc812d4236c239975080a9"
+        },
+        {
+          "commits": 3,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 31416,
+              "files": 7,
+              "loc": 1452,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 17272,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 2,
+            "docs_bytes": 7856,
+            "files": 16,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 3272,
+            "loc": 1889,
+            "readme_bytes": 1304,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 432
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-07-26T12:00:00Z",
+          "period_end_ts": 1785067200,
+          "period_start": "2026-07-19T12:00:00Z",
+          "period_start_ts": 1784462400,
+          "sha": "7e01a632a9b02918557a4e32b2cb7d2e7a529dc4",
+          "short": "7e01a632",
+          "state": "2026-07-22T03:50:24Z",
+          "state_ts": 1784692224,
+          "tree_sha": "d1de2f037d8f4808a75e938949478ee702e3fa18"
+        },
+        {
+          "commits": 14,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 31727,
+              "files": 5,
+              "loc": 1469,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 18823,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 3,
+            "docs_bytes": 7957,
+            "files": 19,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3309,
+            "loc": 1918,
+            "readme_bytes": 1313,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 439
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-08-02T12:00:00Z",
+          "period_end_ts": 1785672000,
+          "period_start": "2026-07-26T12:00:00Z",
+          "period_start_ts": 1785067200,
+          "sha": "fafa604d8279a8a2d8ea5e61d3860796ac45c75e",
+          "short": "fafa604d",
+          "state": "2026-07-29T03:50:24Z",
+          "state_ts": 1785297024,
+          "tree_sha": "31240a19c0cd16f62d7440dd9d0ddf10da43cf34"
+        },
+        {
+          "commits": 25,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 32038,
+              "files": 6,
+              "loc": 1486,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 20374,
+            "ci_workflows": 2,
+            "dir_depth_max": 3,
+            "direct_deps": 4,
+            "docs_bytes": 8058,
+            "files": 22,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3346,
+            "loc": 1947,
+            "readme_bytes": 1322,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 446
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-08-09T12:00:00Z",
+          "period_end_ts": 1786276800,
+          "period_start": "2026-08-02T12:00:00Z",
+          "period_start_ts": 1785672000,
+          "sha": "4cf48b61dd71935129b170dc5a318d3f68f159ed",
+          "short": "4cf48b61",
+          "state": "2026-08-05T03:50:24Z",
+          "state_ts": 1785901824,
+          "tree_sha": "b7ed852d64ff38b83732200a359ea6d2a96f6c25"
+        },
+        {
+          "commits": 5,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 32349,
+              "files": 7,
+              "loc": 1503,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 21925,
+            "ci_workflows": 3,
+            "dir_depth_max": 4,
+            "direct_deps": 5,
+            "docs_bytes": 8159,
+            "files": 25,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3383,
+            "loc": 1976,
+            "readme_bytes": 1331,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 453
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-08-16T12:00:00Z",
+          "period_end_ts": 1786881600,
+          "period_start": "2026-08-09T12:00:00Z",
+          "period_start_ts": 1786276800,
+          "sha": "e4d4ea50dbe9da598fe355feea4421b30171827c",
+          "short": "e4d4ea50",
+          "state": "2026-08-12T03:50:24Z",
+          "state_ts": 1786506624,
+          "tree_sha": "756d3e7df25673f6b8796fc644ebacf7f622f9d7"
+        },
+        {
+          "commits": 16,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 32660,
+              "files": 5,
+              "loc": 1520,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 23476,
+            "ci_workflows": 0,
+            "dir_depth_max": 2,
+            "direct_deps": 1,
+            "docs_bytes": 8260,
+            "files": 28,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 3420,
+            "loc": 2005,
+            "readme_bytes": 1340,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 460
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-08-23T12:00:00Z",
+          "period_end_ts": 1787486400,
+          "period_start": "2026-08-16T12:00:00Z",
+          "period_start_ts": 1786881600,
+          "sha": "6f33baa26c1f5b5b7f179d446d35f16fa3ed4727",
+          "short": "6f33baa2",
+          "state": "2026-08-19T03:50:24Z",
+          "state_ts": 1787111424,
+          "tree_sha": "ee1df7e6b24e9e35204b349bc5b64a4d0362d252"
+        },
+        {
+          "commits": 27,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 32971,
+              "files": 6,
+              "loc": 1537,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 25027,
+            "ci_workflows": 1,
+            "dir_depth_max": 3,
+            "direct_deps": 2,
+            "docs_bytes": 8361,
+            "files": 31,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3457,
+            "loc": 2034,
+            "readme_bytes": 1349,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 467
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-08-30T12:00:00Z",
+          "period_end_ts": 1788091200,
+          "period_start": "2026-08-23T12:00:00Z",
+          "period_start_ts": 1787486400,
+          "sha": "ff1e6875d2307ab4f9e22cbd0eb2388e70b44542",
+          "short": "ff1e6875",
+          "state": "2026-08-26T03:50:24Z",
+          "state_ts": 1787716224,
+          "tree_sha": "72c40eda01dbfea0829ae93838a402939f509673"
+        },
+        {
+          "commits": 7,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 33282,
+              "files": 7,
+              "loc": 1554,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 26578,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 8462,
+            "files": 34,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3494,
+            "loc": 2063,
+            "readme_bytes": 1358,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 474
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-06T12:00:00Z",
+          "period_end_ts": 1788696000,
+          "period_start": "2026-08-30T12:00:00Z",
+          "period_start_ts": 1788091200,
+          "sha": "7ca4b98d7d7dc9935b17044e6c2ad0df512aa4ed",
+          "short": "7ca4b98d",
+          "state": "2026-09-02T03:50:24Z",
+          "state_ts": 1788321024,
+          "tree_sha": "06fd64465c8aec55c5a13d53c41d276e711eed9a"
+        },
+        {
+          "commits": 18,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 33593,
+              "files": 5,
+              "loc": 1571,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 28129,
+            "ci_workflows": 3,
+            "dir_depth_max": 2,
+            "direct_deps": 4,
+            "docs_bytes": 8563,
+            "files": 37,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 3531,
+            "loc": 2092,
+            "readme_bytes": 1367,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 481
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-13T12:00:00Z",
+          "period_end_ts": 1789300800,
+          "period_start": "2026-09-06T12:00:00Z",
+          "period_start_ts": 1788696000,
+          "sha": "d93d3143d99be2507acc75c2c2bdd54b2e4ad811",
+          "short": "d93d3143",
+          "state": "2026-09-09T03:50:24Z",
+          "state_ts": 1788925824,
+          "tree_sha": "ec97b8815f83a5d64939675209b76f8ca8931a3d"
+        },
+        {
+          "commits": 29,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 33904,
+              "files": 6,
+              "loc": 1588,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 29680,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 5,
+            "docs_bytes": 8664,
+            "files": 40,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3568,
+            "loc": 2121,
+            "readme_bytes": 1376,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 488
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-20T12:00:00Z",
+          "period_end_ts": 1789905600,
+          "period_start": "2026-09-13T12:00:00Z",
+          "period_start_ts": 1789300800,
+          "sha": "d081c26ee6af006638ad91bc49a4ac62588e6004",
+          "short": "d081c26e",
+          "state": "2026-09-16T03:50:24Z",
+          "state_ts": 1789530624,
+          "tree_sha": "9713354e1845f333cd65939241afa6941244d021"
+        },
+        {
+          "commits": 9,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 34215,
+              "files": 7,
+              "loc": 1605,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 31231,
+            "ci_workflows": 1,
+            "dir_depth_max": 4,
+            "direct_deps": 1,
+            "docs_bytes": 8765,
+            "files": 43,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 3605,
+            "loc": 2150,
+            "readme_bytes": 1385,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 495
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-27T12:00:00Z",
+          "period_end_ts": 1790510400,
+          "period_start": "2026-09-20T12:00:00Z",
+          "period_start_ts": 1789905600,
+          "sha": "df56ad554148f13b799631a5d9713954094a3073",
+          "short": "df56ad55",
+          "state": "2026-09-23T03:50:24Z",
+          "state_ts": 1790135424,
+          "tree_sha": "99b996d9d6600dab7a436a7ec5443c75b2e6cb49"
+        },
+        {
+          "commits": 20,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 34526,
+              "files": 5,
+              "loc": 1622,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 32782,
+            "ci_workflows": 2,
+            "dir_depth_max": 2,
+            "direct_deps": 2,
+            "docs_bytes": 8866,
+            "files": 46,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3642,
+            "loc": 2179,
+            "readme_bytes": 1394,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 502
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-04T12:00:00Z",
+          "period_end_ts": 1791115200,
+          "period_start": "2026-09-27T12:00:00Z",
+          "period_start_ts": 1790510400,
+          "sha": "2c55fbb23e8398b1465c8540ad82718661944323",
+          "short": "2c55fbb2",
+          "state": "2026-09-30T03:50:24Z",
+          "state_ts": 1790740224,
+          "tree_sha": "37db83aed170d22af989d8306d85d1b45bc44d61"
+        },
+        {
+          "commits": 31,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 34837,
+              "files": 6,
+              "loc": 1639,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 13653,
+            "ci_workflows": 3,
+            "dir_depth_max": 3,
+            "direct_deps": 3,
+            "docs_bytes": 8967,
+            "files": 9,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3679,
+            "loc": 2208,
+            "readme_bytes": 1403,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 509
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-11T12:00:00Z",
+          "period_end_ts": 1791720000,
+          "period_start": "2026-10-04T12:00:00Z",
+          "period_start_ts": 1791115200,
+          "sha": "8670a26621d0b8cfb16a53325c01ca99ebdc71ea",
+          "short": "8670a266",
+          "state": "2026-10-07T03:50:24Z",
+          "state_ts": 1791345024,
+          "tree_sha": "5f40215a706c6b06426dd877b670b95728269b30"
+        },
+        {
+          "commits": 11,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 35148,
+              "files": 7,
+              "loc": 1656,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 15204,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 4,
+            "docs_bytes": 9068,
+            "files": 12,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3716,
+            "loc": 2237,
+            "readme_bytes": 1412,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 516
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T12:00:00Z",
+          "period_end_ts": 1792324800,
+          "period_start": "2026-10-11T12:00:00Z",
+          "period_start_ts": 1791720000,
+          "sha": "5f54d52392d9d5869aec4e0e784a4a180279224d",
+          "short": "5f54d523",
+          "state": "2026-10-14T03:50:24Z",
+          "state_ts": 1791949824,
+          "tree_sha": "8424eb25ce9cac5b917170b598fd411005b87445"
+        },
+        {
+          "commits": 22,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 35459,
+              "files": 5,
+              "loc": 1673,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 16755,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 5,
+            "docs_bytes": 9169,
+            "files": 15,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3753,
+            "loc": 2266,
+            "readme_bytes": 1421,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 523
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-25T12:00:00Z",
+          "period_end_ts": 1792929600,
+          "period_start": "2026-10-18T12:00:00Z",
+          "period_start_ts": 1792324800,
+          "sha": "bb510db8bd665ed9b0be39a5787b2ada0776d19e",
+          "short": "bb510db8",
+          "state": "2026-10-21T03:50:24Z",
+          "state_ts": 1792554624,
+          "tree_sha": "0a8fb9c11e57a8a836ac0a6e9e8b616eddb02d6b"
+        },
+        {
+          "commits": 2,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 35770,
+              "files": 6,
+              "loc": 1690,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 18306,
+            "ci_workflows": 2,
+            "dir_depth_max": 3,
+            "direct_deps": 1,
+            "docs_bytes": 9270,
+            "files": 18,
+            "generated_files": 1,
+            "has_agents_md": true,
+            "largest_file_bytes": 3790,
+            "loc": 2295,
+            "readme_bytes": 1430,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 530
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-01T12:00:00Z",
+          "period_end_ts": 1793534400,
+          "period_start": "2026-10-25T12:00:00Z",
+          "period_start_ts": 1792929600,
+          "sha": "4df3604f4d3eae177a546289223f86951fcfeb63",
+          "short": "4df3604f",
+          "state": "2026-10-28T03:50:24Z",
+          "state_ts": 1793159424,
+          "tree_sha": "0caceace97471c4c8d0a1d35c0eeca2b579af7aa"
+        },
+        {
+          "commits": 13,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 36081,
+              "files": 7,
+              "loc": 1707,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 19857,
+            "ci_workflows": 3,
+            "dir_depth_max": 4,
+            "direct_deps": 2,
+            "docs_bytes": 9371,
+            "files": 21,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3827,
+            "loc": 2324,
+            "readme_bytes": 1439,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 537
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-08T12:00:00Z",
+          "period_end_ts": 1794139200,
+          "period_start": "2026-11-01T12:00:00Z",
+          "period_start_ts": 1793534400,
+          "sha": "47d794fa358de7194e93cef90b1d1404cd3aef82",
+          "short": "47d794fa",
+          "state": "2026-11-04T03:50:24Z",
+          "state_ts": 1793764224,
+          "tree_sha": "32e895c5bcdab2cd62df4e85923cede8a3d9500f"
+        },
+        {
+          "commits": 24,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 36392,
+              "files": 5,
+              "loc": 1724,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 21408,
+            "ci_workflows": 0,
+            "dir_depth_max": 2,
+            "direct_deps": 3,
+            "docs_bytes": 9472,
+            "files": 24,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3864,
+            "loc": 2353,
+            "readme_bytes": 1448,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 544
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-15T12:00:00Z",
+          "period_end_ts": 1794744000,
+          "period_start": "2026-11-08T12:00:00Z",
+          "period_start_ts": 1794139200,
+          "sha": "7b793775d04489b255ec94b9fa67a04e16e57865",
+          "short": "7b793775",
+          "state": "2026-11-11T03:50:24Z",
+          "state_ts": 1794369024,
+          "tree_sha": "0fa6349ff8ac3693cab98cfcf6d8edb268fc0498"
+        },
+        {
+          "commits": 4,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 36703,
+              "files": 6,
+              "loc": 1741,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 22959,
+            "ci_workflows": 1,
+            "dir_depth_max": 3,
+            "direct_deps": 4,
+            "docs_bytes": 9573,
+            "files": 27,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3901,
+            "loc": 2382,
+            "readme_bytes": 1457,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 551
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-22T12:00:00Z",
+          "period_end_ts": 1795348800,
+          "period_start": "2026-11-15T12:00:00Z",
+          "period_start_ts": 1794744000,
+          "sha": "b967364d7ad46defd5a2fdc43d11ad3627cbb96b",
+          "short": "b967364d",
+          "state": "2026-11-18T03:50:24Z",
+          "state_ts": 1794973824,
+          "tree_sha": "6992dca0dbaa139c1ff1e4b83bc9caabb76d10de"
+        },
+        {
+          "commits": 15,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 37014,
+              "files": 7,
+              "loc": 1758,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 24510,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 5,
+            "docs_bytes": 9674,
+            "files": 30,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3938,
+            "loc": 2411,
+            "readme_bytes": 1466,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 558
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-29T12:00:00Z",
+          "period_end_ts": 1795953600,
+          "period_start": "2026-11-22T12:00:00Z",
+          "period_start_ts": 1795348800,
+          "sha": "0d6e2226089908c18b50ae0378a284e456d74deb",
+          "short": "0d6e2226",
+          "state": "2026-11-25T03:50:24Z",
+          "state_ts": 1795578624,
+          "tree_sha": "3e9cafba9f9f9df2bbc79cb8f95950a966ab80a4"
+        },
+        {
+          "commits": 26,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 37325,
+              "files": 5,
+              "loc": 1775,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 26061,
+            "ci_workflows": 3,
+            "dir_depth_max": 2,
+            "direct_deps": 1,
+            "docs_bytes": 9775,
+            "files": 33,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 3975,
+            "loc": 2440,
+            "readme_bytes": 1475,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 565
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T12:00:00Z",
+          "period_end_ts": 1796558400,
+          "period_start": "2026-11-29T12:00:00Z",
+          "period_start_ts": 1795953600,
+          "sha": "0db91707e4dfb6394b1a2b3dd757328add2b95f8",
+          "short": "0db91707",
+          "state": "2026-12-02T03:50:24Z",
+          "state_ts": 1796183424,
+          "tree_sha": "b2270c00b9307997fa77b2b427b342b9c48fdd67"
+        },
+        {
+          "commits": 6,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 37636,
+              "files": 6,
+              "loc": 1792,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 27612,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 2,
+            "docs_bytes": 9876,
+            "files": 36,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 4012,
+            "loc": 2469,
+            "readme_bytes": 1484,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 572
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-07T05:19:59Z",
+          "period_end_ts": 1796620799,
+          "period_start": "2026-12-06T12:00:00Z",
+          "period_start_ts": 1796558400,
+          "sha": "4e29f96721ce22747b61320c79a6df30b333c36c",
+          "short": "4e29f967",
+          "state": "2026-12-06T20:39:59Z",
+          "state_ts": 1796589599,
+          "tree_sha": "6e5f08442174b5eb540f24ae1f8565640139a836"
+        }
+      ],
+      "label": "7d",
+      "seconds": 604800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 7,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 14000,
+              "files": 5,
+              "loc": 500,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 13136,
+            "ci_workflows": 0,
+            "dir_depth_max": 2,
+            "direct_deps": 1,
+            "docs_bytes": 2200,
+            "files": 8,
+            "generated_files": 1,
+            "has_agents_md": true,
+            "largest_file_bytes": 1200,
+            "loc": 265,
+            "readme_bytes": 800,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 40
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-07-22T12:00:00Z",
+          "period_end_ts": 1753185600,
+          "period_start": "2025-06-22T12:00:00Z",
+          "period_start_ts": 1750593600,
+          "sha": "3ae29c73afb2d868c97ecd7cc17ab0d746ef9439",
+          "short": "3ae29c73",
+          "state": "2025-07-03T21:36:00Z",
+          "state_ts": 1751578560,
+          "tree_sha": "3913474228263cf53883140f0688df202a9270aa"
+        },
+        {
+          "commits": 18,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 14311,
+              "files": 6,
+              "loc": 517,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 14687,
+            "ci_workflows": 1,
+            "dir_depth_max": 3,
+            "direct_deps": 2,
+            "docs_bytes": 2301,
+            "files": 11,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1237,
+            "loc": 294,
+            "readme_bytes": 809,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 47
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-08-21T12:00:00Z",
+          "period_end_ts": 1755777600,
+          "period_start": "2025-07-22T12:00:00Z",
+          "period_start_ts": 1753185600,
+          "sha": "69dfe7576d641b232f49865ba4ded0049b287e44",
+          "short": "69dfe757",
+          "state": "2025-08-02T21:36:00Z",
+          "state_ts": 1754170560,
+          "tree_sha": "6489bf61a8a4b64f253baf2c358379bd0cdaa321"
+        },
+        {
+          "commits": 29,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 14622,
+              "files": 7,
+              "loc": 534,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 16238,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 2402,
+            "files": 14,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1274,
+            "loc": 323,
+            "readme_bytes": 818,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 54
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2025-09-20T12:00:00Z",
+          "period_end_ts": 1758369600,
+          "period_start": "2025-08-21T12:00:00Z",
+          "period_start_ts": 1755777600,
+          "sha": "ad9c9f6119892072889350dad9434e4395202040",
+          "short": "ad9c9f61",
+          "state": "2025-09-01T21:36:00Z",
+          "state_ts": 1756762560,
+          "tree_sha": "04e6418e6132e3913f76f2cd84b2c4b71737dc31"
+        },
+        {
+          "commits": 11,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 15866,
+              "files": 5,
+              "loc": 602,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 22442,
+            "ci_workflows": 2,
+            "dir_depth_max": 2,
+            "direct_deps": 2,
+            "docs_bytes": 2806,
+            "files": 26,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1422,
+            "loc": 439,
+            "readme_bytes": 854,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 82
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-01-18T12:00:00Z",
+          "period_end_ts": 1768737600,
+          "period_start": "2025-12-19T12:00:00Z",
+          "period_start_ts": 1766145600,
+          "sha": "71c03b202ffd29d363abf03f472cf461df0f58a3",
+          "short": "71c03b20",
+          "state": "2025-12-30T21:36:00Z",
+          "state_ts": 1767130560,
+          "tree_sha": "8f49852cbf45a974e9e1d9d14354ee17ec77f43a"
+        },
+        {
+          "commits": 22,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 16177,
+              "files": 6,
+              "loc": 619,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 23993,
+            "ci_workflows": 3,
+            "dir_depth_max": 3,
+            "direct_deps": 3,
+            "docs_bytes": 2907,
+            "files": 29,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1459,
+            "loc": 468,
+            "readme_bytes": 863,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 89
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-02-17T12:00:00Z",
+          "period_end_ts": 1771329600,
+          "period_start": "2026-01-18T12:00:00Z",
+          "period_start_ts": 1768737600,
+          "sha": "54c5c6f0f3a9632670f313c791dfe44d36c68349",
+          "short": "54c5c6f0",
+          "state": "2026-01-29T21:36:00Z",
+          "state_ts": 1769722560,
+          "tree_sha": "6f6fdc358986d29d38278b50987a66d6d6310ef3"
+        },
+        {
+          "commits": 2,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 16488,
+              "files": 7,
+              "loc": 636,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 25544,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 4,
+            "docs_bytes": 3008,
+            "files": 32,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1496,
+            "loc": 497,
+            "readme_bytes": 872,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 96
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-03-19T12:00:00Z",
+          "period_end_ts": 1773921600,
+          "period_start": "2026-02-17T12:00:00Z",
+          "period_start_ts": 1771329600,
+          "sha": "7cb76e0b3cb1bd0c6269a8fe8fa6f128ac3a40ec",
+          "short": "7cb76e0b",
+          "state": "2026-02-28T21:36:00Z",
+          "state_ts": 1772314560,
+          "tree_sha": "4a4eb48465f15278ad4c6be74b66dae83273ae39"
+        },
+        {
+          "commits": 13,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 16799,
+              "files": 5,
+              "loc": 653,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 27095,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 5,
+            "docs_bytes": 3109,
+            "files": 35,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1533,
+            "loc": 526,
+            "readme_bytes": 881,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 103
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-04-18T12:00:00Z",
+          "period_end_ts": 1776513600,
+          "period_start": "2026-03-19T12:00:00Z",
+          "period_start_ts": 1773921600,
+          "sha": "bfa547a592e9f4597b443bf6e845f15654a3d578",
+          "short": "bfa547a5",
+          "state": "2026-03-30T21:36:00Z",
+          "state_ts": 1774906560,
+          "tree_sha": "36359756e2399aefbc6c6786aa57bd627cf77934"
+        },
+        {
+          "commits": 24,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 17110,
+              "files": 6,
+              "loc": 670,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 28646,
+            "ci_workflows": 2,
+            "dir_depth_max": 3,
+            "direct_deps": 1,
+            "docs_bytes": 3210,
+            "files": 38,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 1570,
+            "loc": 555,
+            "readme_bytes": 890,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 110
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-05-18T12:00:00Z",
+          "period_end_ts": 1779105600,
+          "period_start": "2026-04-18T12:00:00Z",
+          "period_start_ts": 1776513600,
+          "sha": "ad26a3c0c6d0165803a80ef2172c888c6ae7a65d",
+          "short": "ad26a3c0",
+          "state": "2026-04-29T21:36:00Z",
+          "state_ts": 1777498560,
+          "tree_sha": "6c0b51f70548be7d86ff9246545f2e96da81f3a3"
+        },
+        {
+          "commits": 4,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 17421,
+              "files": 7,
+              "loc": 687,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 30197,
+            "ci_workflows": 3,
+            "dir_depth_max": 4,
+            "direct_deps": 2,
+            "docs_bytes": 3311,
+            "files": 41,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1607,
+            "loc": 584,
+            "readme_bytes": 899,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 117
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-06-17T12:00:00Z",
+          "period_end_ts": 1781697600,
+          "period_start": "2026-05-18T12:00:00Z",
+          "period_start_ts": 1779105600,
+          "sha": "c75dfda3a5ebb25b4a597fb39dfcb59f82357d6c",
+          "short": "c75dfda3",
+          "state": "2026-05-29T21:36:00Z",
+          "state_ts": 1780090560,
+          "tree_sha": "5037a6cfb4988ed35c1f0e7ec2817d4fcbc5e4e5"
+        },
+        {
+          "commits": 15,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 17732,
+              "files": 5,
+              "loc": 704,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 31748,
+            "ci_workflows": 0,
+            "dir_depth_max": 2,
+            "direct_deps": 3,
+            "docs_bytes": 3412,
+            "files": 44,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1644,
+            "loc": 613,
+            "readme_bytes": 908,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 124
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-07-17T12:00:00Z",
+          "period_end_ts": 1784289600,
+          "period_start": "2026-06-17T12:00:00Z",
+          "period_start_ts": 1781697600,
+          "sha": "3f67b5faf728e0f380fc2a4330ff6652ee37cfa5",
+          "short": "3f67b5fa",
+          "state": "2026-06-28T21:36:00Z",
+          "state_ts": 1782682560,
+          "tree_sha": "e33a1c2cf240946b972b62729d26b37771918e24"
+        },
+        {
+          "commits": 26,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 18043,
+              "files": 6,
+              "loc": 721,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 33299,
+            "ci_workflows": 1,
+            "dir_depth_max": 3,
+            "direct_deps": 4,
+            "docs_bytes": 3513,
+            "files": 47,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1681,
+            "loc": 642,
+            "readme_bytes": 917,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 131
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-08-16T12:00:00Z",
+          "period_end_ts": 1786881600,
+          "period_start": "2026-07-17T12:00:00Z",
+          "period_start_ts": 1784289600,
+          "sha": "f5764c2018dd13685607ecff888bc4284b0c53dd",
+          "short": "f5764c20",
+          "state": "2026-07-28T21:36:00Z",
+          "state_ts": 1785274560,
+          "tree_sha": "da11817807a1ffa6493dd6238825627347a3d7f2"
+        },
+        {
+          "commits": 6,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 18354,
+              "files": 7,
+              "loc": 738,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 14170,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 5,
+            "docs_bytes": 3614,
+            "files": 10,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1718,
+            "loc": 671,
+            "readme_bytes": 926,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 138
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-15T12:00:00Z",
+          "period_end_ts": 1789473600,
+          "period_start": "2026-08-16T12:00:00Z",
+          "period_start_ts": 1786881600,
+          "sha": "352be12955c63ba16312581c7aa3896b7a30ed56",
+          "short": "352be129",
+          "state": "2026-08-27T21:36:00Z",
+          "state_ts": 1787866560,
+          "tree_sha": "fb71fbc04bf6a07f9b23bbf369592b1bc496bf5f"
+        },
+        {
+          "commits": 17,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 18665,
+              "files": 5,
+              "loc": 755,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 15721,
+            "ci_workflows": 3,
+            "dir_depth_max": 2,
+            "direct_deps": 1,
+            "docs_bytes": 3715,
+            "files": 13,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 1755,
+            "loc": 700,
+            "readme_bytes": 935,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 145
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-15T12:00:00Z",
+          "period_end_ts": 1792065600,
+          "period_start": "2026-09-15T12:00:00Z",
+          "period_start_ts": 1789473600,
+          "sha": "03f809199d50e6a72a9b1c609d485b3626de7086",
+          "short": "03f80919",
+          "state": "2026-09-26T21:36:00Z",
+          "state_ts": 1790458560,
+          "tree_sha": "784766a91118f74f30fa9a61e94dbfbf0f9680dc"
+        },
+        {
+          "commits": 28,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 18976,
+              "files": 6,
+              "loc": 772,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 17272,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 2,
+            "docs_bytes": 3816,
+            "files": 16,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1792,
+            "loc": 729,
+            "readme_bytes": 944,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 1,
+              "loc": 152
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-14T12:00:00Z",
+          "period_end_ts": 1794657600,
+          "period_start": "2026-10-15T12:00:00Z",
+          "period_start_ts": 1792065600,
+          "sha": "d5c04fef9a424d926bb749fb905c4d56b5cc4874",
+          "short": "d5c04fef",
+          "state": "2026-10-26T21:36:00Z",
+          "state_ts": 1793050560,
+          "tree_sha": "88fbade308a94b99b3afca51a94d912ea5efc0ff"
+        },
+        {
+          "commits": 8,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 19287,
+              "files": 7,
+              "loc": 789,
+              "name": "Go"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 2,
+            "bytes": 18823,
+            "ci_workflows": 1,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 3917,
+            "files": 19,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1829,
+            "loc": 758,
+            "readme_bytes": 953,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 159
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-07T05:19:59Z",
+          "period_end_ts": 1796620799,
+          "period_start": "2026-11-14T12:00:00Z",
+          "period_start_ts": 1794657600,
+          "sha": "6f1ecba40e07b37136658d660e45b1a48ba4d0ce",
+          "short": "6f1ecba4",
+          "state": "2026-11-25T21:36:00Z",
+          "state_ts": 1795642560,
+          "tree_sha": "13012701dc85fd6062d5273d4ba3fbbd8d59d584"
+        }
+      ],
+      "label": "30d",
+      "seconds": 2592000
+    }
+  ],
+  "tool_version": "0.0.4"
+}

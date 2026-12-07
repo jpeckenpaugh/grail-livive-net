@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Crawl the first N public, non-fork repositories for an account.
+"""Crawl a cohort of public repositories into the GRAIL index.
+
+Cohort selection:
+  * ``--cohort-file`` reads an explicit, ordered list of repo URLs (comments and
+    blank lines allowed) and is the v0.0.4 ecosystem path;
+  * otherwise the legacy account cohort is selected from the GitHub API
+    (oldest public non-fork repos first), which remains the fallback.
 
 Network policy:
-  * one GitHub API request cohort (public repo list, no auth needed);
+  * at most one GitHub API listing (for cohort size metadata), no auth needed;
   * one full local bare clone per repo, cached under --cache;
   * zero re-fetches across resolutions.
 """
@@ -35,7 +41,7 @@ def fetch_public_repos(account: str) -> list[dict]:
             url,
             headers={
                 "Accept": "application/vnd.github+json",
-                "User-Agent": "grail-crawler/0.0.3",
+                "User-Agent": "grail-crawler/0.0.4",
             },
         )
         with urllib.request.urlopen(req, timeout=30) as resp:
@@ -49,18 +55,77 @@ def fetch_public_repos(account: str) -> list[dict]:
     return repos
 
 
+def read_cohort_file(path: str | Path) -> list[gitio.RepoRef]:
+    """Read an ordered repo-URL list, dropping blank/comment lines and duplicates."""
+    refs: list[gitio.RepoRef] = []
+    seen: set[str] = set()
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        entry = line.strip()
+        if not entry or entry.startswith("#"):
+            continue
+        ref = gitio.parse_repo_url(entry)
+        if ref.url in seen:
+            print(f"warning: duplicate cohort entry ignored: {ref.url}", file=sys.stderr)
+            continue
+        seen.add(ref.url)
+        refs.append(ref)
+    return refs
+
+
+def fetch_size_map(account: str) -> dict[str, int]:
+    """Best-effort repo size (KB) keyed by url, used only for the cohort size cap."""
+    try:
+        raw = fetch_public_repos(account)
+    except Exception as exc:  # noqa: BLE001 - size metadata is optional
+        print(f"warning: could not fetch size metadata ({exc}); cap not applied",
+              file=sys.stderr)
+        return {}
+    return {
+        gitio.RepoRef("github.com", r["owner"]["login"], r["name"]).url: int(r.get("size") or 0)
+        for r in raw
+        if not r["private"] and not r["fork"]
+    }
+
+
+def _print_edge_counts(conn, counts: dict[str, int] | None = None) -> None:
+    if counts is not None:
+        total = sum(counts.values())
+        detail = ", ".join(f"{k}={v}" for k, v in sorted(counts.items()) if v)
+        print(f"edges: {total}" + (f" ({detail})" if detail else ""))
+    tables = {
+        row[0]
+        for row in conn.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN ('edge', 'edges')"
+        )
+    }
+    table = "edge" if "edge" in tables else ("edges" if "edges" in tables else None)
+    if table is None:
+        print("edges: table absent (nothing to count)")
+        return
+    cols = {row[1] for row in conn.execute(f"PRAGMA table_info({table})")}
+    if "dst_repo_id" in cols:
+        external = conn.execute(
+            f"SELECT COUNT(*) FROM {table} WHERE dst_repo_id IS NULL"
+        ).fetchone()[0]
+        if external:
+            print(f"edges: {external} external own-repo target(s) outside the catalog")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--account", default="jpeckenpaugh")
-    ap.add_argument("--limit", type=int, default=10)
-    ap.add_argument("--horizon", default="2026-11-06T23:59:59Z")
+    ap.add_argument("--cohort-file", default=None,
+                    help="ordered repo-URL file; overrides API cohort selection")
+    ap.add_argument("--limit", type=int, default=10,
+                    help="API cohort only; ignored when --cohort-file is given")
+    ap.add_argument("--horizon", default="2026-12-06T23:59:59Z")
     ap.add_argument("--db", default="build/grail.db")
     ap.add_argument("--cache", default="build/cache")
     ap.add_argument("--resolutions", default=DEFAULT_RESOLUTIONS)
     ap.add_argument("--export", default="web/data")
     ap.add_argument("--reports-dir", default="docs/repos")
     ap.add_argument("--max-size-kb", type=int, default=100_000,
-                    help="skip repos larger than this (KB) for the first cohort")
+                    help="skip repos larger than this (KB); 0 disables the cap")
     ap.add_argument("--fresh", action="store_true", help="delete an existing DB first")
     ap.add_argument("--refresh", action="store_true", help="fetch existing clones")
     args = ap.parse_args()
@@ -69,23 +134,55 @@ def main() -> int:
     if args.fresh and db_path.exists():
         db_path.unlink()
 
-    raw = fetch_public_repos(args.account)
-    public = [r for r in raw if not r["private"] and not r["fork"]]
-    public.sort(key=lambda r: (r["created_at"], r["name"]))
-    in_size = [r for r in public if int(r.get("size") or 0) <= args.max_size_kb]
-    skipped = [r for r in public if int(r.get("size") or 0) > args.max_size_kb]
-    cohort = in_size[: args.limit]
+    # entries are (ref, api_size_kb_or_None); the cap is applied per entry.
+    entries: list[tuple[gitio.RepoRef, int | None]] = []
+    skipped: list[tuple[str, int]] = []
 
-    if len(cohort) < args.limit:
-        print(f"warning: only {len(cohort)} repos under the size cap", file=sys.stderr)
+    if args.cohort_file:
+        refs = read_cohort_file(args.cohort_file)
+        sizes = fetch_size_map(args.account) if args.max_size_kb > 0 else {}
+        for ref in refs:
+            size = sizes.get(ref.url)
+            if args.max_size_kb > 0 and size is not None and size > args.max_size_kb:
+                skipped.append((ref.url, size))
+                continue
+            entries.append((ref, size))
+        print(f"cohort file: {args.cohort_file}")
+        cap = "no cap" if args.max_size_kb <= 0 else f"under {args.max_size_kb} KB"
+        print(f"repo URLs: {len(refs)}  {cap}: {len(entries)}")
+    else:
+        raw = fetch_public_repos(args.account)
+        public = [r for r in raw if not r["private"] and not r["fork"]]
+        public.sort(key=lambda r: (r["created_at"], r["name"]))
+        if args.max_size_kb > 0:
+            in_size = [r for r in public if int(r.get("size") or 0) <= args.max_size_kb]
+        else:
+            in_size = list(public)
+        skipped = [
+            (r["name"], int(r.get("size") or 0))
+            for r in public
+            if args.max_size_kb > 0 and int(r.get("size") or 0) > args.max_size_kb
+        ]
+        cohort = in_size[: args.limit]
+        if len(cohort) < args.limit:
+            print(f"warning: only {len(cohort)} repos under the size cap", file=sys.stderr)
+        entries = [
+            (gitio.RepoRef("github.com", r["owner"]["login"], r["name"]), int(r.get("size") or 0))
+            for r in cohort
+        ]
+        print(f"account: {args.account}")
+        cap = "no cap" if args.max_size_kb <= 0 else f"under {args.max_size_kb} KB"
+        print(f"public non-forks: {len(public)}  {cap}: {len(in_size)}")
 
-    print(f"account: {args.account}")
-    print(f"public non-forks: {len(public)}  under {args.max_size_kb} KB: {len(in_size)}")
     if skipped:
-        print("skipped by size: " + ", ".join(f"{r['name']} ({r['size']} KB)" for r in skipped[:5]))
-    print("cohort (oldest first):")
-    for i, r in enumerate(cohort, 1):
-        print(f"  {i:2d}. {r['created_at'][:10]}  {r['name']:<28} {r['size']:>7} KB")
+        shown = ", ".join(f"{url} ({size} KB)" for url, size in skipped[:10])
+        more = "" if len(skipped) <= 10 else f", ... (+{len(skipped) - 10} more)"
+        print("skipped by size: " + shown + more)
+    cohort_label = "cohort-file order" if args.cohort_file else "oldest first"
+    print(f"cohort ({cohort_label}):")
+    for i, (ref, size) in enumerate(entries, 1):
+        size_label = f"{size:>7} KB" if size is not None else "    unknown"
+        print(f"  {i:2d}. {ref.url:<45} {size_label}")
 
     conn = db.init_db(db_path)
     horizon_ts = db.iso_to_epoch(args.horizon)
@@ -99,8 +196,7 @@ def main() -> int:
     failures: list[tuple[str, str]] = []
     ok: list[tuple[str, int, int]] = []
 
-    for r in cohort:
-        ref = gitio.RepoRef("github.com", r["owner"]["login"], r["name"])
+    for ref, _size in entries:
         try:
             repo_id, n_commits = indexer.ingest(
                 conn, ref, cache, horizon_ts, run_id, refresh=args.refresh
@@ -123,6 +219,16 @@ def main() -> int:
 
     db.finish_run(conn, run_id, "partial" if failures else "ok")
     conn.commit()
+
+    # Cross-repo edges are extracted at the latest 7d anchor (the horizon state).
+    try:
+        from grail import edges
+    except ImportError as exc:  # another track supplies grail.edges
+        print(f"warning: edge extraction unavailable ({exc})", file=sys.stderr)
+    else:
+        counts = edges.build_all(conn, cache, 604800)
+        conn.commit()
+        _print_edge_counts(conn, counts)
 
     errors = verify.check(conn)
     if errors:

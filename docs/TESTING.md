@@ -1,4 +1,4 @@
-# Testing GRAIL v0.0.3
+# Testing GRAIL v0.0.4
 
 This document covers the automated suite, the deterministic site build, local
 preview, live-site checks, export hash verification, inspection of the SQLite
@@ -17,7 +17,8 @@ git --version
 the Python standard library only — there is nothing to `pip install`.
 
 Network access is required by the integration test and by `make web`, because both
-clone the 10-repo cohort (`make web`) or `nexttext` (`make test`).
+clone repositories (`make web` clones the ecosystem cohort; `make test` clones
+`nexttext`).
 
 ## 1. Automated tests — `make test`
 
@@ -26,12 +27,11 @@ make test
 ```
 
 This runs `python3.14 -m unittest discover -s tests -v` with `PYTHONPATH=src`.
+The exact test count is whatever the run reports; do not hardcode it here.
 
-The suite contains **at least 11 tests** (the v0.0.3 tree currently runs 22):
-
-- `tests/test_sessionize.py` — 3 pure unit tests for gap/burst boundaries, the
+- `tests/test_sessionize.py` — pure unit tests for gap/burst boundaries, the
   `nexttext` shape, and period tiling. These never touch the network.
-- `tests/test_nexttext.py` — 8 integration tests covering commit count, the
+- `tests/test_nexttext.py` — integration tests covering commit count, the
   resolution curve (4 anchors at 1d, 3 at 2d, 2 at 7d), as-of dormancy, golden
   anchor fixtures, `verify`, report generation, fingerprint stability, and
   corruption detection.
@@ -49,7 +49,7 @@ GRAIL_OFFLINE=1 make test
 ```
 
 The integration classes are decorated with `@unittest.skipIf(GRAIL_OFFLINE == "1")`, so
-this runs the 3 unit tests and reports the network-backed tests as skipped. Use it
+this runs only the unit tests and reports the network-backed tests as skipped. Use it
 on a plane or when GitHub is unavailable; it is not a substitute for the full suite
 in CI.
 
@@ -62,15 +62,20 @@ make web
 The target is intentionally destructive and starts from a clean `build/`:
 
 1. `rm -rf build`
-2. `scripts/crawl_first_public.py` — one GitHub API request selects the first 10
-   public non-fork repos by creation (100 MB cap).
+2. `scripts/crawl_first_public.py --cohort-file cohorts/ecosystem-2026-12-06.txt`
+   — reads the 26 ordered repo URLs (comments/duplicates skipped); the size cap
+   (`--max-size-kb`, default 100,000 KB, `0` disables) drops oversized entries and
+   prints them.
 3. One **full bare clone per repo** into `build/cache/`; no refetch per resolution.
-4. Ingest each repo at horizon `2026-11-06T23:59:59Z`.
+4. Ingest each repo at horizon `2026-12-06T23:59:59Z`, with per-repo failure
+   isolation and a commit per repo.
 5. Index at **3600s, 86400s, 172800s, 604800s, 2592000s, 7776000s**
-   (1h, 1d, 2d, 7d, 30d, 90d).
-6. `grail verify` — check invariants; prints `OK fingerprint=<64 hex>`.
-7. `grail export` — write `web/data/` for all 10 repos.
-8. Per-repo reports — regenerate `docs/repos/<slug>.md`.
+   (1h, 1d, 2d, 7d, 30d, 90d) using the per-(repo, SHA) metric cache.
+6. `edges.build_all(conn, cache, 604800)` — extract cross-repo edges at the latest
+   7d anchor; the crawler prints internal and external own-repo counts.
+7. `grail verify` — check invariants; prints `OK fingerprint=<64 hex>`.
+8. `grail export` — write `web/data/` (manifest, `graph.json`, per-repo files).
+9. Per-repo reports — regenerate `docs/repos/<slug>.md`.
 
 Files produced or refreshed:
 
@@ -78,14 +83,19 @@ Files produced or refreshed:
 |---|---|
 | `build/grail.db` | SQLite index (not committed; `build/` is ignored) |
 | `build/cache/<owner>__<name>.git` | local bare clones (not committed) |
-| `web/data/manifest.json` | export index: 10 repos, horizon, resolutions, sha256, bytes, fingerprint |
-| `web/data/repos/<slug>.json` | one repo export: anchors, metrics, languages, commits |
+| `web/data/manifest.json` | export index: repos, horizon, resolutions, sha256, bytes, fingerprint |
+| `web/data/graph.json` | ecosystem nodes and typed edges |
+| `web/data/repos/<slug>.json` | one repo export: anchors, metrics, languages, commits, references |
 | `docs/repos/<slug>.md` | generated markdown report per repo (committed) |
 
 The export is deterministic. Running `make web` twice should leave
 `git status --short -- web/data docs/repos` empty. CI enforces this with
 `git diff --exit-code -- web/data docs/repos docs/nexttext-report.md`.
-Expected corpus size: **10 repos, 635 commits, 241 anchor rows**.
+
+The crawler prints a summary when it finishes: number of cohort URLs, entries
+skipped by the size cap, per-repo commit and anchor counts, edge counts, failure
+count, and the logical fingerprint. Read the corpus size from that summary (or from
+`web/data/manifest.json`) rather than from a number baked into this document.
 
 ## 3. Local preview
 
@@ -101,8 +111,8 @@ The server must be rooted at `web/` (the `-d web` flag). Do not open
 
 What to check:
 
-1. The page loads and the repo selector lists all **10 cohort repos** (oldest first);
-   `nexttext` is selected by default.
+1. The page loads and the repo selector lists every repo from the cohort file in
+   file order; `nexttext` is selected by default.
 2. Switching repo (try `EuchreGame` and `jpeckenpaugh.github.io`) reloads that
    repo's file and verifies its hash.
 3. The resolution control offers **1h, 1d, 2d, 7d, 30d, 90d**. Switching resolution
@@ -111,10 +121,15 @@ What to check:
    metrics (files, bytes, LOC, languages, commits).
 5. The timeline/periods tile without gaps from the first public commit to the
    horizon, and the dormancy around 2026 is visible at wide resolutions.
-6. The as-of lookup, `2026-01-01` resolves to the first
+6. The **constellation** and **graph** views render the ecosystem: nodes are cohort
+   repos, and edges are the typed references extracted at the latest 7d anchor.
+   External own-repo targets (outside the catalog) appear as external nodes.
+7. A repo's panel shows its `references` and `referenced_by` lists from the export.
+8. The as-of lookup, `2026-01-01` resolves to the first
    settled 7d anchor (the 2025-09-29 state).
-7. Opening DevTools → Network confirms `data/manifest.json` is fetched first, then
-   the selected repo's `data/repos/<slug>.json`; there should be no failed requests.
+9. Opening DevTools → Network confirms `data/manifest.json` is fetched first, then
+   `data/graph.json` and the selected repo's `data/repos/<slug>.json`; there should
+   be no failed requests.
 
 Stop the server with `Ctrl-C`.
 
@@ -128,6 +143,7 @@ asset path).
 ```sh
 curl -I https://grail.livive.net/
 curl -fsS https://grail.livive.net/data/manifest.json | head
+curl -fsS https://grail.livive.net/data/graph.json | head
 curl -fsS https://grail.livive.net/data/repos/nexttext.json | head
 ```
 
@@ -192,6 +208,22 @@ The client performs the same check with `crypto.subtle.digest` before parsing. I
 you edit an exported file by hand, the client must reject it with a clear error —
 that is the expected behavior, not a bug.
 
+`manifest.graph` carries the same `sha256`/`bytes` pair for `graph.json`; verify it
+the same way:
+
+```sh
+python3.14 - <<'PY'
+import hashlib, json
+from pathlib import Path
+
+g = json.loads(Path("web/data/manifest.json").read_text())["graph"]
+data = Path("web/data", g["path"]).read_bytes()
+assert hashlib.sha256(data).hexdigest() == g["sha256"]
+assert len(data) == g["bytes"]
+print("graph.json: sha256 OK")
+PY
+```
+
 ## 6. Inspecting the SQLite artifact
 
 `make web` (or `make demo`) leaves `build/grail.db`. Use the `sqlite3` CLI if you
@@ -202,14 +234,18 @@ sqlite3 build/grail.db '.tables'
 sqlite3 build/grail.db 'SELECT key, value FROM meta;'
 sqlite3 build/grail.db 'SELECT COUNT(*) AS commits FROM commit_event;'
 sqlite3 build/grail.db 'SELECT resolution_s, COUNT(*) AS anchors FROM anchor GROUP BY resolution_s ORDER BY resolution_s;'
+sqlite3 build/grail.db 'SELECT COUNT(*) AS edges FROM edge;'
 ```
 
 Expected highlights:
 
-- 49 rows in `commit_event`.
-- Six rows in the anchor-count query, for `3600, 86400, 172800, 604800,
-  2592000, 7776000`, with the count shrinking as the resolution grows.
-- `meta` contains `schema_version`, `tool_version`, and `horizon_ts`.
+- `commit_event` has one row per ingested commit at or before the horizon; read the
+  total from the query (or the crawler summary), not from a hardcoded number.
+- The anchor-count query returns six rows, for `3600, 86400, 172800, 604800,
+  2592000, 7776000`, with the count generally shrinking as the resolution grows.
+- `edge` holds the cross-repo edges extracted at the latest 7d anchor.
+- `meta` contains `schema_version`, `tool_version`, and `horizon_ts` (which should be
+  the epoch for `2026-12-06T23:59:59Z`).
 
 If `sqlite3` is not installed, use Python:
 
@@ -282,14 +318,16 @@ After a push, Pages can serve the previous deployment for a minute or two.
 
 ### `make web` fails during clone or tests fail on network
 
-`make test` and `make web` clone `nexttext` from GitHub. Check connectivity with
-`git ls-remote https://github.com/jpeckenpaugh/nexttext`. Offline, run
-`GRAIL_OFFLINE=1 make test`; `make web` has no offline mode because it must ingest
-the repository.
+`make test` clones `nexttext`; `make web` clones every repo in
+`cohorts/ecosystem-2026-12-06.txt`. Check connectivity with
+`git ls-remote https://github.com/jpeckenpaugh/nexttext` (or the failing repo).
+Offline, run `GRAIL_OFFLINE=1 make test`; `make web` has no offline mode because it
+must ingest the repositories. If one repo is deleted or unreadable, the crawler
+records it as a failure, keeps the rest, and prints the failing URL in the summary.
 
 ### Export looks different after rebuild
 
-If `git diff --exit-code -- web/data docs/nexttext-report.md` fails, the committed
-export is stale relative to the code or the horizon. Run `make web` and commit the
-refreshed files. Do not hand-edit `web/data/*.json`; the hash check and CI will
-reject it.
+If `git diff --exit-code -- web/data docs/repos docs/nexttext-report.md` fails, the
+committed export is stale relative to the code or the horizon. Run `make web` and
+commit the refreshed files. Do not hand-edit `web/data/*.json`; the hash check and CI
+will reject it.

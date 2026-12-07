@@ -1,0 +1,29 @@
+# GRAIL v0.0.4 ecosystem cohort, frozen 2026-12-06.
+# One repo URL per line; blank lines and #-comments are ignored.
+# Order is preserved by scripts/crawl_first_public.py --cohort-file.
+github.com/jpeckenpaugh/nexttext
+github.com/jpeckenpaugh/gemini_bootstrap
+github.com/jpeckenpaugh/seekdepth-game
+github.com/jpeckenpaugh/ai_chat_distil_01
+github.com/jpeckenpaugh/lokarta
+github.com/jpeckenpaugh/jpeckenpaugh.github.io
+github.com/jpeckenpaugh/python_classes
+github.com/jpeckenpaugh/apertiasm-en-es
+github.com/jpeckenpaugh/EuchreGame
+github.com/jpeckenpaugh/game-pending
+github.com/jpeckenpaugh/wasm-fb-livive-net
+github.com/jpeckenpaugh/pp-livive-net
+github.com/jpeckenpaugh/www-livive-net
+github.com/jpeckenpaugh/tiny-rs-livive-net
+github.com/jpeckenpaugh/chs-livive-net
+github.com/jpeckenpaugh/mines-sm
+github.com/jpeckenpaugh/cc-livive-net
+github.com/jpeckenpaugh/chtbx-livive-net
+github.com/jpeckenpaugh/dgen-livive-net
+github.com/jpeckenpaugh/rasp-livive-net
+github.com/jpeckenpaugh/gm-livive-net
+github.com/jpeckenpaugh/app-livive-net
+github.com/jpeckenpaugh/theseus-livive-net
+github.com/jpeckenpaugh/llw-livive-net
+github.com/jpeckenpaugh/cp-livive-net
+github.com/jpeckenpaugh/lodolite-livive-net

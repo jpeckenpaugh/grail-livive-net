@@ -1,0 +1,495 @@
+{
+  "commits": [
+    {
+      "additions": 7917,
+      "deletions": 0,
+      "files_changed": 56,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-27T07:58:09Z",
+      "message": "Import Gem Miner source and GitHub Pages deployment",
+      "sha": "9d6365ef1f9b80a4ea52c6fcc1e1f57ed95f58d9",
+      "short": "9d6365ef",
+      "ts": 1793087889
+    },
+    {
+      "additions": 133,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-27T08:00:58Z",
+      "message": "Add CI workflow for building and deploying web app",
+      "sha": "56cfed0d42db40ad1b513a41f9fe7970774001aa",
+      "short": "56cfed0d",
+      "ts": 1793088058
+    },
+    {
+      "additions": 0,
+      "deletions": 133,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-27T08:05:11Z",
+      "message": "cleanup",
+      "sha": "c92f6cdda3e7226ffc2a344f76ba2cfa77176995",
+      "short": "c92f6cdd",
+      "ts": 1793088311
+    }
+  ],
+  "export_schema": 2,
+  "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
+  "horizon": "2026-12-06T23:59:59Z",
+  "horizon_ts": 1796601599,
+  "referenced_by": [
+    {
+      "confidence": 0.9,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "path": "projects.json",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "path": "p/gm-livive-net/index.html",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "path": "index.html",
+      "type": "mention"
+    }
+  ],
+  "references": [],
+  "repo": {
+    "created": "2026-10-27T07:58:09Z",
+    "created_ts": 1793087889,
+    "host": "github.com",
+    "is_fork": false,
+    "name": "gm-livive-net",
+    "owner": "jpeckenpaugh",
+    "slug": "gm-livive-net",
+    "url": "github.com/jpeckenpaugh/gm-livive-net"
+  },
+  "resolutions": [
+    {
+      "anchors": [
+        {
+          "commits": 3,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 220275,
+              "files": 50,
+              "loc": 6481,
+              "name": "Other"
+            },
+            {
+              "bytes": 61816,
+              "files": 4,
+              "loc": 1299,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 2570,
+              "files": 1,
+              "loc": 98,
+              "name": "YAML"
+            },
+            {
+              "bytes": 1711,
+              "files": 1,
+              "loc": 39,
+              "name": "SVG"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 286372,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 61816,
+            "files": 56,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 22450,
+            "loc": 7917,
+            "readme_bytes": 10784,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 18,
+              "loc": 2139
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-27T07:58:09Z",
+          "period_start_ts": 1793087889,
+          "sha": "c92f6cdda3e7226ffc2a344f76ba2cfa77176995",
+          "short": "c92f6cdd",
+          "state": "2026-10-27T08:05:11Z",
+          "state_ts": 1793088311,
+          "tree_sha": "a0ea6e95d954f14e6ac29d6ea786c0994d660999"
+        }
+      ],
+      "label": "1h",
+      "seconds": 3600
+    },
+    {
+      "anchors": [
+        {
+          "commits": 3,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 220275,
+              "files": 50,
+              "loc": 6481,
+              "name": "Other"
+            },
+            {
+              "bytes": 61816,
+              "files": 4,
+              "loc": 1299,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 2570,
+              "files": 1,
+              "loc": 98,
+              "name": "YAML"
+            },
+            {
+              "bytes": 1711,
+              "files": 1,
+              "loc": 39,
+              "name": "SVG"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 286372,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 61816,
+            "files": 56,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 22450,
+            "loc": 7917,
+            "readme_bytes": 10784,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 18,
+              "loc": 2139
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-27T07:58:09Z",
+          "period_start_ts": 1793087889,
+          "sha": "c92f6cdda3e7226ffc2a344f76ba2cfa77176995",
+          "short": "c92f6cdd",
+          "state": "2026-10-27T08:05:11Z",
+          "state_ts": 1793088311,
+          "tree_sha": "a0ea6e95d954f14e6ac29d6ea786c0994d660999"
+        }
+      ],
+      "label": "1d",
+      "seconds": 86400
+    },
+    {
+      "anchors": [
+        {
+          "commits": 3,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 220275,
+              "files": 50,
+              "loc": 6481,
+              "name": "Other"
+            },
+            {
+              "bytes": 61816,
+              "files": 4,
+              "loc": 1299,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 2570,
+              "files": 1,
+              "loc": 98,
+              "name": "YAML"
+            },
+            {
+              "bytes": 1711,
+              "files": 1,
+              "loc": 39,
+              "name": "SVG"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 286372,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 61816,
+            "files": 56,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 22450,
+            "loc": 7917,
+            "readme_bytes": 10784,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 18,
+              "loc": 2139
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-27T07:58:09Z",
+          "period_start_ts": 1793087889,
+          "sha": "c92f6cdda3e7226ffc2a344f76ba2cfa77176995",
+          "short": "c92f6cdd",
+          "state": "2026-10-27T08:05:11Z",
+          "state_ts": 1793088311,
+          "tree_sha": "a0ea6e95d954f14e6ac29d6ea786c0994d660999"
+        }
+      ],
+      "label": "2d",
+      "seconds": 172800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 3,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 220275,
+              "files": 50,
+              "loc": 6481,
+              "name": "Other"
+            },
+            {
+              "bytes": 61816,
+              "files": 4,
+              "loc": 1299,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 2570,
+              "files": 1,
+              "loc": 98,
+              "name": "YAML"
+            },
+            {
+              "bytes": 1711,
+              "files": 1,
+              "loc": 39,
+              "name": "SVG"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 286372,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 61816,
+            "files": 56,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 22450,
+            "loc": 7917,
+            "readme_bytes": 10784,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 18,
+              "loc": 2139
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-27T07:58:09Z",
+          "period_start_ts": 1793087889,
+          "sha": "c92f6cdda3e7226ffc2a344f76ba2cfa77176995",
+          "short": "c92f6cdd",
+          "state": "2026-10-27T08:05:11Z",
+          "state_ts": 1793088311,
+          "tree_sha": "a0ea6e95d954f14e6ac29d6ea786c0994d660999"
+        }
+      ],
+      "label": "7d",
+      "seconds": 604800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 3,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 220275,
+              "files": 50,
+              "loc": 6481,
+              "name": "Other"
+            },
+            {
+              "bytes": 61816,
+              "files": 4,
+              "loc": 1299,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 2570,
+              "files": 1,
+              "loc": 98,
+              "name": "YAML"
+            },
+            {
+              "bytes": 1711,
+              "files": 1,
+              "loc": 39,
+              "name": "SVG"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 286372,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 61816,
+            "files": 56,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 22450,
+            "loc": 7917,
+            "readme_bytes": 10784,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 18,
+              "loc": 2139
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-27T07:58:09Z",
+          "period_start_ts": 1793087889,
+          "sha": "c92f6cdda3e7226ffc2a344f76ba2cfa77176995",
+          "short": "c92f6cdd",
+          "state": "2026-10-27T08:05:11Z",
+          "state_ts": 1793088311,
+          "tree_sha": "a0ea6e95d954f14e6ac29d6ea786c0994d660999"
+        }
+      ],
+      "label": "30d",
+      "seconds": 2592000
+    },
+    {
+      "anchors": [
+        {
+          "commits": 3,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 220275,
+              "files": 50,
+              "loc": 6481,
+              "name": "Other"
+            },
+            {
+              "bytes": 61816,
+              "files": 4,
+              "loc": 1299,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 2570,
+              "files": 1,
+              "loc": 98,
+              "name": "YAML"
+            },
+            {
+              "bytes": 1711,
+              "files": 1,
+              "loc": 39,
+              "name": "SVG"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 286372,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 61816,
+            "files": 56,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 22450,
+            "loc": 7917,
+            "readme_bytes": 10784,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 18,
+              "loc": 2139
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-27T07:58:09Z",
+          "period_start_ts": 1793087889,
+          "sha": "c92f6cdda3e7226ffc2a344f76ba2cfa77176995",
+          "short": "c92f6cdd",
+          "state": "2026-10-27T08:05:11Z",
+          "state_ts": 1793088311,
+          "tree_sha": "a0ea6e95d954f14e6ac29d6ea786c0994d660999"
+        }
+      ],
+      "label": "90d",
+      "seconds": 7776000
+    }
+  ],
+  "tool_version": "0.0.4"
+}

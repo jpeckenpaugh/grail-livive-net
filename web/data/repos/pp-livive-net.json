@@ -1,0 +1,3818 @@
+{
+  "commits": [
+    {
+      "additions": 23,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-23T20:16:09Z",
+      "message": "Initial commit",
+      "sha": "c04ba640a6feca16a42064d28d92d8af0a0f9f38",
+      "short": "c04ba640",
+      "ts": 1792786569
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-23T20:20:35Z",
+      "message": "Create CNAME",
+      "sha": "e13c07a1a7446c3bfc7f991189fe94574054cebe",
+      "short": "e13c07a1",
+      "ts": 1792786835
+    },
+    {
+      "additions": 4536,
+      "deletions": 2,
+      "files_changed": 19,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-23T21:45:43Z",
+      "message": "Build local-first Play Park playground",
+      "sha": "3fc8e3cc53c31c4eac72f187ec6b4de70507bf33",
+      "short": "3fc8e3cc",
+      "ts": 1792791943
+    },
+    {
+      "additions": 324,
+      "deletions": 161,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-23T21:57:35Z",
+      "message": "Add install and run scripts, extract entity data to JSON, and split dialogue and storage logic",
+      "sha": "9014a3fccb0450cdb7141cba535b0fcb7fb367ac",
+      "short": "9014a3fc",
+      "ts": 1792792655
+    },
+    {
+      "additions": 1031,
+      "deletions": 95,
+      "files_changed": 16,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-23T22:16:39Z",
+      "message": "Add animated DiceBear avatars, companions, inventory, fetch, and in-world tic-tac-toe",
+      "sha": "b068e20f3e510d7a5f3eed83e00af07b229f7f30",
+      "short": "b068e20f",
+      "ts": 1792793799
+    },
+    {
+      "additions": 408,
+      "deletions": 46,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T02:07:42Z",
+      "message": "Refine Tic-Tac-Toe flow: margin buffer, sideline opponent, contemplation AI, companion cheers, rematch dialogue, and stats tracking",
+      "sha": "f5dd3828999571251de92ee60d6689d6bd7c89f3",
+      "short": "f5dd3828",
+      "ts": 1792807662
+    },
+    {
+      "additions": 18,
+      "deletions": 5,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T02:11:38Z",
+      "message": "Fix opponent movement during mini-game and set thinking delay between 0.2s and 0.8s",
+      "sha": "678f7fd04d6bc5641cebe5e24a102c6072155004",
+      "short": "678f7fd0",
+      "ts": 1792807898
+    },
+    {
+      "additions": 280,
+      "deletions": 121,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T02:20:55Z",
+      "message": "Add Tic-Tac-Toe standby return, companion freeze, alternating starter, folding animations, and abandon prompt",
+      "sha": "5fb8c0579b4a3720afe01529887997df911b0668",
+      "short": "5fb8c057",
+      "ts": 1792808455
+    },
+    {
+      "additions": 107,
+      "deletions": 17,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T02:29:59Z",
+      "message": "Capture dialogue menu arrow keys, place TTT board adjacent right, path companions to spectators, ensure prompt opponent turns, and block non-players from board",
+      "sha": "81ef4ee9e64885cf5d97c00a1ea47192fe8fd80a",
+      "short": "81ef4ee9",
+      "ts": 1792808999
+    },
+    {
+      "additions": 33,
+      "deletions": 27,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T02:34:23Z",
+      "message": "Position NPC companion 1 tile above or below the NPC and fix companion stepping during TTT setup",
+      "sha": "98aa31cef37950ebc30eaa050cea9c8bfe8e5b90",
+      "short": "98aa31ce",
+      "ts": 1792809263
+    },
+    {
+      "additions": 14,
+      "deletions": 13,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T02:38:42Z",
+      "message": "Ensure companions stage strictly beside their own buddies during mini games",
+      "sha": "d326e44a79410ef4c927f812e2cb357174fcfddf",
+      "short": "d326e44a",
+      "ts": 1792809522
+    },
+    {
+      "additions": 16,
+      "deletions": 6,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T02:43:39Z",
+      "message": "Position NPC companion specifically to the right of tile 3 or 9 and ensure smooth pathing",
+      "sha": "c5399308ba41f42d8b7be551f7bf86018e591383",
+      "short": "c5399308",
+      "ts": 1792809819
+    },
+    {
+      "additions": 77,
+      "deletions": 49,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T02:49:10Z",
+      "message": "Auto-walk player and opponent to middle sideline tiles, stage companions to bottom sideline tiles, and ensure obstacle-free perimeter pathing",
+      "sha": "1cbc6e56726c2951b9e87acba7126a21bb3226fc",
+      "short": "1cbc6e56",
+      "ts": 1792810150
+    },
+    {
+      "additions": 8,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T02:55:51Z",
+      "message": "Disable touch-to-chat dialogue on opponent NPC during active mini-game",
+      "sha": "c05034c8059809446dd8c6471fbfdc030ad6dc25",
+      "short": "c05034c8",
+      "ts": 1792810551
+    },
+    {
+      "additions": 10,
+      "deletions": 8,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T02:59:08Z",
+      "message": "Allow NPC and companion to walk directly across board area to their starting sideline positions during setup",
+      "sha": "11b7feb6d0a15c420e39ebe31b58fcbc6913e3d1",
+      "short": "11b7feb6",
+      "ts": 1792810748
+    },
+    {
+      "additions": 67,
+      "deletions": 11,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T03:01:59Z",
+      "message": "Scatter NPCs broadly across entire park on game start with automatic water/non-walkable reshuffle",
+      "sha": "d1d95ee4548786b3eebc79e22aef215c7fc5bea7",
+      "short": "d1d95ee4",
+      "ts": 1792810919
+    },
+    {
+      "additions": 89,
+      "deletions": 55,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T03:06:01Z",
+      "message": "Add smooth progressive flap-folding animations for Tic-Tac-Toe board game",
+      "sha": "39e4a818d0007041b2cfe54eca90241ff7a74786",
+      "short": "39e4a818",
+      "ts": 1792811161
+    },
+    {
+      "additions": 1029,
+      "deletions": 911,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T03:29:19Z",
+      "message": "Refactor architecture: extract WorldRenderer, generalize MiniGame interface, and modularize UI",
+      "sha": "d19c45ed2550cd82a82986529c4c87232b68e3ff",
+      "short": "d19c45ed",
+      "ts": 1792812559
+    },
+    {
+      "additions": 337,
+      "deletions": 17,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T03:37:44Z",
+      "message": "Add generalized animation engine with isolated family profiles for canvas rendering",
+      "sha": "099734ce5540138105dae68e1ea791a2d114d072",
+      "short": "099734ce",
+      "ts": 1792813064
+    },
+    {
+      "additions": 149,
+      "deletions": 74,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T03:44:51Z",
+      "message": "Fix voxel-art animations: implement dynamic eye glances (look left/right), multi-speed blinks, and height stretches",
+      "sha": "4a4fefdabd6cf7f5c9ae786ddceeda06dd63f8ab",
+      "short": "4a4fefda",
+      "ts": 1792813491
+    },
+    {
+      "additions": 441,
+      "deletions": 143,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T03:54:47Z",
+      "message": "Fix avatar animations: generate native DiceBear variant frames for eyes, mouth, upper-body stretch, and live DOM img previews",
+      "sha": "cc0157987458ff68bd23bc0aafab7b62d7642bee",
+      "short": "cc015798",
+      "ts": 1792814087
+    },
+    {
+      "additions": 270,
+      "deletions": 158,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T04:16:34Z",
+      "message": "Implement custom locomotion physics for gaze holograms, wheeled voxel-bots, and slinking critters",
+      "sha": "504ea8d2552c517aacd8366ff3dd44c0f8c89047",
+      "short": "504ea8d2",
+      "ts": 1792815394
+    },
+    {
+      "additions": 70854,
+      "deletions": 3,
+      "files_changed": 51,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T04:52:13Z",
+      "message": "Extract Cube World asset pack and integrate 9 animal pets as new companion types",
+      "sha": "5c56c894793f23c43f99e4942d078f4ee2be766a",
+      "short": "5c56c894",
+      "ts": 1792817533
+    },
+    {
+      "additions": 17,
+      "deletions": 6,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T04:58:35Z",
+      "message": "Brighten pet lighting, double in-world size, flip default facing to stage-left, and document model vs stage left",
+      "sha": "b512c971bbbd09ed927379c5901624f0bc1dcc6f",
+      "short": "b512c971",
+      "ts": 1792817915
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T05:02:58Z",
+      "message": "Brighten Cube World pet sprites with sunny outdoor directional lighting and sharp face shading",
+      "sha": "fbb62246d05e93d53d1738f1159a0d5d69c40275",
+      "short": "fbb62246",
+      "ts": 1792818178
+    },
+    {
+      "additions": 65,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T05:10:52Z",
+      "message": "Fix pet sprite backface culling to render front-facing polygons with vibrant light colors",
+      "sha": "f610db65302d9f489a8b8f198e385db4b4c053ed",
+      "short": "f610db65",
+      "ts": 1792818652
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T05:12:46Z",
+      "message": "Restore pet companions to original companion size (PET_HEIGHT = COMPANION_HEIGHT)",
+      "sha": "f7d708f62a0d41b9f494ed1d3ccbba2250475627",
+      "short": "f7d708f6",
+      "ts": 1792818766
+    },
+    {
+      "additions": 5281,
+      "deletions": 52,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T05:20:23Z",
+      "message": "Implement unified 3D world scaling in rasterizer, save script to scripts/render_cubeworld_pets.py, and document usage in AGENTS.md",
+      "sha": "b3f11293b64e053f25958cd1ae807671e6e6b294",
+      "short": "b3f11293",
+      "ts": 1792819223
+    },
+    {
+      "additions": 51,
+      "deletions": 51,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T05:22:46Z",
+      "message": "Increase pet sprite render resolution to 256x256 with proportional 3D world scaling",
+      "sha": "12e4d2a2a23a74f823f58d5bd1ee4f04d7455aab",
+      "short": "12e4d2a2",
+      "ts": 1792819366
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T05:24:44Z",
+      "message": "Scale PET_HEIGHT in canvas renderer to COMPANION_HEIGHT * 2 to match 256x256 render canvas",
+      "sha": "02adcff5ffb4c9b0bfd29625c885156b4ac24d31",
+      "short": "02adcff5",
+      "ts": 1792819484
+    },
+    {
+      "additions": 102,
+      "deletions": 18,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T05:35:32Z",
+      "message": "Generate reverse 3D views for pet companions and integrate walking UP with left/right mirroring",
+      "sha": "a0a89979ef0f988ed7e3b9ee8849cbd01dd0cce2",
+      "short": "a0a89979",
+      "ts": 1792820132
+    },
+    {
+      "additions": 67407,
+      "deletions": 105,
+      "files_changed": 25,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T05:47:48Z",
+      "message": "Add Hedgehog to Pet companions and introduce Creature companion type with 8 models",
+      "sha": "1fb3a5b66e8020cc3aa65bb6a4851ec51b6160c4",
+      "short": "1fb3a5b6",
+      "ts": 1792820868
+    },
+    {
+      "additions": 2,
+      "deletions": 1,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T05:50:31Z",
+      "message": "Fix undefined targetFrame in drawCharacter and import CHARACTER_HEIGHT/COMPANION_HEIGHT in game.js",
+      "sha": "f35363990c9164c4d7fd658110b0a8264218170c",
+      "short": "f3536399",
+      "ts": 1792821031
+    },
+    {
+      "additions": 102,
+      "deletions": 17,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T05:58:08Z",
+      "message": "Add companion collision checks and bump-to-talk dialogue event displaying name, class, and type",
+      "sha": "49dc1f7d2bc87e8a67e2d6f1135040ae6782145b",
+      "short": "49dc1f7d",
+      "ts": 1792821488
+    },
+    {
+      "additions": 62,
+      "deletions": 8,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T06:11:57Z",
+      "message": "Implement asymmetric collision exclusion rule allowing NPCs to walk through companions while companions cannot walk through NPCs",
+      "sha": "292c8c32594d7824b81f7ec23e07092a32c289b8",
+      "short": "292c8c32",
+      "ts": 1792822317
+    },
+    {
+      "additions": 96,
+      "deletions": 3,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T06:18:23Z",
+      "message": "Fix repeating Tic-Tac-Toe abandon prompt when selecting Keep Playing by returning player to board sideline",
+      "sha": "6871388d12f62442cbbabb79875d254e67357b23",
+      "short": "6871388d",
+      "ts": 1792822703
+    },
+    {
+      "additions": 133,
+      "deletions": 3,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T07:00:10Z",
+      "message": "Add Enter keyboard trigger for Player Menu with submenus and companion support",
+      "sha": "2281de20516e12cb3c318f73c43801087f89507b",
+      "short": "2281de20",
+      "ts": 1792825210
+    },
+    {
+      "additions": 34,
+      "deletions": 10,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T07:28:03Z",
+      "message": "Align HUD buttons with Player Menu using icon-only buttons",
+      "sha": "0f36fee827464cbec7b205ef1d25c4280aeda6d4",
+      "short": "0f36fee8",
+      "ts": 1792826883
+    },
+    {
+      "additions": 475,
+      "deletions": 52,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T07:54:15Z",
+      "message": "Consolidate Player Menu into top right HUD with keyboard tab and vertical item navigation",
+      "sha": "af42d3ac2309c4a923917aaf5a415c90d2ecbee7",
+      "short": "af42d3ac",
+      "ts": 1792828455
+    },
+    {
+      "additions": 19,
+      "deletions": 18,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T08:00:09Z",
+      "message": "Prevent ball from being thrown when pressing Enter to open HUD menu",
+      "sha": "709435f09cc1b88d0f399f8479910f7109cb1424",
+      "short": "709435f0",
+      "ts": 1792828809
+    },
+    {
+      "additions": 3,
+      "deletions": 5,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T08:05:55Z",
+      "message": "Automatically highlight first item when sub-menu panel opens",
+      "sha": "e18d5c2951d6fd77bd67e4a22bf4916f1e7117c9",
+      "short": "e18d5c29",
+      "ts": 1792829155
+    },
+    {
+      "additions": 0,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T08:17:43Z",
+      "message": "Highlight active sub-menu item without stealing native DOM focus on Enter",
+      "sha": "b1a1a8c413556f6f6ff20bcdca1532233305897d",
+      "short": "b1a1a8c4",
+      "ts": 1792829863
+    },
+    {
+      "additions": 46,
+      "deletions": 54,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T08:37:18Z",
+      "message": "Grab arrow keys while player menu is open and remove redundant action buttons",
+      "sha": "676d6d9b51e7406e424e6667c3f46d16c13989b4",
+      "short": "676d6d9b",
+      "ts": 1792831038
+    },
+    {
+      "additions": 617,
+      "deletions": 413,
+      "files_changed": 16,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T09:29:20Z",
+      "message": "Add on-screen mobile controls, extract data-driven JSON configs, and update docs",
+      "sha": "75f22090ecaa3771a66048f905f9cdb6a092594a",
+      "short": "75f22090",
+      "ts": 1792834160
+    },
+    {
+      "additions": 105,
+      "deletions": 63,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T09:39:28Z",
+      "message": "Position dialogue next to NPC, remove top-left brand HUD, and wire on-screen X to dialogue",
+      "sha": "6e328abc8223340ba7265f3153f9d69ff59845a2",
+      "short": "6e328abc",
+      "ts": 1792834768
+    },
+    {
+      "additions": 65,
+      "deletions": 16,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T09:45:03Z",
+      "message": "Position dialogue cleanly clear of NPC/player and debounce Enter key on dialogue close",
+      "sha": "c7c759d0efa45332ddbeea3b3f701d49c4a87009",
+      "short": "c7c759d0",
+      "ts": 1792835103
+    },
+    {
+      "additions": 6,
+      "deletions": 7,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T09:46:10Z",
+      "message": "Add attributions for DiceBear and Quaternius in README and AGENTS docs",
+      "sha": "2e0e7e84de609423cb7fd4185ad967481d81ce50",
+      "short": "2e0e7e84",
+      "ts": 1792835170
+    },
+    {
+      "additions": 286,
+      "deletions": 45,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T09:54:49Z",
+      "message": "Implement minigame reward system with currency, multi-companion party, and collection roster",
+      "sha": "844f79ab4955d39deec4ebf275468dcea3a678fc",
+      "short": "844f79ab",
+      "ts": 1792835689
+    },
+    {
+      "additions": 26,
+      "deletions": 43,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T10:04:43Z",
+      "message": "Fix player companion bump collision check and compact dialogue layout on mobile",
+      "sha": "37050a12babfa8904269d0c2201a3650c948feb7",
+      "short": "37050a12",
+      "ts": 1792836283
+    },
+    {
+      "additions": 114,
+      "deletions": 10,
+      "files_changed": 12,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T10:19:11Z",
+      "message": "Sprinkle Kitbitz trees and bushes into park, and add Kitbitz CC0 attribution",
+      "sha": "e15d7cd2ac13da2882f37fdb4da5e0d40de6a952",
+      "short": "e15d7cd2",
+      "ts": 1792837151
+    },
+    {
+      "additions": 15,
+      "deletions": 5,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T10:28:06Z",
+      "message": "Compensate for transparent bottom padding on nature assets so trees plant on ground",
+      "sha": "86a92df6832385aac9662ddf342fa2f885a99059",
+      "short": "86a92df6",
+      "ts": 1792837686
+    },
+    {
+      "additions": 1,
+      "deletions": 9,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T10:30:51Z",
+      "message": "Remove artificial oval shadow under nature scenery",
+      "sha": "0961f42b60c4908f140ec36819ef8a3a1a38f72d",
+      "short": "0961f42b",
+      "ts": 1792837851
+    },
+    {
+      "additions": 57,
+      "deletions": 15,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T10:37:52Z",
+      "message": "Add rocks, flowers, mushrooms, and grass ground cover from Kitbitz Nature Kit",
+      "sha": "c85a76f9438ca7af1adb657607586eef9e0ba2eb",
+      "short": "c85a76f9",
+      "ts": 1792838272
+    },
+    {
+      "additions": 1011,
+      "deletions": 7,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T10:57:19Z",
+      "message": "Add 8x8 in-world Checkers mini-game and Checkerboard backpack item",
+      "sha": "10066261f8897dbd2a87bc81b44668590d2c4a4c",
+      "short": "10066261",
+      "ts": 1792839439
+    },
+    {
+      "additions": 111,
+      "deletions": 11,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T11:07:45Z",
+      "message": "Hide scenery on game boards, add NPC movement fallback and evasion, and update companion win rewards",
+      "sha": "e877c7d2016a3b1bebf7fbce1cdd266671795e11",
+      "short": "e877c7d2",
+      "ts": 1792840065
+    },
+    {
+      "additions": 194,
+      "deletions": 64,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T11:17:00Z",
+      "message": "Add parabolic hopping animation for checker pieces and multi-phase 2x2 to 8x8 folding",
+      "sha": "e7645926c6ae245ab5b01e3ca5a98d1f60a0d1eb",
+      "short": "e7645926",
+      "ts": 1792840620
+    },
+    {
+      "additions": 167,
+      "deletions": 12,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T11:20:59Z",
+      "message": "Add flee/evacuation logic for NPCs and companions when mini-game boards unfurl",
+      "sha": "d6d854b2e2d9dbc4a652112b694ac4e2912ee978",
+      "short": "d6d854b2",
+      "ts": 1792840859
+    },
+    {
+      "additions": 56,
+      "deletions": 34,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T11:28:10Z",
+      "message": "Convert mini-game board collision to escape-only rule and allow companions to walk off boards",
+      "sha": "cfa5d4571654939b6d5eb4b40a859f9fe42724ca",
+      "short": "cfa5d457",
+      "ts": 1792841290
+    },
+    {
+      "additions": 34,
+      "deletions": 7,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T11:42:13Z",
+      "message": "Add smooth fade in/out tween for scenery artwork under active mini-game boards",
+      "sha": "7543a72effe8577303b393989f5448607f1c9567",
+      "short": "7543a72e",
+      "ts": 1792842133
+    },
+    {
+      "additions": 26,
+      "deletions": 10,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T11:46:58Z",
+      "message": "Keep companions parked in spectator spots throughout active mini-games",
+      "sha": "c143525f6a38b468deed5be3343a8930a6a5648e",
+      "short": "c143525f",
+      "ts": 1792842418
+    },
+    {
+      "additions": 84,
+      "deletions": 10,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-24T12:04:41Z",
+      "message": "Allow bystander companions to move freely and follow buddies during mini-games",
+      "sha": "b63e5aae7072442ef757ca1a8dbaae68bdd98b06",
+      "short": "b63e5aae",
+      "ts": 1792843481
+    },
+    {
+      "additions": 2284,
+      "deletions": 12,
+      "files_changed": 16,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-26T22:07:12Z",
+      "message": "Add in-world Chess mini-game and mini-game gameplay fixes",
+      "sha": "4e3a62627e32ebfbb04bf4b1af5715934077caaa",
+      "short": "4e3a6262",
+      "ts": 1793052432
+    },
+    {
+      "additions": 430,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-26T22:36:21Z",
+      "message": "Add initiatives v1 delivery plan",
+      "sha": "d2ddbc90c5fa128280c85b38843ef2fee248ffe5",
+      "short": "d2ddbc90",
+      "ts": 1793054181
+    },
+    {
+      "additions": 14428,
+      "deletions": 437,
+      "files_changed": 56,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-26T23:37:52Z",
+      "message": "Implement mini-game contract, effect items, and data-driven behaviors",
+      "sha": "3ff93bbe6d5956fb9c4cda593dcc75bb95b4a329",
+      "short": "3ff93bbe",
+      "ts": 1793057872
+    },
+    {
+      "additions": 494,
+      "deletions": 108,
+      "files_changed": 10,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-27T00:09:19Z",
+      "message": "Strengthen effect visuals and add apply-to-companion picker",
+      "sha": "552411294cedd6a25f883a0d5f66e3fa3185c8f0",
+      "short": "55241129",
+      "ts": 1793059759
+    },
+    {
+      "additions": 259,
+      "deletions": 54,
+      "files_changed": 12,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-27T00:38:03Z",
+      "message": "Fix companion follow sync, board scenery culling, and NPC game watch prompt",
+      "sha": "dc0df12821bceb8d5631b682f8aa22f1b2943f89",
+      "short": "dc0df128",
+      "ts": 1793061483
+    },
+    {
+      "additions": 85,
+      "deletions": 11,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-27T01:02:58Z",
+      "message": "Remove Chamo outline and diversify companion follow slots",
+      "sha": "dca90981ebf6d5665cb8ed9c3ee48a6c14d087d3",
+      "short": "dca90981",
+      "ts": 1793062978
+    },
+    {
+      "additions": 330,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-27T01:20:10Z",
+      "message": "Add phase 2 plan for NPC ownership, rewards, and loadouts",
+      "sha": "6b3bea07fd54a6a38c6a4d72365bc5ac32ba946f",
+      "short": "6b3bea07",
+      "ts": 1793064010
+    },
+    {
+      "additions": 22,
+      "deletions": 14,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-27T01:30:27Z",
+      "message": "Lock phase 2 NPC economy decisions",
+      "sha": "326b371216e6b6592e052f0824f27c7af5a6c5a8",
+      "short": "326b3712",
+      "ts": 1793064627
+    },
+    {
+      "additions": 4513,
+      "deletions": 70,
+      "files_changed": 23,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-27T01:57:39Z",
+      "message": "Add NPC ownership, rewards, multiple buddies, and auto-loadouts",
+      "sha": "ab226836c4001a3cf6c3708b421327595f3fc9df",
+      "short": "ab226836",
+      "ts": 1793066259
+    },
+    {
+      "additions": 2656,
+      "deletions": 19,
+      "files_changed": 17,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-27T02:23:45Z",
+      "message": "Add Memory Grid and Connect Four mini-games",
+      "sha": "f5e35cc680adc00400f85222f7c3f07fc9802cd1",
+      "short": "f5e35cc6",
+      "ts": 1793067825
+    },
+    {
+      "additions": 33,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-27T02:24:29Z",
+      "message": "Grant new starter games to existing saves",
+      "sha": "6252b6656c0f6ad3e68621249c65d8c620c4cccc",
+      "short": "6252b665",
+      "ts": 1793067869
+    },
+    {
+      "additions": 371,
+      "deletions": 23,
+      "files_changed": 10,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-27T07:08:06Z",
+      "message": "Polish new mini-games and fix checkers last-turn finish",
+      "sha": "1c0b57823f51d72e2e51fc0e3a959dad60812ee7",
+      "short": "1c0b5782",
+      "ts": 1793084886
+    },
+    {
+      "additions": 1276,
+      "deletions": 39,
+      "files_changed": 29,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-30T13:53:48Z",
+      "message": "Add glider wings, forage pickups, and game sound cues",
+      "sha": "ad2d968e5699ee8347cf51619b60f1b1704782c8",
+      "short": "ad2d968e",
+      "ts": 1793368428
+    },
+    {
+      "additions": 570,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-01T22:55:39Z",
+      "message": "Add NPC voice integration plan and ignore spike scratch dir",
+      "sha": "7d3af722c3912ba61decde1d3082d8e67f3da13b",
+      "short": "7d3af722",
+      "ts": 1793573739
+    },
+    {
+      "additions": 6,
+      "deletions": 2,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-01T23:00:10Z",
+      "message": "Record Phase 0 spike findings in the voice plan",
+      "sha": "1f86f8bde2560736da9582e47723268d9c597ffa",
+      "short": "1f86f8bd",
+      "ts": 1793574010
+    },
+    {
+      "additions": 6,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-01T23:02:11Z",
+      "message": "Mark Phase 0 voice spike passed",
+      "sha": "9a250882677c9d03512cec3e881b42e41d48076a",
+      "short": "9a250882",
+      "ts": 1793574131
+    },
+    {
+      "additions": 14,
+      "deletions": 7,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-01T23:06:22Z",
+      "message": "Settle Phase 1 vendor decisions in the voice plan",
+      "sha": "6f34fc448466b694c69f2872bcf0fbef5af2d3c0",
+      "short": "6f34fc44",
+      "ts": 1793574382
+    },
+    {
+      "additions": 8793,
+      "deletions": 1,
+      "files_changed": 400,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-01T23:10:58Z",
+      "message": "Vendor RASP voice engine and corpus slice",
+      "sha": "3e6b39610120f01136a5ea9b65491adaab74be4f",
+      "short": "3e6b3961",
+      "ts": 1793574658
+    },
+    {
+      "additions": 13,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-01T23:12:26Z",
+      "message": "Settle Phase 2 casting and save decisions",
+      "sha": "9b4dc7f64820126c3647df2a8984de69fbf1a2db",
+      "short": "9b4dc7f6",
+      "ts": 1793574746
+    },
+    {
+      "additions": 789,
+      "deletions": 25,
+      "files_changed": 13,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-01T23:15:58Z",
+      "message": "Add seeded NPC voice casting and save v3",
+      "sha": "c241080ceb0f6487d0a76797a840b9b0ea8f0b01",
+      "short": "c241080c",
+      "ts": 1793574958
+    },
+    {
+      "additions": 10,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-01T23:16:50Z",
+      "message": "Settle Phase 3 engine decisions",
+      "sha": "913059ff6eb2fa911274dc60b4bc41312c5b89cb",
+      "short": "913059ff",
+      "ts": 1793575010
+    },
+    {
+      "additions": 792,
+      "deletions": 2,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-01T23:19:00Z",
+      "message": "Add runtime voice engine and playback cache",
+      "sha": "f6593d8d04188bb3a40f53f1a36b4f0d95757679",
+      "short": "f6593d8d",
+      "ts": 1793575140
+    },
+    {
+      "additions": 14,
+      "deletions": 3,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-01T23:20:14Z",
+      "message": "Settle Phase 4 dialogue hook decisions",
+      "sha": "cda036282c93e32f4a6ee822c87da4a55df0cbfd",
+      "short": "cda03628",
+      "ts": 1793575214
+    },
+    {
+      "additions": 87,
+      "deletions": 2,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-01T23:44:19Z",
+      "message": "Speak NPC voice cues on dialogue beats and add voice toggle",
+      "sha": "76167fa6589f853306f528c990e8c69d7a03599e",
+      "short": "76167fa6",
+      "ts": 1793576659
+    },
+    {
+      "additions": 12,
+      "deletions": 2,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-01T23:45:48Z",
+      "message": "Settle Phase 5 game and bubble decisions",
+      "sha": "5335a7985ccedb4a1ec0823b9f2d309e72aa4c85",
+      "short": "5335a798",
+      "ts": 1793576748
+    },
+    {
+      "additions": 275,
+      "deletions": 6,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-01T23:51:33Z",
+      "message": "Speak mini-game results, invites, and ambient chat cues",
+      "sha": "6d83a267cb16c8ce9300e3fa6c90771227656f84",
+      "short": "6d83a267",
+      "ts": 1793577093
+    },
+    {
+      "additions": 13,
+      "deletions": 4,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-01T23:52:24Z",
+      "message": "Settle Phase 6 UI decisions",
+      "sha": "6a662b382b8aad7e39b8e4981e2730d7a8537b52",
+      "short": "6a662b38",
+      "ts": 1793577144
+    },
+    {
+      "additions": 267,
+      "deletions": 12,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-01T23:56:53Z",
+      "message": "Add voice volume control and dialogue language chip",
+      "sha": "0787afe544c931c5105b3c91537aab7f1525a4e2",
+      "short": "0787afe5",
+      "ts": 1793577413
+    },
+    {
+      "additions": 245,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T00:06:07Z",
+      "message": "Add playtest recommendations analysis and wave plan",
+      "sha": "1623d9e7b69a362992111be2ff0a16bf926e6eb4",
+      "short": "1623d9e7",
+      "ts": 1793577967
+    },
+    {
+      "additions": 11,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T00:07:34Z",
+      "message": "Settle Wave A NPC card action decisions",
+      "sha": "fedafd6a919d0e7d714d1c6b25507651eab188e9",
+      "short": "fedafd6a",
+      "ts": 1793578054
+    },
+    {
+      "additions": 261,
+      "deletions": 5,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T00:16:48Z",
+      "message": "Add NPC card actions for talk, friendship, and invites",
+      "sha": "5eeb97f645111511c908838ca1782a8e78894b02",
+      "short": "5eeb97f6",
+      "ts": 1793578608
+    },
+    {
+      "additions": 10,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T00:17:52Z",
+      "message": "Settle Wave B board guidance decisions",
+      "sha": "90f265ad58ccf02149548497bfb89151dfdc2b8f",
+      "short": "90f265ad",
+      "ts": 1793578672
+    },
+    {
+      "additions": 1235,
+      "deletions": 52,
+      "files_changed": 21,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T00:35:03Z",
+      "message": "Add game status strip, target ring, and host trace",
+      "sha": "f4ed86bf36e80ae386df385c67de13e1539be236",
+      "short": "f4ed86bf",
+      "ts": 1793579703
+    },
+    {
+      "additions": 9,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T00:35:54Z",
+      "message": "Settle Wave C voice affordance decisions",
+      "sha": "ab8acea8ce13d7bf49df43b12d655d24ce88b766",
+      "short": "ab8acea8",
+      "ts": 1793579754
+    },
+    {
+      "additions": 523,
+      "deletions": 40,
+      "files_changed": 10,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T00:45:41Z",
+      "message": "Add first-use voice cue and debug playback readout",
+      "sha": "5db2b7d873e5606a82b77f7f8cd85910abb68996",
+      "short": "5db2b7d8",
+      "ts": 1793580341
+    },
+    {
+      "additions": 9,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T00:46:51Z",
+      "message": "Settle Wave D camera framing decisions",
+      "sha": "30979cfe1cd1064f8ffa4daf4d6edd3a7612912d",
+      "short": "30979cfe",
+      "ts": 1793580411
+    },
+    {
+      "additions": 2,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T00:48:05Z",
+      "message": "Track wave status in the playtest plan",
+      "sha": "aa8cf61ef87c7d1058fbebdeaf86b7e82f038f21",
+      "short": "aa8cf61e",
+      "ts": 1793580485
+    },
+    {
+      "additions": 488,
+      "deletions": 5,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T00:52:59Z",
+      "message": "Blend camera toward the board during mini-games",
+      "sha": "0cb54e3b1b5c090017b99caa2cae05829ad7bd59",
+      "short": "0cb54e3b",
+      "ts": 1793580779
+    },
+    {
+      "additions": 273,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T00:56:28Z",
+      "message": "Add priorities 02 architecture analysis and delivery plan",
+      "sha": "d3334aee0267946f3ac7cb5a9af5335da3b5a46c",
+      "short": "d3334aee",
+      "ts": 1793580988
+    },
+    {
+      "additions": 17,
+      "deletions": 15,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T00:59:39Z",
+      "message": "Settle autopilot scope decisions for priorities 02",
+      "sha": "084fbee6dfc09ded3ea5644aac41cca739b4cd70",
+      "short": "084fbee6",
+      "ts": 1793581179
+    },
+    {
+      "additions": 9,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T01:00:27Z",
+      "message": "Settle Wave 0 save v4 decisions",
+      "sha": "130af25120be39d238d1fe48d69a03d4769f0875",
+      "short": "130af251",
+      "ts": 1793581227
+    },
+    {
+      "additions": 735,
+      "deletions": 155,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T01:04:29Z",
+      "message": "Move saves to v4 with a location map",
+      "sha": "f13e8398d55d887674d878c7401a45faf273a7f8",
+      "short": "f13e8398",
+      "ts": 1793581469
+    },
+    {
+      "additions": 12,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T01:05:21Z",
+      "message": "Settle Wave 1 Home and travel decisions",
+      "sha": "0d54b0db53c37620664b6fcebee54e30bbfed685",
+      "short": "0d54b0db",
+      "ts": 1793581521
+    },
+    {
+      "additions": 1150,
+      "deletions": 70,
+      "files_changed": 14,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T01:12:43Z",
+      "message": "Add Home location, doors, and travel",
+      "sha": "826c42de343ccc30827735d8f7269e3d201ab637",
+      "short": "826c42de",
+      "ts": 1793581963
+    },
+    {
+      "additions": 12,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T01:14:44Z",
+      "message": "Settle Wave 2 Home companion decisions",
+      "sha": "7138fc70d36bc4edde5452f351c145c1c36bc75e",
+      "short": "7138fc70",
+      "ts": 1793582084
+    },
+    {
+      "additions": 1187,
+      "deletions": 44,
+      "files_changed": 14,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T01:22:37Z",
+      "message": "Add Home companions, behaviours, and decor",
+      "sha": "6ace6b5ec188f11f5a84bb94ae84de2db6c0d3cd",
+      "short": "6ace6b5e",
+      "ts": 1793582557
+    },
+    {
+      "additions": 9,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T01:24:16Z",
+      "message": "Settle Wave 3 side-scroller spike decisions",
+      "sha": "d63a3c11b304d0a9de4f396a161388ee9d76d77e",
+      "short": "d63a3c11",
+      "ts": 1793582656
+    },
+    {
+      "additions": 11,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T01:43:06Z",
+      "message": "Settle Wave 4 activity integration decisions",
+      "sha": "d4b34011b5a42c1842cf09273389d3fa5a058b17",
+      "short": "d4b34011",
+      "ts": 1793583786
+    },
+    {
+      "additions": 1829,
+      "deletions": 38,
+      "files_changed": 18,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T01:52:47Z",
+      "message": "Add jungle gym activity with full-view race",
+      "sha": "4f42bfb24856ee37c2ee410e6d3adada1af17ab7",
+      "short": "4f42bfb2",
+      "ts": 1793584367
+    },
+    {
+      "additions": 9,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T01:55:06Z",
+      "message": "Settle Wave 5 trade transaction decisions",
+      "sha": "a95dc5190ee026ea997002d0c171020387ab6aa5",
+      "short": "a95dc519",
+      "ts": 1793584506
+    },
+    {
+      "additions": 734,
+      "deletions": 0,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T01:57:55Z",
+      "message": "Add item values and the atomic trade transaction",
+      "sha": "1701604f377d2344d2633cd12d28cb6b0f42f420",
+      "short": "1701604f",
+      "ts": 1793584675
+    },
+    {
+      "additions": 9,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T01:59:27Z",
+      "message": "Settle Wave 6 trade UI decisions",
+      "sha": "da158d3c33651b68802873157d127595dbf1305e",
+      "short": "da158d3c",
+      "ts": 1793584767
+    },
+    {
+      "additions": 811,
+      "deletions": 14,
+      "files_changed": 15,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T02:06:05Z",
+      "message": "Add NPC card trading with a starter postcard economy",
+      "sha": "94e9d2c54e73f4a098125cb6f0e44b726def3d00",
+      "short": "94e9d2c5",
+      "ts": 1793585165
+    },
+    {
+      "additions": 214,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T02:16:51Z",
+      "message": "Add Home furnishing first-pass plan",
+      "sha": "f02c6113147a74dc10b748d2a890ed07f32eb85b",
+      "short": "f02c6113",
+      "ts": 1793585811
+    },
+    {
+      "additions": 11,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T02:39:02Z",
+      "message": "Settle Wave 7a furniture decisions",
+      "sha": "09ce4ef751878c4c141a1ebe3cef70dfce6ba9ad",
+      "short": "09ce4ef7",
+      "ts": 1793587142
+    },
+    {
+      "additions": 1954,
+      "deletions": 211,
+      "files_changed": 13,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T02:48:34Z",
+      "message": "Furnish Home with solid, movable-ready furniture",
+      "sha": "73be877dbda9f62c8774b30135db02662a3a0c0f",
+      "short": "73be877d",
+      "ts": 1793587714
+    },
+    {
+      "additions": 61,
+      "deletions": 14,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T02:53:39Z",
+      "message": "Revise Home interaction plan around an item menu",
+      "sha": "9bb08d4fd8184b868c07b0fe77bffff9eee32ccb",
+      "short": "9bb08d4f",
+      "ts": 1793588019
+    },
+    {
+      "additions": 11,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T03:01:36Z",
+      "message": "Settle Wave 7b item menu decisions",
+      "sha": "2a718271a48dc7528d6e28e5a0ad6634801171e7",
+      "short": "2a718271",
+      "ts": 1793588496
+    },
+    {
+      "additions": 1456,
+      "deletions": 127,
+      "files_changed": 12,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T03:10:39Z",
+      "message": "Add Home item menu, furnishing, and item uses",
+      "sha": "929c78f4c04c1e23c131bb4cdeb530bd437b541c",
+      "short": "929c78f4",
+      "ts": 1793589039
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T03:39:23Z",
+      "message": "Mark Home furnishing 7b live and remove the spike",
+      "sha": "a4639498459f7025bae5ef1dcd2dc7a14096520e",
+      "short": "a4639498",
+      "ts": 1793590763
+    },
+    {
+      "additions": 240,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T03:41:09Z",
+      "message": "Add expansion specs for side-scroller, shop, and trading",
+      "sha": "de6b9f1ad508f605cec784ad0ca33f2bc81038d2",
+      "short": "de6b9f1a",
+      "ts": 1793590869
+    },
+    {
+      "additions": 501,
+      "deletions": 61,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T03:47:21Z",
+      "message": "Add Home item tiers, upgrades, and pose polish",
+      "sha": "0b4d01e4758a18d65fd46133d81b681ad68fbd0b",
+      "short": "0b4d01e4",
+      "ts": 1793591241
+    },
+    {
+      "additions": 1159,
+      "deletions": 42,
+      "files_changed": 13,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T03:55:27Z",
+      "message": "Add Shop location, shopkeeper, and furniture purchases",
+      "sha": "ce304ed4e3b0d337368218661f8e78f5765e12a5",
+      "short": "ce304ed4",
+      "ts": 1793591727
+    },
+    {
+      "additions": 2359,
+      "deletions": 740,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T04:01:04Z",
+      "message": "Add Rooftops and Shoreline courses with best times and rewards",
+      "sha": "e5cfdc4b088961f54f1a39303645f9e3f6590915",
+      "short": "e5cfdc4b",
+      "ts": 1793592064
+    },
+    {
+      "additions": 632,
+      "deletions": 71,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T04:05:57Z",
+      "message": "Add dynamic NPC trade offers and record shipped expansion work",
+      "sha": "49d26fa974d669ec995ef952e62e64b313bdaedf",
+      "short": "49d26fa9",
+      "ts": 1793592357
+    },
+    {
+      "additions": 9,
+      "deletions": 6,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T04:14:33Z",
+      "message": "Soften NPC wandering with longer pauses and a slower step",
+      "sha": "f2ecf0b0d8e68e46666415198aeb7296825bde81",
+      "short": "f2ecf0b0",
+      "ts": 1793592873
+    },
+    {
+      "additions": 646,
+      "deletions": 8,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T04:23:59Z",
+      "message": "Add the Park Passport goal checklist",
+      "sha": "5de4107f7a4fc40993d38f353ec6e4fea1e38b52",
+      "short": "5de4107f",
+      "ts": 1793593439
+    },
+    {
+      "additions": 122,
+      "deletions": 56,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T04:29:10Z",
+      "message": "Keep the camera on the player during NPC games",
+      "sha": "9ce319c2262c01fc5ab7beb1052be1376af7fb2a",
+      "short": "9ce319c2",
+      "ts": 1793593750
+    },
+    {
+      "additions": 77,
+      "deletions": 8,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T04:46:58Z",
+      "message": "Suppress teleport during board play",
+      "sha": "8895fd04cd719788782966879f4395bab765d291",
+      "short": "8895fd04",
+      "ts": 1793594818
+    },
+    {
+      "additions": 1549,
+      "deletions": 26,
+      "files_changed": 21,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T06:13:08Z",
+      "message": "Add Snakes and Ladders board mini-game",
+      "sha": "0e2e91c428aa7715fd0e7d037d6eb853bfbeed89",
+      "short": "0e2e91c4",
+      "ts": 1793599988
+    },
+    {
+      "additions": 146,
+      "deletions": 1,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T06:20:29Z",
+      "message": "Animate the Snakes and Ladders dice roll",
+      "sha": "fef1b893ecac21962bb93614d3f2600fed429df2",
+      "short": "fef1b893",
+      "ts": 1793600429
+    },
+    {
+      "additions": 181,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T06:42:10Z",
+      "message": "Add location plan for plaza, town, beach, and library",
+      "sha": "e339342d240df520ef9e5a47fa0fc92eb6a6234d",
+      "short": "e339342d",
+      "ts": 1793601730
+    },
+    {
+      "additions": 1555,
+      "deletions": 81,
+      "files_changed": 14,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T06:53:35Z",
+      "message": "Add location framework for props, doors, residents, and themes",
+      "sha": "5a808ea61a22fd859216a22a85f2b7dfab12a851",
+      "short": "5a808ea6",
+      "ts": 1793602415
+    },
+    {
+      "additions": 468,
+      "deletions": 17,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T06:59:07Z",
+      "message": "Add the Central Park layout",
+      "sha": "4080d7cde89f08417ec53b9d75319088c8b0d85f",
+      "short": "4080d7cd",
+      "ts": 1793602747
+    },
+    {
+      "additions": 625,
+      "deletions": 48,
+      "files_changed": 10,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T07:04:13Z",
+      "message": "Add the Town hub and reparent park, home, and shop travel",
+      "sha": "d7bf3ae1ac7c558bbffdc19da0793c5418f3c2c5",
+      "short": "d7bf3ae1",
+      "ts": 1793603053
+    },
+    {
+      "additions": 17,
+      "deletions": 1,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T07:25:12Z",
+      "message": "Add a permanent Courses shortcut to the Backpack",
+      "sha": "cd7241a32f9c644b8c099faa3322869f1fd0d926",
+      "short": "cd7241a3",
+      "ts": 1793604312
+    },
+    {
+      "additions": 923,
+      "deletions": 30,
+      "files_changed": 14,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T07:32:56Z",
+      "message": "Add the Library and lesson quiz",
+      "sha": "e291d195bfac1a0be9e84970149cc92b58fc1661",
+      "short": "e291d195",
+      "ts": 1793604776
+    },
+    {
+      "additions": 757,
+      "deletions": 69,
+      "files_changed": 18,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T07:39:12Z",
+      "message": "Add the Beach location and shell collecting",
+      "sha": "6b9ef013dad816699c342e4a5de84af671097dcd",
+      "short": "6b9ef013",
+      "ts": 1793605152
+    },
+    {
+      "additions": 667,
+      "deletions": 189,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T21:40:56Z",
+      "message": "Rebuild Town as a grid with doors inside buildings",
+      "sha": "cfd4115c7aa5c9d9530a51dab6d952803eb2f38c",
+      "short": "cfd4115c",
+      "ts": 1793655656
+    },
+    {
+      "additions": 717,
+      "deletions": 23,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-02T21:48:26Z",
+      "message": "Add interiors for the Town shopfronts and houses",
+      "sha": "3a9959e290ae7a6c713be555807af84f232e94e6",
+      "short": "3a9959e2",
+      "ts": 1793656106
+    },
+    {
+      "additions": 118,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-03T00:15:26Z",
+      "message": "Add prop inventory and expansion strategy",
+      "sha": "273eeca7d06fa30f3c3ac42675027de61941921a",
+      "short": "273eeca7",
+      "ts": 1793664926
+    },
+    {
+      "additions": 2711,
+      "deletions": 98,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-03T00:27:55Z",
+      "message": "Expand the prop catalog and refurnish interiors",
+      "sha": "2bfe0a9188bfaeeeb9a41483f4735f365c7f6d63",
+      "short": "2bfe0a91",
+      "ts": 1793665675
+    },
+    {
+      "additions": 14,
+      "deletions": 9,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-03T00:42:03Z",
+      "message": "Remove town enter markers and draw floor coverings below actors",
+      "sha": "f8d29a1d0eeb125de01f9cb7a3d3a398a7e33a0b",
+      "short": "f8d29a1d",
+      "ts": 1793666523
+    },
+    {
+      "additions": 150,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-03T00:42:32Z",
+      "message": "Add world editing analysis and plan",
+      "sha": "0f30a8f5832ba7e82f36a871e814c7885c3a3c8f",
+      "short": "0f30a8f5",
+      "ts": 1793666552
+    },
+    {
+      "additions": 956,
+      "deletions": 9,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-03T00:47:38Z",
+      "message": "Save per-location props and scenery for world editing",
+      "sha": "7facbbbae03dc74572f7c6b9617e41f0bef02ab7",
+      "short": "7facbbba",
+      "ts": 1793666858
+    },
+    {
+      "additions": 1846,
+      "deletions": 35,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-03T01:02:52Z",
+      "message": "Add world editing for props, scenery, and building swaps",
+      "sha": "c1e2fafde7423b01528ca7d1cd8dbfed173d48e1",
+      "short": "c1e2fafd",
+      "ts": 1793667772
+    },
+    {
+      "additions": 163,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-03T01:25:54Z",
+      "message": "Add always-on world editing analysis and plan",
+      "sha": "094b9da236dad51af1b7256c19e6df15e874e707",
+      "short": "094b9da2",
+      "ts": 1793669154
+    },
+    {
+      "additions": 1119,
+      "deletions": 562,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-03T01:37:49Z",
+      "message": "Add always-on editing with free building moves and scooting",
+      "sha": "0a9ec3fd70a8ee425bd27ddf664414e9f52ec300",
+      "short": "0a9ec3fd",
+      "ts": 1793669869
+    },
+    {
+      "additions": 51,
+      "deletions": 5,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-03T01:45:01Z",
+      "message": "Show the world object card and add drag-to-move",
+      "sha": "18fea0db8c3c190952ec837f6acb150789471259",
+      "short": "18fea0db",
+      "ts": 1793670301
+    },
+    {
+      "additions": 30,
+      "deletions": 1,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-03T01:52:44Z",
+      "message": "Drop stale building doors after moving a facade",
+      "sha": "c8e6d124ea5de18d1cee1544df5bb927521b7faa",
+      "short": "c8e6d124",
+      "ts": 1793670764
+    },
+    {
+      "additions": 25,
+      "deletions": 12,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-03T02:05:32Z",
+      "message": "Start new games at home",
+      "sha": "88131ce644dd4518df282c4f210f7873f9b397bf",
+      "short": "88131ce6",
+      "ts": 1793671532
+    },
+    {
+      "additions": 141,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-03T02:12:57Z",
+      "message": "Add course board and side-scroller visual sprint",
+      "sha": "e63c3de599ad82f4d22051db36095111ce5cc5fc",
+      "short": "e63c3de5",
+      "ts": 1793671977
+    },
+    {
+      "additions": 2046,
+      "deletions": 989,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-03T02:39:34Z",
+      "message": "Rebuild the course entrance and side-view course art",
+      "sha": "788903a5808676fab07536660e3556126ac3e23a",
+      "short": "788903a5",
+      "ts": 1793673574
+    }
+  ],
+  "export_schema": 2,
+  "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
+  "horizon": "2026-12-06T23:59:59Z",
+  "horizon_ts": 1796601599,
+  "referenced_by": [
+    {
+      "confidence": 0.9,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "path": "projects.json",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "path": "p/pp-livive-net/index.html",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "path": "index.html",
+      "type": "mention"
+    }
+  ],
+  "references": [
+    {
+      "confidence": 0.7,
+      "path": "README.md",
+      "to_in_catalog": true,
+      "to_slug": "dgen-livive-net",
+      "to_url": "github.com/jpeckenpaugh/dgen-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "path": "README.md",
+      "to_in_catalog": true,
+      "to_slug": "rasp-livive-net",
+      "to_url": "github.com/jpeckenpaugh/rasp-livive-net",
+      "type": "link"
+    }
+  ],
+  "repo": {
+    "created": "2026-10-23T20:16:09Z",
+    "created_ts": 1792786569,
+    "host": "github.com",
+    "is_fork": false,
+    "name": "pp-livive-net",
+    "owner": "jpeckenpaugh",
+    "slug": "pp-livive-net",
+    "url": "github.com/jpeckenpaugh/pp-livive-net"
+  },
+  "resolutions": [
+    {
+      "anchors": [
+        {
+          "commits": 2,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 1087,
+              "files": 2,
+              "loc": 22,
+              "name": "Other"
+            },
+            {
+              "bytes": 37,
+              "files": 1,
+              "loc": 2,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 1124,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 37,
+            "files": 3,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1074,
+            "loc": 24,
+            "readme_bytes": 37,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-23T22:16:39Z",
+          "period_end_ts": 1792793799,
+          "period_start": "2026-10-23T20:16:09Z",
+          "period_start_ts": 1792786569,
+          "sha": "e13c07a1a7446c3bfc7f991189fe94574054cebe",
+          "short": "e13c07a1",
+          "state": "2026-10-23T20:20:35Z",
+          "state_ts": 1792786835,
+          "tree_sha": "a78b873ae1e034490a863d7ff6b9fe29ceab8239"
+        },
+        {
+          "commits": 3,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 102224,
+              "files": 18,
+              "loc": 3353,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 21184,
+              "files": 1,
+              "loc": 1186,
+              "name": "CSS"
+            },
+            {
+              "bytes": 17796,
+              "files": 3,
+              "loc": 579,
+              "name": "JSON"
+            },
+            {
+              "bytes": 12047,
+              "files": 2,
+              "loc": 282,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 8895,
+              "files": 1,
+              "loc": 191,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            },
+            {
+              "bytes": 1111,
+              "files": 3,
+              "loc": 24,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 639902,
+            "ci_workflows": 0,
+            "dir_depth_max": 2,
+            "direct_deps": 3,
+            "docs_bytes": 12047,
+            "files": 31,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 475446,
+            "loc": 5656,
+            "readme_bytes": 6407,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 5,
+              "loc": 295
+            },
+            "vendored_files": 1
+          },
+          "period_end": "2026-10-24T12:04:41Z",
+          "period_end_ts": 1792843481,
+          "period_start": "2026-10-23T22:16:39Z",
+          "period_start_ts": 1792793799,
+          "sha": "b068e20f3e510d7a5f3eed83e00af07b229f7f30",
+          "short": "b068e20f",
+          "state": "2026-10-23T22:16:39Z",
+          "state_ts": 1792793799,
+          "tree_sha": "3b4f8d17827df695ca0628b664d5bf605fd35d53"
+        },
+        {
+          "commits": 56,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6738705,
+              "files": 48,
+              "loc": 142672,
+              "name": "Other"
+            },
+            {
+              "bytes": 265487,
+              "files": 26,
+              "loc": 7845,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 24200,
+              "files": 1,
+              "loc": 1346,
+              "name": "CSS"
+            },
+            {
+              "bytes": 1678018,
+              "files": 10,
+              "loc": 1022,
+              "name": "JSON"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 16641,
+              "files": 2,
+              "loc": 319,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 12515,
+              "files": 1,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 30,
+            "bytes": 23863391,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 16641,
+            "files": 122,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 153883,
+            "readme_bytes": 9040,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 7,
+              "loc": 765
+            },
+            "vendored_files": 1
+          },
+          "period_end": "2026-10-26T22:36:21Z",
+          "period_end_ts": 1793054181,
+          "period_start": "2026-10-24T12:04:41Z",
+          "period_start_ts": 1792843481,
+          "sha": "b63e5aae7072442ef757ca1a8dbaae68bdd98b06",
+          "short": "b63e5aae",
+          "state": "2026-10-24T12:04:41Z",
+          "state_ts": 1792843481,
+          "tree_sha": "e969ff584c9230de94f33fc4042d7aa0a00d6ade"
+        },
+        {
+          "commits": 2,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6738705,
+              "files": 48,
+              "loc": 142672,
+              "name": "Other"
+            },
+            {
+              "bytes": 340577,
+              "files": 29,
+              "loc": 10074,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 24200,
+              "files": 1,
+              "loc": 1346,
+              "name": "CSS"
+            },
+            {
+              "bytes": 1679414,
+              "files": 10,
+              "loc": 1065,
+              "name": "JSON"
+            },
+            {
+              "bytes": 39850,
+              "files": 3,
+              "loc": 749,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 12515,
+              "files": 1,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 30,
+            "bytes": 23963086,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 39850,
+            "files": 126,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 156585,
+            "readme_bytes": 9040,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 8,
+              "loc": 1112
+            },
+            "vendored_files": 1
+          },
+          "period_end": "2026-10-27T02:24:29Z",
+          "period_end_ts": 1793067869,
+          "period_start": "2026-10-26T22:36:21Z",
+          "period_start_ts": 1793054181,
+          "sha": "d2ddbc90c5fa128280c85b38843ef2fee248ffe5",
+          "short": "d2ddbc90",
+          "state": "2026-10-26T22:36:21Z",
+          "state_ts": 1793054181,
+          "tree_sha": "b6c41237a35fe27470eec1014ec88c9527f5819d"
+        },
+        {
+          "commits": 9,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6738705,
+              "files": 48,
+              "loc": 142672,
+              "name": "Other"
+            },
+            {
+              "bytes": 1026254,
+              "files": 78,
+              "loc": 30039,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 1716862,
+              "files": 13,
+              "loc": 2472,
+              "name": "JSON"
+            },
+            {
+              "bytes": 29319,
+              "files": 1,
+              "loc": 1651,
+              "name": "CSS"
+            },
+            {
+              "bytes": 59656,
+              "files": 4,
+              "loc": 1176,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 12729,
+              "files": 1,
+              "loc": 249,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 30,
+            "bytes": 24711350,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 59656,
+            "files": 179,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 178692,
+            "readme_bytes": 9040,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 36,
+              "loc": 9806
+            },
+            "vendored_files": 1
+          },
+          "period_end": "2026-10-27T07:08:06Z",
+          "period_end_ts": 1793084886,
+          "period_start": "2026-10-27T02:24:29Z",
+          "period_start_ts": 1793067869,
+          "sha": "6252b6656c0f6ad3e68621249c65d8c620c4cccc",
+          "short": "6252b665",
+          "state": "2026-10-27T02:24:29Z",
+          "state_ts": 1793067869,
+          "tree_sha": "a427fd633b7b88e5256a91ba7a4a4ed3dcdfdac4"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6738705,
+              "files": 48,
+              "loc": 142672,
+              "name": "Other"
+            },
+            {
+              "bytes": 1038313,
+              "files": 79,
+              "loc": 30387,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 1716862,
+              "files": 13,
+              "loc": 2472,
+              "name": "JSON"
+            },
+            {
+              "bytes": 29319,
+              "files": 1,
+              "loc": 1651,
+              "name": "CSS"
+            },
+            {
+              "bytes": 59656,
+              "files": 4,
+              "loc": 1176,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 12729,
+              "files": 1,
+              "loc": 249,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 30,
+            "bytes": 24723409,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 59656,
+            "files": 180,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 179040,
+            "readme_bytes": 9040,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 37,
+              "loc": 9918
+            },
+            "vendored_files": 1
+          },
+          "period_end": "2026-10-30T13:53:48Z",
+          "period_end_ts": 1793368428,
+          "period_start": "2026-10-27T07:08:06Z",
+          "period_start_ts": 1793084886,
+          "sha": "1c0b57823f51d72e2e51fc0e3a959dad60812ee7",
+          "short": "1c0b5782",
+          "state": "2026-10-27T07:08:06Z",
+          "state_ts": 1793084886,
+          "tree_sha": "57377813726c2d5af834535f12b5ee83463a2a15"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6738705,
+              "files": 48,
+              "loc": 142672,
+              "name": "Other"
+            },
+            {
+              "bytes": 1073455,
+              "files": 84,
+              "loc": 31424,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 1721741,
+              "files": 15,
+              "loc": 2655,
+              "name": "JSON"
+            },
+            {
+              "bytes": 29319,
+              "files": 1,
+              "loc": 1651,
+              "name": "CSS"
+            },
+            {
+              "bytes": 60965,
+              "files": 4,
+              "loc": 1192,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 12938,
+              "files": 1,
+              "loc": 250,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 30,
+            "bytes": 24764948,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 60965,
+            "files": 187,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 180277,
+            "readme_bytes": 10046,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 40,
+              "loc": 10315
+            },
+            "vendored_files": 1
+          },
+          "period_end": "2026-11-02T04:46:58Z",
+          "period_end_ts": 1793594818,
+          "period_start": "2026-10-30T13:53:48Z",
+          "period_start_ts": 1793368428,
+          "sha": "ad2d968e5699ee8347cf51619b60f1b1704782c8",
+          "short": "ad2d968e",
+          "state": "2026-10-30T13:53:48Z",
+          "state_ts": 1793368428,
+          "tree_sha": "7109151fcc4ee62ed7d281a90ba707a7050c4053"
+        },
+        {
+          "commits": 56,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6738712,
+              "files": 48,
+              "loc": 142673,
+              "name": "Other"
+            },
+            {
+              "bytes": 1634084,
+              "files": 120,
+              "loc": 47224,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 2088058,
+              "files": 23,
+              "loc": 9433,
+              "name": "JSON"
+            },
+            {
+              "bytes": 163503,
+              "files": 9,
+              "loc": 3031,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 46329,
+              "files": 1,
+              "loc": 2563,
+              "name": "CSS"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 19805,
+              "files": 1,
+              "loc": 358,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 2632812,
+            "binary_files": 421,
+            "bytes": 28565684,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 163503,
+            "files": 629,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 205715,
+            "readme_bytes": 11642,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 61,
+              "loc": 15862
+            },
+            "vendored_files": 3
+          },
+          "period_end": "2026-11-02T07:39:12Z",
+          "period_end_ts": 1793605152,
+          "period_start": "2026-11-02T04:46:58Z",
+          "period_start_ts": 1793594818,
+          "sha": "8895fd04cd719788782966879f4395bab765d291",
+          "short": "8895fd04",
+          "state": "2026-11-02T04:46:58Z",
+          "state_ts": 1793594818,
+          "tree_sha": "f37e350b3ed58e99e87fc0f1aabd421b451c4a33"
+        },
+        {
+          "commits": 9,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6738712,
+              "files": 48,
+              "loc": 142673,
+              "name": "Other"
+            },
+            {
+              "bytes": 1815318,
+              "files": 129,
+              "loc": 52167,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 2113847,
+              "files": 26,
+              "loc": 10242,
+              "name": "JSON"
+            },
+            {
+              "bytes": 173293,
+              "files": 10,
+              "loc": 3214,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 46549,
+              "files": 1,
+              "loc": 2576,
+              "name": "CSS"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 19805,
+              "files": 1,
+              "loc": 358,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 2632812,
+            "binary_files": 421,
+            "bytes": 28782717,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 173293,
+            "files": 642,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 211663,
+            "readme_bytes": 11642,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 67,
+              "loc": 17917
+            },
+            "vendored_files": 3
+          },
+          "period_end": "2026-11-02T21:48:26Z",
+          "period_end_ts": 1793656106,
+          "period_start": "2026-11-02T07:39:12Z",
+          "period_start_ts": 1793605152,
+          "sha": "6b9ef013dad816699c342e4a5de84af671097dcd",
+          "short": "6b9ef013",
+          "state": "2026-11-02T07:39:12Z",
+          "state_ts": 1793605152,
+          "tree_sha": "ed08196b1bbcd1a737d38960581af567eb308133"
+        },
+        {
+          "commits": 2,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6738712,
+              "files": 48,
+              "loc": 142673,
+              "name": "Other"
+            },
+            {
+              "bytes": 1841760,
+              "files": 130,
+              "loc": 52808,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 2127371,
+              "files": 26,
+              "loc": 10773,
+              "name": "JSON"
+            },
+            {
+              "bytes": 173293,
+              "files": 10,
+              "loc": 3214,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 46549,
+              "files": 1,
+              "loc": 2576,
+              "name": "CSS"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 19805,
+              "files": 1,
+              "loc": 358,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 2632812,
+            "binary_files": 421,
+            "bytes": 28822683,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 173293,
+            "files": 643,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 212835,
+            "readme_bytes": 11642,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 68,
+              "loc": 18324
+            },
+            "vendored_files": 3
+          },
+          "period_end": "2026-11-03T02:39:34Z",
+          "period_end_ts": 1793673574,
+          "period_start": "2026-11-02T21:48:26Z",
+          "period_start_ts": 1793656106,
+          "sha": "3a9959e290ae7a6c713be555807af84f232e94e6",
+          "short": "3a9959e2",
+          "state": "2026-11-02T21:48:26Z",
+          "state_ts": 1793656106,
+          "tree_sha": "c2801c98aeffa2649e6eb667ff1c6b64af833c66"
+        },
+        {
+          "commits": 13,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6738712,
+              "files": 48,
+              "loc": 142673,
+              "name": "Other"
+            },
+            {
+              "bytes": 2089108,
+              "files": 134,
+              "loc": 59688,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 2158666,
+              "files": 26,
+              "loc": 10878,
+              "name": "JSON"
+            },
+            {
+              "bytes": 202865,
+              "files": 14,
+              "loc": 3786,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 47527,
+              "files": 1,
+              "loc": 2630,
+              "name": "CSS"
+            },
+            {
+              "bytes": 21911,
+              "files": 1,
+              "loc": 397,
+              "name": "HTML"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 2632812,
+            "binary_files": 421,
+            "bytes": 29133982,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 202865,
+            "files": 651,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 220485,
+            "readme_bytes": 11642,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 71,
+              "loc": 20151
+            },
+            "vendored_files": 3
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-11-03T02:39:34Z",
+          "period_start_ts": 1793673574,
+          "sha": "788903a5808676fab07536660e3556126ac3e23a",
+          "short": "788903a5",
+          "state": "2026-11-03T02:39:34Z",
+          "state_ts": 1793673574,
+          "tree_sha": "bf58d447eccc84a204c83b4c637dbf7c58418858"
+        }
+      ],
+      "label": "1h",
+      "seconds": 3600
+    },
+    {
+      "anchors": [
+        {
+          "commits": 61,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 6738705,
+              "files": 48,
+              "loc": 142672,
+              "name": "Other"
+            },
+            {
+              "bytes": 265487,
+              "files": 26,
+              "loc": 7845,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 24200,
+              "files": 1,
+              "loc": 1346,
+              "name": "CSS"
+            },
+            {
+              "bytes": 1678018,
+              "files": 10,
+              "loc": 1022,
+              "name": "JSON"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 16641,
+              "files": 2,
+              "loc": 319,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 12515,
+              "files": 1,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 30,
+            "bytes": 23863391,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 16641,
+            "files": 122,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 153883,
+            "readme_bytes": 9040,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 7,
+              "loc": 765
+            },
+            "vendored_files": 1
+          },
+          "period_end": "2026-10-27T07:08:06Z",
+          "period_end_ts": 1793084886,
+          "period_start": "2026-10-23T20:16:09Z",
+          "period_start_ts": 1792786569,
+          "sha": "b63e5aae7072442ef757ca1a8dbaae68bdd98b06",
+          "short": "b63e5aae",
+          "state": "2026-10-24T12:04:41Z",
+          "state_ts": 1792843481,
+          "tree_sha": "e969ff584c9230de94f33fc4042d7aa0a00d6ade"
+        },
+        {
+          "commits": 12,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6738705,
+              "files": 48,
+              "loc": 142672,
+              "name": "Other"
+            },
+            {
+              "bytes": 1038313,
+              "files": 79,
+              "loc": 30387,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 1716862,
+              "files": 13,
+              "loc": 2472,
+              "name": "JSON"
+            },
+            {
+              "bytes": 29319,
+              "files": 1,
+              "loc": 1651,
+              "name": "CSS"
+            },
+            {
+              "bytes": 59656,
+              "files": 4,
+              "loc": 1176,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 12729,
+              "files": 1,
+              "loc": 249,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 30,
+            "bytes": 24723409,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 59656,
+            "files": 180,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 179040,
+            "readme_bytes": 9040,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 37,
+              "loc": 9918
+            },
+            "vendored_files": 1
+          },
+          "period_end": "2026-10-30T13:53:48Z",
+          "period_end_ts": 1793368428,
+          "period_start": "2026-10-27T07:08:06Z",
+          "period_start_ts": 1793084886,
+          "sha": "1c0b57823f51d72e2e51fc0e3a959dad60812ee7",
+          "short": "1c0b5782",
+          "state": "2026-10-27T07:08:06Z",
+          "state_ts": 1793084886,
+          "tree_sha": "57377813726c2d5af834535f12b5ee83463a2a15"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6738705,
+              "files": 48,
+              "loc": 142672,
+              "name": "Other"
+            },
+            {
+              "bytes": 1073455,
+              "files": 84,
+              "loc": 31424,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 1721741,
+              "files": 15,
+              "loc": 2655,
+              "name": "JSON"
+            },
+            {
+              "bytes": 29319,
+              "files": 1,
+              "loc": 1651,
+              "name": "CSS"
+            },
+            {
+              "bytes": 60965,
+              "files": 4,
+              "loc": 1192,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 12938,
+              "files": 1,
+              "loc": 250,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 30,
+            "bytes": 24764948,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 60965,
+            "files": 187,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 180277,
+            "readme_bytes": 10046,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 40,
+              "loc": 10315
+            },
+            "vendored_files": 1
+          },
+          "period_end": "2026-11-03T02:39:34Z",
+          "period_end_ts": 1793673574,
+          "period_start": "2026-10-30T13:53:48Z",
+          "period_start_ts": 1793368428,
+          "sha": "ad2d968e5699ee8347cf51619b60f1b1704782c8",
+          "short": "ad2d968e",
+          "state": "2026-10-30T13:53:48Z",
+          "state_ts": 1793368428,
+          "tree_sha": "7109151fcc4ee62ed7d281a90ba707a7050c4053"
+        },
+        {
+          "commits": 80,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6738712,
+              "files": 48,
+              "loc": 142673,
+              "name": "Other"
+            },
+            {
+              "bytes": 2089108,
+              "files": 134,
+              "loc": 59688,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 2158666,
+              "files": 26,
+              "loc": 10878,
+              "name": "JSON"
+            },
+            {
+              "bytes": 202865,
+              "files": 14,
+              "loc": 3786,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 47527,
+              "files": 1,
+              "loc": 2630,
+              "name": "CSS"
+            },
+            {
+              "bytes": 21911,
+              "files": 1,
+              "loc": 397,
+              "name": "HTML"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 2632812,
+            "binary_files": 421,
+            "bytes": 29133982,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 202865,
+            "files": 651,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 220485,
+            "readme_bytes": 11642,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 71,
+              "loc": 20151
+            },
+            "vendored_files": 3
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-11-03T02:39:34Z",
+          "period_start_ts": 1793673574,
+          "sha": "788903a5808676fab07536660e3556126ac3e23a",
+          "short": "788903a5",
+          "state": "2026-11-03T02:39:34Z",
+          "state_ts": 1793673574,
+          "tree_sha": "bf58d447eccc84a204c83b4c637dbf7c58418858"
+        }
+      ],
+      "label": "1d",
+      "seconds": 86400
+    },
+    {
+      "anchors": [
+        {
+          "commits": 61,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 6738705,
+              "files": 48,
+              "loc": 142672,
+              "name": "Other"
+            },
+            {
+              "bytes": 265487,
+              "files": 26,
+              "loc": 7845,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 24200,
+              "files": 1,
+              "loc": 1346,
+              "name": "CSS"
+            },
+            {
+              "bytes": 1678018,
+              "files": 10,
+              "loc": 1022,
+              "name": "JSON"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 16641,
+              "files": 2,
+              "loc": 319,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 12515,
+              "files": 1,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 30,
+            "bytes": 23863391,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 16641,
+            "files": 122,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 153883,
+            "readme_bytes": 9040,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 7,
+              "loc": 765
+            },
+            "vendored_files": 1
+          },
+          "period_end": "2026-10-27T07:08:06Z",
+          "period_end_ts": 1793084886,
+          "period_start": "2026-10-23T20:16:09Z",
+          "period_start_ts": 1792786569,
+          "sha": "b63e5aae7072442ef757ca1a8dbaae68bdd98b06",
+          "short": "b63e5aae",
+          "state": "2026-10-24T12:04:41Z",
+          "state_ts": 1792843481,
+          "tree_sha": "e969ff584c9230de94f33fc4042d7aa0a00d6ade"
+        },
+        {
+          "commits": 12,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6738705,
+              "files": 48,
+              "loc": 142672,
+              "name": "Other"
+            },
+            {
+              "bytes": 1038313,
+              "files": 79,
+              "loc": 30387,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 1716862,
+              "files": 13,
+              "loc": 2472,
+              "name": "JSON"
+            },
+            {
+              "bytes": 29319,
+              "files": 1,
+              "loc": 1651,
+              "name": "CSS"
+            },
+            {
+              "bytes": 59656,
+              "files": 4,
+              "loc": 1176,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 12729,
+              "files": 1,
+              "loc": 249,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 30,
+            "bytes": 24723409,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 59656,
+            "files": 180,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 179040,
+            "readme_bytes": 9040,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 37,
+              "loc": 9918
+            },
+            "vendored_files": 1
+          },
+          "period_end": "2026-10-30T13:53:48Z",
+          "period_end_ts": 1793368428,
+          "period_start": "2026-10-27T07:08:06Z",
+          "period_start_ts": 1793084886,
+          "sha": "1c0b57823f51d72e2e51fc0e3a959dad60812ee7",
+          "short": "1c0b5782",
+          "state": "2026-10-27T07:08:06Z",
+          "state_ts": 1793084886,
+          "tree_sha": "57377813726c2d5af834535f12b5ee83463a2a15"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6738705,
+              "files": 48,
+              "loc": 142672,
+              "name": "Other"
+            },
+            {
+              "bytes": 1073455,
+              "files": 84,
+              "loc": 31424,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 1721741,
+              "files": 15,
+              "loc": 2655,
+              "name": "JSON"
+            },
+            {
+              "bytes": 29319,
+              "files": 1,
+              "loc": 1651,
+              "name": "CSS"
+            },
+            {
+              "bytes": 60965,
+              "files": 4,
+              "loc": 1192,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 12938,
+              "files": 1,
+              "loc": 250,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 30,
+            "bytes": 24764948,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 60965,
+            "files": 187,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 180277,
+            "readme_bytes": 10046,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 40,
+              "loc": 10315
+            },
+            "vendored_files": 1
+          },
+          "period_end": "2026-11-03T02:39:34Z",
+          "period_end_ts": 1793673574,
+          "period_start": "2026-10-30T13:53:48Z",
+          "period_start_ts": 1793368428,
+          "sha": "ad2d968e5699ee8347cf51619b60f1b1704782c8",
+          "short": "ad2d968e",
+          "state": "2026-10-30T13:53:48Z",
+          "state_ts": 1793368428,
+          "tree_sha": "7109151fcc4ee62ed7d281a90ba707a7050c4053"
+        },
+        {
+          "commits": 80,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6738712,
+              "files": 48,
+              "loc": 142673,
+              "name": "Other"
+            },
+            {
+              "bytes": 2089108,
+              "files": 134,
+              "loc": 59688,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 2158666,
+              "files": 26,
+              "loc": 10878,
+              "name": "JSON"
+            },
+            {
+              "bytes": 202865,
+              "files": 14,
+              "loc": 3786,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 47527,
+              "files": 1,
+              "loc": 2630,
+              "name": "CSS"
+            },
+            {
+              "bytes": 21911,
+              "files": 1,
+              "loc": 397,
+              "name": "HTML"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 2632812,
+            "binary_files": 421,
+            "bytes": 29133982,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 202865,
+            "files": 651,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 220485,
+            "readme_bytes": 11642,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 71,
+              "loc": 20151
+            },
+            "vendored_files": 3
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-11-03T02:39:34Z",
+          "period_start_ts": 1793673574,
+          "sha": "788903a5808676fab07536660e3556126ac3e23a",
+          "short": "788903a5",
+          "state": "2026-11-03T02:39:34Z",
+          "state_ts": 1793673574,
+          "tree_sha": "bf58d447eccc84a204c83b4c637dbf7c58418858"
+        }
+      ],
+      "label": "2d",
+      "seconds": 172800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 154,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 6738712,
+              "files": 48,
+              "loc": 142673,
+              "name": "Other"
+            },
+            {
+              "bytes": 2089108,
+              "files": 134,
+              "loc": 59688,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 2158666,
+              "files": 26,
+              "loc": 10878,
+              "name": "JSON"
+            },
+            {
+              "bytes": 202865,
+              "files": 14,
+              "loc": 3786,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 47527,
+              "files": 1,
+              "loc": 2630,
+              "name": "CSS"
+            },
+            {
+              "bytes": 21911,
+              "files": 1,
+              "loc": 397,
+              "name": "HTML"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 2632812,
+            "binary_files": 421,
+            "bytes": 29133982,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 202865,
+            "files": 651,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 220485,
+            "readme_bytes": 11642,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 71,
+              "loc": 20151
+            },
+            "vendored_files": 3
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-23T20:16:09Z",
+          "period_start_ts": 1792786569,
+          "sha": "788903a5808676fab07536660e3556126ac3e23a",
+          "short": "788903a5",
+          "state": "2026-11-03T02:39:34Z",
+          "state_ts": 1793673574,
+          "tree_sha": "bf58d447eccc84a204c83b4c637dbf7c58418858"
+        }
+      ],
+      "label": "7d",
+      "seconds": 604800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 154,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 6738712,
+              "files": 48,
+              "loc": 142673,
+              "name": "Other"
+            },
+            {
+              "bytes": 2089108,
+              "files": 134,
+              "loc": 59688,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 2158666,
+              "files": 26,
+              "loc": 10878,
+              "name": "JSON"
+            },
+            {
+              "bytes": 202865,
+              "files": 14,
+              "loc": 3786,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 47527,
+              "files": 1,
+              "loc": 2630,
+              "name": "CSS"
+            },
+            {
+              "bytes": 21911,
+              "files": 1,
+              "loc": 397,
+              "name": "HTML"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 2632812,
+            "binary_files": 421,
+            "bytes": 29133982,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 202865,
+            "files": 651,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 220485,
+            "readme_bytes": 11642,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 71,
+              "loc": 20151
+            },
+            "vendored_files": 3
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-23T20:16:09Z",
+          "period_start_ts": 1792786569,
+          "sha": "788903a5808676fab07536660e3556126ac3e23a",
+          "short": "788903a5",
+          "state": "2026-11-03T02:39:34Z",
+          "state_ts": 1793673574,
+          "tree_sha": "bf58d447eccc84a204c83b4c637dbf7c58418858"
+        }
+      ],
+      "label": "30d",
+      "seconds": 2592000
+    },
+    {
+      "anchors": [
+        {
+          "commits": 154,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 6738712,
+              "files": 48,
+              "loc": 142673,
+              "name": "Other"
+            },
+            {
+              "bytes": 2089108,
+              "files": 134,
+              "loc": 59688,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 2158666,
+              "files": 26,
+              "loc": 10878,
+              "name": "JSON"
+            },
+            {
+              "bytes": 202865,
+              "files": 14,
+              "loc": 3786,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 47527,
+              "files": 1,
+              "loc": 2630,
+              "name": "CSS"
+            },
+            {
+              "bytes": 21911,
+              "files": 1,
+              "loc": 397,
+              "name": "HTML"
+            },
+            {
+              "bytes": 18207,
+              "files": 1,
+              "loc": 392,
+              "name": "Python"
+            },
+            {
+              "bytes": 1199,
+              "files": 2,
+              "loc": 41,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 2632812,
+            "binary_files": 421,
+            "bytes": 29133982,
+            "ci_workflows": 0,
+            "dir_depth_max": 4,
+            "direct_deps": 3,
+            "docs_bytes": 202865,
+            "files": 651,
+            "generated_files": 0,
+            "has_agents_md": true,
+            "largest_file_bytes": 1250108,
+            "loc": 220485,
+            "readme_bytes": 11642,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 71,
+              "loc": 20151
+            },
+            "vendored_files": 3
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-23T20:16:09Z",
+          "period_start_ts": 1792786569,
+          "sha": "788903a5808676fab07536660e3556126ac3e23a",
+          "short": "788903a5",
+          "state": "2026-11-03T02:39:34Z",
+          "state_ts": 1793673574,
+          "tree_sha": "bf58d447eccc84a204c83b4c637dbf7c58418858"
+        }
+      ],
+      "label": "90d",
+      "seconds": 7776000
+    }
+  ],
+  "tool_version": "0.0.4"
+}

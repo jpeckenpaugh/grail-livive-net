@@ -43,3 +43,24 @@ experiment stays reproducible in minutes. `lumentera` (490 MB), `aom` (142 MB), 
 ## D013 — Metric cache keyed by (repo, anchor SHA)
 Metrics are computed once per unique settled SHA and reused across resolutions.
 Anchors are resolution-specific; measurements are not.
+
+## D014 — v0.0.4 cohort is an explicit, ordered file
+The ecosystem cohort lives in `cohorts/ecosystem-2026-12-06.txt` rather than being
+derived from creation order. `--cohort-file` reads repo URLs once each in file order
+and supersedes the API cohort; the API path remains the fallback. This freezes the
+26-repo scope and makes the graph reproducible independent of later repo creation.
+
+## D015 — Edges are extracted at the latest 7d anchor
+Cross-repo references are read from each repo's state at the **latest anchor at
+`604800s` (7d)** — the horizon state — via `edges.build_all(conn, cache, 604800)`.
+The crawler calls it after ingest/index and before `verify`, then prints internal
+and external own-repo edge counts. Sources, typing, confidence, and self-reference
+rules are specified in `docs/EXPORT_CONTRACT_V2.md` (D008's no-edge posture is
+superseded for v0.0.4).
+
+## D016 — Size cap is per cohort entry, zero disables it
+`--max-size-kb` (default 100,000 KB) is applied to cohort-file entries before
+cloning; oversized entries are printed as skipped. `--max-size-kb 0` disables the
+cap, so the entire file is attempted. The cap protects the build from multi-GB
+repos without silently dropping them from the record.
+

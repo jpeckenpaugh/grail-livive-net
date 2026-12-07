@@ -217,10 +217,48 @@
       "ts": 1792322262
     }
   ],
-  "export_schema": 1,
-  "fingerprint": "0f5eef4f75aba4132863076e914bb7e49b2651631a76f8dd36c294c01569017e",
-  "horizon": "2026-11-06T23:59:59Z",
-  "horizon_ts": 1794009599,
+  "export_schema": 2,
+  "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
+  "horizon": "2026-12-06T23:59:59Z",
+  "horizon_ts": 1796601599,
+  "referenced_by": [
+    {
+      "confidence": 0.4,
+      "from_slug": "wasm-fb-livive-net",
+      "from_url": "github.com/jpeckenpaugh/wasm-fb-livive-net",
+      "path": "web/web/livive.net/index.html",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "from_slug": "wasm-fb-livive-net",
+      "from_url": "github.com/jpeckenpaugh/wasm-fb-livive-net",
+      "path": "web/web/livive.net/rendered.html",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "path": "projects.json",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "path": "p/EuchreGame/index.html",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "path": "index.html",
+      "type": "mention"
+    }
+  ],
+  "references": [],
   "repo": {
     "created": "2026-04-17T07:24:44Z",
     "created_ts": 1776410684,
@@ -1088,8 +1126,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-11-06T23:59:59Z",
-          "period_end_ts": 1794009599,
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
           "period_start": "2026-10-18T11:17:42Z",
           "period_start_ts": 1792322262,
           "sha": "c2a87ec63ad8e4a099fc1d13c92ff4870e3f31bf",
@@ -1421,8 +1459,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-11-06T23:59:59Z",
-          "period_end_ts": 1794009599,
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
           "period_start": "2026-10-18T11:17:42Z",
           "period_start_ts": 1792322262,
           "sha": "c2a87ec63ad8e4a099fc1d13c92ff4870e3f31bf",
@@ -1754,8 +1792,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-11-06T23:59:59Z",
-          "period_end_ts": 1794009599,
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
           "period_start": "2026-10-18T11:17:42Z",
           "period_start_ts": 1792322262,
           "sha": "c2a87ec63ad8e4a099fc1d13c92ff4870e3f31bf",
@@ -1976,8 +2014,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-11-06T23:59:59Z",
-          "period_end_ts": 1794009599,
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
           "period_start": "2026-10-18T11:17:42Z",
           "period_start_ts": 1792322262,
           "sha": "c2a87ec63ad8e4a099fc1d13c92ff4870e3f31bf",
@@ -2198,8 +2236,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-11-06T23:59:59Z",
-          "period_end_ts": 1794009599,
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
           "period_start": "2026-10-18T11:17:42Z",
           "period_start_ts": 1792322262,
           "sha": "c2a87ec63ad8e4a099fc1d13c92ff4870e3f31bf",
@@ -2420,8 +2458,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-11-06T23:59:59Z",
-          "period_end_ts": 1794009599,
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
           "period_start": "2026-10-18T11:17:42Z",
           "period_start_ts": 1792322262,
           "sha": "c2a87ec63ad8e4a099fc1d13c92ff4870e3f31bf",
@@ -2435,5 +2473,5 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.0.3"
+  "tool_version": "0.0.4"
 }

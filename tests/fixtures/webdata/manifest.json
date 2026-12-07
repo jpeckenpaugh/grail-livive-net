@@ -1,27 +1,73 @@
 {
-  "export_schema": 1,
-  "horizon": "2026-11-06T23:59:59Z",
-  "horizon_ts": 1794009599,
+  "export_schema": 2,
+  "graph": {
+    "bytes": 3642,
+    "path": "graph.json",
+    "sha256": "7ed0aff4fbb8ff63815c09f360e3f43c3a0929a6b6f1a9157fc867135694ec70"
+  },
+  "horizon": "2026-12-07T05:19:59Z",
+  "horizon_ts": 1796620799,
   "repos": [
     {
-      "bytes": 64626,
-      "fingerprint": "96a72784a13a28e9328bb38c556cad9f94003f4c7b686522f63914bed5403340",
+      "bytes": 265665,
+      "fingerprint": "4db4555f4aa150e767a4e5c72f394093f5c96fc5d113ed2a5cccf30d932271b4",
       "host": "github.com",
-      "name": "nexttext",
+      "name": "lib-core",
       "owner": "jpeckenpaugh",
-      "path": "repos/nexttext.json",
+      "path": "repos/lib-core.json",
       "resolutions": [
-        3600,
-        86400,
-        172800,
         604800,
-        2592000,
-        7776000
+        2592000
       ],
-      "sha256": "58ad8bb64eae136ec03bd749f2bfe381161a9b9b10ecd68b3442f7989429c523",
-      "slug": "nexttext",
-      "url": "github.com/jpeckenpaugh/nexttext"
+      "sha256": "805491851788c7963da3ef1a32d003d9ebf769171bdd767cafd469d164e6280f",
+      "slug": "lib-core",
+      "url": "github.com/jpeckenpaugh/lib-core"
+    },
+    {
+      "bytes": 214869,
+      "fingerprint": "cc962db7e38c47eafde2f9255fbafb5447302f0d4d0cb0f32409921e4aeefc90",
+      "host": "github.com",
+      "name": "util",
+      "owner": "jpeckenpaugh",
+      "path": "repos/util.json",
+      "resolutions": [
+        604800,
+        2592000
+      ],
+      "sha256": "8943cfa9934ef2cc98b89d9536a131985e330a135d45bde164e45d505f6d23e4",
+      "slug": "util",
+      "url": "github.com/jpeckenpaugh/util"
+    },
+    {
+      "bytes": 186314,
+      "fingerprint": "1ba30da2d332a723b312923ba397d140f058b79cb290370e89d35f60985aa427",
+      "host": "github.com",
+      "name": "hub-repo",
+      "owner": "jpeckenpaugh",
+      "path": "repos/hub-repo.json",
+      "resolutions": [
+        604800,
+        2592000
+      ],
+      "sha256": "4e57841b532ba7bcf1d7d94b2a1baa3ea34ff3a53d98df99d3a97b4ba1154204",
+      "slug": "hub-repo",
+      "url": "github.com/jpeckenpaugh/hub-repo"
+    },
+    {
+      "bytes": 114085,
+      "fingerprint": "1aeeb84e8dc65dbca40fe97dd53b1171ff56c5c8bda6afc2634a2e7a6b42d4e6",
+      "host": "github.com",
+      "name": "loner",
+      "owner": "jpeckenpaugh",
+      "path": "repos/loner.json",
+      "resolutions": [
+        604800,
+        2592000
+      ],
+      "sha256": "078c2eba917a79709c33a894ec0ebc1374146a60c6c5be6c47cf33888ce9b5d4",
+      "slug": "loner",
+      "url": "github.com/jpeckenpaugh/loner"
     }
   ],
-  "tool_version": "0.0.2"
+  "tool_version": "0.0.4"
 }

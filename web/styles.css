@@ -944,6 +944,458 @@ th.num {
   color: var(--text);
 }
 
+/* View tabs --------------------------------------------------------------- */
+
+.view-tabs {
+  margin: 0 0 1rem;
+}
+
+.tablist {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  flex: 0 0 auto;
+  padding: 0.65rem 1rem 0.6rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.tab.is-active {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
+/* References -------------------------------------------------------------- */
+
+.references-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.references-panel {
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+  min-width: 0;
+}
+
+.ref-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ref-item {
+  padding: 0.62rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.ref-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.ref-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ref-link,
+.ref-target {
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+  font-size: 0.84rem;
+}
+
+.ref-target {
+  color: var(--muted);
+}
+
+.ref-badge {
+  font-size: 0.58rem;
+}
+
+.ref-submodule,
+.ref-catalog {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.ref-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.ref-link:hover {
+  text-decoration: underline;
+}
+
+.ref-evidence {
+  margin-top: 0.28rem;
+  color: var(--faint);
+  font-size: 0.74rem;
+}
+
+.ref-path {
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+/* Constellation ----------------------------------------------------------- */
+
+.constellation-panel,
+.graph-panel {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  margin-bottom: 1rem;
+}
+
+.constellation-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.8rem 1.2rem;
+}
+
+.constellation-toolbar .field {
+  width: min(210px, 100%);
+}
+
+.constellation-legend,
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-mark {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.legend-gap {
+  display: inline-block;
+  width: 22px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.legend-horizon {
+  display: inline-block;
+  width: 2px;
+  height: 15px;
+  background: var(--accent);
+}
+
+.legend-line {
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: var(--muted);
+}
+
+.legend-line.legend-strong {
+  height: 3px;
+  background: var(--accent);
+}
+
+.legend-line.legend-weak {
+  opacity: 0.55;
+}
+
+.legend-node {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--muted);
+}
+
+.legend-node.legend-external {
+  border-style: dashed;
+  background: transparent;
+}
+
+.legend-node.legend-catalog {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.constellation-status,
+.graph-status {
+  min-height: 1.2rem;
+  margin: 0.65rem 0 0;
+}
+
+.constellation-chart,
+.graph-chart {
+  margin-top: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.constellation-scroll {
+  overflow-x: auto;
+}
+
+.constellation-svg {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  height: auto;
+}
+
+.const-tick {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.const-tick-year {
+  stroke: var(--line-strong);
+  stroke-width: 1.4;
+}
+
+.const-tick-label {
+  fill: var(--faint);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.const-tick-label.is-year {
+  fill: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.const-horizon {
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 4;
+}
+
+.const-horizon-label {
+  fill: var(--accent);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.const-lane {
+  cursor: pointer;
+  outline: none;
+}
+
+.const-lane-hit {
+  fill: transparent;
+}
+
+.const-lane:hover .const-lane-hit,
+.const-lane:focus-visible .const-lane-hit {
+  fill: var(--accent-soft);
+}
+
+.const-lane:focus-visible .const-lane-hit {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.const-lane-label {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.const-lane:hover .const-lane-label,
+.const-lane:focus-visible .const-lane-label {
+  fill: var(--text);
+}
+
+.const-lane-line {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.const-mark {
+  fill: var(--accent);
+  stroke: var(--bg-soft);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.const-lane:hover .const-mark,
+.const-lane:focus-visible .const-mark {
+  fill: var(--accent-strong);
+}
+
+.constellation-hint,
+.graph-hint {
+  margin-top: 0.65rem;
+}
+
+/* Graph ------------------------------------------------------------------- */
+
+.graph-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1.25rem;
+  margin-top: 0.85rem;
+}
+
+.graph-filters .field-label {
+  margin-right: 0.15rem;
+}
+
+.checkbox-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.checkbox-field input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.checkbox-field:hover {
+  color: var(--text);
+}
+
+.graph-chart {
+  overflow-x: auto;
+}
+
+.graph-svg {
+  display: block;
+  width: 100%;
+  min-width: 320px;
+  max-width: 760px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.graph-edge {
+  fill: none;
+  stroke-width: 1.3;
+  opacity: 0.45;
+  pointer-events: stroke;
+  transition: opacity 120ms ease, stroke-width 120ms ease;
+}
+
+.graph-edge.edge-submodule,
+.graph-edge.edge-catalog {
+  stroke-width: 2.2;
+  opacity: 0.7;
+}
+
+.graph-edge.edge-link {
+  stroke-width: 1.4;
+  opacity: 0.5;
+}
+
+.graph-edge.edge-mention {
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+.graph-edge.edge-external {
+  stroke-dasharray: 4 3;
+}
+
+.graph-edge.is-active {
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.graph-edge.is-dimmed {
+  opacity: 0.07;
+}
+
+.graph-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.graph-node.is-external {
+  cursor: default;
+}
+
+.graph-node-dot {
+  stroke: var(--bg-soft);
+  stroke-width: 1.5;
+  transition: opacity 120ms ease, stroke-width 120ms ease;
+}
+
+.graph-node.is-external .graph-node-dot {
+  fill: var(--muted) !important;
+  stroke: var(--muted);
+  stroke-dasharray: 2.5 2;
+  fill-opacity: 0.35;
+}
+
+.graph-node-label {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  pointer-events: none;
+}
+
+.graph-node.is-active .graph-node-dot,
+.graph-node:focus-visible .graph-node-dot {
+  stroke: var(--accent-strong);
+  stroke-width: 3;
+}
+
+.graph-node.is-active .graph-node-label,
+.graph-node:focus-visible .graph-node-label {
+  fill: var(--text);
+}
+
+.graph-node.is-dimmed {
+  opacity: 0.25;
+}
+
+.graph-legend {
+  margin-top: 0.8rem;
+}
+
 /* Footer ------------------------------------------------------------------ */
 
 .site-footer {
@@ -970,7 +1422,8 @@ th.num {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .view-grid {
+  .view-grid,
+  .references-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1008,6 +1461,19 @@ th.num {
   .facts,
   .extra-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .constellation-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .constellation-toolbar .field {
+    width: 100%;
+  }
+
+  .constellation-svg {
+    min-width: 700px;
   }
 
   .field-actions {

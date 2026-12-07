@@ -1,0 +1,990 @@
+{
+  "commits": [
+    {
+      "additions": 23,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T06:57:31Z",
+      "message": "Initial commit",
+      "sha": "3e297138cb905fff4f004f66b5937b421941c3bb",
+      "short": "3e297138",
+      "ts": 1796367451
+    },
+    {
+      "additions": 86,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T07:00:19Z",
+      "message": "concept.md",
+      "sha": "675d533210f13893bab24331750498cbd17f1f18",
+      "short": "675d5332",
+      "ts": 1796367619
+    },
+    {
+      "additions": 1894,
+      "deletions": 1,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T07:21:20Z",
+      "message": "Implement cycle-accurate no_std 16x16 systolic NPU simulator",
+      "sha": "3cf8232d57825dc5503cc80e356268d409abf63f",
+      "short": "3cf8232d",
+      "ts": 1796368880
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T07:22:04Z",
+      "message": "Create CNAME",
+      "sha": "8c1ba52ad383b639a29659b7070e44fcc697386a",
+      "short": "8c1ba52a",
+      "ts": 1796368924
+    },
+    {
+      "additions": 74,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T07:40:00Z",
+      "message": "Revise concept v2 plan: correct units, timing, and utilization model",
+      "sha": "262f04dc45939eace0a8b4d724a209cc9fa99b26",
+      "short": "262f04dc",
+      "ts": 1796370000
+    },
+    {
+      "additions": 1343,
+      "deletions": 8,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T07:57:25Z",
+      "message": "Add v2a M-streaming scheduler and U(T) utilization report",
+      "sha": "3c7367d1c9f3db36578d08533529ee4e7d31179c",
+      "short": "3c7367d1",
+      "ts": 1796371045
+    },
+    {
+      "additions": 1759,
+      "deletions": 27,
+      "files_changed": 10,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T08:24:39Z",
+      "message": "Add v2b shadow-weight preload with safe post-drain swap",
+      "sha": "a134545aa226a23468e002a1ea94e21b0d867fee",
+      "short": "a134545a",
+      "ts": 1796372679
+    },
+    {
+      "additions": 1893,
+      "deletions": 13,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T08:49:56Z",
+      "message": "Add v2c mesh, north-psum boundary, and K-chain",
+      "sha": "f6a0ae829509d4ed1c1631e25a13122eb73e7ad4",
+      "short": "f6a0ae82",
+      "ts": 1796374196
+    },
+    {
+      "additions": 238,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T09:18:09Z",
+      "message": "Add Tiny 2.1 benchmark plan and PM contract",
+      "sha": "72288b483e8bb7452662777080fe24ede873b2d7",
+      "short": "72288b48",
+      "ts": 1796375889
+    },
+    {
+      "additions": 142,
+      "deletions": 7,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T09:21:46Z",
+      "message": "Record PM rulings for Tiny benchmark interrogation",
+      "sha": "1d4c1a0767f71e20923d13fcfb6a82564b19a0a8",
+      "short": "1d4c1a07",
+      "ts": 1796376106
+    },
+    {
+      "additions": 1469,
+      "deletions": 0,
+      "files_changed": 12,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T09:28:44Z",
+      "message": "Add Tiny 2.1 M1 reference harness and linear parity checks",
+      "sha": "417c633e0cb90fd515aeb6ce8835d349d443b7d6",
+      "short": "417c633e",
+      "ts": 1796376524
+    },
+    {
+      "additions": 90,
+      "deletions": 4,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T09:30:13Z",
+      "message": "Accept M1 and scope M2 full-model batching",
+      "sha": "71f4f5935597365b76aa16eb9653e41aec8c04bd",
+      "short": "71f4f593",
+      "ts": 1796376613
+    },
+    {
+      "additions": 66,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T09:32:19Z",
+      "message": "Record M2 interrogation rulings",
+      "sha": "e1ad90863d007c5da9197e05e6216c659e67d128",
+      "short": "e1ad9086",
+      "ts": 1796376739
+    },
+    {
+      "additions": 2313,
+      "deletions": 199,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T09:42:48Z",
+      "message": "benchmarks/tiny: implement M2 full-model batching and profile",
+      "sha": "76dede8c48e20b53ba62489f2d192897eabaa06b",
+      "short": "76dede8c",
+      "ts": 1796377368
+    },
+    {
+      "additions": 222,
+      "deletions": 0,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T09:46:27Z",
+      "message": "Publish Tiny 2.1 benchmark results and README entry",
+      "sha": "b6b9a1cfe93173080c8c2833a92b0c282af5df1d",
+      "short": "b6b9a1cf",
+      "ts": 1796377587
+    },
+    {
+      "additions": 3,
+      "deletions": 20,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T09:48:05Z",
+      "message": "benchmarks/tiny: drop dead prefill logits projection",
+      "sha": "68644e39b163296b344a6c9fee121273f59674eb",
+      "short": "68644e39",
+      "ts": 1796377685
+    },
+    {
+      "additions": 17,
+      "deletions": 16,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T09:49:07Z",
+      "message": "Update results after removing dead prefill work",
+      "sha": "2255c0265036c4dd919f1f5bafbc7e5bf4fdb03a",
+      "short": "2255c026",
+      "ts": 1796377747
+    },
+    {
+      "additions": 44,
+      "deletions": 8,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T09:56:06Z",
+      "message": "benchmarks/tiny: report rel_l2 logits error",
+      "sha": "1d43735bb3c1e75f0903add8880c67f9f46a6c2b",
+      "short": "1d43735b",
+      "ts": 1796378166
+    },
+    {
+      "additions": 27,
+      "deletions": 15,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T09:56:45Z",
+      "message": "Record live M2.1 review and host variance ranges",
+      "sha": "5b662915befd7e5a5fb941db974aefe338c8fb0e",
+      "short": "5b662915",
+      "ts": 1796378205
+    },
+    {
+      "additions": 196,
+      "deletions": 0,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T10:02:47Z",
+      "message": "Scope M3 expanded eval and browser demo",
+      "sha": "9b184c0079ce5dc8f65f5f917c39124f9124d652",
+      "short": "9b184c00",
+      "ts": 1796378567
+    },
+    {
+      "additions": 115,
+      "deletions": 0,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T10:07:37Z",
+      "message": "Record M3 interrogation rulings and authorise both streams",
+      "sha": "9f26a6c8b7ce9ddabcb66b428ae8c0698fcedfef",
+      "short": "9f26a6c8",
+      "ts": 1796378857
+    },
+    {
+      "additions": 1182,
+      "deletions": 3,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T10:13:01Z",
+      "message": "benchmarks/tiny: add M3 expanded eval mode",
+      "sha": "53ffd8a58d7ffa8a24d4f9b4774ae56a73768cdd",
+      "short": "53ffd8a5",
+      "ts": 1796379181
+    },
+    {
+      "additions": 2330,
+      "deletions": 0,
+      "files_changed": 13,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T10:15:28Z",
+      "message": "Add browser demo: Tiny 2.1 and microbenchmarks in raw WASM",
+      "sha": "d29c2373cb37b72eccb45d070bce3815ac2ce9c4",
+      "short": "d29c2373",
+      "ts": 1796379328
+    },
+    {
+      "additions": 33,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T10:18:05Z",
+      "message": "Amend eval policy: report token divergence, do not abort",
+      "sha": "430c560492c0219a5716b66c057fc61ffea3e0ab",
+      "short": "430c5604",
+      "ts": 1796379485
+    },
+    {
+      "additions": 189,
+      "deletions": 51,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T10:23:08Z",
+      "message": "benchmarks/tiny: report eval token divergences without aborting",
+      "sha": "4d4b77dd26a9c5c185dfcb8e3a9242e0e3e75da6",
+      "short": "4d4b77dd",
+      "ts": 1796379788
+    },
+    {
+      "additions": 113,
+      "deletions": 5,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T10:24:19Z",
+      "message": "Publish M3 eval results, web demo, and fix repo links",
+      "sha": "884e584d9c814d3043ec4c25c49d0e522fa040c8",
+      "short": "884e584d",
+      "ts": 1796379859
+    },
+    {
+      "additions": 10,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T10:24:25Z",
+      "message": "Link live browser demo from README",
+      "sha": "77e3fa017056b8da19f70fba0ae7eac0820f5bf7",
+      "short": "77e3fa01",
+      "ts": 1796379865
+    },
+    {
+      "additions": 7,
+      "deletions": 2,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T10:26:18Z",
+      "message": "Record live deployment verification",
+      "sha": "8bc7919211e1ea4a3afa36deb5bed13ef0f4c8fa",
+      "short": "8bc79192",
+      "ts": 1796379978
+    },
+    {
+      "additions": 141,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-04T10:55:20Z",
+      "message": "Add root Makefile for tests, benches, Tiny runs, and web build",
+      "sha": "273399fbdcbeb0d64532988961c2c7ecce710e99",
+      "short": "273399fb",
+      "ts": 1796381720
+    }
+  ],
+  "export_schema": 2,
+  "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
+  "horizon": "2026-12-06T23:59:59Z",
+  "horizon_ts": 1796601599,
+  "referenced_by": [
+    {
+      "confidence": 1.0,
+      "from_slug": "llw-livive-net",
+      "from_url": "github.com/jpeckenpaugh/llw-livive-net",
+      "path": ".gitmodules",
+      "type": "submodule"
+    }
+  ],
+  "references": [
+    {
+      "confidence": 0.7,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "tiny-rs-livive-net",
+      "to_url": "github.com/jpeckenpaugh/tiny-rs-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "path": "web/README.md",
+      "to_in_catalog": true,
+      "to_slug": "tiny-rs-livive-net",
+      "to_url": "github.com/jpeckenpaugh/tiny-rs-livive-net",
+      "type": "link"
+    }
+  ],
+  "repo": {
+    "created": "2026-12-04T06:57:31Z",
+    "created_ts": 1796367451,
+    "host": "github.com",
+    "is_fork": false,
+    "name": "lodolite-livive-net",
+    "owner": "jpeckenpaugh",
+    "slug": "lodolite-livive-net",
+    "url": "github.com/jpeckenpaugh/lodolite-livive-net"
+  },
+  "resolutions": [
+    {
+      "anchors": [
+        {
+          "commits": 29,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 371991,
+              "files": 27,
+              "loc": 11432,
+              "name": "Rust"
+            },
+            {
+              "bytes": 124918,
+              "files": 10,
+              "loc": 2340,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 30030,
+              "files": 2,
+              "loc": 829,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12384,
+              "files": 1,
+              "loc": 423,
+              "name": "CSS"
+            },
+            {
+              "bytes": 10146,
+              "files": 1,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 6120,
+              "files": 9,
+              "loc": 221,
+              "name": "Other"
+            },
+            {
+              "bytes": 1646,
+              "files": 3,
+              "loc": 71,
+              "name": "TOML"
+            },
+            {
+              "bytes": 1721,
+              "files": 1,
+              "loc": 65,
+              "name": "Shell"
+            },
+            {
+              "bytes": 736,
+              "files": 1,
+              "loc": 14,
+              "name": "SVG"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 37859,
+            "binary_files": 1,
+            "bytes": 597551,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 124918,
+            "files": 56,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 37859,
+            "loc": 15641,
+            "readme_bytes": 18008,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 2699
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-04T06:57:31Z",
+          "period_start_ts": 1796367451,
+          "sha": "273399fbdcbeb0d64532988961c2c7ecce710e99",
+          "short": "273399fb",
+          "state": "2026-12-04T10:55:20Z",
+          "state_ts": 1796381720,
+          "tree_sha": "212865553d6db50390155a1a3a6d5d347b617568"
+        }
+      ],
+      "label": "1h",
+      "seconds": 3600
+    },
+    {
+      "anchors": [
+        {
+          "commits": 29,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 371991,
+              "files": 27,
+              "loc": 11432,
+              "name": "Rust"
+            },
+            {
+              "bytes": 124918,
+              "files": 10,
+              "loc": 2340,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 30030,
+              "files": 2,
+              "loc": 829,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12384,
+              "files": 1,
+              "loc": 423,
+              "name": "CSS"
+            },
+            {
+              "bytes": 10146,
+              "files": 1,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 6120,
+              "files": 9,
+              "loc": 221,
+              "name": "Other"
+            },
+            {
+              "bytes": 1646,
+              "files": 3,
+              "loc": 71,
+              "name": "TOML"
+            },
+            {
+              "bytes": 1721,
+              "files": 1,
+              "loc": 65,
+              "name": "Shell"
+            },
+            {
+              "bytes": 736,
+              "files": 1,
+              "loc": 14,
+              "name": "SVG"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 37859,
+            "binary_files": 1,
+            "bytes": 597551,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 124918,
+            "files": 56,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 37859,
+            "loc": 15641,
+            "readme_bytes": 18008,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 2699
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-04T06:57:31Z",
+          "period_start_ts": 1796367451,
+          "sha": "273399fbdcbeb0d64532988961c2c7ecce710e99",
+          "short": "273399fb",
+          "state": "2026-12-04T10:55:20Z",
+          "state_ts": 1796381720,
+          "tree_sha": "212865553d6db50390155a1a3a6d5d347b617568"
+        }
+      ],
+      "label": "1d",
+      "seconds": 86400
+    },
+    {
+      "anchors": [
+        {
+          "commits": 29,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 371991,
+              "files": 27,
+              "loc": 11432,
+              "name": "Rust"
+            },
+            {
+              "bytes": 124918,
+              "files": 10,
+              "loc": 2340,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 30030,
+              "files": 2,
+              "loc": 829,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12384,
+              "files": 1,
+              "loc": 423,
+              "name": "CSS"
+            },
+            {
+              "bytes": 10146,
+              "files": 1,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 6120,
+              "files": 9,
+              "loc": 221,
+              "name": "Other"
+            },
+            {
+              "bytes": 1646,
+              "files": 3,
+              "loc": 71,
+              "name": "TOML"
+            },
+            {
+              "bytes": 1721,
+              "files": 1,
+              "loc": 65,
+              "name": "Shell"
+            },
+            {
+              "bytes": 736,
+              "files": 1,
+              "loc": 14,
+              "name": "SVG"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 37859,
+            "binary_files": 1,
+            "bytes": 597551,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 124918,
+            "files": 56,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 37859,
+            "loc": 15641,
+            "readme_bytes": 18008,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 2699
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-04T06:57:31Z",
+          "period_start_ts": 1796367451,
+          "sha": "273399fbdcbeb0d64532988961c2c7ecce710e99",
+          "short": "273399fb",
+          "state": "2026-12-04T10:55:20Z",
+          "state_ts": 1796381720,
+          "tree_sha": "212865553d6db50390155a1a3a6d5d347b617568"
+        }
+      ],
+      "label": "2d",
+      "seconds": 172800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 29,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 371991,
+              "files": 27,
+              "loc": 11432,
+              "name": "Rust"
+            },
+            {
+              "bytes": 124918,
+              "files": 10,
+              "loc": 2340,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 30030,
+              "files": 2,
+              "loc": 829,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12384,
+              "files": 1,
+              "loc": 423,
+              "name": "CSS"
+            },
+            {
+              "bytes": 10146,
+              "files": 1,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 6120,
+              "files": 9,
+              "loc": 221,
+              "name": "Other"
+            },
+            {
+              "bytes": 1646,
+              "files": 3,
+              "loc": 71,
+              "name": "TOML"
+            },
+            {
+              "bytes": 1721,
+              "files": 1,
+              "loc": 65,
+              "name": "Shell"
+            },
+            {
+              "bytes": 736,
+              "files": 1,
+              "loc": 14,
+              "name": "SVG"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 37859,
+            "binary_files": 1,
+            "bytes": 597551,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 124918,
+            "files": 56,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 37859,
+            "loc": 15641,
+            "readme_bytes": 18008,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 2699
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-04T06:57:31Z",
+          "period_start_ts": 1796367451,
+          "sha": "273399fbdcbeb0d64532988961c2c7ecce710e99",
+          "short": "273399fb",
+          "state": "2026-12-04T10:55:20Z",
+          "state_ts": 1796381720,
+          "tree_sha": "212865553d6db50390155a1a3a6d5d347b617568"
+        }
+      ],
+      "label": "7d",
+      "seconds": 604800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 29,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 371991,
+              "files": 27,
+              "loc": 11432,
+              "name": "Rust"
+            },
+            {
+              "bytes": 124918,
+              "files": 10,
+              "loc": 2340,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 30030,
+              "files": 2,
+              "loc": 829,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12384,
+              "files": 1,
+              "loc": 423,
+              "name": "CSS"
+            },
+            {
+              "bytes": 10146,
+              "files": 1,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 6120,
+              "files": 9,
+              "loc": 221,
+              "name": "Other"
+            },
+            {
+              "bytes": 1646,
+              "files": 3,
+              "loc": 71,
+              "name": "TOML"
+            },
+            {
+              "bytes": 1721,
+              "files": 1,
+              "loc": 65,
+              "name": "Shell"
+            },
+            {
+              "bytes": 736,
+              "files": 1,
+              "loc": 14,
+              "name": "SVG"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 37859,
+            "binary_files": 1,
+            "bytes": 597551,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 124918,
+            "files": 56,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 37859,
+            "loc": 15641,
+            "readme_bytes": 18008,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 2699
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-04T06:57:31Z",
+          "period_start_ts": 1796367451,
+          "sha": "273399fbdcbeb0d64532988961c2c7ecce710e99",
+          "short": "273399fb",
+          "state": "2026-12-04T10:55:20Z",
+          "state_ts": 1796381720,
+          "tree_sha": "212865553d6db50390155a1a3a6d5d347b617568"
+        }
+      ],
+      "label": "30d",
+      "seconds": 2592000
+    },
+    {
+      "anchors": [
+        {
+          "commits": 29,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 371991,
+              "files": 27,
+              "loc": 11432,
+              "name": "Rust"
+            },
+            {
+              "bytes": 124918,
+              "files": 10,
+              "loc": 2340,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 30030,
+              "files": 2,
+              "loc": 829,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12384,
+              "files": 1,
+              "loc": 423,
+              "name": "CSS"
+            },
+            {
+              "bytes": 10146,
+              "files": 1,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 6120,
+              "files": 9,
+              "loc": 221,
+              "name": "Other"
+            },
+            {
+              "bytes": 1646,
+              "files": 3,
+              "loc": 71,
+              "name": "TOML"
+            },
+            {
+              "bytes": 1721,
+              "files": 1,
+              "loc": 65,
+              "name": "Shell"
+            },
+            {
+              "bytes": 736,
+              "files": 1,
+              "loc": 14,
+              "name": "SVG"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 37859,
+            "binary_files": 1,
+            "bytes": 597551,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 124918,
+            "files": 56,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 37859,
+            "loc": 15641,
+            "readme_bytes": 18008,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 4,
+              "loc": 2699
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-04T06:57:31Z",
+          "period_start_ts": 1796367451,
+          "sha": "273399fbdcbeb0d64532988961c2c7ecce710e99",
+          "short": "273399fb",
+          "state": "2026-12-04T10:55:20Z",
+          "state_ts": 1796381720,
+          "tree_sha": "212865553d6db50390155a1a3a6d5d347b617568"
+        }
+      ],
+      "label": "90d",
+      "seconds": 7776000
+    }
+  ],
+  "tool_version": "0.0.4"
+}

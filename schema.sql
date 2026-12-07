@@ -124,3 +124,20 @@ CREATE TABLE IF NOT EXISTS crawl_item (
   finished_at INTEGER,
   PRIMARY KEY (run_id, repo_id, stage)
 );
+
+-- Edges are extracted at the latest anchor per repo and are fully rebuildable.
+CREATE TABLE IF NOT EXISTS edge (
+  id            INTEGER PRIMARY KEY,
+  src_repo_id   INTEGER NOT NULL REFERENCES repo(id) ON DELETE CASCADE,
+  src_anchor_id INTEGER NOT NULL REFERENCES anchor(id) ON DELETE CASCADE,
+  src_sha       TEXT    NOT NULL,
+  dst_repo_id   INTEGER REFERENCES repo(id) ON DELETE SET NULL,
+  dst_url       TEXT    NOT NULL,
+  edge_type     TEXT    NOT NULL,
+  evidence_path TEXT    NOT NULL,
+  confidence    REAL    NOT NULL,
+  observed_at   INTEGER NOT NULL,
+  UNIQUE (src_repo_id, src_anchor_id, dst_url, edge_type, evidence_path)
+);
+CREATE INDEX IF NOT EXISTS idx_edge_src ON edge(src_repo_id, edge_type);
+CREATE INDEX IF NOT EXISTS idx_edge_dst ON edge(dst_repo_id, edge_type);

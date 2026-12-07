@@ -1,6 +1,7 @@
 PY      ?= python3.14
 REPO    ?= github.com/jpeckenpaugh/nexttext
-HORIZON ?= 2026-11-06T23:59:59Z
+HORIZON ?= 2026-12-06T23:59:59Z
+COHORT  ?= cohorts/ecosystem-2026-12-06.txt
 DB      ?= build/grail.db
 LIMIT   ?= 10
 MAX_SIZE_KB ?= 100000
@@ -22,17 +23,16 @@ demo:
 	$(PY) -m grail timeline --db $(DB) --resolution 7d
 	$(PY) -m grail report --db $(DB) --repo $(REPO) --out docs/nexttext-report.md
 
-# Build the 10-repo cohort deterministically: one API cohort request, one local
-# clone per repo, six resolutions, verify, JSON export, per-repo reports.
+# Build the v0.0.4 ecosystem cohort deterministically: ordered cohort file, one
+# local clone per repo, six resolutions, 7d edges, verify, JSON export, reports.
 web:
 	rm -rf build
 	$(PY) scripts/crawl_first_public.py \
-		--account jpeckenpaugh \
-		--limit $(LIMIT) \
-		--max-size-kb $(MAX_SIZE_KB) \
+		--cohort-file $(COHORT) \
 		--horizon $(HORIZON) \
 		--db $(DB) \
 		--cache build/cache \
+		--max-size-kb $(MAX_SIZE_KB) \
 		--resolutions "$(RESOLUTIONS)" \
 		--export web/data \
 		--reports-dir docs/repos \

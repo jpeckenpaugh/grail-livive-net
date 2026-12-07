@@ -20,6 +20,10 @@ FIXTURE = Path(__file__).parent / "fixtures" / "nexttext_export_7d.sha256"
 def _assert_no_floats(testcase, value, path="root"):
     if isinstance(value, dict):
         for k, v in value.items():
+            if k == "confidence":
+                # Contract v2 defines confidence as a JSON number (1.0, 0.9, ...).
+                testcase.assertIs(type(v), float, f"{path}.confidence")
+                continue
             _assert_no_floats(testcase, v, f"{path}.{k}")
     elif isinstance(value, list):
         for i, v in enumerate(value):
@@ -40,6 +44,9 @@ class ExportTest(unittest.TestCase):
         cls.repo_path = cls.out / cls.entry["path"]
         cls.repo_bytes = cls.repo_path.read_bytes()
         cls.obj = json.loads(cls.repo_bytes)
+        cls.graph_path = cls.out / cls.manifest["graph"]["path"]
+        cls.graph_bytes = cls.graph_path.read_bytes()
+        cls.graph = json.loads(cls.graph_bytes)
 
     @classmethod
     def tearDownClass(cls):
@@ -52,18 +59,39 @@ class ExportTest(unittest.TestCase):
         self.assertEqual(self.entry["url"], REPO)
         self.assertEqual(self.entry["path"], "repos/nexttext.json")
         self.assertEqual(self.entry["resolutions"], [604800])
-        self.assertEqual(self.manifest["export_schema"], 1)
+        self.assertEqual(self.manifest["export_schema"], 2)
 
     def test_manifest_hashes_file(self):
         data = self.repo_bytes
         self.assertEqual(self.entry["sha256"], hashlib.sha256(data).hexdigest())
         self.assertEqual(self.entry["bytes"], len(data))
 
+    def test_manifest_hashes_graph(self):
+        self.assertEqual(self.manifest["graph"]["path"], "graph.json")
+        self.assertEqual(
+            self.manifest["graph"]["sha256"],
+            hashlib.sha256(self.graph_bytes).hexdigest(),
+        )
+        self.assertEqual(self.manifest["graph"]["bytes"], len(self.graph_bytes))
+
+    def test_graph_file(self):
+        self.assertTrue(self.graph_path.exists())
+        self.assertEqual(self.graph["export_schema"], 2)
+        self.assertEqual(len(self.graph["nodes"]), 1)
+        node = self.graph["nodes"][0]
+        self.assertEqual(node["slug"], "nexttext")
+        self.assertEqual(node["out_degree"], 0)
+        self.assertEqual(node["in_degree"], 0)
+        self.assertIs(node["orphan"], True)
+        self.assertEqual(self.graph["edges"], [])
+
     def test_repo_file_parses(self):
         self.assertTrue(self.repo_path.exists())
-        self.assertEqual(self.obj["export_schema"], 1)
+        self.assertEqual(self.obj["export_schema"], 2)
         self.assertEqual(self.obj["repo"]["slug"], "nexttext")
         self.assertEqual(self.obj["repo"]["url"], REPO)
+        self.assertIsInstance(self.obj["references"], list)
+        self.assertIsInstance(self.obj["referenced_by"], list)
 
     def test_resolution_order(self):
         seconds = [r["seconds"] for r in self.obj["resolutions"]]
@@ -107,6 +135,10 @@ class ExportTest(unittest.TestCase):
             self.repo_bytes,
         )
         self.assertEqual(
+            (out2 / manifest2["graph"]["path"]).read_bytes(),
+            self.graph_bytes,
+        )
+        self.assertEqual(
             (out2 / "manifest.json").read_bytes(),
             (self.out / "manifest.json").read_bytes(),
         )
@@ -119,6 +151,7 @@ class ExportTest(unittest.TestCase):
     def test_no_floats(self):
         _assert_no_floats(self, self.obj)
         _assert_no_floats(self, self.manifest)
+        _assert_no_floats(self, self.graph)
 
     def test_golden_hash(self):
         expected = FIXTURE.read_text(encoding="utf-8").strip()

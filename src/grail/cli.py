@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import db, export, gitio, indexer, report, verify
+from . import db, edges, export, gitio, indexer, report, verify
 
 DEFAULT_DB = "build/grail.db"
 DEFAULT_CACHE = "build/cache"
@@ -159,6 +159,18 @@ def cmd_report(args):
     report.write(conn, args.repo, args.out)
 
 
+def cmd_edges(args):
+    conn = _connect(args)
+    try:
+        resolution = db.parse_resolution(args.resolution)
+        counts = edges.build_all(conn, Path(args.cache), resolution)
+    finally:
+        conn.close()
+    total = sum(counts.values())
+    detail = ", ".join(f"{name}={count}" for name, count in counts.items())
+    print(f"edges: {total} total ({detail})")
+
+
 def cmd_export(args):
     conn = _connect(args)
     try:
@@ -225,6 +237,12 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--out", required=True)
     s.add_argument("--repo", default=None)
     s.set_defaults(func=cmd_export)
+
+    s = sub.add_parser("edges", help="rebuild the cross-repo reference graph")
+    s.add_argument("--db", default=DEFAULT_DB)
+    s.add_argument("--resolution", default="7d")
+    s.add_argument("--cache", default=DEFAULT_CACHE)
+    s.set_defaults(func=cmd_edges)
 
     return p
 

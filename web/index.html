@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>GRAIL — repository anchor index</title>
-  <meta name="description" content="Deterministic Git repository anchor index. Inspect anchored states and as-of deltas.">
+  <meta name="description" content="Deterministic Git repository anchor index. Inspect anchored states, shared timelines, and cross-repo references.">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -15,7 +15,7 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand-block">
-        <p class="brand">GRAIL <span class="brand-version" id="brand-version">0.0.2</span></p>
+        <p class="brand">GRAIL <span class="brand-version" id="brand-version">0.0.4</span></p>
         <p class="tagline">Deterministic repository anchor index</p>
       </div>
 
@@ -41,7 +41,20 @@
   </header>
 
   <main id="main" class="page">
-    <section class="panel controls-panel" aria-labelledby="controls-heading">
+    <nav class="view-tabs" aria-label="Index views">
+      <div class="tablist" role="tablist" aria-label="Index views">
+        <button id="tab-timeline" class="tab is-active" type="button" role="tab"
+          aria-selected="true" aria-controls="workspace" data-view="timeline">Timeline</button>
+        <button id="tab-constellation" class="tab" type="button" role="tab"
+          aria-selected="false" aria-controls="constellation-panel" data-view="constellation"
+          tabindex="-1">Constellation</button>
+        <button id="tab-graph" class="tab" type="button" role="tab"
+          aria-selected="false" aria-controls="graph-panel" data-view="graph"
+          tabindex="-1" hidden>Graph</button>
+      </div>
+    </nav>
+
+    <section id="controls-panel" class="panel controls-panel" aria-labelledby="controls-heading">
       <div class="section-head">
         <h1 id="controls-heading">As-of view</h1>
         <p class="section-note">All times are UTC. The selected anchor owns the half-open period containing the as-of time.</p>
@@ -86,7 +99,7 @@
       <p id="error-detail"></p>
     </section>
 
-    <div id="workspace" hidden>
+    <div id="workspace" role="tabpanel" aria-labelledby="tab-timeline" hidden>
       <section class="panel timeline-panel" aria-labelledby="timeline-heading">
         <div class="section-head">
           <h2 id="timeline-heading">Timeline</h2>
@@ -137,7 +150,83 @@
           <ol id="commit-list" class="commit-list"></ol>
         </div>
       </details>
+
+      <div class="references-grid">
+        <section class="panel references-panel" aria-labelledby="references-heading">
+          <div class="section-head">
+            <h2 id="references-heading">References</h2>
+            <p id="references-count" class="section-note"></p>
+          </div>
+          <div id="references-list"></div>
+        </section>
+
+        <section class="panel references-panel" aria-labelledby="referenced-by-heading">
+          <div class="section-head">
+            <h2 id="referenced-by-heading">Referenced by</h2>
+            <p id="referenced-by-count" class="section-note"></p>
+          </div>
+          <div id="referenced-by-list"></div>
+        </section>
+      </div>
     </div>
+
+    <section id="constellation-panel" class="panel constellation-panel" role="tabpanel"
+      aria-labelledby="tab-constellation" hidden>
+      <div class="section-head">
+        <h2>Constellation</h2>
+        <p id="constellation-stats" class="section-note"></p>
+      </div>
+
+      <div class="constellation-toolbar">
+        <div class="field">
+          <label for="constellation-res">Resolution</label>
+          <select id="constellation-res" disabled>
+            <option value="">—</option>
+          </select>
+        </div>
+        <p class="constellation-legend">
+          <span class="legend-item"><span class="legend-mark"></span> anchor settle point</span>
+          <span class="legend-item"><span class="legend-gap"></span> dormancy gap</span>
+          <span class="legend-item"><span class="legend-horizon"></span> horizon</span>
+        </p>
+      </div>
+
+      <p id="constellation-status" class="section-note constellation-status" role="status" aria-live="polite"></p>
+      <div id="constellation-chart" class="constellation-chart"></div>
+      <p class="section-note constellation-hint">Each lane is a repository, ordered by creation time. Select a lane to open that repository in Timeline with the same resolution.</p>
+    </section>
+
+    <section id="graph-panel" class="panel graph-panel" role="tabpanel"
+      aria-labelledby="tab-graph" hidden>
+      <div class="section-head">
+        <h2>Reference graph</h2>
+        <p id="graph-stats" class="section-note"></p>
+      </div>
+
+      <p id="graph-status" class="section-note graph-status" role="status" aria-live="polite"></p>
+
+      <div class="graph-filters" role="group" aria-labelledby="graph-filters-label">
+        <span id="graph-filters-label" class="field-label">Filters</span>
+        <label class="checkbox-field">
+          <input id="graph-show-unresolved" type="checkbox">
+          <span>Show unresolved targets</span>
+        </label>
+        <label class="checkbox-field">
+          <input id="graph-hide-mentions" type="checkbox" checked>
+          <span>Hide mention edges</span>
+        </label>
+      </div>
+
+      <div id="graph-chart" class="graph-chart"></div>
+
+      <div class="graph-legend" aria-label="Graph legend">
+        <span class="legend-item"><span class="legend-line legend-strong"></span> submodule / catalog</span>
+        <span class="legend-item"><span class="legend-line legend-weak"></span> link / mention</span>
+        <span class="legend-item"><span class="legend-node legend-external"></span> unresolved target</span>
+        <span class="legend-item"><span class="legend-node legend-catalog"></span> catalog repository</span>
+      </div>
+      <p class="section-note graph-hint">Node size reflects catalog in-degree and colour reflects component. Hover or focus a node to highlight its edges; select a repository to open it in Timeline.</p>
+    </section>
 
     <noscript>
       <p class="panel error-panel">This client needs JavaScript to verify and display the exported index.</p>
@@ -145,7 +234,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>GRAIL <span id="footer-version">0.0.2</span> · Repository files are SHA-256 verified in your browser before display.</p>
+    <p>GRAIL <span id="footer-version">0.0.4</span> · Repository files are SHA-256 verified in your browser before display.</p>
   </footer>
 </body>
 </html>

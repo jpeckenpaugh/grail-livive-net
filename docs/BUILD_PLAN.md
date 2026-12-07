@@ -1,4 +1,4 @@
-# GRAIL v0.0.1 — Build Plan
+# GRAIL — Build Plan
 
 Status: approved and executed 2026-12-06.
 
@@ -56,3 +56,33 @@ Cross-repo edges, centrality/ranking, multi-repo discovery, surfaces, web UI.
 - Network: one GitHub API request; one full clone per repo; no refetch per resolution.
 - Determinism: metric cache keyed by (repo, anchor SHA); export excludes wall-clock.
 - Gate: verify OK, `web/data` stable across a clean rebuild, client switches repos.
+
+## v0.0.4 — 26-repo ecosystem cohort (2026-12-06)
+
+Status: in progress.
+
+| Decision | Choice |
+|---|---|
+| Cohort | `cohorts/ecosystem-2026-12-06.txt` (26 ordered repo URLs) |
+| Horizon | `2026-12-06T23:59:59Z` |
+| Resolutions | 1h, 1d, 2d, 7d, 30d, 90d |
+| Edges | extracted at the latest 7d anchor (horizon state) |
+| Surfaces | timeline, constellation, graph |
+| Release | `v0.0.4` |
+
+Gates:
+
+1. Cohort file is authoritative: `--cohort-file` preserves order and de-duplicates;
+   the API cohort remains the fallback when no file is given.
+2. Size cap (`--max-size-kb`, default 100,000 KB, `0` disables) is applied before
+   cloning; skipped entries are printed in the crawl summary.
+3. One clone per repo and a per-(repo, SHA) metric cache; no refetch per resolution.
+4. Per-repo failure isolation: one failed repo does not sink the cohort and the run
+   is marked `partial`.
+5. `edges.build_all(conn, cache, 604800)` runs after indexing and before `verify`;
+   internal and external own-repo edge counts are printed.
+6. `make web` writes `web/data` (manifest, `graph.json`, per-repo files),
+   `docs/repos/`, and `docs/nexttext-report.md`.
+7. CI runs `make test`, `make web`, and
+   `git diff --exit-code -- web/data docs/repos docs/nexttext-report.md`.
+

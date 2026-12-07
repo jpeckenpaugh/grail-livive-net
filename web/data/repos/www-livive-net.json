@@ -1,0 +1,4996 @@
+{
+  "commits": [
+    {
+      "additions": 2,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-17T01:05:50Z",
+      "message": "Initial commit",
+      "sha": "39b844d3f0a159aba596a0ed1b0eaa73e61fca61",
+      "short": "39b844d3",
+      "ts": 1792199150
+    },
+    {
+      "additions": 36,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-17T01:06:38Z",
+      "message": "Create CI workflow for main branch",
+      "sha": "2d1313104023f6b13ed835cd3b519b1fd11d6e53",
+      "short": "2d131310",
+      "ts": 1792199198
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-17T01:09:44Z",
+      "message": "bump",
+      "sha": "ffc9b4b1874fd76d28eb77f618e122c6fed54b67",
+      "short": "ffc9b4b1",
+      "ts": 1792199384
+    },
+    {
+      "additions": 30,
+      "deletions": 26,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-17T01:11:26Z",
+      "message": "Update GitHub Actions workflow for deployment",
+      "sha": "ccaaafe8eb6cbb5cec43ba28363ce1e3f81ee908",
+      "short": "ccaaafe8",
+      "ts": 1792199486
+    },
+    {
+      "additions": 1617,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-17T01:20:43Z",
+      "message": "Add index.html test page and CNAME for beta.livive.net",
+      "sha": "d6b5a834f9e034aef9463b9da99050889c253c4b",
+      "short": "d6b5a834",
+      "ts": 1792200043
+    },
+    {
+      "additions": 5355,
+      "deletions": 629,
+      "files_changed": 44,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-17T01:33:12Z",
+      "message": "Publish Netflix-style Livive portfolio with live projects and Game Pending showcase",
+      "sha": "a01b20bef164a30b0a47021b15a4016346bc9ec8",
+      "short": "a01b20be",
+      "ts": 1792200792
+    },
+    {
+      "additions": 100,
+      "deletions": 33,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-17T02:11:22Z",
+      "message": "Update Game Pending public story, How to Play guide, and Gameplay Reel & Visual Themes modal",
+      "sha": "b6dfda36fa8fcfd3f42c6a14435888aa309620f0",
+      "short": "b6dfda36",
+      "ts": 1792203082
+    },
+    {
+      "additions": 2,
+      "deletions": 32,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-17T02:17:59Z",
+      "message": "Remove redundant lower gallery strip from detail modal",
+      "sha": "bcfc467f92a698726defd149d8ff86f0cbd9c4c1",
+      "short": "bcfc467f",
+      "ts": 1792203479
+    },
+    {
+      "additions": 43,
+      "deletions": 15,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-17T02:37:59Z",
+      "message": "Update Vibe Tic-Tac-Toe to v-ttt.livive.net with self-deprecating branding and Trilogy story",
+      "sha": "71e4d489ae6a9b9505ed84a7ff4afd4faf11b73e",
+      "short": "71e4d489",
+      "ts": 1792204679
+    },
+    {
+      "additions": 28,
+      "deletions": 12,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-17T02:49:12Z",
+      "message": "Use 30s 720p live-play showcase video and gallery for Vibe Tic-Tac-Toe",
+      "sha": "138ec8cdbc2c3eeef18022b70187bad55288f8f6",
+      "short": "138ec8cd",
+      "ts": 1792205352
+    },
+    {
+      "additions": 55,
+      "deletions": 15,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-17T03:15:48Z",
+      "message": "Update p2p-ttt to p2p-ttt.livive.net with 30s side-by-side showcase, gallery, and thumbnail",
+      "sha": "494e98286ef0ef8f854f0463878bfdb74f03fd0b",
+      "short": "494e9828",
+      "ts": 1792206948
+    },
+    {
+      "additions": 56,
+      "deletions": 9,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-17T04:58:34Z",
+      "message": "Add fast-ttt 30s split-terminal showcase, gallery stills, and thumbnail",
+      "sha": "91a83fffbefaa135af268e2d27d946b4b3f84107",
+      "short": "91a83fff",
+      "ts": 1792213114
+    },
+    {
+      "additions": 313,
+      "deletions": 77,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-17T06:06:33Z",
+      "message": "Complete Wave 1 Games showcase: Lokarta, Checkers, Minesweeper, LunarLander, EuchreGame, and Threat Sweep",
+      "sha": "d43b6e26dd5b93b8e80943a9552d6e4d93e7189c",
+      "short": "d43b6e26",
+      "ts": 1792217193
+    },
+    {
+      "additions": 229,
+      "deletions": 39,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T06:17:26Z",
+      "message": "Add snow-cuad POC showcase and update custom domains for EuchreGame and threat-sweep",
+      "sha": "8a1f042b07e9da2fa90429dc74bf76eb6d65be86",
+      "short": "8a1f042b",
+      "ts": 1792304246
+    },
+    {
+      "additions": 231,
+      "deletions": 71,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T06:44:40Z",
+      "message": "Update aom, sprites-livive-net, and tc-livive-org showcases with 30s demos, galleries, and thumbnails",
+      "sha": "439cdb3fbbea49e4a10608f81241df367d280b11",
+      "short": "439cdb3f",
+      "ts": 1792305880
+    },
+    {
+      "additions": 71,
+      "deletions": 31,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T07:07:38Z",
+      "message": "feat(sm3): integrate State Machine 3 30s showcase demo, gallery stills, and updated AI/ML metadata",
+      "sha": "29b572a2719fc3a76c289f08789f9dff74eb60cb",
+      "short": "29b572a2",
+      "ts": 1792307258
+    },
+    {
+      "additions": 103,
+      "deletions": 41,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T07:08:32Z",
+      "message": "feat(oblique): integrate Oblique 2.5D World Sandbox 30s showcase demo, gallery stills, and updated workbench metadata",
+      "sha": "0dc28bc466f31689d5364f840bb7117f3a1a0b3d",
+      "short": "0dc28bc4",
+      "ts": 1792307312
+    },
+    {
+      "additions": 125,
+      "deletions": 39,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T07:09:13Z",
+      "message": "Showcase integration: tech.livive.net 30s 720p demo, gallery stills, and metadata",
+      "sha": "d8fa50350aa5e3c6187be509bbf9233b5ff40624",
+      "short": "d8fa5035",
+      "ts": 1792307353
+    },
+    {
+      "additions": 176,
+      "deletions": 60,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T07:23:00Z",
+      "message": "Update Hebrew Language Tutor showcase metadata, 720p demo video, gallery, and thumbnails",
+      "sha": "1766dc0b42912c00e0dcbb11908e1615ccf5b4dc",
+      "short": "1766dc0b",
+      "ts": 1792308180
+    },
+    {
+      "additions": 26,
+      "deletions": 26,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T07:24:05Z",
+      "message": "Integrate Heron's Fountain 2D simulation into Livive showcase pipeline",
+      "sha": "490bdb61ab233a24d76ef48a37b126c1386a8b27",
+      "short": "490bdb61",
+      "ts": 1792308245
+    },
+    {
+      "additions": 109,
+      "deletions": 47,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T07:25:44Z",
+      "message": "Update showcase: vibe-hindi-language-tutor 30s 720p demo, gallery stills, and card thumbnail",
+      "sha": "4baf06a4babd42562acf17eea67e46a66c771acb",
+      "short": "4baf06a4",
+      "ts": 1792308344
+    },
+    {
+      "additions": 109,
+      "deletions": 47,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T07:52:33Z",
+      "message": "Update nexttext showcase preview video, 6 gallery stills, and enriched typography/NLP metadata",
+      "sha": "1fe3516754f85cf987d3dac8e0602f83b8e5ad74",
+      "short": "1fe35167",
+      "ts": 1792309953
+    },
+    {
+      "additions": 102,
+      "deletions": 48,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T07:55:49Z",
+      "message": "Integrate Robot Motion Studio into Livive showcase pipeline",
+      "sha": "60bacf7a84f0fa27c85f020bbbd20a5f0168d902",
+      "short": "60bacf7a",
+      "ts": 1792310149
+    },
+    {
+      "additions": 105,
+      "deletions": 51,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T08:04:55Z",
+      "message": "feat(showcase): update rag-poc video, gallery, and player metadata",
+      "sha": "18f1fd129b8cc680ca2fa7aa030dbd56b9bc97bb",
+      "short": "18f1fd12",
+      "ts": 1792310695
+    },
+    {
+      "additions": 37,
+      "deletions": 37,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T08:07:20Z",
+      "message": "feat(rag-poc): integrate Northstar RAG POC showcase demo, gallery, and metadata",
+      "sha": "0c4b746d217b767c73d52ae64ecd5bd8c303e64e",
+      "short": "0c4b746d",
+      "ts": 1792310840
+    },
+    {
+      "additions": 398,
+      "deletions": 120,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T08:34:00Z",
+      "message": "feat(showcase): integrate Wave 6 video demos, galleries, and player metadata",
+      "sha": "3ba65c6665d4b48b4901f96166ae5ad08a5028e5",
+      "short": "3ba65c66",
+      "ts": 1792312440
+    },
+    {
+      "additions": 44,
+      "deletions": 44,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T08:48:59Z",
+      "message": "feat(domains): update live_url to custom livive.net subdomains for Wave 6 projects",
+      "sha": "42f7dfb715496e12bdc572d4cc4076ded42df741",
+      "short": "42f7dfb7",
+      "ts": 1792313339
+    },
+    {
+      "additions": 50,
+      "deletions": 50,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T09:02:57Z",
+      "message": "feat(domains): update live_url to custom livive.net subdomains for ea, ch, fountain, nexttext, and hebrew",
+      "sha": "6ed8f51fc10eaeb783dc6951464e0c2ba1118112",
+      "short": "6ed8f51f",
+      "ts": 1792314177
+    },
+    {
+      "additions": 66,
+      "deletions": 66,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T09:08:09Z",
+      "message": "feat(domains): ensure all 10 updated projects point to livive.net subdomains",
+      "sha": "c118a9a4f033b99c748c31423d921bde9d5421d2",
+      "short": "c118a9a4",
+      "ts": 1792314489
+    },
+    {
+      "additions": 73,
+      "deletions": 85,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T09:13:59Z",
+      "message": "feat(domains): complete custom subdomains for hindi.livive.net and compliance.livive.net (0 github.io remaining)",
+      "sha": "79ccb8a34d859db010e4d60a48c238e0e808269a",
+      "short": "79ccb8a3",
+      "ts": 1792314839
+    },
+    {
+      "additions": 229,
+      "deletions": 93,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T09:35:47Z",
+      "message": "Adopt modern multi-category color system and Titanium brand theme",
+      "sha": "8cef8be30817d947a5555e5f67ca9f373d1b9d22",
+      "short": "8cef8be3",
+      "ts": 1792316147
+    },
+    {
+      "additions": 77,
+      "deletions": 54,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T09:48:46Z",
+      "message": "Update Featured rail to select 2 shuffled projects per category",
+      "sha": "2cbcbe8c35cf4bd33ecf337fbf1470d0c37fc1ee",
+      "short": "2cbcbe8c",
+      "ts": 1792316926
+    },
+    {
+      "additions": 65,
+      "deletions": 60,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T10:08:30Z",
+      "message": "Curate 14 visual showcase projects into Featured rail with shuffle; remove redundant Playable rail",
+      "sha": "074efebf244af69ba098e187942daf4c7fd86baf",
+      "short": "074efebf",
+      "ts": 1792318110
+    },
+    {
+      "additions": 239,
+      "deletions": 51,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T10:29:54Z",
+      "message": "Add Netflix-style Continue Exploring rail with local history and category progress bars",
+      "sha": "e9bbcf183ee60746b9b0b261b0416ecf85c027d9",
+      "short": "e9bbcf18",
+      "ts": 1792319394
+    },
+    {
+      "additions": 46,
+      "deletions": 5,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T10:44:00Z",
+      "message": "Promote Spotlight Rail cards to Hero Billboard on hover; retain mini-modal on lower rails",
+      "sha": "e4cdbed03537fd89be92c293381d448222c2bc26",
+      "short": "e4cdbed0",
+      "ts": 1792320240
+    },
+    {
+      "additions": 126,
+      "deletions": 19,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T10:56:01Z",
+      "message": "Rework star button into Like thumbs-up button; add Liked Projects rail under Continue Exploring; clean Continue Exploring subtitle",
+      "sha": "7d46d917b2329646d46dc035e381cd3b433b019c",
+      "short": "7d46d917",
+      "ts": 1792320961
+    },
+    {
+      "additions": 11,
+      "deletions": 11,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T10:58:22Z",
+      "message": "Update Liked thumbs up button and Liked Projects category theme to vibrant green",
+      "sha": "6f20c5cccbeed2eddfe18c1ce882adcc7e9f7693",
+      "short": "6f20c5cc",
+      "ts": 1792321102
+    },
+    {
+      "additions": 85,
+      "deletions": 9,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T11:03:24Z",
+      "message": "Update logo marks to LV and JP, fix Education nav button highlight bug, and style nav buttons with category colors on hover/active",
+      "sha": "ca5015d2bd3bf71d5aa0e84ea2c540420dd96fb7",
+      "short": "ca5015d2",
+      "ts": 1792321404
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T11:07:09Z",
+      "message": "Update favicon.ico to silver/grey LV logo mark",
+      "sha": "c4781f4e365516b596a9da2570f2426a592584a3",
+      "short": "c4781f4e",
+      "ts": 1792321629
+    },
+    {
+      "additions": 47,
+      "deletions": 47,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T11:53:27Z",
+      "message": "feat(navigation): order categories alphabetically in nav and rails",
+      "sha": "a93a000202ecd5b1f28b27afde44efa41048dd25",
+      "short": "a93a0002",
+      "ts": 1792324407
+    },
+    {
+      "additions": 21,
+      "deletions": 5,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T11:58:20Z",
+      "message": "feat(nav): use house icon for home button and show total project count pill",
+      "sha": "e40deb83315f9c79680ebd11779ba5f3ab0fec24",
+      "short": "e40deb83",
+      "ts": 1792324700
+    },
+    {
+      "additions": 18,
+      "deletions": 11,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T12:05:00Z",
+      "message": "feat(branding): replace source and code-bracket icons with clean GitHub icon",
+      "sha": "35b426250d9c5d178ddb6874acc8212db5fc736e",
+      "short": "35b42625",
+      "ts": 1792325100
+    },
+    {
+      "additions": 46,
+      "deletions": 46,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T12:11:09Z",
+      "message": "fix(rails): ensure page category rows are strictly ordered alphabetically",
+      "sha": "85fdbb605f45fdc0e381e3fed78bfc85a1e4ff75",
+      "short": "85fdbb60",
+      "ts": 1792325469
+    },
+    {
+      "additions": 148,
+      "deletions": 26,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T12:18:36Z",
+      "message": "feat(modal): expand More Like This to 18 recommendations with pagination",
+      "sha": "0b6848b5907623973c0e6c84d413f2999033d642",
+      "short": "0b6848b5",
+      "ts": 1792325916
+    },
+    {
+      "additions": 54,
+      "deletions": 88,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T12:22:52Z",
+      "message": "feat(modal): streamline More Like This pagination to left and right side buttons",
+      "sha": "617dbf692a30b014e96b29b94ea434eef195b0cb",
+      "short": "617dbf69",
+      "ts": 1792326172
+    },
+    {
+      "additions": 43,
+      "deletions": 85,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T12:33:31Z",
+      "message": "feat(modal): style More Like This cards like home page with 220ms hover mini-modal",
+      "sha": "04ecefb0570d0e3a08b7ff59bb634e0014f4f656",
+      "short": "04ecefb0",
+      "ts": 1792326811
+    },
+    {
+      "additions": 2,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T12:37:18Z",
+      "message": "fix(modal): smoothly scroll modal to top when opening from mini-modal",
+      "sha": "fcde3d218f4ba2cf6ff5a84f8ab5f0d507359291",
+      "short": "fcde3d21",
+      "ts": 1792327038
+    },
+    {
+      "additions": 50,
+      "deletions": 46,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T12:41:14Z",
+      "message": "feat(hero): replace More Info text label with info icon",
+      "sha": "04da5876cd31fd6706f22799c843c6336b1a84d3",
+      "short": "04da5876",
+      "ts": 1792327274
+    },
+    {
+      "additions": 490,
+      "deletions": 51,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T12:53:59Z",
+      "message": "feat(analytics): integrate GA4 with Consent Mode v2 and custom event tracking",
+      "sha": "a458024268f0a85c0b2f63fd8388520605e2ab44",
+      "short": "a4580242",
+      "ts": 1792328039
+    },
+    {
+      "additions": 50,
+      "deletions": 50,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T12:59:44Z",
+      "message": "style(video): lighten black gradient overlays across hero, modal, and hover previews",
+      "sha": "e9a788f64f4f6a2416f2b96f274bfe45b0894743",
+      "short": "e9a788f6",
+      "ts": 1792328384
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 37,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T13:06:56Z",
+      "message": "feat(assets): bundle legacy preview video assets",
+      "sha": "77109504656db7057768d83bf8104f8dc0413343",
+      "short": "77109504",
+      "ts": 1792328816
+    },
+    {
+      "additions": 142,
+      "deletions": 48,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T13:27:21Z",
+      "message": "feat(portfolio): integrate WebAssembly Architectural Realities under Education & Teaching",
+      "sha": "7143023b7f56435cf35d453fa66f95ba79e5179b",
+      "short": "7143023b",
+      "ts": 1792330041
+    },
+    {
+      "additions": 616,
+      "deletions": 45,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T14:21:06Z",
+      "message": "feat(feedback): integrate user feedback and project proposal modal with Google Sheets webhook and GA4 telemetry",
+      "sha": "f7217633e311b2ba60fc4c46429e5c84995b38e4",
+      "short": "f7217633",
+      "ts": 1792333266
+    },
+    {
+      "additions": 59,
+      "deletions": 31,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T14:25:59Z",
+      "message": "style(nav): replace text feedback button with + and ? icon buttons adjacent to portfolio pill",
+      "sha": "1dc5ce90626c860db48578bb43257e43eb99ab17",
+      "short": "1dc5ce90",
+      "ts": 1792333559
+    },
+    {
+      "additions": 3,
+      "deletions": 4,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T14:29:31Z",
+      "message": "style(footer): remove excess bottom body padding and tighten footer spacing",
+      "sha": "ce3b3b4c10c49cec26eac0d11ff7db2efb0c72db",
+      "short": "ce3b3b4c",
+      "ts": 1792333771
+    },
+    {
+      "additions": 344,
+      "deletions": 58,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T19:31:56Z",
+      "message": "feat(portfolio): catalog Chatterbox Voice-Clone Studio and integrate voice narrations with top nav mute",
+      "sha": "8131993a471fa32d6c05c00207d13f9d19279814",
+      "short": "8131993a",
+      "ts": 1792351916
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T19:33:51Z",
+      "message": "fix(domain): update CNAME to www.livive.net",
+      "sha": "bde4bd4308b4002fac06092f47d53a6b5d673fd7",
+      "short": "bde4bd43",
+      "ts": 1792352031
+    },
+    {
+      "additions": 329,
+      "deletions": 47,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-19T08:48:05Z",
+      "message": "Optimize mobile viewport layout and touch interactions for www.livive.net",
+      "sha": "490bec3a28d6f63248e39b4d989c3ba1fd72e1cb",
+      "short": "490bec3a",
+      "ts": 1792399685
+    },
+    {
+      "additions": 468,
+      "deletions": 101,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-19T09:03:45Z",
+      "message": "Implement responsive collapsible navbar accordion drawer under 820px",
+      "sha": "c7b39f848f57e5f8dda12fa6d30634b2c84f7df4",
+      "short": "c7b39f84",
+      "ts": 1792400625
+    },
+    {
+      "additions": 1500,
+      "deletions": 356,
+      "files_changed": 42,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-20T21:56:28Z",
+      "message": "release: publish new project showcase demos, galleries, and Computer Vision category",
+      "sha": "8e7a85ca2bda8dffa69deb22633df1640b13d7a5",
+      "short": "8e7a85ca",
+      "ts": 1792533388
+    },
+    {
+      "additions": 248,
+      "deletions": 250,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-21T05:28:13Z",
+      "message": "fix(release): update Training vs. Inference domain and Chatterbox CDN link",
+      "sha": "775b932f908d7bd7801e489e475444e3410de116",
+      "short": "775b932f",
+      "ts": 1792560493
+    },
+    {
+      "additions": 13993,
+      "deletions": 49,
+      "files_changed": 65,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-09T08:12:28Z",
+      "message": "release: regenerate site from backend pipeline (p/ pages, sitemap, audio, status)",
+      "sha": "9d04370ee94da6ff5c9a44e26ddf305d7905d992",
+      "short": "9d04370e",
+      "ts": 1794211948
+    },
+    {
+      "additions": 65,
+      "deletions": 65,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-09T08:14:51Z",
+      "message": "chore: deterministic rebuild (stable recency, regenerated category groups)",
+      "sha": "24f64de05a60319247b45014e5357caf81e1a79e",
+      "short": "24f64de0",
+      "ts": 1794212091
+    },
+    {
+      "additions": 316,
+      "deletions": 287,
+      "files_changed": 10,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-09T08:15:10Z",
+      "message": "chore(publish): sync monitor health and recency",
+      "sha": "229e6c6bd58588b30fd8521df868cc3c56f47d95",
+      "short": "229e6c6b",
+      "ts": 1794212110
+    },
+    {
+      "additions": 52,
+      "deletions": 8,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-09T08:22:39Z",
+      "message": "docs: document the generated-artifact contract and deploy flow",
+      "sha": "b37342f879b84d8e8fc2fe74842f82a615251094",
+      "short": "b37342f8",
+      "ts": 1794212559
+    },
+    {
+      "additions": 1069,
+      "deletions": 1098,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-09T09:12:17Z",
+      "message": "chore(publish): rebuild from reconciled catalog (T23)",
+      "sha": "33ea004624a9a69e5daba547982fed1c3b2d7023",
+      "short": "33ea0046",
+      "ts": 1794215537
+    },
+    {
+      "additions": 3059,
+      "deletions": 209,
+      "files_changed": 20,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-09T09:43:17Z",
+      "message": "feat(site): publish first-wave eight projects",
+      "sha": "4c33a533e1fe61b3a915294ecfcb2f6b64934867",
+      "short": "4c33a533",
+      "ts": 1794217397
+    },
+    {
+      "additions": 2119,
+      "deletions": 248,
+      "files_changed": 14,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-09T09:57:51Z",
+      "message": "feat(site): publish T26b wave 2 listings",
+      "sha": "cbdd43fae6bbad8248a547977c83406ee008bcd9",
+      "short": "cbdd43fa",
+      "ts": 1794218271
+    },
+    {
+      "additions": 805,
+      "deletions": 42,
+      "files_changed": 85,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-09T10:37:35Z",
+      "message": "feat(site): publish T27 demo media backfill",
+      "sha": "6bcdbda573ad421102cabbc7b386663de2f6f251",
+      "short": "6bcdbda5",
+      "ts": 1794220655
+    },
+    {
+      "additions": 2172,
+      "deletions": 2172,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-10T00:00:32Z",
+      "message": "chore(featured): make the 12 recent listings the featured set",
+      "sha": "297c674df5df90865624fa33244893c174afd824",
+      "short": "297c674d",
+      "ts": 1794268832
+    },
+    {
+      "additions": 271,
+      "deletions": 271,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-10T00:01:16Z",
+      "message": "chore(publish): sync monitor health after featured update",
+      "sha": "fc618586317e3adabc4579c5f852129e93e43f2a",
+      "short": "fc618586",
+      "ts": 1794268876
+    },
+    {
+      "additions": 3,
+      "deletions": 17,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-10T00:10:15Z",
+      "message": "fix(featured): derive the Featured rail from the catalog featured flag",
+      "sha": "aa9a23a184a1d27f71b46b0912cdc805c4baf854",
+      "short": "aa9a23a1",
+      "ts": 1794269415
+    },
+    {
+      "additions": 4,
+      "deletions": 4,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-10T00:26:21Z",
+      "message": "fix(site): add keyboard focus to rails and inert mobile nav",
+      "sha": "83881e51fecbba3c9d12ab3e0a8128a30c4c1f20",
+      "short": "83881e51",
+      "ts": 1794270381
+    },
+    {
+      "additions": 4,
+      "deletions": 2,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-10T00:37:21Z",
+      "message": "docs: align artifact README with manual publish and generated catalogs",
+      "sha": "721e2d104ea352bc672887ec5fcbae5d54eafab9",
+      "short": "721e2d10",
+      "ts": 1794271041
+    },
+    {
+      "additions": 3047,
+      "deletions": 683,
+      "files_changed": 129,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-02T11:52:15Z",
+      "message": "Publish six new projects and refresh three demos",
+      "sha": "e55703361e9a681584b668331e2bc4e8c854de49",
+      "short": "e5570336",
+      "ts": 1796212335
+    },
+    {
+      "additions": 2244,
+      "deletions": 310,
+      "files_changed": 50,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-02T20:18:12Z",
+      "message": "chore(publish): add December listings",
+      "sha": "7b39f746051bf87ed056e686fcb30d1b0e3ee6ce",
+      "short": "7b39f746",
+      "ts": 1796242692
+    },
+    {
+      "additions": 766,
+      "deletions": 367,
+      "files_changed": 13,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-02T21:01:46Z",
+      "message": "chore(publish): add Lokarta (Classic)",
+      "sha": "6f150ed9b22a02b64bd8eb6f4f3c318650c0dd51",
+      "short": "6f150ed9",
+      "ts": 1796245306
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 0,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-02T21:05:53Z",
+      "message": "chore: retrigger Pages deploy",
+      "sha": "b18a11aca0b44e1a1d9f20b7acbcf4b872d3a352",
+      "short": "b18a11ac",
+      "ts": 1796245553
+    },
+    {
+      "additions": 371,
+      "deletions": 339,
+      "files_changed": 13,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-02T22:19:05Z",
+      "message": "chore(publish): expand Lokarta Classic gallery",
+      "sha": "434981a1632b5c33d016652f299ddfeef4ba1d75",
+      "short": "434981a1",
+      "ts": 1796249945
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 0,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-02T22:19:54Z",
+      "message": "chore: retrigger Pages deploy",
+      "sha": "2dcadf2ff6d7d04c20b48b01146e373f26c18ab5",
+      "short": "2dcadf2f",
+      "ts": 1796249994
+    },
+    {
+      "additions": 541,
+      "deletions": 103,
+      "files_changed": 14,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-03T02:30:11Z",
+      "message": "chore(publish): add Tool Ops listing",
+      "sha": "172b5ca7fcbfb38285fed14665b637f4e1998019",
+      "short": "172b5ca7",
+      "ts": 1796265011
+    },
+    {
+      "additions": 380,
+      "deletions": 378,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-03T05:32:16Z",
+      "message": "chore(publish): move Cupcake to cupcake.livive.net",
+      "sha": "f8651e9ad00b0775e0cffcce64524bb2212df76b",
+      "short": "f8651e9a",
+      "ts": 1796275936
+    }
+  ],
+  "export_schema": 2,
+  "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
+  "horizon": "2026-12-06T23:59:59Z",
+  "horizon_ts": 1796601599,
+  "referenced_by": [],
+  "references": [
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/aom",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/aom/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/aom",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/aom",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/c3pa-explorer",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/c3pa-explorer/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/c3pa-explorer",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/c3pa-explorer",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/c3pa-sentence-label-parser",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/c3pa-sentence-label-parser/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/c3pa-sentence-label-parser",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/c3pa-sentence-label-parser",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/cde",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/cde/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/cde",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/cde",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/chk-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/chk-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/chk-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/chk-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/ckpe-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/ckpe-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/ckpe-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/ckpe-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/company-hub",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/company-hub/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/company-hub",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/company-hub",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/cupcake-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/cupcake-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/cupcake-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/cupcake-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/docker-sql-lessons",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/docker-sql-lessons/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/docker-sql-lessons",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/docker-sql-lessons",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/driver-hub-prototype",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/driver-hub-prototype/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/driver-hub-prototype",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/driver-hub-prototype",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/executive-assistant",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/executive-assistant/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/executive-assistant",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/executive-assistant",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/fast-ttt",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/fast-ttt/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/fast-ttt",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/fast-ttt",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "path": "previews.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/fast-ttt",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/fourcast-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/fourcast-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/fourcast-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/fourcast-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "path": "status.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/fourcast-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/hebrew-language-tutor",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/hebrew-language-tutor/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/hebrew-language-tutor",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/hebrew-language-tutor",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/herons-fountain",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/herons-fountain/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/herons-fountain",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/herons-fountain",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/kor-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/kor-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/kor-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/kor-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/kpi-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/kpi-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/kpi-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/kpi-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/lexd-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/lexd-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/lexd-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/lexd-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/lexd-sl-src",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/lexd-sl-src",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/lokarta-v4",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/lokarta/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/lokarta-v4",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/lokarta-v4",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/lumentera",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/lumentera/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/lumentera",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/lumentera",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/mines-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/mines-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/mines-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/mines-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/mo-lab-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/mo-lab-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/mo-lab-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/mo-lab-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/oblique-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/oblique-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/oblique-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/oblique-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/ocr-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/ocr-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/ocr-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/ocr-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "path": "status.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/ocr-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/open-code-workflows",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/open-code-workflows/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/open-code-workflows",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/open-code-workflows",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/p2p-ttt",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/p2p-ttt/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/p2p-ttt",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/p2p-ttt",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/pri-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/pri-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/pri-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/pri-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/qsbc",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/qsbc/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/qsbc",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/qsbc",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/rag-data-synthesizer",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/rag-data-synthesizer/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/rag-data-synthesizer",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/rag-data-synthesizer",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/rag-poc",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/rag-poc/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/rag-poc",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/rag-poc",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/rigd-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/rigd-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/rigd-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/rigd-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/rj-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/rj-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/rj-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/rj-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/rl-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/rl-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/rl-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/rl-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/roblox-api-database",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/roblox-api-database/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/roblox-api-database",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/roblox-api-database",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/robot-motion-studio",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/robot-motion-studio/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/robot-motion-studio",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/robot-motion-studio",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/seekdepth.org",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/seekdepth.org/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/seekdepth.org",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/seekdepth.org",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/sm3",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/sm3/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/sm3",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/sm3",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/snap-cite-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/snap-cite-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/snap-cite-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/snap-cite-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/snow-compliance-demo",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/snow-compliance-demo/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/snow-compliance-demo",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/snow-compliance-demo",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/snow-cuad",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/snow-cuad/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/snow-cuad",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/snow-cuad",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "path": "status.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/snow-cuad",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/sprites-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/sprites-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/sprites-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/sprites-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/tc-livive-org",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/tc-livive-org/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/tc-livive-org",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/tc-livive-org",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/tech-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/tech-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/tech-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/tech-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/threat-sweep",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/threat-sweep/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/threat-sweep",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/threat-sweep",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/tool-ops-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/tool-ops-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/tool-ops-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/tool-ops-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/trot-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/trot-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/trot-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/trot-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "path": "status.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/trot-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/vibe-hindi-language-tutor",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/vibe-hindi-language-tutor/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/vibe-hindi-language-tutor",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/vibe-hindi-language-tutor",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/vibe-tic-tac-toe",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/vibe-tic-tac-toe/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/vibe-tic-tac-toe",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/vibe-tic-tac-toe",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/vid-factory",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/vid-factory/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/vid-factory",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/vid-factory",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/vt-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/vt-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/vt-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/vt-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/wasm-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/wasm-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/wasm-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/wasm-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "path": "previews.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/wasm-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/wwyd-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/wwyd-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/wwyd-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/wwyd-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/yds-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/yds-livive-net/index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/yds-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/yds-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "path": "status.json",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/yds-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "EuchreGame",
+      "to_url": "github.com/jpeckenpaugh/EuchreGame",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/EuchreGame/index.html",
+      "to_in_catalog": true,
+      "to_slug": "EuchreGame",
+      "to_url": "github.com/jpeckenpaugh/EuchreGame",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "EuchreGame",
+      "to_url": "github.com/jpeckenpaugh/EuchreGame",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "ai_chat_distil_01",
+      "to_url": "github.com/jpeckenpaugh/ai_chat_distil_01",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/ai_chat_distil_01/index.html",
+      "to_in_catalog": true,
+      "to_slug": "ai_chat_distil_01",
+      "to_url": "github.com/jpeckenpaugh/ai_chat_distil_01",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "ai_chat_distil_01",
+      "to_url": "github.com/jpeckenpaugh/ai_chat_distil_01",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "apertiasm-en-es",
+      "to_url": "github.com/jpeckenpaugh/apertiasm-en-es",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/apertiasm-en-es/index.html",
+      "to_in_catalog": true,
+      "to_slug": "apertiasm-en-es",
+      "to_url": "github.com/jpeckenpaugh/apertiasm-en-es",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "apertiasm-en-es",
+      "to_url": "github.com/jpeckenpaugh/apertiasm-en-es",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "cc-livive-net",
+      "to_url": "github.com/jpeckenpaugh/cc-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/cc-livive-net/index.html",
+      "to_in_catalog": true,
+      "to_slug": "cc-livive-net",
+      "to_url": "github.com/jpeckenpaugh/cc-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "cc-livive-net",
+      "to_url": "github.com/jpeckenpaugh/cc-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "chs-livive-net",
+      "to_url": "github.com/jpeckenpaugh/chs-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/chs-livive-net/index.html",
+      "to_in_catalog": true,
+      "to_slug": "chs-livive-net",
+      "to_url": "github.com/jpeckenpaugh/chs-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "chs-livive-net",
+      "to_url": "github.com/jpeckenpaugh/chs-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "chtbx-livive-net",
+      "to_url": "github.com/jpeckenpaugh/chtbx-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/chtbx-livive-net/index.html",
+      "to_in_catalog": true,
+      "to_slug": "chtbx-livive-net",
+      "to_url": "github.com/jpeckenpaugh/chtbx-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "chtbx-livive-net",
+      "to_url": "github.com/jpeckenpaugh/chtbx-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "path": "status.json",
+      "to_in_catalog": true,
+      "to_slug": "chtbx-livive-net",
+      "to_url": "github.com/jpeckenpaugh/chtbx-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "dgen-livive-net",
+      "to_url": "github.com/jpeckenpaugh/dgen-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/dgen-livive-net/index.html",
+      "to_in_catalog": true,
+      "to_slug": "dgen-livive-net",
+      "to_url": "github.com/jpeckenpaugh/dgen-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "dgen-livive-net",
+      "to_url": "github.com/jpeckenpaugh/dgen-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "game-pending",
+      "to_url": "github.com/jpeckenpaugh/game-pending",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "game-pending",
+      "to_url": "github.com/jpeckenpaugh/game-pending",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/game-pending/index.html",
+      "to_in_catalog": true,
+      "to_slug": "game-pending",
+      "to_url": "github.com/jpeckenpaugh/game-pending",
+      "type": "link"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "gemini_bootstrap",
+      "to_url": "github.com/jpeckenpaugh/gemini_bootstrap",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/gemini_bootstrap/index.html",
+      "to_in_catalog": true,
+      "to_slug": "gemini_bootstrap",
+      "to_url": "github.com/jpeckenpaugh/gemini_bootstrap",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "gemini_bootstrap",
+      "to_url": "github.com/jpeckenpaugh/gemini_bootstrap",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "gm-livive-net",
+      "to_url": "github.com/jpeckenpaugh/gm-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/gm-livive-net/index.html",
+      "to_in_catalog": true,
+      "to_slug": "gm-livive-net",
+      "to_url": "github.com/jpeckenpaugh/gm-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "gm-livive-net",
+      "to_url": "github.com/jpeckenpaugh/gm-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "lokarta",
+      "to_url": "github.com/jpeckenpaugh/lokarta",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/lokarta-classic/index.html",
+      "to_in_catalog": true,
+      "to_slug": "lokarta",
+      "to_url": "github.com/jpeckenpaugh/lokarta",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "lokarta",
+      "to_url": "github.com/jpeckenpaugh/lokarta",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "mines-sm",
+      "to_url": "github.com/jpeckenpaugh/mines-sm",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/mines-sm/index.html",
+      "to_in_catalog": true,
+      "to_slug": "mines-sm",
+      "to_url": "github.com/jpeckenpaugh/mines-sm",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "mines-sm",
+      "to_url": "github.com/jpeckenpaugh/mines-sm",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "path": "status.json",
+      "to_in_catalog": true,
+      "to_slug": "mines-sm",
+      "to_url": "github.com/jpeckenpaugh/mines-sm",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "nexttext",
+      "to_url": "github.com/jpeckenpaugh/nexttext",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/nexttext/index.html",
+      "to_in_catalog": true,
+      "to_slug": "nexttext",
+      "to_url": "github.com/jpeckenpaugh/nexttext",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "nexttext",
+      "to_url": "github.com/jpeckenpaugh/nexttext",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "pp-livive-net",
+      "to_url": "github.com/jpeckenpaugh/pp-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/pp-livive-net/index.html",
+      "to_in_catalog": true,
+      "to_slug": "pp-livive-net",
+      "to_url": "github.com/jpeckenpaugh/pp-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "pp-livive-net",
+      "to_url": "github.com/jpeckenpaugh/pp-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "python_classes",
+      "to_url": "github.com/jpeckenpaugh/python_classes",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/python_classes/index.html",
+      "to_in_catalog": true,
+      "to_slug": "python_classes",
+      "to_url": "github.com/jpeckenpaugh/python_classes",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "python_classes",
+      "to_url": "github.com/jpeckenpaugh/python_classes",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "rasp-livive-net",
+      "to_url": "github.com/jpeckenpaugh/rasp-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/rasp-livive-net/index.html",
+      "to_in_catalog": true,
+      "to_slug": "rasp-livive-net",
+      "to_url": "github.com/jpeckenpaugh/rasp-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "rasp-livive-net",
+      "to_url": "github.com/jpeckenpaugh/rasp-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "seekdepth-game",
+      "to_url": "github.com/jpeckenpaugh/seekdepth-game",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/seekdepth-game/index.html",
+      "to_in_catalog": true,
+      "to_slug": "seekdepth-game",
+      "to_url": "github.com/jpeckenpaugh/seekdepth-game",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "seekdepth-game",
+      "to_url": "github.com/jpeckenpaugh/seekdepth-game",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "theseus-livive-net",
+      "to_url": "github.com/jpeckenpaugh/theseus-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/theseus-livive-net/index.html",
+      "to_in_catalog": true,
+      "to_slug": "theseus-livive-net",
+      "to_url": "github.com/jpeckenpaugh/theseus-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "theseus-livive-net",
+      "to_url": "github.com/jpeckenpaugh/theseus-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "tiny-rs-livive-net",
+      "to_url": "github.com/jpeckenpaugh/tiny-rs-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/tiny-rs-livive-net/index.html",
+      "to_in_catalog": true,
+      "to_slug": "tiny-rs-livive-net",
+      "to_url": "github.com/jpeckenpaugh/tiny-rs-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "tiny-rs-livive-net",
+      "to_url": "github.com/jpeckenpaugh/tiny-rs-livive-net",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "path": "projects.json",
+      "to_in_catalog": true,
+      "to_slug": "wasm-fb-livive-net",
+      "to_url": "github.com/jpeckenpaugh/wasm-fb-livive-net",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "path": "p/wasm-fb-livive-net/index.html",
+      "to_in_catalog": true,
+      "to_slug": "wasm-fb-livive-net",
+      "to_url": "github.com/jpeckenpaugh/wasm-fb-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "path": "index.html",
+      "to_in_catalog": true,
+      "to_slug": "wasm-fb-livive-net",
+      "to_url": "github.com/jpeckenpaugh/wasm-fb-livive-net",
+      "type": "mention"
+    }
+  ],
+  "repo": {
+    "created": "2026-10-17T01:05:50Z",
+    "created_ts": 1792199150,
+    "host": "github.com",
+    "is_fork": false,
+    "name": "www-livive-net",
+    "owner": "jpeckenpaugh",
+    "slug": "www-livive-net",
+    "url": "github.com/jpeckenpaugh/www-livive-net"
+  },
+  "resolutions": [
+    {
+      "anchors": [
+        {
+          "commits": 11,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 246427,
+              "files": 2,
+              "loc": 4230,
+              "name": "JSON"
+            },
+            {
+              "bytes": 270809,
+              "files": 1,
+              "loc": 2233,
+              "name": "HTML"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 44,
+              "files": 1,
+              "loc": 3,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 16,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 41,
+            "bytes": 1529121,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 44,
+            "files": 47,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 270809,
+            "loc": 6507,
+            "readme_bytes": 44,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-17T04:58:34Z",
+          "period_end_ts": 1792213114,
+          "period_start": "2026-10-17T01:05:50Z",
+          "period_start_ts": 1792199150,
+          "sha": "494e98286ef0ef8f854f0463878bfdb74f03fd0b",
+          "short": "494e9828",
+          "state": "2026-10-17T03:15:48Z",
+          "state_ts": 1792206948,
+          "tree_sha": "55df2c0b2aa409c93a40ea39f75dc4fabfd8f11b"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 249088,
+              "files": 2,
+              "loc": 4277,
+              "name": "JSON"
+            },
+            {
+              "bytes": 273011,
+              "files": 1,
+              "loc": 2233,
+              "name": "HTML"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 44,
+              "files": 1,
+              "loc": 3,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 16,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 41,
+            "bytes": 1581756,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 44,
+            "files": 47,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 273011,
+            "loc": 6554,
+            "readme_bytes": 44,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-17T06:06:33Z",
+          "period_end_ts": 1792217193,
+          "period_start": "2026-10-17T04:58:34Z",
+          "period_start_ts": 1792213114,
+          "sha": "91a83fffbefaa135af268e2d27d946b4b3f84107",
+          "short": "91a83fff",
+          "state": "2026-10-17T04:58:34Z",
+          "state_ts": 1792213114,
+          "tree_sha": "3fea80e1276efcbec2d3fe206bb6f54040cbfd44"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 260497,
+              "files": 2,
+              "loc": 4513,
+              "name": "JSON"
+            },
+            {
+              "bytes": 282014,
+              "files": 1,
+              "loc": 2233,
+              "name": "HTML"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 44,
+              "files": 1,
+              "loc": 3,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 16,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 41,
+            "bytes": 1555404,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 44,
+            "files": 47,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 282014,
+            "loc": 6790,
+            "readme_bytes": 44,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T14:29:31Z",
+          "period_end_ts": 1792333771,
+          "period_start": "2026-10-17T06:06:33Z",
+          "period_start_ts": 1792217193,
+          "sha": "d43b6e26dd5b93b8e80943a9552d6e4d93e7189c",
+          "short": "d43b6e26",
+          "state": "2026-10-17T06:06:33Z",
+          "state_ts": 1792217193,
+          "tree_sha": "313a10d874d19c7b3f9cf1b7552060d06faffa91"
+        },
+        {
+          "commits": 42,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 328334,
+              "files": 2,
+              "loc": 5759,
+              "name": "JSON"
+            },
+            {
+              "bytes": 397512,
+              "files": 1,
+              "loc": 3920,
+              "name": "HTML"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 44,
+              "files": 1,
+              "loc": 3,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 16,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 80,
+            "bytes": 17338902,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 44,
+            "files": 86,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3790373,
+            "loc": 9723,
+            "readme_bytes": 44,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T19:33:51Z",
+          "period_end_ts": 1792352031,
+          "period_start": "2026-10-18T14:29:31Z",
+          "period_start_ts": 1792333771,
+          "sha": "ce3b3b4c10c49cec26eac0d11ff7db2efb0c72db",
+          "short": "ce3b3b4c",
+          "state": "2026-10-18T14:29:31Z",
+          "state_ts": 1792333771,
+          "tree_sha": "159a12398e7c2188f3c0bac7ba66c3c72b707372"
+        },
+        {
+          "commits": 2,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 331838,
+              "files": 2,
+              "loc": 5836,
+              "name": "JSON"
+            },
+            {
+              "bytes": 408678,
+              "files": 1,
+              "loc": 4129,
+              "name": "HTML"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 44,
+              "files": 1,
+              "loc": 3,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 81,
+            "bytes": 17395187,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 44,
+            "files": 87,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3790373,
+            "loc": 10009,
+            "readme_bytes": 44,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-19T09:03:45Z",
+          "period_end_ts": 1792400625,
+          "period_start": "2026-10-18T19:33:51Z",
+          "period_start_ts": 1792352031,
+          "sha": "bde4bd4308b4002fac06092f47d53a6b5d673fd7",
+          "short": "bde4bd43",
+          "state": "2026-10-18T19:33:51Z",
+          "state_ts": 1792352031,
+          "tree_sha": "9dedb30672c63332cca2404ad80b26117e148225"
+        },
+        {
+          "commits": 2,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 331838,
+              "files": 2,
+              "loc": 5836,
+              "name": "JSON"
+            },
+            {
+              "bytes": 429337,
+              "files": 1,
+              "loc": 4778,
+              "name": "HTML"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 44,
+              "files": 1,
+              "loc": 3,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 81,
+            "bytes": 17415846,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 44,
+            "files": 87,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3790373,
+            "loc": 10658,
+            "readme_bytes": 44,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-20T21:56:28Z",
+          "period_end_ts": 1792533388,
+          "period_start": "2026-10-19T09:03:45Z",
+          "period_start_ts": 1792400625,
+          "sha": "c7b39f848f57e5f8dda12fa6d30634b2c84f7df4",
+          "short": "c7b39f84",
+          "state": "2026-10-19T09:03:45Z",
+          "state_ts": 1792400625,
+          "tree_sha": "96e0a2b30c914b9a958f073f3c6f9fa313f9ceac"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 387141,
+              "files": 2,
+              "loc": 6951,
+              "name": "JSON"
+            },
+            {
+              "bytes": 473267,
+              "files": 1,
+              "loc": 4807,
+              "name": "HTML"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 44,
+              "files": 1,
+              "loc": 3,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 120,
+            "bytes": 26729066,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 44,
+            "files": 126,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3790373,
+            "loc": 11802,
+            "readme_bytes": 44,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-21T05:28:13Z",
+          "period_end_ts": 1792560493,
+          "period_start": "2026-10-20T21:56:28Z",
+          "period_start_ts": 1792533388,
+          "sha": "8e7a85ca2bda8dffa69deb22633df1640b13d7a5",
+          "short": "8e7a85ca",
+          "state": "2026-10-20T21:56:28Z",
+          "state_ts": 1792533388,
+          "tree_sha": "1915a79b9d8b925126c4b89e1eea581863e59415"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 387210,
+              "files": 2,
+              "loc": 6949,
+              "name": "JSON"
+            },
+            {
+              "bytes": 473348,
+              "files": 1,
+              "loc": 4807,
+              "name": "HTML"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 44,
+              "files": 1,
+              "loc": 3,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 120,
+            "bytes": 26729216,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 44,
+            "files": 126,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3790373,
+            "loc": 11800,
+            "readme_bytes": 44,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-09T10:37:35Z",
+          "period_end_ts": 1794220655,
+          "period_start": "2026-10-21T05:28:13Z",
+          "period_start_ts": 1792560493,
+          "sha": "775b932f908d7bd7801e489e475444e3410de116",
+          "short": "775b932f",
+          "state": "2026-10-21T05:28:13Z",
+          "state_ts": 1792560493,
+          "tree_sha": "9e580254b109ceb72e2c9c76fa36b0c3722b59f3"
+        },
+        {
+          "commits": 8,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2048092,
+              "files": 64,
+              "loc": 21268,
+              "name": "HTML"
+            },
+            {
+              "bytes": 498677,
+              "files": 3,
+              "loc": 9526,
+              "name": "JSON"
+            },
+            {
+              "bytes": 10829,
+              "files": 1,
+              "loc": 375,
+              "name": "XML"
+            },
+            {
+              "bytes": 1850,
+              "files": 1,
+              "loc": 58,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 68,
+              "files": 1,
+              "loc": 4,
+              "name": "Text"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 212,
+            "bytes": 40506300,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 1918,
+            "files": 284,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3790373,
+            "loc": 31272,
+            "readme_bytes": 1850,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-10T00:37:21Z",
+          "period_end_ts": 1794271041,
+          "period_start": "2026-11-09T10:37:35Z",
+          "period_start_ts": 1794220655,
+          "sha": "6bcdbda573ad421102cabbc7b386663de2f6f251",
+          "short": "6bcdbda5",
+          "state": "2026-11-09T10:37:35Z",
+          "state_ts": 1794220655,
+          "tree_sha": "d9f0b631e2a29edff9d423141cf956725503cf6e"
+        },
+        {
+          "commits": 5,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2047967,
+              "files": 64,
+              "loc": 21254,
+              "name": "HTML"
+            },
+            {
+              "bytes": 498758,
+              "files": 3,
+              "loc": 9526,
+              "name": "JSON"
+            },
+            {
+              "bytes": 10829,
+              "files": 1,
+              "loc": 375,
+              "name": "XML"
+            },
+            {
+              "bytes": 1947,
+              "files": 1,
+              "loc": 60,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 68,
+              "files": 1,
+              "loc": 4,
+              "name": "Text"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 212,
+            "bytes": 40506353,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 2015,
+            "files": 284,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3790373,
+            "loc": 31260,
+            "readme_bytes": 1947,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-02T11:52:15Z",
+          "period_end_ts": 1796212335,
+          "period_start": "2026-11-10T00:37:21Z",
+          "period_start_ts": 1794271041,
+          "sha": "721e2d104ea352bc672887ec5fcbae5d54eafab9",
+          "short": "721e2d10",
+          "state": "2026-11-10T00:37:21Z",
+          "state_ts": 1794271041,
+          "tree_sha": "7196a3813ab5024eac53e54573739d1df9a98b3a"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2208544,
+              "files": 70,
+              "loc": 22901,
+              "name": "HTML"
+            },
+            {
+              "bytes": 524901,
+              "files": 3,
+              "loc": 10207,
+              "name": "JSON"
+            },
+            {
+              "bytes": 11879,
+              "files": 1,
+              "loc": 411,
+              "name": "XML"
+            },
+            {
+              "bytes": 1947,
+              "files": 1,
+              "loc": 60,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 68,
+              "files": 1,
+              "loc": 4,
+              "name": "Text"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 260,
+            "bytes": 62563012,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 2015,
+            "files": 338,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 7535808,
+            "loc": 33624,
+            "readme_bytes": 1947,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-02T21:05:53Z",
+          "period_end_ts": 1796245553,
+          "period_start": "2026-12-02T11:52:15Z",
+          "period_start_ts": 1796212335,
+          "sha": "e55703361e9a681584b668331e2bc4e8c854de49",
+          "short": "e5570336",
+          "state": "2026-12-02T11:52:15Z",
+          "state_ts": 1796212335,
+          "tree_sha": "953598f6b13b88e37eefcd36b4db3ae66059d15b"
+        },
+        {
+          "commits": 3,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2359899,
+              "files": 75,
+              "loc": 24270,
+              "name": "HTML"
+            },
+            {
+              "bytes": 567710,
+              "files": 3,
+              "loc": 11141,
+              "name": "JSON"
+            },
+            {
+              "bytes": 12739,
+              "files": 1,
+              "loc": 441,
+              "name": "XML"
+            },
+            {
+              "bytes": 1947,
+              "files": 1,
+              "loc": 60,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 68,
+              "files": 1,
+              "loc": 4,
+              "name": "Text"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 299,
+            "bytes": 80425083,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 2015,
+            "files": 382,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 7535808,
+            "loc": 35957,
+            "readme_bytes": 1947,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-02T22:19:54Z",
+          "period_end_ts": 1796249994,
+          "period_start": "2026-12-02T21:05:53Z",
+          "period_start_ts": 1796245553,
+          "sha": "b18a11aca0b44e1a1d9f20b7acbcf4b872d3a352",
+          "short": "b18a11ac",
+          "state": "2026-12-02T21:05:53Z",
+          "state_ts": 1796245553,
+          "tree_sha": "e03a40f6a3aa6c4e78d9fd6719faa8ccb9d58a92"
+        },
+        {
+          "commits": 2,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2361730,
+              "files": 75,
+              "loc": 24286,
+              "name": "HTML"
+            },
+            {
+              "bytes": 568341,
+              "files": 3,
+              "loc": 11157,
+              "name": "JSON"
+            },
+            {
+              "bytes": 12739,
+              "files": 1,
+              "loc": 441,
+              "name": "XML"
+            },
+            {
+              "bytes": 1947,
+              "files": 1,
+              "loc": 60,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 68,
+              "files": 1,
+              "loc": 4,
+              "name": "Text"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 303,
+            "bytes": 81244047,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 2015,
+            "files": 386,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 7535808,
+            "loc": 35989,
+            "readme_bytes": 1947,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-03T02:30:11Z",
+          "period_end_ts": 1796265011,
+          "period_start": "2026-12-02T22:19:54Z",
+          "period_start_ts": 1796249994,
+          "sha": "2dcadf2ff6d7d04c20b48b01146e373f26c18ab5",
+          "short": "2dcadf2f",
+          "state": "2026-12-02T22:19:54Z",
+          "state_ts": 1796249994,
+          "tree_sha": "1e769219791044a36ef0aaf6d20496fdbc940db1"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2388920,
+              "files": 76,
+              "loc": 24533,
+              "name": "HTML"
+            },
+            {
+              "bytes": 576967,
+              "files": 3,
+              "loc": 11342,
+              "name": "JSON"
+            },
+            {
+              "bytes": 12917,
+              "files": 1,
+              "loc": 447,
+              "name": "XML"
+            },
+            {
+              "bytes": 1947,
+              "files": 1,
+              "loc": 60,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 68,
+              "files": 1,
+              "loc": 4,
+              "name": "Text"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 308,
+            "bytes": 82613646,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 2015,
+            "files": 392,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 7535808,
+            "loc": 36427,
+            "readme_bytes": 1947,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-03T05:32:16Z",
+          "period_end_ts": 1796275936,
+          "period_start": "2026-12-03T02:30:11Z",
+          "period_start_ts": 1796265011,
+          "sha": "172b5ca7fcbfb38285fed14665b637f4e1998019",
+          "short": "172b5ca7",
+          "state": "2026-12-03T02:30:11Z",
+          "state_ts": 1796265011,
+          "tree_sha": "425723cfabd8c079876a2b20eb23c0421a379e0b"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2389207,
+              "files": 76,
+              "loc": 24533,
+              "name": "HTML"
+            },
+            {
+              "bytes": 577328,
+              "files": 3,
+              "loc": 11344,
+              "name": "JSON"
+            },
+            {
+              "bytes": 12917,
+              "files": 1,
+              "loc": 447,
+              "name": "XML"
+            },
+            {
+              "bytes": 1947,
+              "files": 1,
+              "loc": 60,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 68,
+              "files": 1,
+              "loc": 4,
+              "name": "Text"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 308,
+            "bytes": 82614294,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 2015,
+            "files": 392,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 7535808,
+            "loc": 36429,
+            "readme_bytes": 1947,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-03T05:32:16Z",
+          "period_start_ts": 1796275936,
+          "sha": "f8651e9ad00b0775e0cffcce64524bb2212df76b",
+          "short": "f8651e9a",
+          "state": "2026-12-03T05:32:16Z",
+          "state_ts": 1796275936,
+          "tree_sha": "839d614259002ba935aef94bd304478762359c7f"
+        }
+      ],
+      "label": "1h",
+      "seconds": 3600
+    },
+    {
+      "anchors": [
+        {
+          "commits": 13,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 260497,
+              "files": 2,
+              "loc": 4513,
+              "name": "JSON"
+            },
+            {
+              "bytes": 282014,
+              "files": 1,
+              "loc": 2233,
+              "name": "HTML"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 44,
+              "files": 1,
+              "loc": 3,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 16,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 41,
+            "bytes": 1555404,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 44,
+            "files": 47,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 282014,
+            "loc": 6790,
+            "readme_bytes": 44,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-19T09:03:45Z",
+          "period_end_ts": 1792400625,
+          "period_start": "2026-10-17T01:05:50Z",
+          "period_start_ts": 1792199150,
+          "sha": "d43b6e26dd5b93b8e80943a9552d6e4d93e7189c",
+          "short": "d43b6e26",
+          "state": "2026-10-17T06:06:33Z",
+          "state_ts": 1792217193,
+          "tree_sha": "313a10d874d19c7b3f9cf1b7552060d06faffa91"
+        },
+        {
+          "commits": 46,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 331838,
+              "files": 2,
+              "loc": 5836,
+              "name": "JSON"
+            },
+            {
+              "bytes": 429337,
+              "files": 1,
+              "loc": 4778,
+              "name": "HTML"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 44,
+              "files": 1,
+              "loc": 3,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 81,
+            "bytes": 17415846,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 44,
+            "files": 87,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3790373,
+            "loc": 10658,
+            "readme_bytes": 44,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-21T05:28:13Z",
+          "period_end_ts": 1792560493,
+          "period_start": "2026-10-19T09:03:45Z",
+          "period_start_ts": 1792400625,
+          "sha": "c7b39f848f57e5f8dda12fa6d30634b2c84f7df4",
+          "short": "c7b39f84",
+          "state": "2026-10-19T09:03:45Z",
+          "state_ts": 1792400625,
+          "tree_sha": "96e0a2b30c914b9a958f073f3c6f9fa313f9ceac"
+        },
+        {
+          "commits": 2,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 387210,
+              "files": 2,
+              "loc": 6949,
+              "name": "JSON"
+            },
+            {
+              "bytes": 473348,
+              "files": 1,
+              "loc": 4807,
+              "name": "HTML"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 44,
+              "files": 1,
+              "loc": 3,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 120,
+            "bytes": 26729216,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 44,
+            "files": 126,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3790373,
+            "loc": 11800,
+            "readme_bytes": 44,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-10T00:37:21Z",
+          "period_end_ts": 1794271041,
+          "period_start": "2026-10-21T05:28:13Z",
+          "period_start_ts": 1792560493,
+          "sha": "775b932f908d7bd7801e489e475444e3410de116",
+          "short": "775b932f",
+          "state": "2026-10-21T05:28:13Z",
+          "state_ts": 1792560493,
+          "tree_sha": "9e580254b109ceb72e2c9c76fa36b0c3722b59f3"
+        },
+        {
+          "commits": 13,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2047967,
+              "files": 64,
+              "loc": 21254,
+              "name": "HTML"
+            },
+            {
+              "bytes": 498758,
+              "files": 3,
+              "loc": 9526,
+              "name": "JSON"
+            },
+            {
+              "bytes": 10829,
+              "files": 1,
+              "loc": 375,
+              "name": "XML"
+            },
+            {
+              "bytes": 1947,
+              "files": 1,
+              "loc": 60,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 68,
+              "files": 1,
+              "loc": 4,
+              "name": "Text"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 212,
+            "bytes": 40506353,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 2015,
+            "files": 284,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3790373,
+            "loc": 31260,
+            "readme_bytes": 1947,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-03T05:32:16Z",
+          "period_end_ts": 1796275936,
+          "period_start": "2026-11-10T00:37:21Z",
+          "period_start_ts": 1794271041,
+          "sha": "721e2d104ea352bc672887ec5fcbae5d54eafab9",
+          "short": "721e2d10",
+          "state": "2026-11-10T00:37:21Z",
+          "state_ts": 1794271041,
+          "tree_sha": "7196a3813ab5024eac53e54573739d1df9a98b3a"
+        },
+        {
+          "commits": 8,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2389207,
+              "files": 76,
+              "loc": 24533,
+              "name": "HTML"
+            },
+            {
+              "bytes": 577328,
+              "files": 3,
+              "loc": 11344,
+              "name": "JSON"
+            },
+            {
+              "bytes": 12917,
+              "files": 1,
+              "loc": 447,
+              "name": "XML"
+            },
+            {
+              "bytes": 1947,
+              "files": 1,
+              "loc": 60,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 68,
+              "files": 1,
+              "loc": 4,
+              "name": "Text"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 308,
+            "bytes": 82614294,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 2015,
+            "files": 392,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 7535808,
+            "loc": 36429,
+            "readme_bytes": 1947,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-03T05:32:16Z",
+          "period_start_ts": 1796275936,
+          "sha": "f8651e9ad00b0775e0cffcce64524bb2212df76b",
+          "short": "f8651e9a",
+          "state": "2026-12-03T05:32:16Z",
+          "state_ts": 1796275936,
+          "tree_sha": "839d614259002ba935aef94bd304478762359c7f"
+        }
+      ],
+      "label": "1d",
+      "seconds": 86400
+    },
+    {
+      "anchors": [
+        {
+          "commits": 61,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 387210,
+              "files": 2,
+              "loc": 6949,
+              "name": "JSON"
+            },
+            {
+              "bytes": 473348,
+              "files": 1,
+              "loc": 4807,
+              "name": "HTML"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 44,
+              "files": 1,
+              "loc": 3,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 120,
+            "bytes": 26729216,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 44,
+            "files": 126,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3790373,
+            "loc": 11800,
+            "readme_bytes": 44,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-10T00:37:21Z",
+          "period_end_ts": 1794271041,
+          "period_start": "2026-10-17T01:05:50Z",
+          "period_start_ts": 1792199150,
+          "sha": "775b932f908d7bd7801e489e475444e3410de116",
+          "short": "775b932f",
+          "state": "2026-10-21T05:28:13Z",
+          "state_ts": 1792560493,
+          "tree_sha": "9e580254b109ceb72e2c9c76fa36b0c3722b59f3"
+        },
+        {
+          "commits": 13,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2047967,
+              "files": 64,
+              "loc": 21254,
+              "name": "HTML"
+            },
+            {
+              "bytes": 498758,
+              "files": 3,
+              "loc": 9526,
+              "name": "JSON"
+            },
+            {
+              "bytes": 10829,
+              "files": 1,
+              "loc": 375,
+              "name": "XML"
+            },
+            {
+              "bytes": 1947,
+              "files": 1,
+              "loc": 60,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 68,
+              "files": 1,
+              "loc": 4,
+              "name": "Text"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 212,
+            "bytes": 40506353,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 2015,
+            "files": 284,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3790373,
+            "loc": 31260,
+            "readme_bytes": 1947,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-03T05:32:16Z",
+          "period_end_ts": 1796275936,
+          "period_start": "2026-11-10T00:37:21Z",
+          "period_start_ts": 1794271041,
+          "sha": "721e2d104ea352bc672887ec5fcbae5d54eafab9",
+          "short": "721e2d10",
+          "state": "2026-11-10T00:37:21Z",
+          "state_ts": 1794271041,
+          "tree_sha": "7196a3813ab5024eac53e54573739d1df9a98b3a"
+        },
+        {
+          "commits": 8,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2389207,
+              "files": 76,
+              "loc": 24533,
+              "name": "HTML"
+            },
+            {
+              "bytes": 577328,
+              "files": 3,
+              "loc": 11344,
+              "name": "JSON"
+            },
+            {
+              "bytes": 12917,
+              "files": 1,
+              "loc": 447,
+              "name": "XML"
+            },
+            {
+              "bytes": 1947,
+              "files": 1,
+              "loc": 60,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 68,
+              "files": 1,
+              "loc": 4,
+              "name": "Text"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 308,
+            "bytes": 82614294,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 2015,
+            "files": 392,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 7535808,
+            "loc": 36429,
+            "readme_bytes": 1947,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-03T05:32:16Z",
+          "period_start_ts": 1796275936,
+          "sha": "f8651e9ad00b0775e0cffcce64524bb2212df76b",
+          "short": "f8651e9a",
+          "state": "2026-12-03T05:32:16Z",
+          "state_ts": 1796275936,
+          "tree_sha": "839d614259002ba935aef94bd304478762359c7f"
+        }
+      ],
+      "label": "2d",
+      "seconds": 172800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 61,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 387210,
+              "files": 2,
+              "loc": 6949,
+              "name": "JSON"
+            },
+            {
+              "bytes": 473348,
+              "files": 1,
+              "loc": 4807,
+              "name": "HTML"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 44,
+              "files": 1,
+              "loc": 3,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 120,
+            "bytes": 26729216,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 44,
+            "files": 126,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3790373,
+            "loc": 11800,
+            "readme_bytes": 44,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-10T00:37:21Z",
+          "period_end_ts": 1794271041,
+          "period_start": "2026-10-17T01:05:50Z",
+          "period_start_ts": 1792199150,
+          "sha": "775b932f908d7bd7801e489e475444e3410de116",
+          "short": "775b932f",
+          "state": "2026-10-21T05:28:13Z",
+          "state_ts": 1792560493,
+          "tree_sha": "9e580254b109ceb72e2c9c76fa36b0c3722b59f3"
+        },
+        {
+          "commits": 13,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2047967,
+              "files": 64,
+              "loc": 21254,
+              "name": "HTML"
+            },
+            {
+              "bytes": 498758,
+              "files": 3,
+              "loc": 9526,
+              "name": "JSON"
+            },
+            {
+              "bytes": 10829,
+              "files": 1,
+              "loc": 375,
+              "name": "XML"
+            },
+            {
+              "bytes": 1947,
+              "files": 1,
+              "loc": 60,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 68,
+              "files": 1,
+              "loc": 4,
+              "name": "Text"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 212,
+            "bytes": 40506353,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 2015,
+            "files": 284,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 3790373,
+            "loc": 31260,
+            "readme_bytes": 1947,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-03T05:32:16Z",
+          "period_end_ts": 1796275936,
+          "period_start": "2026-11-10T00:37:21Z",
+          "period_start_ts": 1794271041,
+          "sha": "721e2d104ea352bc672887ec5fcbae5d54eafab9",
+          "short": "721e2d10",
+          "state": "2026-11-10T00:37:21Z",
+          "state_ts": 1794271041,
+          "tree_sha": "7196a3813ab5024eac53e54573739d1df9a98b3a"
+        },
+        {
+          "commits": 8,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2389207,
+              "files": 76,
+              "loc": 24533,
+              "name": "HTML"
+            },
+            {
+              "bytes": 577328,
+              "files": 3,
+              "loc": 11344,
+              "name": "JSON"
+            },
+            {
+              "bytes": 12917,
+              "files": 1,
+              "loc": 447,
+              "name": "XML"
+            },
+            {
+              "bytes": 1947,
+              "files": 1,
+              "loc": 60,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 68,
+              "files": 1,
+              "loc": 4,
+              "name": "Text"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 308,
+            "bytes": 82614294,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 2015,
+            "files": 392,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 7535808,
+            "loc": 36429,
+            "readme_bytes": 1947,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-03T05:32:16Z",
+          "period_start_ts": 1796275936,
+          "sha": "f8651e9ad00b0775e0cffcce64524bb2212df76b",
+          "short": "f8651e9a",
+          "state": "2026-12-03T05:32:16Z",
+          "state_ts": 1796275936,
+          "tree_sha": "839d614259002ba935aef94bd304478762359c7f"
+        }
+      ],
+      "label": "7d",
+      "seconds": 604800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 82,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 2389207,
+              "files": 76,
+              "loc": 24533,
+              "name": "HTML"
+            },
+            {
+              "bytes": 577328,
+              "files": 3,
+              "loc": 11344,
+              "name": "JSON"
+            },
+            {
+              "bytes": 12917,
+              "files": 1,
+              "loc": 447,
+              "name": "XML"
+            },
+            {
+              "bytes": 1947,
+              "files": 1,
+              "loc": 60,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 68,
+              "files": 1,
+              "loc": 4,
+              "name": "Text"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 308,
+            "bytes": 82614294,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 2015,
+            "files": 392,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 7535808,
+            "loc": 36429,
+            "readme_bytes": 1947,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-17T01:05:50Z",
+          "period_start_ts": 1792199150,
+          "sha": "f8651e9ad00b0775e0cffcce64524bb2212df76b",
+          "short": "f8651e9a",
+          "state": "2026-12-03T05:32:16Z",
+          "state_ts": 1796275936,
+          "tree_sha": "839d614259002ba935aef94bd304478762359c7f"
+        }
+      ],
+      "label": "30d",
+      "seconds": 2592000
+    },
+    {
+      "anchors": [
+        {
+          "commits": 82,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 2389207,
+              "files": 76,
+              "loc": 24533,
+              "name": "HTML"
+            },
+            {
+              "bytes": 577328,
+              "files": 3,
+              "loc": 11344,
+              "name": "JSON"
+            },
+            {
+              "bytes": 12917,
+              "files": 1,
+              "loc": 447,
+              "name": "XML"
+            },
+            {
+              "bytes": 1947,
+              "files": 1,
+              "loc": 60,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 993,
+              "files": 1,
+              "loc": 40,
+              "name": "YAML"
+            },
+            {
+              "bytes": 68,
+              "files": 1,
+              "loc": 4,
+              "name": "Text"
+            },
+            {
+              "bytes": 15,
+              "files": 1,
+              "loc": 1,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 308,
+            "bytes": 82614294,
+            "ci_workflows": 1,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 2015,
+            "files": 392,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 7535808,
+            "loc": 36429,
+            "readme_bytes": 1947,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-17T01:05:50Z",
+          "period_start_ts": 1792199150,
+          "sha": "f8651e9ad00b0775e0cffcce64524bb2212df76b",
+          "short": "f8651e9a",
+          "state": "2026-12-03T05:32:16Z",
+          "state_ts": 1796275936,
+          "tree_sha": "839d614259002ba935aef94bd304478762359c7f"
+        }
+      ],
+      "label": "90d",
+      "seconds": 7776000
+    }
+  ],
+  "tool_version": "0.0.4"
+}
