@@ -1803,6 +1803,17 @@
       "facet": "technique",
       "first_seen": "2026-10-18T11:17:40Z",
       "first_seen_ts": 1792322260,
+      "label": "Deterministic",
+      "last_seen": "2026-10-18T11:17:40Z",
+      "last_seen_ts": 1792322260,
+      "occurrences": 1,
+      "open": true,
+      "slug": "deterministic"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-18T11:17:40Z",
+      "first_seen_ts": 1792322260,
       "label": "Godot",
       "last_seen": "2026-10-18T11:17:40Z",
       "last_seen_ts": 1792322260,

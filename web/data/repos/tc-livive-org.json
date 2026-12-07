@@ -1970,12 +1970,12 @@
     },
     {
       "facet": "technique",
-      "first_seen": "2026-10-20T02:09:57Z",
-      "first_seen_ts": 1792462197,
+      "first_seen": "2026-10-07T09:56:04Z",
+      "first_seen_ts": 1791366964,
       "label": "Deterministic",
       "last_seen": "2026-11-09T08:07:13Z",
       "last_seen_ts": 1794211633,
-      "occurrences": 2,
+      "occurrences": 3,
       "open": true,
       "slug": "deterministic"
     },

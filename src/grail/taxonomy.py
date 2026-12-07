@@ -82,7 +82,7 @@ CREATE INDEX IF NOT EXISTS idx_repo_tag_span_active
 # Source text patterns used by ``git grep``. These cover the rules that are
 # explicitly allowed to read source in docs/TAXONOMY.md.
 _DETERMINISTIC_GREP = (
-    r"\b(deterministic|seeded|lockstep|reproducible|byte-for-byte)\b|same seed"
+    r"(deterministic|seeded|lockstep|reproducible|byte-for-byte|same seed)"
 )
 _NO_STD_GREP = r"no_std"
 

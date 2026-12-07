@@ -7410,6 +7410,7 @@
       "slug": "seekdepth-game",
       "tags": [
         "browser",
+        "deterministic",
         "javascript",
         "python",
         "static",
@@ -7436,6 +7437,7 @@
       "tags": [
         "browser",
         "cli",
+        "deterministic",
         "javascript",
         "python",
         "tool",
@@ -7491,6 +7493,7 @@
         "browser",
         "cli",
         "dataset",
+        "deterministic",
         "javascript",
         "no_std",
         "python",
@@ -7681,7 +7684,8 @@
       "owner": "jpeckenpaugh",
       "slug": "seekdepth.org",
       "tags": [
-        "article"
+        "article",
+        "deterministic"
       ],
       "url": "github.com/jpeckenpaugh/seekdepth.org"
     },
@@ -7873,6 +7877,7 @@
       "slug": "open-code-workflows",
       "tags": [
         "article",
+        "deterministic",
         "server",
         "sqlite"
       ],
@@ -7952,6 +7957,7 @@
         "article",
         "browser",
         "demo",
+        "deterministic",
         "javascript",
         "python",
         "server",
@@ -8109,6 +8115,7 @@
       "tags": [
         "browser",
         "demo",
+        "deterministic",
         "edge",
         "javascript",
         "python",
@@ -8229,6 +8236,7 @@
       "tags": [
         "cli",
         "dataset",
+        "deterministic",
         "library",
         "python",
         "rl",
@@ -8442,6 +8450,7 @@
         "browser",
         "dataset",
         "demo",
+        "deterministic",
         "edge",
         "javascript",
         "model",
@@ -8502,6 +8511,7 @@
       "tags": [
         "browser",
         "demo",
+        "deterministic",
         "godot",
         "javascript",
         "model",
@@ -8530,6 +8540,7 @@
       "tags": [
         "browser",
         "demo",
+        "deterministic",
         "javascript",
         "static"
       ],
@@ -8680,6 +8691,7 @@
         "browser",
         "dataset",
         "demo",
+        "deterministic",
         "python",
         "rl",
         "sqlite",
@@ -8886,6 +8898,7 @@
         "computer-vision",
         "dataset",
         "demo",
+        "deterministic",
         "javascript",
         "library",
         "model",
@@ -8918,6 +8931,7 @@
         "browser",
         "computer-vision",
         "demo",
+        "deterministic",
         "javascript",
         "library",
         "model",
@@ -8947,6 +8961,7 @@
       "tags": [
         "browser",
         "demo",
+        "deterministic",
         "python",
         "rl",
         "static"
@@ -9352,6 +9367,7 @@
       "tags": [
         "browser",
         "demo",
+        "deterministic",
         "javascript",
         "static"
       ],
@@ -9377,6 +9393,7 @@
       "tags": [
         "browser",
         "demo",
+        "deterministic",
         "javascript",
         "server",
         "typescript",
@@ -9427,6 +9444,7 @@
       "tags": [
         "browser",
         "demo",
+        "deterministic",
         "javascript"
       ],
       "url": "github.com/jpeckenpaugh/pri-livive-net"
@@ -9544,7 +9562,8 @@
       "owner": "jpeckenpaugh",
       "slug": "tbb-livive-net",
       "tags": [
-        "article"
+        "article",
+        "deterministic"
       ],
       "url": "github.com/jpeckenpaugh/tbb-livive-net"
     },
@@ -9603,6 +9622,7 @@
       "slug": "tool-ops-livive-net",
       "tags": [
         "cli",
+        "deterministic",
         "javascript",
         "library",
         "mcp",
@@ -9691,6 +9711,7 @@
       "slug": "cp-livive-net",
       "tags": [
         "browser",
+        "deterministic",
         "javascript",
         "python",
         "server",

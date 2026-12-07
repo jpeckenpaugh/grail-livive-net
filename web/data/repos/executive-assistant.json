@@ -1740,6 +1740,17 @@
       "facet": "technique",
       "first_seen": "2026-09-08T05:47:27Z",
       "first_seen_ts": 1788846447,
+      "label": "Deterministic",
+      "last_seen": "2026-10-18T11:29:49Z",
+      "last_seen_ts": 1792322989,
+      "occurrences": 2,
+      "open": true,
+      "slug": "deterministic"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-09-08T05:47:27Z",
+      "first_seen_ts": 1788846447,
       "label": "JavaScript",
       "last_seen": "2026-10-18T11:29:49Z",
       "last_seen_ts": 1792322989,

@@ -13671,10 +13671,10 @@
       "first_seen": "2026-02-03T12:54:15Z",
       "first_seen_ts": 1770123255,
       "label": "Deterministic",
-      "last_seen": "2026-02-03T12:54:15Z",
-      "last_seen_ts": 1770123255,
-      "occurrences": 1,
-      "open": false,
+      "last_seen": "2026-12-03T08:28:10Z",
+      "last_seen_ts": 1796286490,
+      "occurrences": 5,
+      "open": true,
       "slug": "deterministic"
     },
     {

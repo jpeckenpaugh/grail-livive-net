@@ -753,6 +753,17 @@
       "facet": "technique",
       "first_seen": "2026-08-30T19:09:38Z",
       "first_seen_ts": 1788116978,
+      "label": "Deterministic",
+      "last_seen": "2026-10-18T11:34:49Z",
+      "last_seen_ts": 1792323289,
+      "occurrences": 2,
+      "open": true,
+      "slug": "deterministic"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-08-30T19:09:38Z",
+      "first_seen_ts": 1788116978,
       "label": "SQLite",
       "last_seen": "2026-10-18T11:34:49Z",
       "last_seen_ts": 1792323289,

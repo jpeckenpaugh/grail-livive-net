@@ -963,6 +963,17 @@
       "occurrences": 2,
       "open": true,
       "slug": "article"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-07-05T06:37:22Z",
+      "first_seen_ts": 1783233442,
+      "label": "Deterministic",
+      "last_seen": "2026-10-18T11:25:00Z",
+      "last_seen_ts": 1792322700,
+      "occurrences": 2,
+      "open": true,
+      "slug": "deterministic"
     }
   ],
   "tool_version": "0.2.0"

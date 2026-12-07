@@ -979,6 +979,17 @@
       "facet": "technique",
       "first_seen": "2026-10-22T02:53:35Z",
       "first_seen_ts": 1792637615,
+      "label": "Deterministic",
+      "last_seen": "2026-10-22T02:53:35Z",
+      "last_seen_ts": 1792637615,
+      "occurrences": 1,
+      "open": true,
+      "slug": "deterministic"
+    },
+    {
+      "facet": "technique",
+      "first_seen": "2026-10-22T02:53:35Z",
+      "first_seen_ts": 1792637615,
       "label": "Python",
       "last_seen": "2026-10-22T02:53:35Z",
       "last_seen_ts": 1792637615,
