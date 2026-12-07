@@ -84,6 +84,7 @@ python3.14 -m grail add    --db build/grail.db \
 python3.14 -m grail index  --db build/grail.db \
     --resolution 3600s --resolution 86400s --resolution 172800s \
     --resolution 604800s --resolution 2592000s --resolution 7776000s
+python3.14 -m grail edges  --db build/grail.db --resolution 7d
 python3.14 -m grail verify --db build/grail.db
 python3.14 -m grail export --db build/grail.db --out web/data
 python3.14 -m grail report --db build/grail.db \
@@ -96,6 +97,16 @@ Query a settled state or print the timeline:
 python3.14 -m grail state    --db build/grail.db --repo nexttext --as-of 2026-01-01
 python3.14 -m grail timeline --db build/grail.db --repo nexttext --resolution 7d
 ```
+
+## The client views
+
+- **Timeline** — one repo at a time: anchors, as-of state, metrics, deltas, commits,
+  and the repo's outgoing/incoming references.
+- **Constellation** — every cohort repo on one shared axis, one lane per repo, with
+  anchors at the selected resolution; click a lane to open it in Timeline.
+- **Graph** — the cross-repo network from `graph.json`, laid out as a circle with
+  catalog nodes sized by in-degree and colored by component. By default it hides
+  unresolved own-repo targets and `mention` edges; both can be enabled in the panel.
 
 ## The model
 
@@ -119,7 +130,7 @@ git (one full bare clone/repo) -> gitio -> indexer/sessionize -> metrics -> SQLi
                                    web/data/*.json -> static client
 ```
 
-- `src/grail/cli.py` — command dispatch (`init`, `add`, `index`, `state`,
+- `src/grail/cli.py` — command dispatch (`init`, `add`, `index`, `edges`, `state`,
   `timeline`, `verify`, `report`, `export`).
 - `src/grail/gitio.py` — repository URL parsing and the local bare clone (partial optional).
 - `src/grail/indexer.py`, `sessionize.py` — commit walk, bursts, anchors, periods.
@@ -152,6 +163,7 @@ docs/BUILD_PLAN.md          build plan and gates
 docs/DECISIONS.md           design decisions and thresholds
 docs/EXPORT_CONTRACT.md     JSON export contract (v1 base)
 docs/EXPORT_CONTRACT_V2.md  graph/references additions
+docs/QUERIES.md             SQL and JSON recipes for the six canonical questions
 docs/TESTING.md             manual and automated test instructions
 docs/nexttext-report.md     generated report (make web)
 ```

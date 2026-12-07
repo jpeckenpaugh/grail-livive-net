@@ -145,7 +145,8 @@ Writes:
 
 - Timestamps: integers (unix seconds, UTC) in `*_ts`; ISO-8601 `Z` strings in the sibling field.
 - Booleans are real JSON booleans (`is_genesis`, `is_fork`, `is_merge`, `is_bot`, `has_agents_md`).
-- Counts and sizes are integers. No floats anywhere.
+- Counts and sizes are integers. No floats anywhere. (v2 relaxes this for
+  `confidence` only; see `docs/EXPORT_CONTRACT_V2.md`.)
 
 ## Client obligations
 

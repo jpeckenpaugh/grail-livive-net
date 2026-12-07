@@ -59,7 +59,7 @@ Cross-repo edges, centrality/ranking, multi-repo discovery, surfaces, web UI.
 
 ## v0.0.4 — 26-repo ecosystem cohort (2026-12-06)
 
-Status: in progress.
+Status: shipped 2026-12-06.
 
 | Decision | Choice |
 |---|---|
@@ -85,4 +85,8 @@ Gates:
    `docs/repos/`, and `docs/nexttext-report.md`.
 7. CI runs `make test`, `make web`, and
    `git diff --exit-code -- web/data docs/repos docs/nexttext-report.md`.
+
+Result: 26 repos, 1,183 commits, 470 anchors, 357 raw edges (6 submodule, 74
+catalog, 87 link, 188 mention, 2 external), 3 components, 2 orphans. Default Graph
+view: 26 repos, 57 edges. Export: 1.7 MB, schema 2.
 

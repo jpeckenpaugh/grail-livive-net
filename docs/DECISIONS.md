@@ -31,11 +31,16 @@ The graph is a single repo family in isolation. Cross-repo reference extraction,
 No third-party dependencies, so `make test` works on a clean machine with `git` and `python3.14`. LOC counting is implemented in-tree rather than depending on `tokei`.
 
 ## D011 — One full clone per repo for the first cohort
+
+Superseded for v0.0.4 by D014 (explicit ordered cohort); the full-clone rule still
+applies to every entry.
 `--numstat` needs blob content, so a filtered clone would lazily fetch the same bytes
-per commit. For the 10-repo cohort we take one full bare clone per repo. Partial
+per commit. For every cohort entry we take one full bare clone per repo. Partial
 clone remains available for the eventual 90-repo scale run.
 
 ## D012 — Size cap for the first cohort
+
+Superseded for v0.0.4 by D016 (per-entry cap, `0` disables).
 The crawler skips repos above `--max-size-kb` (default 100,000 KB) so the first
 experiment stays reproducible in minutes. `lumentera` (490 MB), `aom` (142 MB), and
 `rigd-livive-net` (1.4 GB) are deferred, not rejected.

@@ -35,12 +35,25 @@ The exact test count is whatever the run reports; do not hardcode it here.
   resolution curve (4 anchors at 1d, 3 at 2d, 2 at 7d), as-of dormancy, golden
   anchor fixtures, `verify`, report generation, fingerprint stability, and
   corruption detection.
-- `tests/test_export.py` — export tests for the manifest, SHA-256 and byte counts,
-  canonical serialization, ordering, boolean/integer types, and a golden hash.
+- `tests/test_export.py` — export tests for the manifest, graph hash, SHA-256 and
+  byte counts, canonical serialization, ordering, reference lists, and a golden hash.
   These clone the repository and are skipped offline.
+- `tests/test_edges.py` — edge-parser unit tests plus a nexttext integration pass
+  that asserts an empty graph, one orphan node, and deterministic ordering.
 
 Expected result: every test `ok`, exit status 0. Integration classes are built once
 in temporary directories; they do not touch `build/` or `web/`.
+
+Reference counts for the committed v0.0.4 export (useful for spot checks):
+
+| Metric | Value |
+|---|---:|
+| Repos | 26 |
+| Commits | 1,183 |
+| Anchors | 470 |
+| Raw edges | 357 (submodule 6, catalog 74, link 87, mention 188, external 2) |
+| Catalog nodes / components / orphans | 26 / 3 / 2 |
+| Default Graph view | 26 repos · 57 edges · 2 orphans · 3 components |
 
 ### Offline mode
 
@@ -121,9 +134,11 @@ What to check:
    metrics (files, bytes, LOC, languages, commits).
 5. The timeline/periods tile without gaps from the first public commit to the
    horizon, and the dormancy around 2026 is visible at wide resolutions.
-6. The **constellation** and **graph** views render the ecosystem: nodes are cohort
-   repos, and edges are the typed references extracted at the latest 7d anchor.
-   External own-repo targets (outside the catalog) appear as external nodes.
+6. The **constellation** view renders 26 lanes on one shared axis and lets you open
+   a lane in Timeline. The **graph** view defaults to
+   `26 repositories · 57 edges · 2 orphans · 3 components` (unresolved targets and
+   `mention` edges hidden). Unchecking **Hide mention edges** raises the edge count
+   to 357; enabling **Show unresolved targets** adds the external own-repo nodes.
 7. A repo's panel shows its `references` and `referenced_by` lists from the export.
 8. The as-of lookup, `2026-01-01` resolves to the first
    settled 7d anchor (the 2025-09-29 state).
