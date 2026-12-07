@@ -131,3 +131,32 @@ Result: 26 repos, 1,183 commits, 470 anchors, 750 edge occurrences -> 355 spans
 between the two. 2 orphans, 3 components at the horizon; 13 components at the
 earlier date. Export: schema 3.
 
+
+## v0.1.0 — full public corpus with parallel shards (2026-12-06)
+
+Status: shipped 2026-12-06.
+
+| Decision | Choice |
+|---|---|
+| Cohort | `cohorts/all-public-2026-12-06.txt` (90 non-fork public URLs) |
+| Indexed repos | 89 (one empty repo skipped) |
+| Forks | excluded (`dwarf`, `tiny-rs-livive-net`, `arm-js`) |
+| Size cap | none (`MAX_SIZE_KB=0`); giants use full clones |
+| Parallelism | `--jobs 3`, one SQLite shard per repo, deterministic merge |
+| Default build | `make build` = full corpus; `make build-cohort` = 26-repo loop |
+| Release | `v0.1.0` |
+
+Gates:
+
+1. A 10-repo run with `--jobs 1` and `--jobs 3` produces byte-identical exports and
+   the same logical fingerprint.
+2. Shards are merged in `(created_ts, url)` order; worker completion order cannot
+   affect output.
+3. Empty repositories are skipped, not failures; a single bad repo does not sink the
+   cohort.
+4. `make build` runs tests, the full crawl/export, and `make review`.
+5. CI and Pages use the same full defaults.
+
+Result: 89 repos, 2,684 commits, 1,262 anchors, 862 edge occurrences -> 458 spans
+(457 open). Default Graph at horizon: 210 active edges; 84 at 2026-11-06. Export is
+4.5 MB, schema 3.

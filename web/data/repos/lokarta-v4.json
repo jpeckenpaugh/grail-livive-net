@@ -1,0 +1,4460 @@
+{
+  "commits": [
+    {
+      "additions": 45959,
+      "deletions": 0,
+      "files_changed": 200,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T07:01:39Z",
+      "message": "Rebase",
+      "sha": "fa66ded546136e187edc777e15be271196ac8a55",
+      "short": "fa66ded5",
+      "ts": 1791270099
+    },
+    {
+      "additions": 46,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T07:04:02Z",
+      "message": "Add GitHub Actions workflow for deployment",
+      "sha": "2bb9da99b8add1396d840a63ab4602c61200c66c",
+      "short": "2bb9da99",
+      "ts": 1791270242
+    },
+    {
+      "additions": 1118,
+      "deletions": 7,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T08:20:20Z",
+      "message": "Generalize monster AI/combat into catalog-driven dispatch (LIV-2)",
+      "sha": "0ba7a40eea7989a64e6671ec9f849a29071f5f5a",
+      "short": "0ba7a40e",
+      "ts": 1791274820
+    },
+    {
+      "additions": 25,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T08:20:59Z",
+      "message": "Add missing T0 test CI workflow (LIV-2)",
+      "sha": "6c8540be9669a1bc810656103f0a39c45e50b125",
+      "short": "6c8540be",
+      "ts": 1791274859
+    },
+    {
+      "additions": 10,
+      "deletions": 2,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T08:22:19Z",
+      "message": "Fix flaky FateGrant draft-placement assertion (LIV-2 T0)",
+      "sha": "a0dfcc6d760a079656d2ef202c4c8aa5fa04a5b3",
+      "short": "a0dfcc6d",
+      "ts": 1791274939
+    },
+    {
+      "additions": 954,
+      "deletions": 253,
+      "files_changed": 14,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T08:27:33Z",
+      "message": "Generalize the 5-level tower into a data-driven multi-tower system",
+      "sha": "338699b9a1168b9363b07ee35afdf026c10eba95",
+      "short": "338699b9",
+      "ts": 1791275253
+    },
+    {
+      "additions": 798,
+      "deletions": 1,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T08:31:18Z",
+      "message": "Add LIV-4 opponent bestiary: role taxonomy + 8 catalog-driven kits",
+      "sha": "0c06d90fe7bdadf16fa4dc938873e9b7f8244bb9",
+      "short": "0c06d90f",
+      "ts": 1791275478
+    },
+    {
+      "additions": 266,
+      "deletions": 11,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T08:35:59Z",
+      "message": "Apply per-floor statScale.atk to catalog attack damage (LIV-6)",
+      "sha": "3aaf8b09aa79577c4d2eeaaa929334ebfe6643f4",
+      "short": "3aaf8b09",
+      "ts": 1791275759
+    },
+    {
+      "additions": 967,
+      "deletions": 38,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T08:39:52Z",
+      "message": "Add LIV-5 themed towers, bosses, and palettes (LIV-4/LIV-5)",
+      "sha": "3a184045f00992a57c030502044d9032a0170656",
+      "short": "3a184045",
+      "ts": 1791275992
+    },
+    {
+      "additions": 134,
+      "deletions": 0,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T09:39:20Z",
+      "message": "Add LIV-9 campaign/party catalog schemas",
+      "sha": "93459308233c6d120c0d63b1091271b3b06b20c9",
+      "short": "93459308",
+      "ts": 1791279560
+    },
+    {
+      "additions": 496,
+      "deletions": 16,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T09:39:26Z",
+      "message": "Add LIV-9 party data model, towerProgress, save migration",
+      "sha": "d6f4a6e207cbf826defd53b4c249a100b90f8995",
+      "short": "d6f4a6e2",
+      "ts": 1791279566
+    },
+    {
+      "additions": 595,
+      "deletions": 7,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T09:39:29Z",
+      "message": "Add LIV-9 party model tests and schema contract doc",
+      "sha": "f0257d6642c30a0f147cf5495a1b67e5156d7272",
+      "short": "f0257d66",
+      "ts": 1791279569
+    },
+    {
+      "additions": 203,
+      "deletions": 15,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T09:46:00Z",
+      "message": "WS5: finalize party AI profiles, campaign partyScale, tower order + copy",
+      "sha": "ce41129741dc06318b254d48b08d9be0bdac7d7b",
+      "short": "ce411297",
+      "ts": 1791279960
+    },
+    {
+      "additions": 1061,
+      "deletions": 19,
+      "files_changed": 12,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T09:50:04Z",
+      "message": "Add LIV-10 tower unlock, non-terminal completion, recruit flow",
+      "sha": "30b97dea4dedf0c2af027b80746f6dd7c73527ac",
+      "short": "30b97dea",
+      "ts": 1791280204
+    },
+    {
+      "additions": 627,
+      "deletions": 29,
+      "files_changed": 12,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T09:52:13Z",
+      "message": "Generalize combat actors with friendly fire + ally healing (LIV-11)",
+      "sha": "38e2d9f817deda608b5e5d1282a1529d4ec7ea01",
+      "short": "38e2d9f8",
+      "ts": 1791280333
+    },
+    {
+      "additions": 326,
+      "deletions": 29,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T09:53:40Z",
+      "message": "Wire campaign.partyScale into floor generation (LIV-15)",
+      "sha": "d74bedd8e2233b2f0fb045988771d7ae39794b0e",
+      "short": "d74bedd8",
+      "ts": 1791280420
+    },
+    {
+      "additions": 4,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T09:54:40Z",
+      "message": "Stamp generated monsters with the monster faction (LIV-11)",
+      "sha": "e858a4f3e1a0bf77464763cf8a1db4ced9e85cf7",
+      "short": "e858a4f3",
+      "ts": 1791280480
+    },
+    {
+      "additions": 1029,
+      "deletions": 26,
+      "files_changed": 10,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T10:02:43Z",
+      "message": "Add party auto-AI with loop/render/HUD integration (LIV-13)",
+      "sha": "ea01b961960bd41d998a381d92eba51bce14cdb4",
+      "short": "ea01b961",
+      "ts": 1791280963
+    },
+    {
+      "additions": 2,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T10:09:00Z",
+      "message": "Silence auto-ally footsteps to avoid audio spam (LIV-13)",
+      "sha": "928b51672b0f5cab7cc0ac917e07781865625246",
+      "short": "928b5167",
+      "ts": 1791281340
+    },
+    {
+      "additions": 382,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T10:15:22Z",
+      "message": "Add LIV-14 sprint integration tests for the party campaign",
+      "sha": "3ee67c0b8524739cad4a8f39cfab73ae35495fdc",
+      "short": "3ee67c0b",
+      "ts": 1791281722
+    },
+    {
+      "additions": 192,
+      "deletions": 6,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T10:36:57Z",
+      "message": "Transport all party members on tower/level change (LIV-17)",
+      "sha": "9b7680b9e769d6341493a1b2a649e1251122c6c2",
+      "short": "9b7680b9",
+      "ts": 1791283017
+    },
+    {
+      "additions": 241,
+      "deletions": 3,
+      "files_changed": 10,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T10:37:41Z",
+      "message": "Add LIV-18 debug options: Walk Thru Walls + Tester's Strength",
+      "sha": "7b7b3bf1231d2bce34f5ab5d10640283ce763081",
+      "short": "7b7b3bf1",
+      "ts": 1791283061
+    },
+    {
+      "additions": 175,
+      "deletions": 13,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T10:38:14Z",
+      "message": "Start recruits at level 1 for the first Fate Grant (LIV-16)",
+      "sha": "939d32b48abc8d2d2a26d430a7a2495054094b85",
+      "short": "939d32b4",
+      "ts": 1791283094
+    },
+    {
+      "additions": 98,
+      "deletions": 8,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T11:38:05Z",
+      "message": "Apply fountain healing to the whole party (LIV-19)",
+      "sha": "7e2dce7df53021b3666a98965f9d2f4b4933f01a",
+      "short": "7e2dce7d",
+      "ts": 1791286685
+    },
+    {
+      "additions": 197,
+      "deletions": 22,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T11:41:58Z",
+      "message": "Let the primary swap tiles with an ally instead of blocking (LIV-21)",
+      "sha": "88304ecfb83ebdb7ffdcd5325c9337e1bf3840ea",
+      "short": "88304ecf",
+      "ts": 1791286918
+    },
+    {
+      "additions": 708,
+      "deletions": 57,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T11:47:12Z",
+      "message": "Add ally movement naturalness: stagger, cadence, wander (LIV-23)",
+      "sha": "49435308ae2e4054b65a453c9caf142f45abab9e",
+      "short": "49435308",
+      "ts": 1791287232
+    },
+    {
+      "additions": 321,
+      "deletions": 1,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T11:47:12Z",
+      "message": "Add ally support casting: force shield + thresholded heals (LIV-25)",
+      "sha": "ddab28441c5b0bce5601d2986a8c7abd0b93ea98",
+      "short": "ddab2844",
+      "ts": 1791287232
+    },
+    {
+      "additions": 427,
+      "deletions": 26,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T11:47:53Z",
+      "message": "Let auto allies pick up walk-over items into the shared party backpack (LIV-22)",
+      "sha": "feab570414511fdcbc4cdd293296da3704897e72",
+      "short": "feab5704",
+      "ts": 1791287273
+    },
+    {
+      "additions": 168,
+      "deletions": 2,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T11:48:54Z",
+      "message": "Apply potions party-wide and add ally auto-potions (LIV-24)",
+      "sha": "f1aa43d42aa490c361ef5c73debdddcd5b1cc8e4",
+      "short": "f1aa43d4",
+      "ts": 1791287334
+    },
+    {
+      "additions": 395,
+      "deletions": 2,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T11:49:16Z",
+      "message": "Add shared party XP, ally auto Fate Grants, and level-up cue (LIV-20)",
+      "sha": "6dd1d86b350aef103a4e384c12f9a89cdf451c3a",
+      "short": "6dd1d86b",
+      "ts": 1791287356
+    },
+    {
+      "additions": 12,
+      "deletions": 8,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T11:51:57Z",
+      "message": "Consume the catalog ally level-up cue (LIV-20)",
+      "sha": "b4ff6a55477f2eb80bf3ab368ff6fca29fedea6f",
+      "short": "b4ff6a55",
+      "ts": 1791287517
+    },
+    {
+      "additions": 244,
+      "deletions": 4,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T12:42:28Z",
+      "message": "Bind a/s to cycle the controlled party member; others stay auto-AI (LIV-27)",
+      "sha": "52137789cf546a2ddbd70329c5fe8b5e7c8500f3",
+      "short": "52137789",
+      "ts": 1791290548
+    },
+    {
+      "additions": 252,
+      "deletions": 25,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T12:43:06Z",
+      "message": "Scale equipment max rank with party size (LIV-28)",
+      "sha": "950bbc6fbe83841df48c3d4b05c49aeebf413cb5",
+      "short": "950bbc6f",
+      "ts": 1791290586
+    },
+    {
+      "additions": 224,
+      "deletions": 1,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T12:43:28Z",
+      "message": "Add Options debug action to recruit a character (LIV-29)",
+      "sha": "db1d962be99c4d6a9a947d62144afcd84e6951f3",
+      "short": "db1d962b",
+      "ts": 1791290608
+    },
+    {
+      "additions": 688,
+      "deletions": 51,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T12:55:50Z",
+      "message": "Honor rankCaps in item rank projection for ranks 6-20 (LIV-31, FIX-15b)",
+      "sha": "21da20971d2589ad4c71aee8b170e26fb6e7f107",
+      "short": "21da2097",
+      "ts": 1791291350
+    },
+    {
+      "additions": 626,
+      "deletions": 26,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-06T14:24:51Z",
+      "message": "Make party keys shared, add ally item search and protector targeting (LIV-33)",
+      "sha": "0c670d7b74aeff6e2b513110fb290a7f22d288d1",
+      "short": "0c670d7b",
+      "ts": 1791296691
+    },
+    {
+      "additions": 205,
+      "deletions": 8,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-07T01:50:05Z",
+      "message": "Fix loadout square sizing and party-scaled item rank progression (LIV-38)",
+      "sha": "1b06f00d1e60d92199a4cc8791ceb898de12649e",
+      "short": "1b06f00d",
+      "ts": 1791337805
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 0,
+      "is_bot": false,
+      "is_merge": true,
+      "iso": "2026-10-07T01:53:56Z",
+      "message": "Merge pull request #3 from jpeckenpaugh/liv-38-loadout-rank-fix",
+      "sha": "bd61ef57533c0b7f524a115bf79abd5a1cfc5eba",
+      "short": "bd61ef57",
+      "ts": 1791338036
+    },
+    {
+      "additions": 147,
+      "deletions": 14,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-07T02:42:42Z",
+      "message": "Show Fate Grant equipment upgrades whenever the item can still advance (LIV-40)",
+      "sha": "ecf0a742ce0bad85d4dcc523cb41e90935f6c11d",
+      "short": "ecf0a742",
+      "ts": 1791340962
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 0,
+      "is_bot": false,
+      "is_merge": true,
+      "iso": "2026-10-07T02:47:34Z",
+      "message": "Merge pull request #4 from jpeckenpaugh/liv-40-fate-grant-upgrade-offer",
+      "sha": "693da7b203ba26acf53cc8627c0b3d88495256b0",
+      "short": "693da7b2",
+      "ts": 1791341254
+    },
+    {
+      "additions": 3,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T05:56:28Z",
+      "message": "Update game-design.md section 5 death/wipe semantics (LIV-46)",
+      "sha": "c42a8deac979a3b615377a43152344dec84dad50",
+      "short": "c42a8dea",
+      "ts": 1791438988
+    },
+    {
+      "additions": 958,
+      "deletions": 41,
+      "files_changed": 17,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T06:29:05Z",
+      "message": "Implement party knockout & revive engine (LIV-44 Phases 0-3)",
+      "sha": "96a9c089f1f59e88b9189534032b0288a5691ab0",
+      "short": "96a9c089",
+      "ts": 1791440945
+    },
+    {
+      "additions": 423,
+      "deletions": 4,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T06:29:09Z",
+      "message": "Add LIV-44 knockout & revive T0 coverage",
+      "sha": "6fedc37b12509b5a2668ef5f8adc392625dc389a",
+      "short": "6fedc37b",
+      "ts": 1791440949
+    },
+    {
+      "additions": 522,
+      "deletions": 22,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T07:04:22Z",
+      "message": "Add LIV-45 knockout visuals + revive catalog tuning",
+      "sha": "0b7665e2892dff1a2d38e0910c5b5ca308a8e24b",
+      "short": "0b7665e2",
+      "ts": 1791443062
+    },
+    {
+      "additions": 281,
+      "deletions": 12,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T07:04:22Z",
+      "message": "Implement Fighter Drag to Safety revive handlers (LIV-47)",
+      "sha": "545d8343a1edfa3d232636e005ee3955187768e2",
+      "short": "545d8343",
+      "ts": 1791443062
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 0,
+      "is_bot": false,
+      "is_merge": true,
+      "iso": "2026-10-08T07:05:07Z",
+      "message": "Merge pull request #6 from jpeckenpaugh/liv-44-party-knockout-revive",
+      "sha": "4edeb33c5d186a79e7b276dc09ac7b539eaf61f6",
+      "short": "4edeb33c",
+      "ts": 1791443107
+    },
+    {
+      "additions": 77,
+      "deletions": 13,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T07:21:30Z",
+      "message": "Add LIV-49 KO grayscale/on-back tokens + swap feedback spec",
+      "sha": "1cc643c03b0e81778e94edb992d492426edf6fff",
+      "short": "1cc643c0",
+      "ts": 1791444090
+    },
+    {
+      "additions": 698,
+      "deletions": 33,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T07:34:21Z",
+      "message": "Implement LIV-50 KO grayscale/on-back + swap beat, fluid move, destination flash",
+      "sha": "a490a3e9fe33d94f6515236af9c48b56f8ee0134",
+      "short": "a490a3e9",
+      "ts": 1791444861
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 0,
+      "is_bot": false,
+      "is_merge": true,
+      "iso": "2026-10-08T07:34:45Z",
+      "message": "Merge LIV-50 KO grayscale/on-back + swap feedback into main",
+      "sha": "6d102877f147ebe529d9463dbce37cd08cec8801",
+      "short": "6d102877",
+      "ts": 1791444885
+    },
+    {
+      "additions": 64,
+      "deletions": 1,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T08:06:39Z",
+      "message": "Add LIV-51 KO auto-revive countdown-ring spec + tokens + tuning",
+      "sha": "645cd238577de979c8ac5a8a2617e9d8f2dcce00",
+      "short": "645cd238",
+      "ts": 1791446799
+    },
+    {
+      "additions": 336,
+      "deletions": 38,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T08:17:20Z",
+      "message": "LIV-52: engine time-based auto-revive timer + downCount escalation",
+      "sha": "445b7c477d963ee7a7ac53d31e65555925510c57",
+      "short": "445b7c47",
+      "ts": 1791447440
+    },
+    {
+      "additions": 235,
+      "deletions": 7,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T08:17:25Z",
+      "message": "LIV-52: render the auto-revive countdown ring + down #N pip",
+      "sha": "1fd5dc838d03eca97d338337cc40f99637317af9",
+      "short": "1fd5dc83",
+      "ts": 1791447445
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 0,
+      "is_bot": false,
+      "is_merge": true,
+      "iso": "2026-10-08T08:17:41Z",
+      "message": "Merge LIV-51/LIV-52 KO auto-revive (countdown ring + timer) into main",
+      "sha": "2d8ee1dbb28ab3ae211640c8ccc5219f4b1c545b",
+      "short": "2d8ee1db",
+      "ts": 1791447461
+    },
+    {
+      "additions": 21,
+      "deletions": 7,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T08:36:14Z",
+      "message": "docs: align controls + revive lifecycle with LIV-41/49/51",
+      "sha": "88ba2db09a0a4f8f5145e1b03ac64a00fa1dee72",
+      "short": "88ba2db0",
+      "ts": 1791448574
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 0,
+      "is_bot": false,
+      "is_merge": true,
+      "iso": "2026-10-08T08:36:19Z",
+      "message": "Merge LIV-53 docs alignment (controls + revive lifecycle) into main",
+      "sha": "6a5cf68ad0a132688ad064de524accf6e60b4fc4",
+      "short": "6a5cf68a",
+      "ts": 1791448579
+    },
+    {
+      "additions": 6,
+      "deletions": 3,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T08:39:13Z",
+      "message": "docs: fix RPC handler count (17->20) and Temple naming",
+      "sha": "c988a6866ac0d1b2c64a23b0861e122eae120ceb",
+      "short": "c988a686",
+      "ts": 1791448753
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 0,
+      "is_bot": false,
+      "is_merge": true,
+      "iso": "2026-10-08T08:39:20Z",
+      "message": "Merge LIV-54 doc drift fixes (RPC handler count + Temple naming) into main",
+      "sha": "818d3eb799f2b820c3caa0c47d43370e6d9b3c67",
+      "short": "818d3eb7",
+      "ts": 1791448760
+    },
+    {
+      "additions": 1813,
+      "deletions": 2,
+      "files_changed": 13,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T09:21:15Z",
+      "message": "LIV-58: Island 1 content canon & catalogs — Dawnreach Isle, Havenreach, NPCs, quests, dialogues",
+      "sha": "a79816fcd2299c0f33e2c5505692bf01ac9d2b36",
+      "short": "a79816fc",
+      "ts": 1791451275
+    },
+    {
+      "additions": 824,
+      "deletions": 12,
+      "files_changed": 10,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T16:29:54Z",
+      "message": "LIV-59 P0: scene engine foundation — catalogs, tilemap composer, getScene RPC",
+      "sha": "7be17b6f00a20bf358f336fb3c5f52f7ea837a79",
+      "short": "7be17b6f",
+      "ts": 1791476994
+    },
+    {
+      "additions": 640,
+      "deletions": 26,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T16:29:59Z",
+      "message": "LIV-59 P1: walkable Dawnreach Isle + Havenreach town scenes (first preview)",
+      "sha": "38e73673b179823791f93063cd66db56845a3f7d",
+      "short": "38e73673",
+      "ts": 1791476999
+    },
+    {
+      "additions": 781,
+      "deletions": 3,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T16:50:15Z",
+      "message": "LIV-60 P2-P3 engine: quest system, neutral NPCs, scene roamers",
+      "sha": "9563378d5be0d06360da8210e4bd7781827011d8",
+      "short": "9563378d",
+      "ts": 1791478215
+    },
+    {
+      "additions": 1343,
+      "deletions": 15,
+      "files_changed": 18,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T16:50:21Z",
+      "message": "LIV-60 P2-P3 app: NPCs, dialogue UI, quest log, and event seams",
+      "sha": "027d84ff515a2573839f6d75c75857b1792cd096",
+      "short": "027d84ff",
+      "ts": 1791478221
+    },
+    {
+      "additions": 713,
+      "deletions": 45,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T17:09:23Z",
+      "message": "LIV-61 P4: Spire access gate, Tide Gate enforcement & save migration v2->v3",
+      "sha": "67c2bcdf9b5c86bdd05af90869fc6a0ff088e172",
+      "short": "67c2bcdf",
+      "ts": 1791479363
+    },
+    {
+      "additions": 47,
+      "deletions": 5,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T17:09:30Z",
+      "message": "LIV-61 P5: quest markers, exact-scene resume & tower picker hint",
+      "sha": "cdc80645977c020d28815a9ec66f751c1d84c530",
+      "short": "cdc80645",
+      "ts": 1791479370
+    },
+    {
+      "additions": 10,
+      "deletions": 4,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T17:16:23Z",
+      "message": "LIV-62: make the Tide Gate the sole crossing (row-10 tidal strait)",
+      "sha": "03abfedd0dd7fb1df6b3fbea6c2ca0ae20b8b3f0",
+      "short": "03abfedd",
+      "ts": 1791479783
+    },
+    {
+      "additions": 243,
+      "deletions": 16,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T17:28:04Z",
+      "message": "LIV-64: Fate Grant on first quest accept (starter equipment)",
+      "sha": "9bd31564af29ee3161acf4b41a02297e0353d8e9",
+      "short": "9bd31564",
+      "ts": 1791480484
+    },
+    {
+      "additions": 226,
+      "deletions": 0,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T17:29:03Z",
+      "message": "LIV-63: NPC touch-to-talk — walking into an NPC opens dialogue",
+      "sha": "f66ea8ce856f95892f4c5e696976857cbc8fad61",
+      "short": "f66ea8ce",
+      "ts": 1791480543
+    },
+    {
+      "additions": 196,
+      "deletions": 117,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T17:54:00Z",
+      "message": "LIV-66: NPC talk requires a bump — not mere adjacency",
+      "sha": "b83b94a5aec5a0b31b7c1e364c6bf0dbee5c65bd",
+      "short": "b83b94a5",
+      "ts": 1791482040
+    },
+    {
+      "additions": 159,
+      "deletions": 4,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T17:54:21Z",
+      "message": "LIV-65: fix black screen at the north Dawnreach Isle (Tide Gate render crash)",
+      "sha": "43bc3bde532542bbc2b9c572f727f8ab47f72b8f",
+      "short": "43bc3bde",
+      "ts": 1791482061
+    },
+    {
+      "additions": 379,
+      "deletions": 23,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T17:55:39Z",
+      "message": "LIV-67: anchor NPC dialogue above the speaker + keyboard beat advance",
+      "sha": "25a284b33bc6929132284b56c242a97c5415a300",
+      "short": "25a284b3",
+      "ts": 1791482139
+    },
+    {
+      "additions": 256,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T17:55:39Z",
+      "message": "LIV-67: T0 tests for dialogue beat advance + speech-bubble anchoring",
+      "sha": "3a27b7b4f3275afd3d39eb48a939c552f91742e0",
+      "short": "3a27b7b4",
+      "ts": 1791482139
+    },
+    {
+      "additions": 439,
+      "deletions": 41,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T18:27:37Z",
+      "message": "LIV-68: island respawn on re-entry, water surroundings, 96x96 pipeline",
+      "sha": "d5efbce138057c29abf225a83df2402308a58f3c",
+      "short": "d5efbce1",
+      "ts": 1791484057
+    },
+    {
+      "additions": 402,
+      "deletions": 178,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T18:41:28Z",
+      "message": "LIV-69: double Dawnreach Isle to 96x96, all-water border, fewer trees, town south gate + wall",
+      "sha": "e631cd1319b103f6cfe3143852bf0103b0db1b09",
+      "short": "e631cd13",
+      "ts": 1791484888
+    },
+    {
+      "additions": 149,
+      "deletions": 49,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T19:08:38Z",
+      "message": "LIV-70: shrink Havenreach overmap marker to ~10x10 on Dawnreach Isle",
+      "sha": "7c17dacebcba1820ee65296254362b629b0a9c60",
+      "short": "7c17dace",
+      "ts": 1791486518
+    },
+    {
+      "additions": 396,
+      "deletions": 3,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T19:18:21Z",
+      "message": "LIV-71: shrine auto-trigger, natural grass variation, distinct Gutter King",
+      "sha": "c5961f33c8066abc2983d88367945b1b1397453a",
+      "short": "c5961f33",
+      "ts": 1791487101
+    },
+    {
+      "additions": 226,
+      "deletions": 22,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T19:44:19Z",
+      "message": "LIV-72: shared party gold — one wallet for all members",
+      "sha": "d02f3ea67a59507f167644d01cccb4148ea6cf30",
+      "short": "d02f3ea6",
+      "ts": 1791488659
+    },
+    {
+      "additions": 56,
+      "deletions": 4,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T19:55:02Z",
+      "message": "LIV-73: remove false north doorway from Havenreach overmap marker",
+      "sha": "9a25c0459e14d722c2cd5d7f62f5579561e5ee7a",
+      "short": "9a25c045",
+      "ts": 1791489302
+    },
+    {
+      "additions": 256,
+      "deletions": 39,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T20:00:15Z",
+      "message": "LIV-74: natural grass in town/tower + ramping fountain healing",
+      "sha": "1ed01e536b95fa14f8e5a54e7e0c6219c3658af2",
+      "short": "1ed01e53",
+      "ts": 1791489615
+    },
+    {
+      "additions": 659,
+      "deletions": 2,
+      "files_changed": 13,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T20:11:47Z",
+      "message": "LIV-75: town return spot re-enters last-exited tower/floor",
+      "sha": "c1a4e3046ebac001b50c27e4b32b81d55381a401",
+      "short": "c1a4e304",
+      "ts": 1791490307
+    },
+    {
+      "additions": 357,
+      "deletions": 20,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T20:31:26Z",
+      "message": "LIV-76: keep the party together on tower entry teleports",
+      "sha": "4d73d78a5414294a05c05abd22b7d2fc1d6b671c",
+      "short": "4d73d78a",
+      "ts": 1791491486
+    },
+    {
+      "additions": 222,
+      "deletions": 239,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T20:38:44Z",
+      "message": "LIV-77: halve Dawnreach Isle to 48x48 (was 96x96)",
+      "sha": "f127af180446fbc26e7c6a7a4ef3486fed416fe8",
+      "short": "f127af18",
+      "ts": 1791491924
+    },
+    {
+      "additions": 121,
+      "deletions": 36,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T21:09:45Z",
+      "message": "LIV-78: docs drift alignment with island/town/gold/return-spot updates",
+      "sha": "085c399a7479ce607bc4b53b9693f888725015c9",
+      "short": "085c399a",
+      "ts": 1791493785
+    },
+    {
+      "additions": 359,
+      "deletions": 12,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T21:29:15Z",
+      "message": "LIV-83: Dawnreach overworld threat-roster expansion (I5)",
+      "sha": "8d92fa492ef43833b6175d609125c82caf35c85a",
+      "short": "8d92fa49",
+      "ts": 1791494955
+    },
+    {
+      "additions": 1022,
+      "deletions": 34,
+      "files_changed": 13,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T21:29:52Z",
+      "message": "LIV-82: ambient audio beds & positional ambience (I3)",
+      "sha": "7212a7635a13c2af35dbb71f9d5583ff0d9ccbf4",
+      "short": "7212a763",
+      "ts": 1791494992
+    },
+    {
+      "additions": 1025,
+      "deletions": 5,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T21:31:05Z",
+      "message": "LIV-81: distinct NPC art contract, portraits & personality data (I1)",
+      "sha": "39dfedd0f2bfa3b55e1230f238475fa3343a3f94",
+      "short": "39dfedd0",
+      "ts": 1791495065
+    },
+    {
+      "additions": 1285,
+      "deletions": 12,
+      "files_changed": 18,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T21:31:35Z",
+      "message": "LIV-84: bestiary codex, onboarding & accessibility pass (I10)",
+      "sha": "f6526ec9b0740b819e546cd5e93b5819e5e132b2",
+      "short": "f6526ec9",
+      "ts": 1791495095
+    },
+    {
+      "additions": 322,
+      "deletions": 4,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T21:37:04Z",
+      "message": "LIV-92: generic bleed/root statuses + attacks[].knockbackTiles",
+      "sha": "77f350bf427cd860673fbc6e9ab7cf02f38ce21d",
+      "short": "77f350bf",
+      "ts": 1791495424
+    },
+    {
+      "additions": 10296,
+      "deletions": 6,
+      "files_changed": 31,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-08T21:40:22Z",
+      "message": "LIV-91: NPC sprite resolve order, asset atlas & portrait sheet (I1)",
+      "sha": "cca82e0771ca10f68459f903733036844838c079",
+      "short": "cca82e07",
+      "ts": 1791495622
+    },
+    {
+      "additions": 124,
+      "deletions": 51,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-09T02:25:11Z",
+      "message": "LIV-94: catalog-drive progression + entity-AI occupancy (drop hardcoded identities)",
+      "sha": "2751a1c4252f3cffc5932324b1fcc7676c41ddfe",
+      "short": "2751a1c4",
+      "ts": 1791512711
+    },
+    {
+      "additions": 303,
+      "deletions": 205,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-09T02:30:49Z",
+      "message": "LIV-94: replace app/engine identity branches with dispatch tables + catalog fields",
+      "sha": "e2913f8c4a557976e39d33031a8ccff2e0f23d47",
+      "short": "e2913f8c",
+      "ts": 1791513049
+    },
+    {
+      "additions": 22,
+      "deletions": 11,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-09T02:32:19Z",
+      "message": "LIV-94: dialogue-label + ambient-emitter dispatch tables",
+      "sha": "094fd9f50489071546c1517468a178411dd526a5",
+      "short": "094fd9f5",
+      "ts": 1791513139
+    },
+    {
+      "additions": 114,
+      "deletions": 81,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-09T02:33:50Z",
+      "message": "LIV-94: extract equip-tick-effects module from game-loop",
+      "sha": "ecc9e2bc209d18c388c8e6a5f98897e064abf71a",
+      "short": "ecc9e2bc",
+      "ts": 1791513230
+    },
+    {
+      "additions": 5,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-09T02:34:21Z",
+      "message": "LIV-94: chest prop frame from authored frames, not item.type",
+      "sha": "19b6a45dfce11933d8a0a9bd371c8cd86247f3bb",
+      "short": "19b6a45d",
+      "ts": 1791513261
+    },
+    {
+      "additions": 9,
+      "deletions": 9,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-09T02:42:27Z",
+      "message": "LIV-95: docs alignment with the data-driven refactor (LIV-94)",
+      "sha": "04240a43d6bd8f3d5a3d84e360bf9030fab57fb8",
+      "short": "04240a43",
+      "ts": 1791513747
+    },
+    {
+      "additions": 405,
+      "deletions": 14,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-09T14:27:20Z",
+      "message": "LIV-97: SFX hooks for quests, bosses, and key events",
+      "sha": "f357b72feb8c6bed9f84c2598b05db9e4badc297",
+      "short": "f357b72f",
+      "ts": 1791556040
+    },
+    {
+      "additions": 196,
+      "deletions": 24,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-09T14:47:49Z",
+      "message": "LIV-98: quest-ready fanfare + soften town->isle exit sound",
+      "sha": "3fe39b5fb7bb4dfa29ceff1510a70d8ef10c40c8",
+      "short": "3fe39b5f",
+      "ts": 1791557269
+    },
+    {
+      "additions": 399,
+      "deletions": 1,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T00:55:23Z",
+      "message": "LIV-100: fishing-village prop art (nets, racks, barrels, boats, buoys, smoke)",
+      "sha": "1e180b2550911a0b6120bc107cde75473bb08286",
+      "short": "1e180b25",
+      "ts": 1791593723
+    },
+    {
+      "additions": 267,
+      "deletions": 15,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T00:55:23Z",
+      "message": "LIV-100: T0 tests for coastal theme, DOCK, props pipeline, silhouettes",
+      "sha": "3143158bdcb8252852dab9b4c0ae4d75c221880f",
+      "short": "3143158b",
+      "ts": 1791593723
+    },
+    {
+      "additions": 109,
+      "deletions": 1,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T00:55:23Z",
+      "message": "LIV-100: wire inert scene props path + per-building silhouette hook",
+      "sha": "620e22dab267894b1d68f6d8bdcd207d84618b3e",
+      "short": "620e22da",
+      "ts": 1791593723
+    },
+    {
+      "additions": 80,
+      "deletions": 13,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T00:55:23Z",
+      "message": "LIV-100: walkable DOCK tile + coastal fishing-village town theme",
+      "sha": "abb77e162f5445f5339d3cdd1717ae7c9111303a",
+      "short": "abb77e16",
+      "ts": 1791593723
+    },
+    {
+      "additions": 6621,
+      "deletions": 102,
+      "files_changed": 29,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T01:09:23Z",
+      "message": "LIV-101: fishing-village content re-skin (town, NPCs, copy, docs)",
+      "sha": "8ac9ca9065fd60ecd263b3755534fd5cdf7f4466",
+      "short": "8ac9ca90",
+      "ts": 1791594563
+    },
+    {
+      "additions": 231,
+      "deletions": 1,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T01:13:22Z",
+      "message": "LIV-102: browser-free town preview renderer + drift test",
+      "sha": "18e849e187ee710f52fa02e0e267536d2f65710c",
+      "short": "18e849e1",
+      "ts": 1791594802
+    },
+    {
+      "additions": 210,
+      "deletions": 1,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T02:09:13Z",
+      "message": "LIV-105: two-tier art-direction target (NES -> SNES/DKC)",
+      "sha": "39813a992d7caebf487a30a49aa9559df24cff6c",
+      "short": "39813a99",
+      "ts": 1791598153
+    },
+    {
+      "additions": 824,
+      "deletions": 0,
+      "files_changed": 10,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T02:16:34Z",
+      "message": "LIV-104: 3D->2D sprite pipeline tool + GLB/meshy.ai feasibility report",
+      "sha": "c1a8fe3c80a8423178e0b448108f17d43cf235f7",
+      "short": "c1a8fe3c",
+      "ts": 1791598594
+    },
+    {
+      "additions": 103,
+      "deletions": 12,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T02:27:47Z",
+      "message": "LIV-107: multi-tile prop/building art contract (32x32 = one tile)",
+      "sha": "397de960a793cf77072506301aede91c1bed91ef",
+      "short": "397de960",
+      "ts": 1791599267
+    },
+    {
+      "additions": 1246,
+      "deletions": 39,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T02:31:14Z",
+      "message": "LIV-106: multi-tile scale & chopping for 3D-baked assets",
+      "sha": "ae17759da091fe146df83bd2414554a43a815558",
+      "short": "ae17759d",
+      "ts": 1791599474
+    },
+    {
+      "additions": 16,
+      "deletions": 11,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T02:31:58Z",
+      "message": "LIV-106: reconcile pipeline doc with LIV-107 settled contract",
+      "sha": "2df24f9751efe6f6bfa31b0cff15bbb1eb99988a",
+      "short": "2df24f97",
+      "ts": 1791599518
+    },
+    {
+      "additions": 257,
+      "deletions": 4,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T02:49:09Z",
+      "message": "LIV-108: Tier B baked contract as tests + multi-tile sprite assertion",
+      "sha": "331a7f053fdf5f52595bdecc27b8595507f428eb",
+      "short": "331a7f05",
+      "ts": 1791600549
+    },
+    {
+      "additions": 626,
+      "deletions": 452,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T03:03:06Z",
+      "message": "LIV-109: Tier B baked render mode in gltf-to-sprite",
+      "sha": "1cba50f316865a3c4be4b6285b59a2fcc7e8f999",
+      "short": "1cba50f3",
+      "ts": 1791601386
+    },
+    {
+      "additions": 781,
+      "deletions": 0,
+      "files_changed": 12,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T03:03:15Z",
+      "message": "LIV-109: re-author archer + fishing hut as Tier B baked before/after proof",
+      "sha": "543c4b26f14f7b627a65ad23d3153b9f70a3575c",
+      "short": "543c4b26",
+      "ts": 1791601395
+    },
+    {
+      "additions": 700,
+      "deletions": 2,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T03:03:22Z",
+      "message": "LIV-109: sprite-backed building silhouette renderer on the footprint path",
+      "sha": "25c46156f610304f6c904e724c6e54a01bd88e19",
+      "short": "25c46156",
+      "ts": 1791601402
+    },
+    {
+      "additions": 8662,
+      "deletions": 0,
+      "files_changed": 29,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T03:21:40Z",
+      "message": "LIV-110: derive Tier B \"baked\" from 2D art (Phase 2 assets + proofs)",
+      "sha": "a26096daa5713bebb7678dcea439551c3cdadc5c",
+      "short": "a26096da",
+      "ts": 1791602500
+    },
+    {
+      "additions": 189,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T03:21:46Z",
+      "message": "LIV-110: Tier B Phase 2 contract test (T0)",
+      "sha": "b7780b0ee9d2d8f7ea87d69fad134033d084f8ad",
+      "short": "b7780b0e",
+      "ts": 1791602506
+    },
+    {
+      "additions": 161,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T03:21:46Z",
+      "message": "LIV-110: document Phase 2 method + net-new-mesh requirement",
+      "sha": "ec9e8c8bccb39de83e4868f32cb6787cf73c6d5f",
+      "short": "ec9e8c8b",
+      "ts": 1791602506
+    },
+    {
+      "additions": 978,
+      "deletions": 870,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T03:31:02Z",
+      "message": "LIV-110: integrate the baked rukiya archer into the live sprite catalog",
+      "sha": "ba69988ca0c1668fb88d5eeed5d4c2dd923333ec",
+      "short": "ba69988c",
+      "ts": 1791603062
+    },
+    {
+      "additions": 166,
+      "deletions": 43,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T03:31:07Z",
+      "message": "LIV-110: replace Havenreach buildings with the baked fisher's-hut sprite",
+      "sha": "049b9023ed683d7f242056851add2f6a81eed723",
+      "short": "049b9023",
+      "ts": 1791603067
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T03:31:40Z",
+      "message": "LIV-110: commit town integration before/after proof",
+      "sha": "629b5b3fc377c91e86577b30625d5f7ce5ae417a",
+      "short": "629b5b3f",
+      "ts": 1791603100
+    },
+    {
+      "additions": 1398,
+      "deletions": 85,
+      "files_changed": 15,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T03:59:25Z",
+      "message": "LIV-110: town huts on grass, varied views, no old-house doors",
+      "sha": "397143d0b9c5e389da6ed8d22663a9bdfd325641",
+      "short": "397143d0",
+      "ts": 1791604765
+    },
+    {
+      "additions": 235,
+      "deletions": 181,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T03:59:32Z",
+      "message": "LIV-110: give the baked archer cheap walk + attack motion (no rig in the GLB)",
+      "sha": "5cf33d04321cd68dbb55cad3b12515b4b88d3826",
+      "short": "5cf33d04",
+      "ts": 1791604772
+    },
+    {
+      "additions": 149,
+      "deletions": 9,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T03:59:33Z",
+      "message": "LIV-110: lock hut-view variety, footprint collision, and actor motion in tests",
+      "sha": "2f5efeaf73ae9558bf068631a16b949dc8ea53a4",
+      "short": "2f5efeaf",
+      "ts": 1791604773
+    },
+    {
+      "additions": 357,
+      "deletions": 4,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T04:34:07Z",
+      "message": "LIV-111: sample a skinned GLB skeleton + animation clip in the sprite bake",
+      "sha": "d961d73d6a13cc266febbda9a710b78fd33ace2d",
+      "short": "d961d73d",
+      "ts": 1791606847
+    },
+    {
+      "additions": 3980,
+      "deletions": 2215,
+      "files_changed": 37,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T04:34:15Z",
+      "message": "LIV-111 Phase 3: rigged-archer walk/idle/attack + hut orientation variants",
+      "sha": "47e548ac7f214bbb8100863931f22c88ed1966b3",
+      "short": "47e548ac",
+      "ts": 1791606855
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T04:35:17Z",
+      "message": "LIV-111: add archer before/after proof sheet (static/shear vs rig bake)",
+      "sha": "817ce269a889d73c4b41f0be5178862a32c9546c",
+      "short": "817ce269",
+      "ts": 1791606917
+    },
+    {
+      "additions": 1752,
+      "deletions": 30,
+      "files_changed": 27,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T05:04:45Z",
+      "message": "LIV-113: bake + place the longhouse, fishers house (2 sizes) and fisher's net",
+      "sha": "92f5670fce99031466ed4541855a0150e5012b9a",
+      "short": "92f5670f",
+      "ts": 1791608685
+    },
+    {
+      "additions": 1604,
+      "deletions": 1536,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T05:18:21Z",
+      "message": "LIV-112: render the archer full-tile and ground-anchor the rig bake",
+      "sha": "87d08f67b8761651b2f6366390e5166e87d810c8",
+      "short": "87d08f67",
+      "ts": 1791609501
+    },
+    {
+      "additions": 2864,
+      "deletions": 2682,
+      "files_changed": 43,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T06:10:10Z",
+      "message": "LIV-114: stop bottom clipping + widen side huts to 4 tiles",
+      "sha": "05003696f8fbe2598fa813c720867b2331a95f63",
+      "short": "05003696",
+      "ts": 1791612610
+    },
+    {
+      "additions": 105,
+      "deletions": 259,
+      "files_changed": 12,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T07:03:52Z",
+      "message": "LIV-115: Tier B bake — outline opt-out, brighter lit bake, fit-all margin, 2-tile net scale",
+      "sha": "9d2142522f00ff566064c07f4c50169e02884488",
+      "short": "9d214252",
+      "ts": 1791615832
+    },
+    {
+      "additions": 4921,
+      "deletions": 4099,
+      "files_changed": 56,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T07:04:05Z",
+      "message": "LIV-115: re-bake Havenreach Tier B assets — no outline, brighter archer, margined side huts, 2-tile nets",
+      "sha": "45995e3ff513ca278e8298aeee5792626aac2473",
+      "short": "45995e3f",
+      "ts": 1791615845
+    },
+    {
+      "additions": 225,
+      "deletions": 22,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T08:04:59Z",
+      "message": "LIV-120: amend art contract — 3D-baked sprites at 64px/tile (1:1) + ground-shadow style",
+      "sha": "aa982e183a9de034c8f0c3b22fe2291d8625da95",
+      "short": "aa982e18",
+      "ts": 1791619499
+    },
+    {
+      "additions": 606,
+      "deletions": 95,
+      "files_changed": 13,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T08:34:28Z",
+      "message": "LIV-121: native-aware scale + silhouette ground shadow (engine + pipeline + tests)",
+      "sha": "5678ebe7a55f493cb3f359efb30ed3a130228d6e",
+      "short": "5678ebe7",
+      "ts": 1791621268
+    },
+    {
+      "additions": 9594,
+      "deletions": 5114,
+      "files_changed": 61,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T08:34:35Z",
+      "message": "LIV-121: re-bake the 11 3D-sourced defs at 64px/tile (1:1) + proofs",
+      "sha": "0ee3d5b5044592d1beb3add6370fdbff58aee254",
+      "short": "0ee3d5b5",
+      "ts": 1791621275
+    },
+    {
+      "additions": 118,
+      "deletions": 8,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T08:50:38Z",
+      "message": "LIV-122: art contract — 3D-baked palette ×3 (75 opaque, cap ≤96)",
+      "sha": "0d2ba836be0395b30f2baa850790424c3e7d94f1",
+      "short": "0d2ba836",
+      "ts": 1791622238
+    },
+    {
+      "additions": 10532,
+      "deletions": 9048,
+      "files_changed": 63,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T09:03:39Z",
+      "message": "LIV-123: triple 3D-baked palette capacity (25->75 opaque) + regenerate the 11 defs",
+      "sha": "23821cd535f998f325604d1703f9dc6490a875eb",
+      "short": "23821cd5",
+      "ts": 1791623019
+    },
+    {
+      "additions": 179,
+      "deletions": 19,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T09:27:48Z",
+      "message": "LIV-124: art contract — 3D-baked palette 255 opaque / 256 slots",
+      "sha": "196ad1cb4682003d48bc494df298b34da414ac72",
+      "short": "196ad1cb",
+      "ts": 1791624468
+    },
+    {
+      "additions": 14419,
+      "deletions": 10290,
+      "files_changed": 64,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T09:38:43Z",
+      "message": "LIV-125: 256-colour encoding + regenerate the 11 3D-baked defs",
+      "sha": "95b540213da7609f39c931b51104bf1bbceb9982",
+      "short": "95b54021",
+      "ts": 1791625123
+    },
+    {
+      "additions": 159,
+      "deletions": 6,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T09:56:50Z",
+      "message": "LIV-128: encode 3D-render perspective baseline (Top-Down Oblique 3/4, 60° pitch)",
+      "sha": "313ef47590cb97eda5d83b84f02438114e46030c",
+      "short": "313ef475",
+      "ts": 1791626210
+    },
+    {
+      "additions": 302,
+      "deletions": 8,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T10:04:16Z",
+      "message": "LIV-127: 3D camera baseline — 60° oblique default + --yaw, analysis doc",
+      "sha": "7f15c778a0afe6e872701dc206f8100106787d99",
+      "short": "7f15c778",
+      "ts": 1791626656
+    },
+    {
+      "additions": 126,
+      "deletions": 68,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T10:14:21Z",
+      "message": "LIV-130: art contract — actor exception + locked 60°-from-horizon baseline",
+      "sha": "18a98fff9789991caca8196b5ef0c13deb699389",
+      "short": "18a98fff",
+      "ts": 1791627261
+    },
+    {
+      "additions": 11401,
+      "deletions": 10788,
+      "files_changed": 59,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T10:29:58Z",
+      "message": "LIV-129: re-bake 3D buildings/props at 60° baseline + camera conformance",
+      "sha": "7de6ce52ff7d7f167d5f71dd606dd942676647bc",
+      "short": "7de6ce52",
+      "ts": 1791628198
+    },
+    {
+      "additions": 60,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T10:41:00Z",
+      "message": "LIV-131: fishing-village yaw ruling — keep yaw 0",
+      "sha": "5c002eba39f47991df77b95a37546e923fda08b3",
+      "short": "5c002eba",
+      "ts": 1791628860
+    },
+    {
+      "additions": 537,
+      "deletions": 5,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T11:04:00Z",
+      "message": "LIV-133: Phase 0 art contract + 3D→sprite mapping spec (docs)",
+      "sha": "8bbd05eccc476be84a96502084eb9244f7b8de8b",
+      "short": "8bbd05ec",
+      "ts": 1791630240
+    },
+    {
+      "additions": 25294,
+      "deletions": 12042,
+      "files_changed": 62,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T11:15:18Z",
+      "message": "LIV-134: 3D-bake the 13 Havenreach NPC actors + 4 props",
+      "sha": "bdd609bb2dcb1b28b652df66525535adcd887c9c",
+      "short": "bdd609bb",
+      "ts": 1791630918
+    },
+    {
+      "additions": 47,
+      "deletions": 11,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T11:15:24Z",
+      "message": "LIV-134: place 3D quest givers in doorways + 3D props in Havenreach",
+      "sha": "4d7365bb6002ed0f148ddc337d0925d8905c6201",
+      "short": "4d7365bb",
+      "ts": 1791630924
+    },
+    {
+      "additions": 210,
+      "deletions": 27,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T11:15:25Z",
+      "message": "LIV-134: T0 coverage for the 3D-baked NPC/prop class",
+      "sha": "208b73a820fdb630d6ee0882b79310a080b6c257",
+      "short": "208b73a8",
+      "ts": 1791630925
+    },
+    {
+      "additions": 14,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T11:15:25Z",
+      "message": "LIV-134: drive wandering NPC walk/idle animation",
+      "sha": "a84af9b9befd9651a8747c84c480ede16671c0eb",
+      "short": "a84af9b9",
+      "ts": 1791630925
+    },
+    {
+      "additions": 4100,
+      "deletions": 2,
+      "files_changed": 17,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T11:28:21Z",
+      "message": "LIV-135: 3D-bake the 3 Dawnreach creatures + GLB-free integrator",
+      "sha": "87119dbdecd9c57d6fc72a63d2d475aae2b4ccb4",
+      "short": "87119dbd",
+      "ts": 1791631701
+    },
+    {
+      "additions": 227,
+      "deletions": 10,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T11:28:26Z",
+      "message": "LIV-135: wire the 3 creatures into the Dawnreach overworld + stationary AI",
+      "sha": "cf04f1b8e4a3693b2bda3168f340f5a52e696a69",
+      "short": "cf04f1b8",
+      "ts": 1791631706
+    },
+    {
+      "additions": 221,
+      "deletions": 11,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T11:28:30Z",
+      "message": "LIV-135: T0 coverage for the 3D-baked creature class + stationary AI",
+      "sha": "303a3a2c215527a10ae8794f9bb35ed0e1cb632f",
+      "short": "303a3a2c",
+      "ts": 1791631710
+    },
+    {
+      "additions": 17255,
+      "deletions": 2714,
+      "files_changed": 23,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T11:49:03Z",
+      "message": "LIV-136: 3D-model head stills for NPC dialogue portraits",
+      "sha": "868e00bc1048b2be921c3824d867e6e8ccaf1e7f",
+      "short": "868e00bc",
+      "ts": 1791632943
+    },
+    {
+      "additions": 7478,
+      "deletions": 2261,
+      "files_changed": 28,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T12:19:50Z",
+      "message": "LIV-137: decor refinement — palm/rock variants, 3x3 dock, Dawnreach trees",
+      "sha": "87bdbed849ba83db3d4944c26f616d753e8e7611",
+      "short": "87bdbed8",
+      "ts": 1791634790
+    },
+    {
+      "additions": 3168,
+      "deletions": 3163,
+      "files_changed": 15,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T12:33:15Z",
+      "message": "LIV-137: bake palms from non-edge-on angles",
+      "sha": "87e2ca417a337ba092c089b593f4f2918ec72e81",
+      "short": "87e2ca41",
+      "ts": 1791635595
+    },
+    {
+      "additions": 544,
+      "deletions": 23,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T19:54:01Z",
+      "message": "LIV-139: halve player speed + 3-frame tile-hop tween",
+      "sha": "9af1a3073d18b1325f1c273df65897b50b2ebf83",
+      "short": "9af1a307",
+      "ts": 1791662041
+    },
+    {
+      "additions": 395,
+      "deletions": 4,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T20:24:33Z",
+      "message": "LIV-140: procedural defeat squish for opponents without authored death frames",
+      "sha": "fef10ea428ddfdcf94d764ae71123da6e98615fa",
+      "short": "fef10ea4",
+      "ts": 1791663873
+    },
+    {
+      "additions": 4,
+      "deletions": 1,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T20:27:00Z",
+      "message": "LIV-140: keep the squish proof strip out of the drift-checked preview dir",
+      "sha": "985d538be2de8ee97261b8fd2677ebdfe892acb3",
+      "short": "985d538b",
+      "ts": 1791664020
+    },
+    {
+      "additions": 352,
+      "deletions": 97,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T22:05:03Z",
+      "message": "LIV-142: sprite alignment for items, humanoids, NPCs and opponents",
+      "sha": "be999bbc851f1f77089d5f4b7584b9be22a91de8",
+      "short": "be999bbc",
+      "ts": 1791669903
+    },
+    {
+      "additions": 126,
+      "deletions": 8,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T22:32:16Z",
+      "message": "LIV-144: town NPCs render original 3D sprites with no tint/recolor",
+      "sha": "893adaba69945c7b1ac407b4bdab9d554b655a13",
+      "short": "893adaba",
+      "ts": 1791671536
+    },
+    {
+      "additions": 3,
+      "deletions": 2,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T22:34:16Z",
+      "message": "LIV-144: retire the required NPC renderTheme tint fallback in the LIV-81 contract",
+      "sha": "97fe873bb402885d902048c6b9ec5282d4bb246e",
+      "short": "97fe873b",
+      "ts": 1791671656
+    },
+    {
+      "additions": 16834,
+      "deletions": 37439,
+      "files_changed": 74,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T22:41:49Z",
+      "message": "LIV-143: curate town NPC roster to one unique 3D model each, no tints",
+      "sha": "b8aa430a2268a8acef96d8fd49e5ab745b88f9b3",
+      "short": "b8aa430a",
+      "ts": 1791672109
+    },
+    {
+      "additions": 187,
+      "deletions": 6,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T23:03:03Z",
+      "message": "LIV-145: data-driven per-actor render scale for town NPCs",
+      "sha": "7c96af13f6bdd3cb1d4ef55f8985e2ee10903cc2",
+      "short": "7c96af13",
+      "ts": 1791673383
+    },
+    {
+      "additions": 24189,
+      "deletions": 15677,
+      "files_changed": 46,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T23:03:21Z",
+      "message": "LIV-146: 8-direction sprite set + angle-based frame rendering",
+      "sha": "a171158c5245f88258e4780f8a2928b85f6e3e9e",
+      "short": "a171158c",
+      "ts": 1791673401
+    },
+    {
+      "additions": 466,
+      "deletions": 122,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T23:12:57Z",
+      "message": "LIV-147: directional turning logic for NPCs, Player, opponents (8-angle)",
+      "sha": "f06d5075a7866803d8e5a05a2385ab2129bd9bee",
+      "short": "f06d5075",
+      "ts": 1791673977
+    },
+    {
+      "additions": 218,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T23:15:16Z",
+      "message": "LIV-147: turning proof strip (render-aid, no T0 gate)",
+      "sha": "6059d61bb5f4e9f48eff94699bf9d360e3e6c27f",
+      "short": "6059d61b",
+      "ts": 1791674116
+    },
+    {
+      "additions": 4,
+      "deletions": 1,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T23:16:16Z",
+      "message": "LIV-147: keep the turning proof strip out of the drift-checked preview dir",
+      "sha": "7ca8a084d1bf924a4f7ddd850b07bbd51f232766",
+      "short": "7ca8a084",
+      "ts": 1791674176
+    },
+    {
+      "additions": 189,
+      "deletions": 12,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T23:47:19Z",
+      "message": "LIV-149: facing behaviors — idle turn-in-place, dialogue turn-to-face, attack facing",
+      "sha": "d42c951bcee5f275088b718df22ceb41adf7b233",
+      "short": "d42c951b",
+      "ts": 1791676039
+    },
+    {
+      "additions": 312,
+      "deletions": 6,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-10T23:49:11Z",
+      "message": "LIV-150: data-driven follow aiType — Kes trails Young Tam",
+      "sha": "acb0f26b3ad7acd62041edb6413b0ac950117abc",
+      "short": "acb0f26b",
+      "ts": 1791676151
+    },
+    {
+      "additions": 229,
+      "deletions": 8,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-11T00:00:34Z",
+      "message": "LIV-148: monotonic 8-direction turn — symmetric fallback + committed arc",
+      "sha": "0eafeabbba36dfbfbf4ae2cba008f99f92121823",
+      "short": "0eafeabb",
+      "ts": 1791676834
+    },
+    {
+      "additions": 271,
+      "deletions": 7,
+      "files_changed": 12,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-11T00:00:34Z",
+      "message": "LIV-151: dynamic per-facing render sizing for wide-short actors (rat)",
+      "sha": "78dfcb9f62ee5ae488cb95b6dd16cc4aafece209",
+      "short": "78dfcb9f",
+      "ts": 1791676834
+    },
+    {
+      "additions": 501,
+      "deletions": 4,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-11T00:42:24Z",
+      "message": "LIV-152: harden the 180-degree turn against mid-turn tie churn + e2e proof",
+      "sha": "3f0357bb2781dccb138dacad4f4b572bc5e6cab1",
+      "short": "3f0357bb",
+      "ts": 1791679344
+    },
+    {
+      "additions": 108,
+      "deletions": 2,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-11T00:42:33Z",
+      "message": "LIV-152: wait for service-worker control before importing the app bundle",
+      "sha": "33241f281fab35545ddbb5353e5d3e679f526462",
+      "short": "33241f28",
+      "ts": 1791679353
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-15T18:10:24Z",
+      "message": "Allow pinch-zoom: drop maximum-scale/user-scalable from viewport meta",
+      "sha": "b76b7a424fa972e08849479e61d25892c274fa8a",
+      "short": "b76b7a42",
+      "ts": 1792087824
+    },
+    {
+      "additions": 301,
+      "deletions": 8,
+      "files_changed": 13,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-17T06:06:19Z",
+      "message": "Apply Livive Portfolio Playbook: clean root, 90/10 README, and 30s 720p showcase",
+      "sha": "8558db15b071e84d14e9fe7f6445339ff5dfe0e3",
+      "short": "8558db15",
+      "ts": 1792217179
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T11:17:45Z",
+      "message": "Add yellow Games category LV favicon.ico",
+      "sha": "044beaf3f149a5b7dda344c5432dadfecdce7a2c",
+      "short": "044beaf3",
+      "ts": 1792322265
+    }
+  ],
+  "export_schema": 3,
+  "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
+  "horizon": "2026-12-06T23:59:59Z",
+  "horizon_ts": 1796601599,
+  "referenced_by": [
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-11-04T06:31:36Z",
+      "first_seen_ts": 1793773896,
+      "from_slug": "wasm-fb-livive-net",
+      "from_url": "github.com/jpeckenpaugh/wasm-fb-livive-net",
+      "last_seen": "2026-11-30T13:52:48Z",
+      "last_seen_ts": 1796046768,
+      "occurrences": 2,
+      "open": true,
+      "path": "web/web/livive.net/index.html",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-11-04T06:31:36Z",
+      "first_seen_ts": 1793773896,
+      "from_slug": "wasm-fb-livive-net",
+      "from_url": "github.com/jpeckenpaugh/wasm-fb-livive-net",
+      "last_seen": "2026-11-30T13:52:48Z",
+      "last_seen_ts": 1796046768,
+      "occurrences": 2,
+      "open": true,
+      "path": "web/web/livive.net/rendered.html",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "first_seen": "2026-10-21T05:28:13Z",
+      "first_seen_ts": 1792560493,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 3,
+      "open": true,
+      "path": "projects.json",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-11-10T00:37:21Z",
+      "first_seen_ts": 1794271041,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 2,
+      "open": true,
+      "path": "p/lokarta/index.html",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-10-21T05:28:13Z",
+      "first_seen_ts": 1792560493,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 3,
+      "open": true,
+      "path": "index.html",
+      "type": "mention"
+    }
+  ],
+  "references": [],
+  "repo": {
+    "created": "2026-10-06T07:01:39Z",
+    "created_ts": 1791270099,
+    "host": "github.com",
+    "is_fork": false,
+    "name": "lokarta-v4",
+    "owner": "jpeckenpaugh",
+    "slug": "lokarta-v4",
+    "url": "github.com/jpeckenpaugh/lokarta-v4"
+  },
+  "resolutions": [
+    {
+      "anchors": [
+        {
+          "commits": 2,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 1103240,
+              "files": 89,
+              "loc": 28245,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 484938,
+              "files": 45,
+              "loc": 13160,
+              "name": "JSON"
+            },
+            {
+              "bytes": 62449,
+              "files": 4,
+              "loc": 2967,
+              "name": "CSS"
+            },
+            {
+              "bytes": 99539,
+              "files": 41,
+              "loc": 818,
+              "name": "SVG"
+            },
+            {
+              "bytes": 40161,
+              "files": 7,
+              "loc": 595,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 4120,
+              "files": 1,
+              "loc": 93,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            },
+            {
+              "bytes": 877,
+              "files": 1,
+              "loc": 46,
+              "name": "YAML"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 12,
+            "bytes": 1844234,
+            "ci_workflows": 1,
+            "dir_depth_max": 4,
+            "direct_deps": 0,
+            "docs_bytes": 85311,
+            "files": 201,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 77852,
+            "loc": 45992,
+            "readme_bytes": 2425,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 33,
+              "loc": 10317
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-06T12:55:50Z",
+          "period_end_ts": 1791291350,
+          "period_start": "2026-10-06T07:01:39Z",
+          "period_start_ts": 1791270099,
+          "sha": "2bb9da99b8add1396d840a63ab4602c61200c66c",
+          "short": "2bb9da99",
+          "state": "2026-10-06T07:04:02Z",
+          "state_ts": 1791270242,
+          "tree_sha": "909496f9464041d6cb0e69a4a2acc9cf737d5f8a"
+        },
+        {
+          "commits": 33,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 1502282,
+              "files": 119,
+              "loc": 37712,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 547280,
+              "files": 46,
+              "loc": 15091,
+              "name": "JSON"
+            },
+            {
+              "bytes": 64764,
+              "files": 4,
+              "loc": 3097,
+              "name": "CSS"
+            },
+            {
+              "bytes": 105637,
+              "files": 8,
+              "loc": 1698,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 99539,
+              "files": 41,
+              "loc": 818,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4120,
+              "files": 1,
+              "loc": 93,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 12,
+            "bytes": 2373903,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 0,
+            "docs_bytes": 150787,
+            "files": 234,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 77852,
+            "loc": 58648,
+            "readme_bytes": 2425,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 57,
+              "loc": 15209
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-06T14:24:51Z",
+          "period_end_ts": 1791296691,
+          "period_start": "2026-10-06T12:55:50Z",
+          "period_start_ts": 1791291350,
+          "sha": "21da20971d2589ad4c71aee8b170e26fb6e7f107",
+          "short": "21da2097",
+          "state": "2026-10-06T12:55:50Z",
+          "state_ts": 1791291350,
+          "tree_sha": "f314d1b4ba54d0109150fd2ee46bfd9ded0e023a"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 1520178,
+              "files": 120,
+              "loc": 38145,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 548958,
+              "files": 46,
+              "loc": 15133,
+              "name": "JSON"
+            },
+            {
+              "bytes": 64764,
+              "files": 4,
+              "loc": 3097,
+              "name": "CSS"
+            },
+            {
+              "bytes": 112480,
+              "files": 8,
+              "loc": 1823,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 99539,
+              "files": 41,
+              "loc": 818,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4120,
+              "files": 1,
+              "loc": 93,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 12,
+            "bytes": 2400320,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 0,
+            "docs_bytes": 157630,
+            "files": 235,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 77852,
+            "loc": 59248,
+            "readme_bytes": 2425,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 58,
+              "loc": 15412
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-07T02:47:34Z",
+          "period_end_ts": 1791341254,
+          "period_start": "2026-10-06T14:24:51Z",
+          "period_start_ts": 1791296691,
+          "sha": "0c670d7b74aeff6e2b513110fb290a7f22d288d1",
+          "short": "0c670d7b",
+          "state": "2026-10-06T14:24:51Z",
+          "state_ts": 1791296691,
+          "tree_sha": "bb933af89fff32cbd0ae1b5b3cf1727c5420ea66"
+        },
+        {
+          "commits": 4,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 1533754,
+              "files": 122,
+              "loc": 38467,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 548958,
+              "files": 46,
+              "loc": 15133,
+              "name": "JSON"
+            },
+            {
+              "bytes": 64903,
+              "files": 4,
+              "loc": 3105,
+              "name": "CSS"
+            },
+            {
+              "bytes": 112480,
+              "files": 8,
+              "loc": 1823,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 99539,
+              "files": 41,
+              "loc": 818,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4120,
+              "files": 1,
+              "loc": 93,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 12,
+            "bytes": 2414035,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 0,
+            "docs_bytes": 157630,
+            "files": 237,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 77852,
+            "loc": 59578,
+            "readme_bytes": 2425,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 60,
+              "loc": 15703
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-08T09:21:15Z",
+          "period_end_ts": 1791451275,
+          "period_start": "2026-10-07T02:47:34Z",
+          "period_start_ts": 1791341254,
+          "sha": "693da7b203ba26acf53cc8627c0b3d88495256b0",
+          "short": "693da7b2",
+          "state": "2026-10-07T02:47:34Z",
+          "state_ts": 1791341254,
+          "tree_sha": "5a2f080f6311ea47680e38f47af6c89727debbee"
+        },
+        {
+          "commits": 18,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 1667700,
+              "files": 127,
+              "loc": 41593,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 612437,
+              "files": 51,
+              "loc": 16955,
+              "name": "JSON"
+            },
+            {
+              "bytes": 67406,
+              "files": 4,
+              "loc": 3202,
+              "name": "CSS"
+            },
+            {
+              "bytes": 131994,
+              "files": 8,
+              "loc": 2031,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 99539,
+              "files": 41,
+              "loc": 818,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4120,
+              "files": 1,
+              "loc": 93,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 12,
+            "bytes": 2633477,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 0,
+            "docs_bytes": 177144,
+            "files": 247,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 77852,
+            "loc": 64831,
+            "readme_bytes": 2425,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 63,
+              "loc": 16709
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-08T21:40:22Z",
+          "period_end_ts": 1791495622,
+          "period_start": "2026-10-08T09:21:15Z",
+          "period_start_ts": 1791451275,
+          "sha": "a79816fcd2299c0f33e2c5505692bf01ac9d2b36",
+          "short": "a79816fc",
+          "state": "2026-10-08T09:21:15Z",
+          "state_ts": 1791451275,
+          "tree_sha": "25dc55303357594a1acf70aa95d17ac7c7e3fa31"
+        },
+        {
+          "commits": 30,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2105244,
+              "files": 168,
+              "loc": 52000,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 1024281,
+              "files": 61,
+              "loc": 27534,
+              "name": "JSON"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 195778,
+              "files": 10,
+              "loc": 3059,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 110862,
+              "files": 44,
+              "loc": 890,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4271,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 21,
+            "bytes": 3608399,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 0,
+            "docs_bytes": 283752,
+            "files": 312,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 89416,
+            "loc": 87264,
+            "readme_bytes": 2469,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 89,
+              "loc": 21588
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-09T02:42:27Z",
+          "period_end_ts": 1791513747,
+          "period_start": "2026-10-08T21:40:22Z",
+          "period_start_ts": 1791495622,
+          "sha": "cca82e0771ca10f68459f903733036844838c079",
+          "short": "cca82e07",
+          "state": "2026-10-08T21:40:22Z",
+          "state_ts": 1791495622,
+          "tree_sha": "cd756dd5ae1959e00562899cc6fee144d5a72e42"
+        },
+        {
+          "commits": 6,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2114250,
+              "files": 169,
+              "loc": 52201,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 1024958,
+              "files": 61,
+              "loc": 27552,
+              "name": "JSON"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 196108,
+              "files": 10,
+              "loc": 3059,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 110862,
+              "files": 44,
+              "loc": 890,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4271,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 21,
+            "bytes": 3618412,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 0,
+            "docs_bytes": 284082,
+            "files": 313,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 89416,
+            "loc": 87483,
+            "readme_bytes": 2469,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 89,
+              "loc": 21613
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-09T14:47:49Z",
+          "period_end_ts": 1791557269,
+          "period_start": "2026-10-09T02:42:27Z",
+          "period_start_ts": 1791513747,
+          "sha": "04240a43d6bd8f3d5a3d84e360bf9030fab57fb8",
+          "short": "04240a43",
+          "state": "2026-10-09T02:42:27Z",
+          "state_ts": 1791513747,
+          "tree_sha": "f219ae21c4d7c63002dd0e865d34b2be333c237f"
+        },
+        {
+          "commits": 2,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2135210,
+              "files": 171,
+              "loc": 52544,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 1030942,
+              "files": 61,
+              "loc": 27772,
+              "name": "JSON"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 196108,
+              "files": 10,
+              "loc": 3059,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 110862,
+              "files": 44,
+              "loc": 890,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4271,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 21,
+            "bytes": 3645356,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 0,
+            "docs_bytes": 284082,
+            "files": 315,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 89416,
+            "loc": 88046,
+            "readme_bytes": 2469,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 91,
+              "loc": 21867
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-10T07:04:05Z",
+          "period_end_ts": 1791615845,
+          "period_start": "2026-10-09T14:47:49Z",
+          "period_start_ts": 1791557269,
+          "sha": "3fe39b5fb7bb4dfa29ceff1510a70d8ef10c40c8",
+          "short": "3fe39b5f",
+          "state": "2026-10-09T14:47:49Z",
+          "state_ts": 1791557269,
+          "tree_sha": "7aaa648836d5a074fa6a65efbe1bffbc755d262b"
+        },
+        {
+          "commits": 32,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 2360529,
+              "files": 189,
+              "loc": 56930,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 2206331,
+              "files": 106,
+              "loc": 49573,
+              "name": "JSON"
+            },
+            {
+              "bytes": 261374,
+              "files": 14,
+              "loc": 4141,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4271,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            },
+            {
+              "bytes": 19,
+              "files": 1,
+              "loc": 2,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 94,
+            "bytes": 6305840,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 0,
+            "docs_bytes": 2275422,
+            "files": 459,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 217059,
+            "loc": 115370,
+            "readme_bytes": 2469,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 101,
+              "loc": 23648
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-10T12:33:15Z",
+          "period_end_ts": 1791635595,
+          "period_start": "2026-10-10T07:04:05Z",
+          "period_start_ts": 1791615845,
+          "sha": "45995e3ff513ca278e8298aeee5792626aac2473",
+          "short": "45995e3f",
+          "state": "2026-10-10T07:04:05Z",
+          "state_ts": 1791615845,
+          "tree_sha": "4de1982d1db7f56de439dbb5310f08c2d015ec26"
+        },
+        {
+          "commits": 23,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6651293,
+              "files": 148,
+              "loc": 95718,
+              "name": "JSON"
+            },
+            {
+              "bytes": 2501995,
+              "files": 205,
+              "loc": 59729,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 360975,
+              "files": 16,
+              "loc": 5757,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4271,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            },
+            {
+              "bytes": 19,
+              "files": 1,
+              "loc": 2,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 109,
+            "bytes": 16106031,
+            "ci_workflows": 2,
+            "dir_depth_max": 5,
+            "direct_deps": 0,
+            "docs_bytes": 9924026,
+            "files": 534,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1923869,
+            "loc": 165930,
+            "readme_bytes": 2469,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 109,
+              "loc": 24939
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-10T20:27:00Z",
+          "period_end_ts": 1791664020,
+          "period_start": "2026-10-10T12:33:15Z",
+          "period_start_ts": 1791635595,
+          "sha": "87e2ca417a337ba092c089b593f4f2918ec72e81",
+          "short": "87e2ca41",
+          "state": "2026-10-10T12:33:15Z",
+          "state_ts": 1791635595,
+          "tree_sha": "16a2de8ac2f17ddda5273a85153aee2723443c7b"
+        },
+        {
+          "commits": 3,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6652561,
+              "files": 150,
+              "loc": 95737,
+              "name": "JSON"
+            },
+            {
+              "bytes": 2542081,
+              "files": 210,
+              "loc": 60625,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 360975,
+              "files": 16,
+              "loc": 5757,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4271,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            },
+            {
+              "bytes": 19,
+              "files": 1,
+              "loc": 2,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 109,
+            "bytes": 16147385,
+            "ci_workflows": 2,
+            "dir_depth_max": 5,
+            "direct_deps": 0,
+            "docs_bytes": 9924026,
+            "files": 541,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1923869,
+            "loc": 166845,
+            "readme_bytes": 2469,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 111,
+              "loc": 25221
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-11T00:42:33Z",
+          "period_end_ts": 1791679353,
+          "period_start": "2026-10-10T20:27:00Z",
+          "period_start_ts": 1791664020,
+          "sha": "985d538be2de8ee97261b8fd2677ebdfe892acb3",
+          "short": "985d538b",
+          "state": "2026-10-10T20:27:00Z",
+          "state_ts": 1791664020,
+          "tree_sha": "a5486f8b9facd785bf0ac798a04b4e3e24e750e6"
+        },
+        {
+          "commits": 15,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6304794,
+              "files": 129,
+              "loc": 83285,
+              "name": "JSON"
+            },
+            {
+              "bytes": 2679448,
+              "files": 223,
+              "loc": 63679,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 360630,
+              "files": 16,
+              "loc": 5753,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4271,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            },
+            {
+              "bytes": 19,
+              "files": 1,
+              "loc": 2,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 104,
+            "bytes": 15911454,
+            "ci_workflows": 2,
+            "dir_depth_max": 5,
+            "direct_deps": 0,
+            "docs_bytes": 9775908,
+            "files": 528,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1923869,
+            "loc": 157443,
+            "readme_bytes": 2469,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 121,
+              "loc": 26923
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-15T18:10:24Z",
+          "period_end_ts": 1792087824,
+          "period_start": "2026-10-11T00:42:33Z",
+          "period_start_ts": 1791679353,
+          "sha": "33241f281fab35545ddbb5353e5d3e679f526462",
+          "short": "33241f28",
+          "state": "2026-10-11T00:42:33Z",
+          "state_ts": 1791679353,
+          "tree_sha": "745067d27e31237b21a5d5f76f3e9493b7e21672"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6304794,
+              "files": 129,
+              "loc": 83285,
+              "name": "JSON"
+            },
+            {
+              "bytes": 2679448,
+              "files": 223,
+              "loc": 63679,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 360630,
+              "files": 16,
+              "loc": 5753,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4234,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            },
+            {
+              "bytes": 19,
+              "files": 1,
+              "loc": 2,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 104,
+            "bytes": 15911417,
+            "ci_workflows": 2,
+            "dir_depth_max": 5,
+            "direct_deps": 0,
+            "docs_bytes": 9775908,
+            "files": 528,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1923869,
+            "loc": 157443,
+            "readme_bytes": 2469,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 121,
+              "loc": 26923
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-17T06:06:19Z",
+          "period_end_ts": 1792217179,
+          "period_start": "2026-10-15T18:10:24Z",
+          "period_start_ts": 1792087824,
+          "sha": "b76b7a424fa972e08849479e61d25892c274fa8a",
+          "short": "b76b7a42",
+          "state": "2026-10-15T18:10:24Z",
+          "state_ts": 1792087824,
+          "tree_sha": "29687ce0e06b646b4bd52e4be978e5d0bd03037a"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6306592,
+              "files": 131,
+              "loc": 83343,
+              "name": "JSON"
+            },
+            {
+              "bytes": 2686277,
+              "files": 224,
+              "loc": 63877,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 361294,
+              "files": 16,
+              "loc": 5757,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4234,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2925,
+              "files": 2,
+              "loc": 93,
+              "name": "Shell"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 304,
+              "files": 2,
+              "loc": 10,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 111,
+            "bytes": 19460469,
+            "ci_workflows": 2,
+            "dir_depth_max": 5,
+            "direct_deps": 0,
+            "docs_bytes": 9776572,
+            "files": 540,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2661690,
+            "loc": 157736,
+            "readme_bytes": 3133,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 121,
+              "loc": 26923
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:17:45Z",
+          "period_end_ts": 1792322265,
+          "period_start": "2026-10-17T06:06:19Z",
+          "period_start_ts": 1792217179,
+          "sha": "8558db15b071e84d14e9fe7f6445339ff5dfe0e3",
+          "short": "8558db15",
+          "state": "2026-10-17T06:06:19Z",
+          "state_ts": 1792217179,
+          "tree_sha": "0e511cee2118d7771fd73ce19321b67b60eb61a0"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6306592,
+              "files": 131,
+              "loc": 83343,
+              "name": "JSON"
+            },
+            {
+              "bytes": 2686277,
+              "files": 224,
+              "loc": 63877,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 361294,
+              "files": 16,
+              "loc": 5757,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4234,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2925,
+              "files": 2,
+              "loc": 93,
+              "name": "Shell"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 304,
+              "files": 2,
+              "loc": 10,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 111,
+            "bytes": 19467017,
+            "ci_workflows": 2,
+            "dir_depth_max": 5,
+            "direct_deps": 0,
+            "docs_bytes": 9776572,
+            "files": 540,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2661690,
+            "loc": 157736,
+            "readme_bytes": 3133,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 121,
+              "loc": 26923
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-18T11:17:45Z",
+          "period_start_ts": 1792322265,
+          "sha": "044beaf3f149a5b7dda344c5432dadfecdce7a2c",
+          "short": "044beaf3",
+          "state": "2026-10-18T11:17:45Z",
+          "state_ts": 1792322265,
+          "tree_sha": "ec9313668376a3cb5106161f237bbf1f54da8963"
+        }
+      ],
+      "label": "1h",
+      "seconds": 3600
+    },
+    {
+      "anchors": [
+        {
+          "commits": 40,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 1533754,
+              "files": 122,
+              "loc": 38467,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 548958,
+              "files": 46,
+              "loc": 15133,
+              "name": "JSON"
+            },
+            {
+              "bytes": 64903,
+              "files": 4,
+              "loc": 3105,
+              "name": "CSS"
+            },
+            {
+              "bytes": 112480,
+              "files": 8,
+              "loc": 1823,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 99539,
+              "files": 41,
+              "loc": 818,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4120,
+              "files": 1,
+              "loc": 93,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 12,
+            "bytes": 2414035,
+            "ci_workflows": 2,
+            "dir_depth_max": 4,
+            "direct_deps": 0,
+            "docs_bytes": 157630,
+            "files": 237,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 77852,
+            "loc": 59578,
+            "readme_bytes": 2425,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 60,
+              "loc": 15703
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-11T00:42:33Z",
+          "period_end_ts": 1791679353,
+          "period_start": "2026-10-06T07:01:39Z",
+          "period_start_ts": 1791270099,
+          "sha": "693da7b203ba26acf53cc8627c0b3d88495256b0",
+          "short": "693da7b2",
+          "state": "2026-10-07T02:47:34Z",
+          "state_ts": 1791341254,
+          "tree_sha": "5a2f080f6311ea47680e38f47af6c89727debbee"
+        },
+        {
+          "commits": 129,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6304794,
+              "files": 129,
+              "loc": 83285,
+              "name": "JSON"
+            },
+            {
+              "bytes": 2679448,
+              "files": 223,
+              "loc": 63679,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 360630,
+              "files": 16,
+              "loc": 5753,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4271,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            },
+            {
+              "bytes": 19,
+              "files": 1,
+              "loc": 2,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 104,
+            "bytes": 15911454,
+            "ci_workflows": 2,
+            "dir_depth_max": 5,
+            "direct_deps": 0,
+            "docs_bytes": 9775908,
+            "files": 528,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1923869,
+            "loc": 157443,
+            "readme_bytes": 2469,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 121,
+              "loc": 26923
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-15T18:10:24Z",
+          "period_end_ts": 1792087824,
+          "period_start": "2026-10-11T00:42:33Z",
+          "period_start_ts": 1791679353,
+          "sha": "33241f281fab35545ddbb5353e5d3e679f526462",
+          "short": "33241f28",
+          "state": "2026-10-11T00:42:33Z",
+          "state_ts": 1791679353,
+          "tree_sha": "745067d27e31237b21a5d5f76f3e9493b7e21672"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6304794,
+              "files": 129,
+              "loc": 83285,
+              "name": "JSON"
+            },
+            {
+              "bytes": 2679448,
+              "files": 223,
+              "loc": 63679,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 360630,
+              "files": 16,
+              "loc": 5753,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4234,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            },
+            {
+              "bytes": 19,
+              "files": 1,
+              "loc": 2,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 104,
+            "bytes": 15911417,
+            "ci_workflows": 2,
+            "dir_depth_max": 5,
+            "direct_deps": 0,
+            "docs_bytes": 9775908,
+            "files": 528,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1923869,
+            "loc": 157443,
+            "readme_bytes": 2469,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 121,
+              "loc": 26923
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-17T06:06:19Z",
+          "period_end_ts": 1792217179,
+          "period_start": "2026-10-15T18:10:24Z",
+          "period_start_ts": 1792087824,
+          "sha": "b76b7a424fa972e08849479e61d25892c274fa8a",
+          "short": "b76b7a42",
+          "state": "2026-10-15T18:10:24Z",
+          "state_ts": 1792087824,
+          "tree_sha": "29687ce0e06b646b4bd52e4be978e5d0bd03037a"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6306592,
+              "files": 131,
+              "loc": 83343,
+              "name": "JSON"
+            },
+            {
+              "bytes": 2686277,
+              "files": 224,
+              "loc": 63877,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 361294,
+              "files": 16,
+              "loc": 5757,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4234,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2925,
+              "files": 2,
+              "loc": 93,
+              "name": "Shell"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 304,
+              "files": 2,
+              "loc": 10,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 111,
+            "bytes": 19460469,
+            "ci_workflows": 2,
+            "dir_depth_max": 5,
+            "direct_deps": 0,
+            "docs_bytes": 9776572,
+            "files": 540,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2661690,
+            "loc": 157736,
+            "readme_bytes": 3133,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 121,
+              "loc": 26923
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:17:45Z",
+          "period_end_ts": 1792322265,
+          "period_start": "2026-10-17T06:06:19Z",
+          "period_start_ts": 1792217179,
+          "sha": "8558db15b071e84d14e9fe7f6445339ff5dfe0e3",
+          "short": "8558db15",
+          "state": "2026-10-17T06:06:19Z",
+          "state_ts": 1792217179,
+          "tree_sha": "0e511cee2118d7771fd73ce19321b67b60eb61a0"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6306592,
+              "files": 131,
+              "loc": 83343,
+              "name": "JSON"
+            },
+            {
+              "bytes": 2686277,
+              "files": 224,
+              "loc": 63877,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 361294,
+              "files": 16,
+              "loc": 5757,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4234,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2925,
+              "files": 2,
+              "loc": 93,
+              "name": "Shell"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 304,
+              "files": 2,
+              "loc": 10,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 111,
+            "bytes": 19467017,
+            "ci_workflows": 2,
+            "dir_depth_max": 5,
+            "direct_deps": 0,
+            "docs_bytes": 9776572,
+            "files": 540,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2661690,
+            "loc": 157736,
+            "readme_bytes": 3133,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 121,
+              "loc": 26923
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-18T11:17:45Z",
+          "period_start_ts": 1792322265,
+          "sha": "044beaf3f149a5b7dda344c5432dadfecdce7a2c",
+          "short": "044beaf3",
+          "state": "2026-10-18T11:17:45Z",
+          "state_ts": 1792322265,
+          "tree_sha": "ec9313668376a3cb5106161f237bbf1f54da8963"
+        }
+      ],
+      "label": "1d",
+      "seconds": 86400
+    },
+    {
+      "anchors": [
+        {
+          "commits": 169,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 6304794,
+              "files": 129,
+              "loc": 83285,
+              "name": "JSON"
+            },
+            {
+              "bytes": 2679448,
+              "files": 223,
+              "loc": 63679,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 360630,
+              "files": 16,
+              "loc": 5753,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4271,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 2170,
+              "files": 1,
+              "loc": 68,
+              "name": "Shell"
+            },
+            {
+              "bytes": 19,
+              "files": 1,
+              "loc": 2,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 104,
+            "bytes": 15911454,
+            "ci_workflows": 2,
+            "dir_depth_max": 5,
+            "direct_deps": 0,
+            "docs_bytes": 9775908,
+            "files": 528,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 1923869,
+            "loc": 157443,
+            "readme_bytes": 2469,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 121,
+              "loc": 26923
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:17:45Z",
+          "period_end_ts": 1792322265,
+          "period_start": "2026-10-06T07:01:39Z",
+          "period_start_ts": 1791270099,
+          "sha": "33241f281fab35545ddbb5353e5d3e679f526462",
+          "short": "33241f28",
+          "state": "2026-10-11T00:42:33Z",
+          "state_ts": 1791679353,
+          "tree_sha": "745067d27e31237b21a5d5f76f3e9493b7e21672"
+        },
+        {
+          "commits": 3,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 6306592,
+              "files": 131,
+              "loc": 83343,
+              "name": "JSON"
+            },
+            {
+              "bytes": 2686277,
+              "files": 224,
+              "loc": 63877,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 361294,
+              "files": 16,
+              "loc": 5757,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4234,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2925,
+              "files": 2,
+              "loc": 93,
+              "name": "Shell"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 304,
+              "files": 2,
+              "loc": 10,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 111,
+            "bytes": 19467017,
+            "ci_workflows": 2,
+            "dir_depth_max": 5,
+            "direct_deps": 0,
+            "docs_bytes": 9776572,
+            "files": 540,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2661690,
+            "loc": 157736,
+            "readme_bytes": 3133,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 121,
+              "loc": 26923
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-18T11:17:45Z",
+          "period_start_ts": 1792322265,
+          "sha": "044beaf3f149a5b7dda344c5432dadfecdce7a2c",
+          "short": "044beaf3",
+          "state": "2026-10-18T11:17:45Z",
+          "state_ts": 1792322265,
+          "tree_sha": "ec9313668376a3cb5106161f237bbf1f54da8963"
+        }
+      ],
+      "label": "2d",
+      "seconds": 172800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 172,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 6306592,
+              "files": 131,
+              "loc": 83343,
+              "name": "JSON"
+            },
+            {
+              "bytes": 2686277,
+              "files": 224,
+              "loc": 63877,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 361294,
+              "files": 16,
+              "loc": 5757,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4234,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2925,
+              "files": 2,
+              "loc": 93,
+              "name": "Shell"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 304,
+              "files": 2,
+              "loc": 10,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 111,
+            "bytes": 19467017,
+            "ci_workflows": 2,
+            "dir_depth_max": 5,
+            "direct_deps": 0,
+            "docs_bytes": 9776572,
+            "files": 540,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2661690,
+            "loc": 157736,
+            "readme_bytes": 3133,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 121,
+              "loc": 26923
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-06T07:01:39Z",
+          "period_start_ts": 1791270099,
+          "sha": "044beaf3f149a5b7dda344c5432dadfecdce7a2c",
+          "short": "044beaf3",
+          "state": "2026-10-18T11:17:45Z",
+          "state_ts": 1792322265,
+          "tree_sha": "ec9313668376a3cb5106161f237bbf1f54da8963"
+        }
+      ],
+      "label": "7d",
+      "seconds": 604800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 172,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 6306592,
+              "files": 131,
+              "loc": 83343,
+              "name": "JSON"
+            },
+            {
+              "bytes": 2686277,
+              "files": 224,
+              "loc": 63877,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 361294,
+              "files": 16,
+              "loc": 5757,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4234,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2925,
+              "files": 2,
+              "loc": 93,
+              "name": "Shell"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 304,
+              "files": 2,
+              "loc": 10,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 111,
+            "bytes": 19467017,
+            "ci_workflows": 2,
+            "dir_depth_max": 5,
+            "direct_deps": 0,
+            "docs_bytes": 9776572,
+            "files": 540,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2661690,
+            "loc": 157736,
+            "readme_bytes": 3133,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 121,
+              "loc": 26923
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-06T07:01:39Z",
+          "period_start_ts": 1791270099,
+          "sha": "044beaf3f149a5b7dda344c5432dadfecdce7a2c",
+          "short": "044beaf3",
+          "state": "2026-10-18T11:17:45Z",
+          "state_ts": 1792322265,
+          "tree_sha": "ec9313668376a3cb5106161f237bbf1f54da8963"
+        }
+      ],
+      "label": "30d",
+      "seconds": 2592000
+    },
+    {
+      "anchors": [
+        {
+          "commits": 172,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 6306592,
+              "files": 131,
+              "loc": 83343,
+              "name": "JSON"
+            },
+            {
+              "bytes": 2686277,
+              "files": 224,
+              "loc": 63877,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 361294,
+              "files": 16,
+              "loc": 5757,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 74858,
+              "files": 4,
+              "loc": 3546,
+              "name": "CSS"
+            },
+            {
+              "bytes": 117741,
+              "files": 47,
+              "loc": 943,
+              "name": "SVG"
+            },
+            {
+              "bytes": 4234,
+              "files": 1,
+              "loc": 96,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2925,
+              "files": 2,
+              "loc": 93,
+              "name": "Shell"
+            },
+            {
+              "bytes": 1371,
+              "files": 2,
+              "loc": 71,
+              "name": "YAML"
+            },
+            {
+              "bytes": 304,
+              "files": 2,
+              "loc": 10,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 111,
+            "bytes": 19467017,
+            "ci_workflows": 2,
+            "dir_depth_max": 5,
+            "direct_deps": 0,
+            "docs_bytes": 9776572,
+            "files": 540,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 2661690,
+            "loc": 157736,
+            "readme_bytes": 3133,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 121,
+              "loc": 26923
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-06T07:01:39Z",
+          "period_start_ts": 1791270099,
+          "sha": "044beaf3f149a5b7dda344c5432dadfecdce7a2c",
+          "short": "044beaf3",
+          "state": "2026-10-18T11:17:45Z",
+          "state_ts": 1792322265,
+          "tree_sha": "ec9313668376a3cb5106161f237bbf1f54da8963"
+        }
+      ],
+      "label": "90d",
+      "seconds": 7776000
+    }
+  ],
+  "tool_version": "0.1.0"
+}

@@ -6,6 +6,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
+class EmptyRepoError(RuntimeError):
+    """Raised when a repository has no commits/HEAD."""
+
+
 @dataclass(frozen=True)
 class RepoRef:
     host: str
@@ -67,7 +71,10 @@ def head_sha(repo_dir: Path) -> str:
 
 def list_commits(repo_dir: Path, horizon_ts: int) -> list[dict]:
     fmt = "%H%x1f%ct%x1f%at%x1f%P%x1f%an%x1f%cn%x1f%s%x1f%T"
-    out = _git(repo_dir, "log", "--reverse", f"--format={fmt}", "HEAD").stdout
+    try:
+        out = _git(repo_dir, "log", "--reverse", f"--format={fmt}", "HEAD").stdout
+    except subprocess.CalledProcessError as exc:
+        raise EmptyRepoError(f"no HEAD/commits in {repo_dir}") from exc
     commits: list[dict] = []
     for line in out.splitlines():
         if not line.strip():

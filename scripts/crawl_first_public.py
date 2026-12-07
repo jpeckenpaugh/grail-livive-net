@@ -16,14 +16,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sys
 import urllib.request
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from grail import db, export, gitio, indexer, report, verify  # noqa: E402
+from grail import db, export, gitio, indexer, merge, report, verify  # noqa: E402
 
 API = "https://api.github.com"
 DEFAULT_RESOLUTIONS = "3600s,86400s,172800s,604800s,2592000s,7776000s"
@@ -111,6 +113,48 @@ def _print_edge_counts(conn, counts: dict[str, int] | None = None) -> None:
             print(f"edges: {external} external own-repo target(s) outside the catalog")
 
 
+
+
+def build_shard(ref: gitio.RepoRef, shard_path: Path, cache: Path,
+                horizon_ts: int, resolutions: list[int], refresh: bool = False) -> dict:
+    """Build one repo into a standalone SQLite shard. Safe to run in a worker."""
+    conn = None
+    try:
+        conn = db.init_db(shard_path)
+        db.set_meta(conn, "horizon_ts", str(horizon_ts))
+        db.set_meta(conn, "schema_version", "1")
+        db.set_meta(conn, "tool_version", db.TOOL_VERSION)
+        run_id = db.start_run(conn, horizon_ts)
+        repo_id, n_commits = indexer.ingest(conn, ref, cache, horizon_ts, run_id, refresh=refresh)
+        row = conn.execute("SELECT * FROM repo WHERE id = ?", (repo_id,)).fetchone()
+        repo_dir = gitio.ensure_clone(ref, cache)
+        metric_cache: dict = {}
+        n_anchors = 0
+        for res in resolutions:
+            _, anchors = indexer.index_repo(
+                conn, row, repo_dir, res, horizon_ts, run_id, metric_cache
+            )
+            n_anchors += anchors
+        db.finish_run(conn, run_id)
+        conn.commit()
+        return {"url": ref.url, "commits": n_commits, "anchors": n_anchors,
+                "shard": str(shard_path), "error": None, "skipped": False}
+    except gitio.EmptyRepoError as exc:
+        if conn is not None:
+            conn.rollback()
+        return {"url": ref.url, "commits": 0, "anchors": 0,
+                "shard": str(shard_path), "error": None, "skipped": True,
+                "reason": str(exc)}
+    except Exception as exc:  # noqa: BLE001 - reported by the parent process
+        if conn is not None:
+            conn.rollback()
+        return {"url": ref.url, "commits": 0, "anchors": 0,
+                "shard": str(shard_path), "error": str(exc), "skipped": False}
+    finally:
+        if conn is not None:
+            conn.close()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--account", default="jpeckenpaugh")
@@ -128,6 +172,8 @@ def main() -> int:
                     help="skip repos larger than this (KB); 0 disables the cap")
     ap.add_argument("--fresh", action="store_true", help="delete an existing DB first")
     ap.add_argument("--refresh", action="store_true", help="fetch existing clones")
+    ap.add_argument("--jobs", type=int, default=1, help="parallel repo workers (shard + merge)")
+    ap.add_argument("--shards-dir", default="build/shards")
     args = ap.parse_args()
 
     db_path = Path(args.db)
@@ -184,38 +230,77 @@ def main() -> int:
         size_label = f"{size:>7} KB" if size is not None else "    unknown"
         print(f"  {i:2d}. {ref.url:<45} {size_label}")
 
-    conn = db.init_db(db_path)
+    shard_dir = Path(args.shards_dir)
+    if args.fresh and shard_dir.exists():
+        shutil.rmtree(shard_dir)
+    shard_dir.mkdir(parents=True, exist_ok=True)
+
     horizon_ts = db.iso_to_epoch(args.horizon)
+    resolutions = [db.parse_resolution(x) for x in args.resolutions.split(",") if x]
+    cache = Path(args.cache)
+    jobs = max(1, args.jobs)
+    tasks = [
+        (ref, shard_dir / f"{ref.owner}__{ref.name}.db")
+        for ref, _size in entries
+    ]
+
+    results: list[dict] = []
+    if jobs == 1:
+        for ref, shard_path in tasks:
+            results.append(build_shard(ref, shard_path, cache, horizon_ts, resolutions, args.refresh))
+            r = results[-1]
+            if r.get("skipped"):
+                print(f"  skip {r['url']:<44} empty repository")
+            elif r["error"]:
+                print(f"  ERR {r['url']:<45} {r['error']}")
+            else:
+                print(f"  ok  {r['url']:<45} {r['commits']:>5} commits  {r['anchors']:>3} anchor rows")
+    else:
+        print(f"running {len(tasks)} repos across {jobs} workers")
+        with ProcessPoolExecutor(max_workers=jobs) as pool:
+            future_map = {
+                pool.submit(build_shard, ref, shard_path, cache, horizon_ts, resolutions, args.refresh): ref
+                for ref, shard_path in tasks
+            }
+            for future in as_completed(future_map):
+                ref = future_map[future]
+                try:
+                    r = future.result()
+                except Exception as exc:  # noqa: BLE001
+                    r = {"url": ref.url, "commits": 0, "anchors": 0, "shard": "", "error": str(exc)}
+                results.append(r)
+                if r.get("skipped"):
+                    print(f"  skip {r['url']:<44} empty repository")
+                elif r["error"]:
+                    print(f"  ERR {r['url']:<45} {r['error']}")
+                else:
+                    print(f"  ok  {r['url']:<45} {r['commits']:>5} commits  {r['anchors']:>3} anchor rows")
+
+    failures: list[tuple[str, str]] = [(r["url"], r["error"]) for r in results if r["error"]]
+    skipped = [r for r in results if r.get("skipped")]
+    ok_rows = [r for r in results if not r["error"] and not r.get("skipped")]
+
+    # Deterministic merge order, independent of worker completion order.
+    def shard_key(r: dict):
+        repo = merge.shard_repo(Path(r["shard"]))
+        return (int(repo["created_ts"] or 0), repo["url"])
+    ok_rows.sort(key=shard_key)
+
+    conn = db.init_db(db_path)
     db.set_meta(conn, "horizon_ts", str(horizon_ts))
     db.set_meta(conn, "schema_version", "1")
     db.set_meta(conn, "tool_version", db.TOOL_VERSION)
     run_id = db.start_run(conn, horizon_ts)
-    resolutions = [db.parse_resolution(x) for x in args.resolutions.split(",") if x]
-    cache = Path(args.cache)
-    metric_cache: dict = {}
-    failures: list[tuple[str, str]] = []
     ok: list[tuple[str, int, int]] = []
-
-    for ref, _size in entries:
+    for r in ok_rows:
         try:
-            repo_id, n_commits = indexer.ingest(
-                conn, ref, cache, horizon_ts, run_id, refresh=args.refresh
-            )
-            row = conn.execute("SELECT * FROM repo WHERE id = ?", (repo_id,)).fetchone()
-            repo_dir = gitio.ensure_clone(ref, cache, refresh=args.refresh)
-            n_anchors = 0
-            for res in resolutions:
-                _, anchors = indexer.index_repo(
-                    conn, row, repo_dir, res, horizon_ts, run_id, metric_cache
-                )
-                n_anchors += anchors
+            merge.merge_shard(conn, Path(r["shard"]))
             conn.commit()
-            ok.append((ref.url, n_commits, n_anchors))
-            print(f"  ok  {ref.url:<45} {n_commits:>5} commits  {n_anchors:>3} anchor rows")
-        except Exception as exc:  # noqa: BLE001 - one bad repo must not sink the cohort
+            ok.append((r["url"], r["commits"], r["anchors"]))
+        except Exception as exc:  # noqa: BLE001
             conn.rollback()
-            failures.append((ref.url, str(exc)))
-            print(f"  ERR {ref.url:<45} {exc}")
+            failures.append((r["url"], f"merge: {exc}"))
+            print(f"  ERR merge {r['url']:<38} {exc}")
 
     db.finish_run(conn, run_id, "partial" if failures else "ok")
     conn.commit()
@@ -246,9 +331,13 @@ def main() -> int:
     if args.export:
         manifest = export.export(conn, Path(args.export))
         print(f"exported {len(manifest['repos'])} repo(s) -> {args.export}")
+        slugs = {r["slug"] for r in manifest["repos"]}
+        for path in reports_dir.glob("*.md"):
+            if path.stem != "README" and path.stem not in slugs:
+                path.unlink()
 
     print(f"\nfingerprint: {db.logical_hash(conn)}")
-    print(f"ingested: {len(ok)}  failed: {len(failures)}")
+    print(f"ingested: {len(ok)}  skipped: {len(skipped)}  failed: {len(failures)}")
     for url, msg in failures:
         print(f"  - {url}: {msg}")
     conn.close()

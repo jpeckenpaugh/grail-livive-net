@@ -1,0 +1,1616 @@
+{
+  "commits": [
+    {
+      "additions": 23,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T04:39:36Z",
+      "message": "Initial commit",
+      "sha": "8c77b64296fc7e0282b9e2ea8685d6d2a1233903",
+      "short": "8c77b642",
+      "ts": 1794803976
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T04:41:16Z",
+      "message": "Create CNAME",
+      "sha": "207f628baff180e775e517965473b6e4f49c080e",
+      "short": "207f628b",
+      "ts": 1794804076
+    },
+    {
+      "additions": 23,
+      "deletions": 0,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T04:58:40Z",
+      "message": "docs: record Phase 1 design decisions",
+      "sha": "be2d6516c529a984507bf5cf38d43b5e3562c658",
+      "short": "be2d6516",
+      "ts": 1794805120
+    },
+    {
+      "additions": 2,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T05:03:18Z",
+      "message": "docs: finalize Phase 1 scope refinements",
+      "sha": "d1f0e166930862a21dab520e802ba7219ef7e714",
+      "short": "d1f0e166",
+      "ts": 1794805398
+    },
+    {
+      "additions": 2064,
+      "deletions": 0,
+      "files_changed": 20,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T05:06:10Z",
+      "message": "feat: implement Phase 1 Princess Play Time studio and coloring book",
+      "sha": "323b51809ab25414a5f49648903dd1ea51926269",
+      "short": "323b5180",
+      "ts": 1794805570
+    },
+    {
+      "additions": 584,
+      "deletions": 8,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T05:15:30Z",
+      "message": "feat: implement Phase 2 Ballroom and Decorate the Ball",
+      "sha": "593920b5bab20a51c73a5746358c1e4f2b9e7eec",
+      "short": "593920b5",
+      "ts": 1794806130
+    },
+    {
+      "additions": 756,
+      "deletions": 7,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T05:19:16Z",
+      "message": "feat: implement Phase 3 Playable Piano and Dance with the Prince",
+      "sha": "321abf2a5f57a16c68178f7da7b94bf0be593500",
+      "short": "321abf2a",
+      "ts": 1794806356
+    },
+    {
+      "additions": 176,
+      "deletions": 18,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T05:24:35Z",
+      "message": "feat: randomize initial Princess and Prince skin, hair, and outfit attributes",
+      "sha": "3e8bf604377a3de53fefe749fffb262d36574c1c",
+      "short": "3e8bf604",
+      "ts": 1794806675
+    },
+    {
+      "additions": 773,
+      "deletions": 68,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T05:29:35Z",
+      "message": "feat: implement Phase 4 Character Types, Powers, and Pets",
+      "sha": "d461b1dec77a4d400a879a1fba98ddd466e54747",
+      "short": "d461b1de",
+      "ts": 1794806975
+    },
+    {
+      "additions": 12,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T05:33:55Z",
+      "message": "fix: wire data-princess-field click handler for character types, powers, and pets",
+      "sha": "61fa21e1b6fef22d61139acfdf0932f8af883d6e",
+      "short": "61fa21e1",
+      "ts": 1794807235
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T05:36:53Z",
+      "message": "fix: position companion pet beside the princess on the ground",
+      "sha": "00afca1b9bef5aef3aa92ada4dd237d83fac5147",
+      "short": "00afca1b",
+      "ts": 1794807413
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T05:39:21Z",
+      "message": "fix: nest .pet-companion inside #layer-pet so CSS animation does not override translate(x, y)",
+      "sha": "4d08b121235ee197040762c55b872b4c1c77282f",
+      "short": "4d08b121",
+      "ts": 1794807561
+    },
+    {
+      "additions": 5,
+      "deletions": 5,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T05:40:41Z",
+      "message": "style: scale companion pets up 2.2x linear (~4.8x area) beside princess",
+      "sha": "621cba3719eed978895253d621ce86fb9585af12",
+      "short": "621cba37",
+      "ts": 1794807641
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T05:44:28Z",
+      "message": "style: move companion pet to lower left of princess",
+      "sha": "9d4df85b08c93526edcf5a63a1c6dcd004c91667",
+      "short": "9d4df85b",
+      "ts": 1794807868
+    },
+    {
+      "additions": 75,
+      "deletions": 3,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T05:47:50Z",
+      "message": "feat: prefer high-quality Google/Enhanced English TTS voices for Announce Princess",
+      "sha": "289f70271e84b1e279d7c7d4ab3f037a3c6e5d5f",
+      "short": "289f7027",
+      "ts": 1794808070
+    },
+    {
+      "additions": 26,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T05:52:11Z",
+      "message": "fix: preserve input focus and cursor position during name typing",
+      "sha": "87b964b5bef4f6e8cb8283f0d9a65132b9e76d95",
+      "short": "87b964b5",
+      "ts": 1794808331
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T06:02:18Z",
+      "message": "chore: set default princess name to Princess Tamara of Starlight Castle",
+      "sha": "a14489528e777c144c64b0f5a3173865693cf6ee",
+      "short": "a1448952",
+      "ts": 1794808938
+    },
+    {
+      "additions": 15,
+      "deletions": 6,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T06:06:00Z",
+      "message": "style: make Use Power animation longer, stronger, and more exaggerated",
+      "sha": "daf8add13e162799f902854e489751ee7dcad8ff",
+      "short": "daf8add1",
+      "ts": 1794809160
+    },
+    {
+      "additions": 2,
+      "deletions": 4,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T06:07:33Z",
+      "message": "fix: pass state to render() and remove undefined triggerSparkleBurst calls",
+      "sha": "97ebbbe321850d7a43e4be09f9da1a261779fb9a",
+      "short": "97ebbbe3",
+      "ts": 1794809253
+    },
+    {
+      "additions": 2,
+      "deletions": 2,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T06:09:12Z",
+      "message": "style: repeat Magical Power burst animation 4x back-to-back",
+      "sha": "7c09f004b70c47cae6a0dd11fcde2cc3b8c23d23",
+      "short": "7c09f004",
+      "ts": 1794809352
+    },
+    {
+      "additions": 410,
+      "deletions": 17,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T07:08:06Z",
+      "message": "feat: add Make Your Own Gown customizer with mix-and-match parts, colors, and patterns",
+      "sha": "a2016860b56aad121121bdbadc79aa11d7669dde",
+      "short": "a2016860",
+      "ts": 1794812886
+    },
+    {
+      "additions": 4,
+      "deletions": 2,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T07:12:16Z",
+      "message": "chore: add cache-busting query params and no-cache meta tags",
+      "sha": "d3a62ea25d56fd2a96c62feb7de00184dece9566",
+      "short": "d3a62ea2",
+      "ts": 1794813136
+    },
+    {
+      "additions": 1047,
+      "deletions": 7,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T07:19:56Z",
+      "message": "feat: add Phase 5 Royal Academy with 5 demo lessons and Royal Stars",
+      "sha": "e04bb236c0c9bdf16433cd35ea84f64f8e11173f",
+      "short": "e04bb236",
+      "ts": 1794813596
+    },
+    {
+      "additions": 370,
+      "deletions": 21,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T07:22:40Z",
+      "message": "feat: add companion pet colors/accessories and princess feet & shoes",
+      "sha": "264e742cbf1e71acc7f985f7a92198a364460873",
+      "short": "264e742c",
+      "ts": 1794813760
+    },
+    {
+      "additions": 5,
+      "deletions": 3,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T07:26:07Z",
+      "message": "fix: wire shoesid and shoecolorid click handlers in ui.js",
+      "sha": "592b68a04123f7c851f96443413e49c7834faf26",
+      "short": "592b68a0",
+      "ts": 1794813967
+    },
+    {
+      "additions": 372,
+      "deletions": 9,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T07:32:32Z",
+      "message": "feat: add ballroom guests, group dance styles, and looping dance music",
+      "sha": "2c65d1180ff21b75dee9b41027653f764244eb9f",
+      "short": "2c65d118",
+      "ts": 1794814352
+    },
+    {
+      "additions": 406,
+      "deletions": 154,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T07:35:12Z",
+      "message": "feat: add 5 more lessons under Royal Academy (10 total)",
+      "sha": "eda43e7e0b46f08836447f63ec12fdd8173fcc64",
+      "short": "eda43e7e",
+      "ts": 1794814512
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T07:37:17Z",
+      "message": "chore: use cache no-store when fetching JSON configs",
+      "sha": "387d061ac7278bdaa5d6270dfa600c54bad6b767",
+      "short": "387d061a",
+      "ts": 1794814637
+    },
+    {
+      "additions": 282,
+      "deletions": 14,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T07:43:07Z",
+      "message": "feat: add Free Draw mode with brush sizes, undo, and autosave to Coloring tab",
+      "sha": "9a839bd0ad80c2df69d896a93a1ac500bcba40e8",
+      "short": "9a839bd0",
+      "ts": 1794814987
+    },
+    {
+      "additions": 159,
+      "deletions": 8,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T07:47:19Z",
+      "message": "feat: add customizable tiara sizes, sparkle/glow effects, and extra metals & gems",
+      "sha": "a3a44f1b3a64b5cef64f648694c55da9e3cbcc66",
+      "short": "a3a44f1b",
+      "ts": 1794815239
+    },
+    {
+      "additions": 16,
+      "deletions": 6,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T07:50:37Z",
+      "message": "feat: add Blank Canvas coloring page for freehand painting",
+      "sha": "9fb0bd36b76b5b5ea48545814bf36988dea2b657",
+      "short": "9fb0bd36",
+      "ts": 1794815437
+    },
+    {
+      "additions": 857,
+      "deletions": 39,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T07:59:37Z",
+      "message": "feat: expand Royal Academy to 5 lessons per subject (25 total)",
+      "sha": "292cc45c4c07c99664ddd96b43e79b99b3c712f6",
+      "short": "292cc45c",
+      "ts": 1794815977
+    },
+    {
+      "additions": 130,
+      "deletions": 72,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T08:07:12Z",
+      "message": "feat: add 1-second feedback beat before advancing Academy questions",
+      "sha": "f12506d44ca134bfbf0e0116c1b9491eb100a2b1",
+      "short": "f12506d4",
+      "ts": 1794816432
+    },
+    {
+      "additions": 700,
+      "deletions": 11,
+      "files_changed": 12,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T08:27:47Z",
+      "message": "feat: add Phase 6 Episodes with 5-beat New Princess at School story",
+      "sha": "87edbc5d1471d29b55c77c132bd92bfa344bbe2b",
+      "short": "87edbc5d",
+      "ts": 1794817667
+    },
+    {
+      "additions": 14,
+      "deletions": 4,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T08:32:12Z",
+      "message": "fix: use soundPlayer.playCue in Episodes and pre-warm TTS voices on load",
+      "sha": "d7d448bd7c4f1f71c6a417780360276ab62bd5df",
+      "short": "d7d448bd",
+      "ts": 1794817932
+    },
+    {
+      "additions": 4,
+      "deletions": 4,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T08:35:05Z",
+      "message": "fix: pass store.getState() to render() on episode Continue and Replay",
+      "sha": "6bdf606d8375154e6993beae6d746d3afc6f52b3",
+      "short": "6bdf606d",
+      "ts": 1794818105
+    },
+    {
+      "additions": 12,
+      "deletions": 11,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T08:38:38Z",
+      "message": "fix: use store.update and soundPlayer.playCue on Episode completion",
+      "sha": "e0f2e7353e4f4966cfdfd629154a3029fefd24b9",
+      "short": "e0f2e735",
+      "ts": 1794818318
+    },
+    {
+      "additions": 17,
+      "deletions": 4,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T08:44:24Z",
+      "message": "feat: render Princess Maya as a uniquely randomized paper-doll in Episodes",
+      "sha": "56460d29d59244f6321a0733c1f23edb561ba0c3",
+      "short": "56460d29",
+      "ts": 1794818664
+    },
+    {
+      "additions": 16,
+      "deletions": 6,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T08:48:57Z",
+      "message": "fix: pass state.princess and persistent mayaPrincess in Episodes",
+      "sha": "a1e89eb79a7d9aa1bb84471ba1b6c6d3e4289233",
+      "short": "a1e89eb7",
+      "ts": 1794818937
+    },
+    {
+      "additions": 5,
+      "deletions": 4,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T08:51:35Z",
+      "message": "fix: use soundPlayer.playCue and reset mayaPrincess on Replay Episode",
+      "sha": "f2fdbc1772730965a1008dd1c43050fa002fcc94",
+      "short": "f2fdbc17",
+      "ts": 1794819095
+    },
+    {
+      "additions": 267,
+      "deletions": 104,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T09:02:43Z",
+      "message": "feat: add Phase 7 Pals tab with persistent Princess Maya and full pal customization",
+      "sha": "4ad846081005f7fb38e0916cb3c8ebb139ece8e9",
+      "short": "4ad84608",
+      "ts": 1794819763
+    },
+    {
+      "additions": 130,
+      "deletions": 41,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-16T09:13:04Z",
+      "message": "feat: add reactive Episode Beat animations and cross-fade transitions",
+      "sha": "97015cec7dfba77caf66616ddd6a4ec69af81ef6",
+      "short": "97015cec",
+      "ts": 1794820384
+    },
+    {
+      "additions": 770,
+      "deletions": 101,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-23T06:51:11Z",
+      "message": "feat: game-first 5-world Castle Hub UI and UX polish",
+      "sha": "beca7f0cd19f5f8c7e21bbe14927e66555586831",
+      "short": "beca7f0c",
+      "ts": 1795416671
+    },
+    {
+      "additions": 984,
+      "deletions": 6,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-23T07:14:48Z",
+      "message": "feat: add Build Your Castle and Royal Shop",
+      "sha": "eaf6400c76b98128fc4b213c4062a3d944d42d9b",
+      "short": "eaf6400c",
+      "ts": 1795418088
+    },
+    {
+      "additions": 9,
+      "deletions": 4,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-23T07:17:39Z",
+      "message": "feat: grant +200 stars to new and existing players",
+      "sha": "bd0a0f0a69b5cffb976ef06ffd941e98ac73db58",
+      "short": "bd0a0f0a",
+      "ts": 1795418259
+    },
+    {
+      "additions": 770,
+      "deletions": 74,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-23T07:36:07Z",
+      "message": "feat: add Bedroom, Kitchen & Dining, move Ballroom under Castle, and add Royal Carriage",
+      "sha": "6e628e4508102eda0527f4aaf2c48a9a753bfe1d",
+      "short": "6e628e45",
+      "ts": 1795419367
+    },
+    {
+      "additions": 13,
+      "deletions": 6,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-23T07:43:17Z",
+      "message": "feat: bump star grant to 500 for new and existing players",
+      "sha": "4eab9cdca0d5895a32eb753460a54f1c7525398e",
+      "short": "4eab9cdc",
+      "ts": 1795419797
+    },
+    {
+      "additions": 389,
+      "deletions": 18,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-23T07:51:06Z",
+      "message": "fix: princess room positioning; feat: add 4 new Pals including Princess Crystal with episode quests",
+      "sha": "5899b493a42e3ad88f8453f943d48a3713f446e4",
+      "short": "5899b493",
+      "ts": 1795420266
+    },
+    {
+      "additions": 899,
+      "deletions": 58,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-11-30T07:43:12Z",
+      "message": "feat: upgrade Royal Carriage artwork, backdrops, friends, and animated travel transition",
+      "sha": "0fb9233a075643b4909fe2c0055e2b2624195e03",
+      "short": "0fb9233a",
+      "ts": 1796024592
+    }
+  ],
+  "export_schema": 3,
+  "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
+  "horizon": "2026-12-06T23:59:59Z",
+  "horizon_ts": 1796601599,
+  "referenced_by": [
+    {
+      "confidence": 0.9,
+      "first_seen": "2026-12-03T05:32:16Z",
+      "first_seen_ts": 1796275936,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 1,
+      "open": true,
+      "path": "projects.json",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-03T05:32:16Z",
+      "first_seen_ts": 1796275936,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 1,
+      "open": true,
+      "path": "p/pri-livive-net/index.html",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-12-03T05:32:16Z",
+      "first_seen_ts": 1796275936,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 1,
+      "open": true,
+      "path": "index.html",
+      "type": "mention"
+    }
+  ],
+  "references": [
+    {
+      "confidence": 1.0,
+      "first_seen": "2026-11-30T07:43:12Z",
+      "first_seen_ts": 1796024592,
+      "last_seen": "2026-11-30T07:43:12Z",
+      "last_seen_ts": 1796024592,
+      "occurrences": 1,
+      "open": true,
+      "path": ".gitmodules",
+      "to_in_catalog": true,
+      "to_slug": "kor-livive-net",
+      "to_url": "github.com/jpeckenpaugh/kor-livive-net",
+      "type": "submodule"
+    },
+    {
+      "confidence": 1.0,
+      "first_seen": "2026-11-30T07:43:12Z",
+      "first_seen_ts": 1796024592,
+      "last_seen": "2026-11-30T07:43:12Z",
+      "last_seen_ts": 1796024592,
+      "occurrences": 1,
+      "open": true,
+      "path": ".gitmodules",
+      "to_in_catalog": true,
+      "to_slug": "pp-livive-net",
+      "to_url": "github.com/jpeckenpaugh/pp-livive-net",
+      "type": "submodule"
+    }
+  ],
+  "repo": {
+    "created": "2026-11-16T04:39:36Z",
+    "created_ts": 1794803976,
+    "host": "github.com",
+    "is_fork": false,
+    "name": "pri-livive-net",
+    "owner": "jpeckenpaugh",
+    "slug": "pri-livive-net",
+    "url": "github.com/jpeckenpaugh/pri-livive-net"
+  },
+  "resolutions": [
+    {
+      "anchors": [
+        {
+          "commits": 42,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 210213,
+              "files": 22,
+              "loc": 5194,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 72292,
+              "files": 7,
+              "loc": 2425,
+              "name": "JSON"
+            },
+            {
+              "bytes": 21763,
+              "files": 1,
+              "loc": 1225,
+              "name": "CSS"
+            },
+            {
+              "bytes": 14450,
+              "files": 7,
+              "loc": 204,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1297,
+              "files": 3,
+              "loc": 28,
+              "name": "Other"
+            },
+            {
+              "bytes": 798,
+              "files": 1,
+              "loc": 21,
+              "name": "HTML"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 320813,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 0,
+            "docs_bytes": 14450,
+            "files": 41,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 74522,
+            "loc": 9097,
+            "readme_bytes": 36,
+            "submodules": {
+              "external": 2,
+              "own": 0
+            },
+            "tests": {
+              "files": 10,
+              "loc": 1065
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-23T07:51:06Z",
+          "period_end_ts": 1795420266,
+          "period_start": "2026-11-16T04:39:36Z",
+          "period_start_ts": 1794803976,
+          "sha": "97015cec7dfba77caf66616ddd6a4ec69af81ef6",
+          "short": "97015cec",
+          "state": "2026-11-16T09:13:04Z",
+          "state_ts": 1794820384,
+          "tree_sha": "dc4b94c1aded8d36e0f130c5811766864c3c0bb0"
+        },
+        {
+          "commits": 6,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 278289,
+              "files": 24,
+              "loc": 6797,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 98224,
+              "files": 8,
+              "loc": 2923,
+              "name": "JSON"
+            },
+            {
+              "bytes": 32398,
+              "files": 1,
+              "loc": 1850,
+              "name": "CSS"
+            },
+            {
+              "bytes": 14450,
+              "files": 7,
+              "loc": 204,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1297,
+              "files": 3,
+              "loc": 28,
+              "name": "Other"
+            },
+            {
+              "bytes": 798,
+              "files": 1,
+              "loc": 21,
+              "name": "HTML"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 425456,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 0,
+            "docs_bytes": 14450,
+            "files": 44,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 106463,
+            "loc": 11823,
+            "readme_bytes": 36,
+            "submodules": {
+              "external": 2,
+              "own": 0
+            },
+            "tests": {
+              "files": 11,
+              "loc": 1282
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-30T07:43:12Z",
+          "period_end_ts": 1796024592,
+          "period_start": "2026-11-23T07:51:06Z",
+          "period_start_ts": 1795420266,
+          "sha": "5899b493a42e3ad88f8453f943d48a3713f446e4",
+          "short": "5899b493",
+          "state": "2026-11-23T07:51:06Z",
+          "state_ts": 1795420266,
+          "tree_sha": "b9e2b3522d38aee671355c0a5c6526a3649d7afd"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 309619,
+              "files": 24,
+              "loc": 7470,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 98224,
+              "files": 8,
+              "loc": 2923,
+              "name": "JSON"
+            },
+            {
+              "bytes": 35925,
+              "files": 1,
+              "loc": 2018,
+              "name": "CSS"
+            },
+            {
+              "bytes": 14450,
+              "files": 7,
+              "loc": 204,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1297,
+              "files": 3,
+              "loc": 28,
+              "name": "Other"
+            },
+            {
+              "bytes": 798,
+              "files": 1,
+              "loc": 21,
+              "name": "HTML"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 460313,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 0,
+            "docs_bytes": 14450,
+            "files": 44,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 108962,
+            "loc": 12664,
+            "readme_bytes": 36,
+            "submodules": {
+              "external": 2,
+              "own": 0
+            },
+            "tests": {
+              "files": 11,
+              "loc": 1309
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-11-30T07:43:12Z",
+          "period_start_ts": 1796024592,
+          "sha": "0fb9233a075643b4909fe2c0055e2b2624195e03",
+          "short": "0fb9233a",
+          "state": "2026-11-30T07:43:12Z",
+          "state_ts": 1796024592,
+          "tree_sha": "07d5823455591fdff732c4cc643115d83dc55590"
+        }
+      ],
+      "label": "1h",
+      "seconds": 3600
+    },
+    {
+      "anchors": [
+        {
+          "commits": 42,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 210213,
+              "files": 22,
+              "loc": 5194,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 72292,
+              "files": 7,
+              "loc": 2425,
+              "name": "JSON"
+            },
+            {
+              "bytes": 21763,
+              "files": 1,
+              "loc": 1225,
+              "name": "CSS"
+            },
+            {
+              "bytes": 14450,
+              "files": 7,
+              "loc": 204,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1297,
+              "files": 3,
+              "loc": 28,
+              "name": "Other"
+            },
+            {
+              "bytes": 798,
+              "files": 1,
+              "loc": 21,
+              "name": "HTML"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 320813,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 0,
+            "docs_bytes": 14450,
+            "files": 41,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 74522,
+            "loc": 9097,
+            "readme_bytes": 36,
+            "submodules": {
+              "external": 2,
+              "own": 0
+            },
+            "tests": {
+              "files": 10,
+              "loc": 1065
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-23T07:51:06Z",
+          "period_end_ts": 1795420266,
+          "period_start": "2026-11-16T04:39:36Z",
+          "period_start_ts": 1794803976,
+          "sha": "97015cec7dfba77caf66616ddd6a4ec69af81ef6",
+          "short": "97015cec",
+          "state": "2026-11-16T09:13:04Z",
+          "state_ts": 1794820384,
+          "tree_sha": "dc4b94c1aded8d36e0f130c5811766864c3c0bb0"
+        },
+        {
+          "commits": 6,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 278289,
+              "files": 24,
+              "loc": 6797,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 98224,
+              "files": 8,
+              "loc": 2923,
+              "name": "JSON"
+            },
+            {
+              "bytes": 32398,
+              "files": 1,
+              "loc": 1850,
+              "name": "CSS"
+            },
+            {
+              "bytes": 14450,
+              "files": 7,
+              "loc": 204,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1297,
+              "files": 3,
+              "loc": 28,
+              "name": "Other"
+            },
+            {
+              "bytes": 798,
+              "files": 1,
+              "loc": 21,
+              "name": "HTML"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 425456,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 0,
+            "docs_bytes": 14450,
+            "files": 44,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 106463,
+            "loc": 11823,
+            "readme_bytes": 36,
+            "submodules": {
+              "external": 2,
+              "own": 0
+            },
+            "tests": {
+              "files": 11,
+              "loc": 1282
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-30T07:43:12Z",
+          "period_end_ts": 1796024592,
+          "period_start": "2026-11-23T07:51:06Z",
+          "period_start_ts": 1795420266,
+          "sha": "5899b493a42e3ad88f8453f943d48a3713f446e4",
+          "short": "5899b493",
+          "state": "2026-11-23T07:51:06Z",
+          "state_ts": 1795420266,
+          "tree_sha": "b9e2b3522d38aee671355c0a5c6526a3649d7afd"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 309619,
+              "files": 24,
+              "loc": 7470,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 98224,
+              "files": 8,
+              "loc": 2923,
+              "name": "JSON"
+            },
+            {
+              "bytes": 35925,
+              "files": 1,
+              "loc": 2018,
+              "name": "CSS"
+            },
+            {
+              "bytes": 14450,
+              "files": 7,
+              "loc": 204,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1297,
+              "files": 3,
+              "loc": 28,
+              "name": "Other"
+            },
+            {
+              "bytes": 798,
+              "files": 1,
+              "loc": 21,
+              "name": "HTML"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 460313,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 0,
+            "docs_bytes": 14450,
+            "files": 44,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 108962,
+            "loc": 12664,
+            "readme_bytes": 36,
+            "submodules": {
+              "external": 2,
+              "own": 0
+            },
+            "tests": {
+              "files": 11,
+              "loc": 1309
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-11-30T07:43:12Z",
+          "period_start_ts": 1796024592,
+          "sha": "0fb9233a075643b4909fe2c0055e2b2624195e03",
+          "short": "0fb9233a",
+          "state": "2026-11-30T07:43:12Z",
+          "state_ts": 1796024592,
+          "tree_sha": "07d5823455591fdff732c4cc643115d83dc55590"
+        }
+      ],
+      "label": "1d",
+      "seconds": 86400
+    },
+    {
+      "anchors": [
+        {
+          "commits": 42,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 210213,
+              "files": 22,
+              "loc": 5194,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 72292,
+              "files": 7,
+              "loc": 2425,
+              "name": "JSON"
+            },
+            {
+              "bytes": 21763,
+              "files": 1,
+              "loc": 1225,
+              "name": "CSS"
+            },
+            {
+              "bytes": 14450,
+              "files": 7,
+              "loc": 204,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1297,
+              "files": 3,
+              "loc": 28,
+              "name": "Other"
+            },
+            {
+              "bytes": 798,
+              "files": 1,
+              "loc": 21,
+              "name": "HTML"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 320813,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 0,
+            "docs_bytes": 14450,
+            "files": 41,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 74522,
+            "loc": 9097,
+            "readme_bytes": 36,
+            "submodules": {
+              "external": 2,
+              "own": 0
+            },
+            "tests": {
+              "files": 10,
+              "loc": 1065
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-23T07:51:06Z",
+          "period_end_ts": 1795420266,
+          "period_start": "2026-11-16T04:39:36Z",
+          "period_start_ts": 1794803976,
+          "sha": "97015cec7dfba77caf66616ddd6a4ec69af81ef6",
+          "short": "97015cec",
+          "state": "2026-11-16T09:13:04Z",
+          "state_ts": 1794820384,
+          "tree_sha": "dc4b94c1aded8d36e0f130c5811766864c3c0bb0"
+        },
+        {
+          "commits": 6,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 278289,
+              "files": 24,
+              "loc": 6797,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 98224,
+              "files": 8,
+              "loc": 2923,
+              "name": "JSON"
+            },
+            {
+              "bytes": 32398,
+              "files": 1,
+              "loc": 1850,
+              "name": "CSS"
+            },
+            {
+              "bytes": 14450,
+              "files": 7,
+              "loc": 204,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1297,
+              "files": 3,
+              "loc": 28,
+              "name": "Other"
+            },
+            {
+              "bytes": 798,
+              "files": 1,
+              "loc": 21,
+              "name": "HTML"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 425456,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 0,
+            "docs_bytes": 14450,
+            "files": 44,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 106463,
+            "loc": 11823,
+            "readme_bytes": 36,
+            "submodules": {
+              "external": 2,
+              "own": 0
+            },
+            "tests": {
+              "files": 11,
+              "loc": 1282
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-11-30T07:43:12Z",
+          "period_end_ts": 1796024592,
+          "period_start": "2026-11-23T07:51:06Z",
+          "period_start_ts": 1795420266,
+          "sha": "5899b493a42e3ad88f8453f943d48a3713f446e4",
+          "short": "5899b493",
+          "state": "2026-11-23T07:51:06Z",
+          "state_ts": 1795420266,
+          "tree_sha": "b9e2b3522d38aee671355c0a5c6526a3649d7afd"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 309619,
+              "files": 24,
+              "loc": 7470,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 98224,
+              "files": 8,
+              "loc": 2923,
+              "name": "JSON"
+            },
+            {
+              "bytes": 35925,
+              "files": 1,
+              "loc": 2018,
+              "name": "CSS"
+            },
+            {
+              "bytes": 14450,
+              "files": 7,
+              "loc": 204,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1297,
+              "files": 3,
+              "loc": 28,
+              "name": "Other"
+            },
+            {
+              "bytes": 798,
+              "files": 1,
+              "loc": 21,
+              "name": "HTML"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 460313,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 0,
+            "docs_bytes": 14450,
+            "files": 44,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 108962,
+            "loc": 12664,
+            "readme_bytes": 36,
+            "submodules": {
+              "external": 2,
+              "own": 0
+            },
+            "tests": {
+              "files": 11,
+              "loc": 1309
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-11-30T07:43:12Z",
+          "period_start_ts": 1796024592,
+          "sha": "0fb9233a075643b4909fe2c0055e2b2624195e03",
+          "short": "0fb9233a",
+          "state": "2026-11-30T07:43:12Z",
+          "state_ts": 1796024592,
+          "tree_sha": "07d5823455591fdff732c4cc643115d83dc55590"
+        }
+      ],
+      "label": "2d",
+      "seconds": 172800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 49,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 309619,
+              "files": 24,
+              "loc": 7470,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 98224,
+              "files": 8,
+              "loc": 2923,
+              "name": "JSON"
+            },
+            {
+              "bytes": 35925,
+              "files": 1,
+              "loc": 2018,
+              "name": "CSS"
+            },
+            {
+              "bytes": 14450,
+              "files": 7,
+              "loc": 204,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1297,
+              "files": 3,
+              "loc": 28,
+              "name": "Other"
+            },
+            {
+              "bytes": 798,
+              "files": 1,
+              "loc": 21,
+              "name": "HTML"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 460313,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 0,
+            "docs_bytes": 14450,
+            "files": 44,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 108962,
+            "loc": 12664,
+            "readme_bytes": 36,
+            "submodules": {
+              "external": 2,
+              "own": 0
+            },
+            "tests": {
+              "files": 11,
+              "loc": 1309
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-11-16T04:39:36Z",
+          "period_start_ts": 1794803976,
+          "sha": "0fb9233a075643b4909fe2c0055e2b2624195e03",
+          "short": "0fb9233a",
+          "state": "2026-11-30T07:43:12Z",
+          "state_ts": 1796024592,
+          "tree_sha": "07d5823455591fdff732c4cc643115d83dc55590"
+        }
+      ],
+      "label": "7d",
+      "seconds": 604800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 49,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 309619,
+              "files": 24,
+              "loc": 7470,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 98224,
+              "files": 8,
+              "loc": 2923,
+              "name": "JSON"
+            },
+            {
+              "bytes": 35925,
+              "files": 1,
+              "loc": 2018,
+              "name": "CSS"
+            },
+            {
+              "bytes": 14450,
+              "files": 7,
+              "loc": 204,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1297,
+              "files": 3,
+              "loc": 28,
+              "name": "Other"
+            },
+            {
+              "bytes": 798,
+              "files": 1,
+              "loc": 21,
+              "name": "HTML"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 460313,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 0,
+            "docs_bytes": 14450,
+            "files": 44,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 108962,
+            "loc": 12664,
+            "readme_bytes": 36,
+            "submodules": {
+              "external": 2,
+              "own": 0
+            },
+            "tests": {
+              "files": 11,
+              "loc": 1309
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-11-16T04:39:36Z",
+          "period_start_ts": 1794803976,
+          "sha": "0fb9233a075643b4909fe2c0055e2b2624195e03",
+          "short": "0fb9233a",
+          "state": "2026-11-30T07:43:12Z",
+          "state_ts": 1796024592,
+          "tree_sha": "07d5823455591fdff732c4cc643115d83dc55590"
+        }
+      ],
+      "label": "30d",
+      "seconds": 2592000
+    },
+    {
+      "anchors": [
+        {
+          "commits": 49,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 309619,
+              "files": 24,
+              "loc": 7470,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 98224,
+              "files": 8,
+              "loc": 2923,
+              "name": "JSON"
+            },
+            {
+              "bytes": 35925,
+              "files": 1,
+              "loc": 2018,
+              "name": "CSS"
+            },
+            {
+              "bytes": 14450,
+              "files": 7,
+              "loc": 204,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1297,
+              "files": 3,
+              "loc": 28,
+              "name": "Other"
+            },
+            {
+              "bytes": 798,
+              "files": 1,
+              "loc": 21,
+              "name": "HTML"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 460313,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 0,
+            "docs_bytes": 14450,
+            "files": 44,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 108962,
+            "loc": 12664,
+            "readme_bytes": 36,
+            "submodules": {
+              "external": 2,
+              "own": 0
+            },
+            "tests": {
+              "files": 11,
+              "loc": 1309
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-11-16T04:39:36Z",
+          "period_start_ts": 1794803976,
+          "sha": "0fb9233a075643b4909fe2c0055e2b2624195e03",
+          "short": "0fb9233a",
+          "state": "2026-11-30T07:43:12Z",
+          "state_ts": 1796024592,
+          "tree_sha": "07d5823455591fdff732c4cc643115d83dc55590"
+        }
+      ],
+      "label": "90d",
+      "seconds": 7776000
+    }
+  ],
+  "tool_version": "0.1.0"
+}

@@ -108,3 +108,18 @@ full wipe (DB, clone cache, `__pycache__`). CI mirrors this with
 so the committed export is always rebuilt from the cohort inputs rather than from a
 stale index.
 
+
+## D020 — Parallel crawl uses per-repo shards, then a deterministic merge
+`--jobs N` runs `build_shard` in worker processes, each writing a standalone SQLite
+file. The parent merges shards in `(created_ts, url)` order. No two processes write
+the same database; completion order cannot leak into the export. A 10-repo `--jobs 1`
+vs `--jobs 3` test produces byte-identical exports.
+
+## D021 — Empty repositories are skipped, not failed
+A repo with no HEAD/commits (`sd-langtutor.github.io`) is reported as skipped. The
+run exits successfully if there are no real failures.
+
+## D022 — Full public corpus is the default build
+`make build` / `make web` use `cohorts/all-public-2026-12-06.txt`, no size cap, and
+`--jobs 3`. `make build-cohort` / `make web-cohort` retain the 26-repo ecosystem loop.
+Forks remain excluded. The three large repos are full-cloned; line stats stay exact.

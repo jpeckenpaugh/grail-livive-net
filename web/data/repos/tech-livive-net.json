@@ -1,0 +1,1190 @@
+{
+  "commits": [
+    {
+      "additions": 21,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-04T17:46:51Z",
+      "message": "Initial commit",
+      "sha": "80565a39f00a88906f6bbbed3151a1801071c654",
+      "short": "80565a39",
+      "ts": 1791136011
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-04T18:30:30Z",
+      "message": "Create CNAME",
+      "sha": "f2c3f1cb97d286fc56ca51a741fd94c199906e61",
+      "short": "f2c3f1cb",
+      "ts": 1791138630
+    },
+    {
+      "additions": 402,
+      "deletions": 0,
+      "files_changed": 6,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-04T19:05:17Z",
+      "message": "Add minimal static blog template",
+      "sha": "fc6c1b9ac780b009676871bbfd9d8ce5be8fb055",
+      "short": "fc6c1b9a",
+      "ts": 1791140717
+    },
+    {
+      "additions": 201,
+      "deletions": 317,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-04T19:11:46Z",
+      "message": "Convert blog to JSON-driven SPA with Pico.css",
+      "sha": "c84bcc6b2823c5fd38312243f301bf2f670f80a2",
+      "short": "c84bcc6b",
+      "ts": 1791141106
+    },
+    {
+      "additions": 1054,
+      "deletions": 39,
+      "files_changed": 10,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-04T19:30:37Z",
+      "message": "Add JSON-driven blog backfill with author personas",
+      "sha": "d2b4cf5aac7b5ddd7d95a88925fcba1021d0b0e6",
+      "short": "d2b4cf5a",
+      "ts": 1791142237
+    },
+    {
+      "additions": 309,
+      "deletions": 309,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-04T19:38:43Z",
+      "message": "Spread August post dates across the month; group list by week",
+      "sha": "8ebc35996dcca01b37bf1bc86a99a8f881ddcee5",
+      "short": "8ebc3599",
+      "ts": 1791142723
+    },
+    {
+      "additions": 1184,
+      "deletions": 300,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-04T19:52:09Z",
+      "message": "Add September posts; group by month and week",
+      "sha": "a43e792c2e4a9de605c3543308686627dfb8a2ca",
+      "short": "a43e792c",
+      "ts": 1791143529
+    },
+    {
+      "additions": 145,
+      "deletions": 6,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-04T20:06:18Z",
+      "message": "Add author profile section and publish Forge persona profile",
+      "sha": "3800b5f7a2085a63a30aac452de4b255e84374cf",
+      "short": "3800b5f7",
+      "ts": 1791144378
+    },
+    {
+      "additions": 107,
+      "deletions": 28,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-04T20:12:25Z",
+      "message": "Publish author profiles for Ledger, Hearth, Timbre, Compass",
+      "sha": "8b5f11d8257e008ed8b726f6dcb6264039f55486",
+      "short": "8b5f11d8",
+      "ts": 1791144745
+    },
+    {
+      "additions": 758,
+      "deletions": 27,
+      "files_changed": 8,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-04T20:40:28Z",
+      "message": "Publish Forge's Hackberry Pi CM5 article; render sources and SVG figures; remove persona note",
+      "sha": "6e65bd053c534b4d503211608dc5eea223c317a2",
+      "short": "6e65bd05",
+      "ts": 1791146428
+    },
+    {
+      "additions": 30,
+      "deletions": 126,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-04T20:51:17Z",
+      "message": "Publish opinion-led rewrite of Hackberry Pi CM5 article",
+      "sha": "8495e4525a210172264774ba0fe999005ed53347",
+      "short": "8495e452",
+      "ts": 1791147077
+    },
+    {
+      "additions": 513,
+      "deletions": 0,
+      "files_changed": 14,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T07:07:36Z",
+      "message": "Add 30s 720p demo video, 6 gallery stills, and test-runner",
+      "sha": "da2be85ff730ba29153c51a15e19023d61e9ce9e",
+      "short": "da2be85f",
+      "ts": 1792307256
+    },
+    {
+      "additions": 1,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T11:31:55Z",
+      "message": "Add Electric Indigo Web Apps category LV favicon.ico",
+      "sha": "58ede0c01750b9e7db63555589f4380a2e90c3dd",
+      "short": "58ede0c0",
+      "ts": 1792323115
+    }
+  ],
+  "export_schema": 3,
+  "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
+  "horizon": "2026-12-06T23:59:59Z",
+  "horizon_ts": 1796601599,
+  "referenced_by": [
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-11-04T06:31:36Z",
+      "first_seen_ts": 1793773896,
+      "from_slug": "wasm-fb-livive-net",
+      "from_url": "github.com/jpeckenpaugh/wasm-fb-livive-net",
+      "last_seen": "2026-11-30T13:52:48Z",
+      "last_seen_ts": 1796046768,
+      "occurrences": 2,
+      "open": true,
+      "path": "web/web/livive.net/index.html",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-11-04T06:31:36Z",
+      "first_seen_ts": 1793773896,
+      "from_slug": "wasm-fb-livive-net",
+      "from_url": "github.com/jpeckenpaugh/wasm-fb-livive-net",
+      "last_seen": "2026-11-30T13:52:48Z",
+      "last_seen_ts": 1796046768,
+      "occurrences": 2,
+      "open": true,
+      "path": "web/web/livive.net/rendered.html",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "first_seen": "2026-10-21T05:28:13Z",
+      "first_seen_ts": 1792560493,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 3,
+      "open": true,
+      "path": "projects.json",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-11-10T00:37:21Z",
+      "first_seen_ts": 1794271041,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 2,
+      "open": true,
+      "path": "p/tech-livive-net/index.html",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-10-21T05:28:13Z",
+      "first_seen_ts": 1792560493,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 3,
+      "open": true,
+      "path": "index.html",
+      "type": "mention"
+    }
+  ],
+  "references": [],
+  "repo": {
+    "created": "2026-10-04T17:46:51Z",
+    "created_ts": 1791136011,
+    "host": "github.com",
+    "is_fork": false,
+    "name": "tech-livive-net",
+    "owner": "jpeckenpaugh",
+    "slug": "tech-livive-net",
+    "url": "github.com/jpeckenpaugh/tech-livive-net"
+  },
+  "resolutions": [
+    {
+      "anchors": [
+        {
+          "commits": 11,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 160945,
+              "files": 1,
+              "loc": 1856,
+              "name": "JSON"
+            },
+            {
+              "bytes": 31525,
+              "files": 10,
+              "loc": 481,
+              "name": "SVG"
+            },
+            {
+              "bytes": 5387,
+              "files": 1,
+              "loc": 344,
+              "name": "CSS"
+            },
+            {
+              "bytes": 9072,
+              "files": 1,
+              "loc": 316,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 931,
+              "files": 1,
+              "loc": 35,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1104,
+              "files": 4,
+              "loc": 24,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 280004,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 0,
+            "files": 19,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 160945,
+            "loc": 3056,
+            "readme_bytes": 0,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T07:07:36Z",
+          "period_end_ts": 1792307256,
+          "period_start": "2026-10-04T17:46:51Z",
+          "period_start_ts": 1791136011,
+          "sha": "8495e4525a210172264774ba0fe999005ed53347",
+          "short": "8495e452",
+          "state": "2026-10-04T20:51:17Z",
+          "state_ts": 1791147077,
+          "tree_sha": "3a46f4c7c498ee00a2c3120780bcb0780eace846"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 161132,
+              "files": 2,
+              "loc": 1867,
+              "name": "JSON"
+            },
+            {
+              "bytes": 31525,
+              "files": 10,
+              "loc": 481,
+              "name": "SVG"
+            },
+            {
+              "bytes": 13652,
+              "files": 2,
+              "loc": 445,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 5387,
+              "files": 1,
+              "loc": 344,
+              "name": "CSS"
+            },
+            {
+              "bytes": 13150,
+              "files": 1,
+              "loc": 337,
+              "name": "Python"
+            },
+            {
+              "bytes": 931,
+              "files": 1,
+              "loc": 35,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1395,
+              "files": 5,
+              "loc": 32,
+              "name": "Other"
+            },
+            {
+              "bytes": 793,
+              "files": 2,
+              "loc": 28,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 8,
+            "bytes": 2636830,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 0,
+            "files": 33,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 1645590,
+            "loc": 3569,
+            "readme_bytes": 0,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:31:55Z",
+          "period_end_ts": 1792323115,
+          "period_start": "2026-10-18T07:07:36Z",
+          "period_start_ts": 1792307256,
+          "sha": "da2be85ff730ba29153c51a15e19023d61e9ce9e",
+          "short": "da2be85f",
+          "state": "2026-10-18T07:07:36Z",
+          "state_ts": 1792307256,
+          "tree_sha": "757bc41e8c26fedce865a66c40fac5d0d315d716"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 161132,
+              "files": 2,
+              "loc": 1867,
+              "name": "JSON"
+            },
+            {
+              "bytes": 31525,
+              "files": 10,
+              "loc": 481,
+              "name": "SVG"
+            },
+            {
+              "bytes": 13652,
+              "files": 2,
+              "loc": 445,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 5387,
+              "files": 1,
+              "loc": 344,
+              "name": "CSS"
+            },
+            {
+              "bytes": 13150,
+              "files": 1,
+              "loc": 337,
+              "name": "Python"
+            },
+            {
+              "bytes": 990,
+              "files": 1,
+              "loc": 36,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1395,
+              "files": 5,
+              "loc": 32,
+              "name": "Other"
+            },
+            {
+              "bytes": 793,
+              "files": 2,
+              "loc": 28,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 9,
+            "bytes": 2644837,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 0,
+            "files": 34,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 1645590,
+            "loc": 3570,
+            "readme_bytes": 0,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-18T11:31:55Z",
+          "period_start_ts": 1792323115,
+          "sha": "58ede0c01750b9e7db63555589f4380a2e90c3dd",
+          "short": "58ede0c0",
+          "state": "2026-10-18T11:31:55Z",
+          "state_ts": 1792323115,
+          "tree_sha": "a0c07d90fb4ad7b256ef1a5f8d7911a8b5c81ed4"
+        }
+      ],
+      "label": "1h",
+      "seconds": 3600
+    },
+    {
+      "anchors": [
+        {
+          "commits": 11,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 160945,
+              "files": 1,
+              "loc": 1856,
+              "name": "JSON"
+            },
+            {
+              "bytes": 31525,
+              "files": 10,
+              "loc": 481,
+              "name": "SVG"
+            },
+            {
+              "bytes": 5387,
+              "files": 1,
+              "loc": 344,
+              "name": "CSS"
+            },
+            {
+              "bytes": 9072,
+              "files": 1,
+              "loc": 316,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 931,
+              "files": 1,
+              "loc": 35,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1104,
+              "files": 4,
+              "loc": 24,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 280004,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 0,
+            "files": 19,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 160945,
+            "loc": 3056,
+            "readme_bytes": 0,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:31:55Z",
+          "period_end_ts": 1792323115,
+          "period_start": "2026-10-04T17:46:51Z",
+          "period_start_ts": 1791136011,
+          "sha": "8495e4525a210172264774ba0fe999005ed53347",
+          "short": "8495e452",
+          "state": "2026-10-04T20:51:17Z",
+          "state_ts": 1791147077,
+          "tree_sha": "3a46f4c7c498ee00a2c3120780bcb0780eace846"
+        },
+        {
+          "commits": 2,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 161132,
+              "files": 2,
+              "loc": 1867,
+              "name": "JSON"
+            },
+            {
+              "bytes": 31525,
+              "files": 10,
+              "loc": 481,
+              "name": "SVG"
+            },
+            {
+              "bytes": 13652,
+              "files": 2,
+              "loc": 445,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 5387,
+              "files": 1,
+              "loc": 344,
+              "name": "CSS"
+            },
+            {
+              "bytes": 13150,
+              "files": 1,
+              "loc": 337,
+              "name": "Python"
+            },
+            {
+              "bytes": 990,
+              "files": 1,
+              "loc": 36,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1395,
+              "files": 5,
+              "loc": 32,
+              "name": "Other"
+            },
+            {
+              "bytes": 793,
+              "files": 2,
+              "loc": 28,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 9,
+            "bytes": 2644837,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 0,
+            "files": 34,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 1645590,
+            "loc": 3570,
+            "readme_bytes": 0,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-18T11:31:55Z",
+          "period_start_ts": 1792323115,
+          "sha": "58ede0c01750b9e7db63555589f4380a2e90c3dd",
+          "short": "58ede0c0",
+          "state": "2026-10-18T11:31:55Z",
+          "state_ts": 1792323115,
+          "tree_sha": "a0c07d90fb4ad7b256ef1a5f8d7911a8b5c81ed4"
+        }
+      ],
+      "label": "1d",
+      "seconds": 86400
+    },
+    {
+      "anchors": [
+        {
+          "commits": 11,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 160945,
+              "files": 1,
+              "loc": 1856,
+              "name": "JSON"
+            },
+            {
+              "bytes": 31525,
+              "files": 10,
+              "loc": 481,
+              "name": "SVG"
+            },
+            {
+              "bytes": 5387,
+              "files": 1,
+              "loc": 344,
+              "name": "CSS"
+            },
+            {
+              "bytes": 9072,
+              "files": 1,
+              "loc": 316,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 931,
+              "files": 1,
+              "loc": 35,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1104,
+              "files": 4,
+              "loc": 24,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 280004,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 0,
+            "files": 19,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 160945,
+            "loc": 3056,
+            "readme_bytes": 0,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:31:55Z",
+          "period_end_ts": 1792323115,
+          "period_start": "2026-10-04T17:46:51Z",
+          "period_start_ts": 1791136011,
+          "sha": "8495e4525a210172264774ba0fe999005ed53347",
+          "short": "8495e452",
+          "state": "2026-10-04T20:51:17Z",
+          "state_ts": 1791147077,
+          "tree_sha": "3a46f4c7c498ee00a2c3120780bcb0780eace846"
+        },
+        {
+          "commits": 2,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 161132,
+              "files": 2,
+              "loc": 1867,
+              "name": "JSON"
+            },
+            {
+              "bytes": 31525,
+              "files": 10,
+              "loc": 481,
+              "name": "SVG"
+            },
+            {
+              "bytes": 13652,
+              "files": 2,
+              "loc": 445,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 5387,
+              "files": 1,
+              "loc": 344,
+              "name": "CSS"
+            },
+            {
+              "bytes": 13150,
+              "files": 1,
+              "loc": 337,
+              "name": "Python"
+            },
+            {
+              "bytes": 990,
+              "files": 1,
+              "loc": 36,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1395,
+              "files": 5,
+              "loc": 32,
+              "name": "Other"
+            },
+            {
+              "bytes": 793,
+              "files": 2,
+              "loc": 28,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 9,
+            "bytes": 2644837,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 0,
+            "files": 34,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 1645590,
+            "loc": 3570,
+            "readme_bytes": 0,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-18T11:31:55Z",
+          "period_start_ts": 1792323115,
+          "sha": "58ede0c01750b9e7db63555589f4380a2e90c3dd",
+          "short": "58ede0c0",
+          "state": "2026-10-18T11:31:55Z",
+          "state_ts": 1792323115,
+          "tree_sha": "a0c07d90fb4ad7b256ef1a5f8d7911a8b5c81ed4"
+        }
+      ],
+      "label": "2d",
+      "seconds": 172800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 11,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 160945,
+              "files": 1,
+              "loc": 1856,
+              "name": "JSON"
+            },
+            {
+              "bytes": 31525,
+              "files": 10,
+              "loc": 481,
+              "name": "SVG"
+            },
+            {
+              "bytes": 5387,
+              "files": 1,
+              "loc": 344,
+              "name": "CSS"
+            },
+            {
+              "bytes": 9072,
+              "files": 1,
+              "loc": 316,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 931,
+              "files": 1,
+              "loc": 35,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1104,
+              "files": 4,
+              "loc": 24,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 280004,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 0,
+            "files": 19,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 160945,
+            "loc": 3056,
+            "readme_bytes": 0,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:31:55Z",
+          "period_end_ts": 1792323115,
+          "period_start": "2026-10-04T17:46:51Z",
+          "period_start_ts": 1791136011,
+          "sha": "8495e4525a210172264774ba0fe999005ed53347",
+          "short": "8495e452",
+          "state": "2026-10-04T20:51:17Z",
+          "state_ts": 1791147077,
+          "tree_sha": "3a46f4c7c498ee00a2c3120780bcb0780eace846"
+        },
+        {
+          "commits": 2,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 161132,
+              "files": 2,
+              "loc": 1867,
+              "name": "JSON"
+            },
+            {
+              "bytes": 31525,
+              "files": 10,
+              "loc": 481,
+              "name": "SVG"
+            },
+            {
+              "bytes": 13652,
+              "files": 2,
+              "loc": 445,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 5387,
+              "files": 1,
+              "loc": 344,
+              "name": "CSS"
+            },
+            {
+              "bytes": 13150,
+              "files": 1,
+              "loc": 337,
+              "name": "Python"
+            },
+            {
+              "bytes": 990,
+              "files": 1,
+              "loc": 36,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1395,
+              "files": 5,
+              "loc": 32,
+              "name": "Other"
+            },
+            {
+              "bytes": 793,
+              "files": 2,
+              "loc": 28,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 9,
+            "bytes": 2644837,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 0,
+            "files": 34,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 1645590,
+            "loc": 3570,
+            "readme_bytes": 0,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-18T11:31:55Z",
+          "period_start_ts": 1792323115,
+          "sha": "58ede0c01750b9e7db63555589f4380a2e90c3dd",
+          "short": "58ede0c0",
+          "state": "2026-10-18T11:31:55Z",
+          "state_ts": 1792323115,
+          "tree_sha": "a0c07d90fb4ad7b256ef1a5f8d7911a8b5c81ed4"
+        }
+      ],
+      "label": "7d",
+      "seconds": 604800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 13,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 161132,
+              "files": 2,
+              "loc": 1867,
+              "name": "JSON"
+            },
+            {
+              "bytes": 31525,
+              "files": 10,
+              "loc": 481,
+              "name": "SVG"
+            },
+            {
+              "bytes": 13652,
+              "files": 2,
+              "loc": 445,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 5387,
+              "files": 1,
+              "loc": 344,
+              "name": "CSS"
+            },
+            {
+              "bytes": 13150,
+              "files": 1,
+              "loc": 337,
+              "name": "Python"
+            },
+            {
+              "bytes": 990,
+              "files": 1,
+              "loc": 36,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1395,
+              "files": 5,
+              "loc": 32,
+              "name": "Other"
+            },
+            {
+              "bytes": 793,
+              "files": 2,
+              "loc": 28,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 9,
+            "bytes": 2644837,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 0,
+            "files": 34,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 1645590,
+            "loc": 3570,
+            "readme_bytes": 0,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-04T17:46:51Z",
+          "period_start_ts": 1791136011,
+          "sha": "58ede0c01750b9e7db63555589f4380a2e90c3dd",
+          "short": "58ede0c0",
+          "state": "2026-10-18T11:31:55Z",
+          "state_ts": 1792323115,
+          "tree_sha": "a0c07d90fb4ad7b256ef1a5f8d7911a8b5c81ed4"
+        }
+      ],
+      "label": "30d",
+      "seconds": 2592000
+    },
+    {
+      "anchors": [
+        {
+          "commits": 13,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 161132,
+              "files": 2,
+              "loc": 1867,
+              "name": "JSON"
+            },
+            {
+              "bytes": 31525,
+              "files": 10,
+              "loc": 481,
+              "name": "SVG"
+            },
+            {
+              "bytes": 13652,
+              "files": 2,
+              "loc": 445,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 5387,
+              "files": 1,
+              "loc": 344,
+              "name": "CSS"
+            },
+            {
+              "bytes": 13150,
+              "files": 1,
+              "loc": 337,
+              "name": "Python"
+            },
+            {
+              "bytes": 990,
+              "files": 1,
+              "loc": 36,
+              "name": "HTML"
+            },
+            {
+              "bytes": 1395,
+              "files": 5,
+              "loc": 32,
+              "name": "Other"
+            },
+            {
+              "bytes": 793,
+              "files": 2,
+              "loc": 28,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 9,
+            "bytes": 2644837,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 0,
+            "files": 34,
+            "generated_files": 1,
+            "has_agents_md": false,
+            "largest_file_bytes": 1645590,
+            "loc": 3570,
+            "readme_bytes": 0,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-04T17:46:51Z",
+          "period_start_ts": 1791136011,
+          "sha": "58ede0c01750b9e7db63555589f4380a2e90c3dd",
+          "short": "58ede0c0",
+          "state": "2026-10-18T11:31:55Z",
+          "state_ts": 1792323115,
+          "tree_sha": "a0c07d90fb4ad7b256ef1a5f8d7911a8b5c81ed4"
+        }
+      ],
+      "label": "90d",
+      "seconds": 7776000
+    }
+  ],
+  "tool_version": "0.1.0"
+}

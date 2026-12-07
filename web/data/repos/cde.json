@@ -1,0 +1,2561 @@
+{
+  "commits": [
+    {
+      "additions": 201,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-11T09:59:33Z",
+      "message": "Initial commit",
+      "sha": "2432b155336eb2910406ea3e1614b8a15280e4b9",
+      "short": "2432b155",
+      "ts": 1789120773
+    },
+    {
+      "additions": 438,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-11T10:00:12Z",
+      "message": "Add architectural specification for CDE framework",
+      "sha": "ba48baa8e46f3a1a0ba4501a622edab00cb4de04",
+      "short": "ba48baa8",
+      "ts": 1789120812
+    },
+    {
+      "additions": 24,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-11T10:40:04Z",
+      "message": "Add preface and overview of CDE and QSBA",
+      "sha": "db43af7c302a1942783f00b272b02708eedf4845",
+      "short": "db43af7c",
+      "ts": 1789123204
+    },
+    {
+      "additions": 156,
+      "deletions": 43,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-11T10:50:58Z",
+      "message": "Fix wording in README and add mermaid diagrams",
+      "sha": "129fb0804a83b96d8ad4e458e7d048b9dccf4bd9",
+      "short": "129fb080",
+      "ts": 1789123858
+    },
+    {
+      "additions": 45,
+      "deletions": 29,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-11T10:56:16Z",
+      "message": "Refine language in README for clarity",
+      "sha": "815d22a9f8ebd3f98d3cd469d4d3b82770b16279",
+      "short": "815d22a9",
+      "ts": 1789124176
+    },
+    {
+      "additions": 4,
+      "deletions": 4,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-11T11:12:27Z",
+      "message": "README.md debug",
+      "sha": "3112747cc1c87435d05e63fc5ef562ae242d2f37",
+      "short": "3112747c",
+      "ts": 1789125147
+    },
+    {
+      "additions": 254,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-11T12:00:04Z",
+      "message": "Add dialogue 001: inadvertent EKC demonstration between domain author and frontier LLM",
+      "sha": "3a230c8937e223d840e44ccbc848675f626633be",
+      "short": "3a230c89",
+      "ts": 1789128004
+    },
+    {
+      "additions": 129,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-11T13:41:16Z",
+      "message": "docs: add Dialogue 002 — Collapse Pattern as second EKC artifact",
+      "sha": "f7397b928593822f38d1f90779b2aee800257de1",
+      "short": "f7397b92",
+      "ts": 1789134076
+    },
+    {
+      "additions": 921,
+      "deletions": 0,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-11T23:24:36Z",
+      "message": "pptx",
+      "sha": "cc741a0641214217cb26d28747263f2cdd1b6f55",
+      "short": "cc741a06",
+      "ts": 1789169076
+    },
+    {
+      "additions": 121,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T15:01:56Z",
+      "message": "comp is not gen",
+      "sha": "38b7dfde30f8d4f3ad8d400910b39a2f9b01be4e",
+      "short": "38b7dfde",
+      "ts": 1789225316
+    },
+    {
+      "additions": 176,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T15:12:36Z",
+      "message": "algebra setup",
+      "sha": "f96dd815aeaade021bd5f0b4d7fe7d99bb8fe1bb",
+      "short": "f96dd815",
+      "ts": 1789225956
+    },
+    {
+      "additions": 110,
+      "deletions": 918,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T15:13:01Z",
+      "message": "pptx - wip",
+      "sha": "19cb2a5e333e7c1772c521c486b00be664860371",
+      "short": "19cb2a5e",
+      "ts": 1789225981
+    },
+    {
+      "additions": 3,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T15:15:33Z",
+      "message": "the moon is not here",
+      "sha": "8f430ba00a42ea388675e9d142b98b85b206d2e6",
+      "short": "8f430ba0",
+      "ts": 1789226133
+    },
+    {
+      "additions": 6779,
+      "deletions": 1,
+      "files_changed": 47,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T16:27:57Z",
+      "message": "feat(algebra): implement Algebra EKC Workbench, PDF citation viewer, React Router navigation, and pdf_parse.md workflow specification",
+      "sha": "85e557b217bcbf1de90088cc2b44ca3fa721d20c",
+      "short": "85e557b2",
+      "ts": 1789230477
+    },
+    {
+      "additions": 57,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T16:41:53Z",
+      "message": "docs: add YODAYAT.md philosophy and sub-agent rules of engagement",
+      "sha": "e9b8f3d68520ae09374775c6661b338c891dd401",
+      "short": "e9b8f3d6",
+      "ts": 1789231313
+    },
+    {
+      "additions": 24,
+      "deletions": 6,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T16:43:39Z",
+      "message": "docs: add Section 5 YODAYAT Agent Bootstrap Protocol to YODAYAT.md",
+      "sha": "6475088d5981c12c0331ee46c301ff8c3530bae3",
+      "short": "6475088d",
+      "ts": 1789231419
+    },
+    {
+      "additions": 7,
+      "deletions": 6,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T16:44:22Z",
+      "message": "docs: bind all agents (parent and sub-agents alike) to YODAYAT protocol",
+      "sha": "178b123351ef5885e5028b81a638aaec847bffc8",
+      "short": "178b1233",
+      "ts": 1789231462
+    },
+    {
+      "additions": 749,
+      "deletions": 8,
+      "files_changed": 9,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T16:48:56Z",
+      "message": "feat(pipeline): implement Stage 1 PDF ingestion, single-page bursting, PyMuPDF layout extraction, and Alembic 002 schema",
+      "sha": "c7657998e0525d5adfd2ca55e08e73b4302d8103",
+      "short": "c7657998",
+      "ts": 1789231736
+    },
+    {
+      "additions": 78,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T16:55:04Z",
+      "message": "docs: add ingest_control.md specification for CLI reset and SPA UI ingestion controls",
+      "sha": "90a98a00c812fce58dabe1db6e97f34ab32a23bd",
+      "short": "90a98a00",
+      "ts": 1789232104
+    },
+    {
+      "additions": 12,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T16:56:51Z",
+      "message": "docs: record approved architectural decisions in ingest_control.md",
+      "sha": "b5b4c69002fee88a9ab817d76e8ad47198a9b5c9",
+      "short": "b5b4c690",
+      "ts": 1789232211
+    },
+    {
+      "additions": 910,
+      "deletions": 184,
+      "files_changed": 15,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T16:58:14Z",
+      "message": "feat(ingestion): implement Option A SPA UI progress dashboard and Option B CLI reset-db ingestion control",
+      "sha": "81ebd5bc5abcb39bf6c98fc718437dce3512f97a",
+      "short": "81ebd5bc",
+      "ts": 1789232294
+    },
+    {
+      "additions": 233,
+      "deletions": 205,
+      "files_changed": 5,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T17:00:31Z",
+      "message": "fix(frontend): handle section 404s and dynamic section routing gracefully",
+      "sha": "15ebfb7565506f5800b0828838b9d3fb9e11ee73",
+      "short": "15ebfb75",
+      "ts": 1789232431
+    },
+    {
+      "additions": 8,
+      "deletions": 4,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T18:47:23Z",
+      "message": "fix(frontend): auto-redirect stale section UUIDs to first valid section post database reset",
+      "sha": "5cb70ba70d8eec9b4e79e9b3e2b2580e4bfb96b8",
+      "short": "5cb70ba7",
+      "ts": 1789238843
+    },
+    {
+      "additions": 220,
+      "deletions": 201,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T18:51:25Z",
+      "message": "feat(dev): setup live Vite dev server launcher and FastAPI no-cache middleware",
+      "sha": "df006c8e35270b6dee6f7ae087640b7730f951cf",
+      "short": "df006c8e",
+      "ts": 1789239085
+    },
+    {
+      "additions": 5,
+      "deletions": 6,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T18:53:58Z",
+      "message": "fix(backend): remove 404 throw on section items route and make section IDs deterministic",
+      "sha": "64a583d1a2ec3ee946bf004f757e70ed4bd6a305",
+      "short": "64a583d1",
+      "ts": 1789239238
+    },
+    {
+      "additions": 300,
+      "deletions": 223,
+      "files_changed": 11,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T19:01:14Z",
+      "message": "feat(pdf-viewer): render parsed single-page burst artifacts bounded to ingested pages count",
+      "sha": "ec81b5fe17568bb421bdd85559c14f34769b2019",
+      "short": "ec81b5fe",
+      "ts": 1789239674
+    },
+    {
+      "additions": 8,
+      "deletions": 3,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-12T19:12:01Z",
+      "message": "fix(ui): apply natural numeric section sorting and clean chapter/section title labels",
+      "sha": "3223fc80831b4a4bf7b8baaeaaa4276daa4b1e37",
+      "short": "3223fc80",
+      "ts": 1789240321
+    },
+    {
+      "additions": 2,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-14T18:15:10Z",
+      "message": "docs: add epistemic failure stress test",
+      "sha": "7d0c073c13ed77004fce83c0b1140b7528309a08",
+      "short": "7d0c073c",
+      "ts": 1789409710
+    },
+    {
+      "additions": 659,
+      "deletions": 0,
+      "files_changed": 4,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-14T20:06:32Z",
+      "message": "examples",
+      "sha": "d7c3c7abaf3b736a34892a8c10da3f57d235bbad",
+      "short": "d7c3c7ab",
+      "ts": 1789416392
+    },
+    {
+      "additions": 50,
+      "deletions": 50,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-14T20:11:12Z",
+      "message": "debug github math notation syntax",
+      "sha": "b0269ce875d4bc3395a094d459d243da7e9debdc",
+      "short": "b0269ce8",
+      "ts": 1789416672
+    },
+    {
+      "additions": 14,
+      "deletions": 14,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-14T20:13:29Z",
+      "message": "docs: fix GitHub math rendering",
+      "sha": "72677152c54d9258949c206da516c5dc9f317b35",
+      "short": "72677152",
+      "ts": 1789416809
+    },
+    {
+      "additions": 50,
+      "deletions": 50,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-14T20:14:25Z",
+      "message": "docs: render arithmetic math on GitHub",
+      "sha": "3e0b48597417c497b17525b8a1d4038a3783a167",
+      "short": "3e0b4859",
+      "ts": 1789416865
+    },
+    {
+      "additions": 314,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-14T23:22:50Z",
+      "message": "steward reflections of cde",
+      "sha": "5b64bc922a71d517c63056fca9e3595c04cf30fa",
+      "short": "5b64bc92",
+      "ts": 1789428170
+    },
+    {
+      "additions": 440,
+      "deletions": 279,
+      "files_changed": 14,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-09-20T18:01:47Z",
+      "message": "debug",
+      "sha": "39cea66d383e4fc966791aa59650d374ce7be2a7",
+      "short": "39cea66d",
+      "ts": 1789927307
+    },
+    {
+      "additions": 0,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-18T11:25:16Z",
+      "message": "Add teal/blue AI/ML LV favicon.ico",
+      "sha": "722b71f0a614b7720b206869526c8dde5f4a9490",
+      "short": "722b71f0",
+      "ts": 1792322716
+    }
+  ],
+  "export_schema": 3,
+  "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
+  "horizon": "2026-12-06T23:59:59Z",
+  "horizon_ts": 1796601599,
+  "referenced_by": [
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-11-04T06:31:36Z",
+      "first_seen_ts": 1793773896,
+      "from_slug": "wasm-fb-livive-net",
+      "from_url": "github.com/jpeckenpaugh/wasm-fb-livive-net",
+      "last_seen": "2026-11-30T13:52:48Z",
+      "last_seen_ts": 1796046768,
+      "occurrences": 2,
+      "open": true,
+      "path": "web/web/livive.net/index.html",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-11-04T06:31:36Z",
+      "first_seen_ts": 1793773896,
+      "from_slug": "wasm-fb-livive-net",
+      "from_url": "github.com/jpeckenpaugh/wasm-fb-livive-net",
+      "last_seen": "2026-11-30T13:52:48Z",
+      "last_seen_ts": 1796046768,
+      "occurrences": 2,
+      "open": true,
+      "path": "web/web/livive.net/rendered.html",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "first_seen": "2026-10-21T05:28:13Z",
+      "first_seen_ts": 1792560493,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 3,
+      "open": true,
+      "path": "projects.json",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-11-10T00:37:21Z",
+      "first_seen_ts": 1794271041,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 2,
+      "open": true,
+      "path": "p/cde/index.html",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-10-21T05:28:13Z",
+      "first_seen_ts": 1792560493,
+      "from_slug": "www-livive-net",
+      "from_url": "github.com/jpeckenpaugh/www-livive-net",
+      "last_seen": "2026-12-03T05:32:16Z",
+      "last_seen_ts": 1796275936,
+      "occurrences": 3,
+      "open": true,
+      "path": "index.html",
+      "type": "mention"
+    }
+  ],
+  "references": [],
+  "repo": {
+    "created": "2026-09-11T09:59:33Z",
+    "created_ts": 1789120773,
+    "host": "github.com",
+    "is_fork": false,
+    "name": "cde",
+    "owner": "jpeckenpaugh",
+    "slug": "cde",
+    "url": "github.com/jpeckenpaugh/cde"
+  },
+  "resolutions": [
+    {
+      "anchors": [
+        {
+          "commits": 7,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 62838,
+              "files": 2,
+              "loc": 845,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 11357,
+              "files": 1,
+              "loc": 201,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 74195,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 0,
+            "docs_bytes": 62838,
+            "files": 3,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 39185,
+            "loc": 1046,
+            "readme_bytes": 39185,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-11T13:41:16Z",
+          "period_end_ts": 1789134076,
+          "period_start": "2026-09-11T09:59:33Z",
+          "period_start_ts": 1789120773,
+          "sha": "3a230c8937e223d840e44ccbc848675f626633be",
+          "short": "3a230c89",
+          "state": "2026-09-11T12:00:04Z",
+          "state_ts": 1789128004,
+          "tree_sha": "03ef72584ba8472b5e30072fadfb27c945b6df22"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 70859,
+              "files": 3,
+              "loc": 974,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 11357,
+              "files": 1,
+              "loc": 201,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 82216,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 0,
+            "docs_bytes": 70859,
+            "files": 4,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 39185,
+            "loc": 1175,
+            "readme_bytes": 39185,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-11T23:24:36Z",
+          "period_end_ts": 1789169076,
+          "period_start": "2026-09-11T13:41:16Z",
+          "period_start_ts": 1789134076,
+          "sha": "f7397b928593822f38d1f90779b2aee800257de1",
+          "short": "f7397b92",
+          "state": "2026-09-11T13:41:16Z",
+          "state_ts": 1789134076,
+          "tree_sha": "91148a2f11e82b2464afe4b99fa3d87147995e4b"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 70859,
+              "files": 3,
+              "loc": 974,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 49352,
+              "files": 1,
+              "loc": 919,
+              "name": "Python"
+            },
+            {
+              "bytes": 11364,
+              "files": 2,
+              "loc": 202,
+              "name": "Other"
+            },
+            {
+              "bytes": 12,
+              "files": 1,
+              "loc": 1,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 1,
+            "bytes": 234538,
+            "ci_workflows": 0,
+            "dir_depth_max": 1,
+            "direct_deps": 0,
+            "docs_bytes": 70871,
+            "files": 8,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 102951,
+            "loc": 2096,
+            "readme_bytes": 39185,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-12T15:15:33Z",
+          "period_end_ts": 1789226133,
+          "period_start": "2026-09-11T23:24:36Z",
+          "period_start_ts": 1789169076,
+          "sha": "cc741a0641214217cb26d28747263f2cdd1b6f55",
+          "short": "cc741a06",
+          "state": "2026-09-11T23:24:36Z",
+          "state_ts": 1789169076,
+          "tree_sha": "a371cdf900c13b3e11f15209ec0f229191abc111"
+        },
+        {
+          "commits": 4,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 86407,
+              "files": 6,
+              "loc": 1274,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 11410,
+              "files": 2,
+              "loc": 205,
+              "name": "Other"
+            },
+            {
+              "bytes": 14241,
+              "files": 1,
+              "loc": 82,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 853,
+              "files": 1,
+              "loc": 26,
+              "name": "Python"
+            },
+            {
+              "bytes": 12,
+              "files": 1,
+              "loc": 1,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 4,
+            "bytes": 57028848,
+            "ci_workflows": 0,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 86419,
+            "files": 15,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 1588,
+            "readme_bytes": 39185,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-12T17:00:31Z",
+          "period_end_ts": 1789232431,
+          "period_start": "2026-09-12T15:15:33Z",
+          "period_start_ts": 1789226133,
+          "sha": "8f430ba00a42ea388675e9d142b98b85b206d2e6",
+          "short": "8f430ba0",
+          "state": "2026-09-12T15:15:33Z",
+          "state_ts": 1789226133,
+          "tree_sha": "2080bda26671b29743f519cada725f08a7ab40c4"
+        },
+        {
+          "commits": 9,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 84931,
+              "files": 19,
+              "loc": 2270,
+              "name": "Python"
+            },
+            {
+              "bytes": 81148,
+              "files": 15,
+              "loc": 2059,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 109369,
+              "files": 9,
+              "loc": 1670,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 253874,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 2014,
+              "files": 2,
+              "loc": 74,
+              "name": "Shell"
+            },
+            {
+              "bytes": 932,
+              "files": 2,
+              "loc": 27,
+              "name": "HTML"
+            },
+            {
+              "bytes": 22593,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 4,
+            "bytes": 57591457,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 109519,
+            "files": 67,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 10027,
+            "readme_bytes": 39185,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-12T19:12:01Z",
+          "period_end_ts": 1789240321,
+          "period_start": "2026-09-12T17:00:31Z",
+          "period_start_ts": 1789232431,
+          "sha": "15ebfb7565506f5800b0828838b9d3fb9e11ee73",
+          "short": "15ebfb75",
+          "state": "2026-09-12T17:00:31Z",
+          "state_ts": 1789232431,
+          "tree_sha": "cd0008e7206c12e1ebc9a50aa7d09420da567e02"
+        },
+        {
+          "commits": 5,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 86870,
+              "files": 19,
+              "loc": 2324,
+              "name": "Python"
+            },
+            {
+              "bytes": 82930,
+              "files": 15,
+              "loc": 2098,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 109369,
+              "files": 9,
+              "loc": 1670,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 254640,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 932,
+              "files": 2,
+              "loc": 27,
+              "name": "HTML"
+            },
+            {
+              "bytes": 22618,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 6,
+            "bytes": 61790296,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 109519,
+            "files": 69,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 10131,
+            "readme_bytes": 39185,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-14T18:15:10Z",
+          "period_end_ts": 1789409710,
+          "period_start": "2026-09-12T19:12:01Z",
+          "period_start_ts": 1789240321,
+          "sha": "3223fc80831b4a4bf7b8baaeaaa4276daa4b1e37",
+          "short": "3223fc80",
+          "state": "2026-09-12T19:12:01Z",
+          "state_ts": 1789240321,
+          "tree_sha": "04bd2b782b69774c9e46c8aeb31bc87ba756e416"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 86870,
+              "files": 19,
+              "loc": 2324,
+              "name": "Python"
+            },
+            {
+              "bytes": 82930,
+              "files": 15,
+              "loc": 2098,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 109811,
+              "files": 9,
+              "loc": 1672,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 254640,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 932,
+              "files": 2,
+              "loc": 27,
+              "name": "HTML"
+            },
+            {
+              "bytes": 22618,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 7,
+            "bytes": 63598617,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 1917840,
+            "files": 70,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 10133,
+            "readme_bytes": 39627,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-14T20:14:25Z",
+          "period_end_ts": 1789416865,
+          "period_start": "2026-09-14T18:15:10Z",
+          "period_start_ts": 1789409710,
+          "sha": "7d0c073c13ed77004fce83c0b1140b7528309a08",
+          "short": "7d0c073c",
+          "state": "2026-09-14T18:15:10Z",
+          "state_ts": 1789409710,
+          "tree_sha": "7895d904b2756d033a95aa1967f5721c5356a7e9"
+        },
+        {
+          "commits": 4,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 86870,
+              "files": 19,
+              "loc": 2324,
+              "name": "Python"
+            },
+            {
+              "bytes": 120270,
+              "files": 11,
+              "loc": 2112,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 82930,
+              "files": 15,
+              "loc": 2098,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 254640,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 7521,
+              "files": 3,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 22618,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 8,
+            "bytes": 63825211,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 2144434,
+            "files": 74,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 10792,
+            "readme_bytes": 39627,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-14T23:22:50Z",
+          "period_end_ts": 1789428170,
+          "period_start": "2026-09-14T20:14:25Z",
+          "period_start_ts": 1789416865,
+          "sha": "3e0b48597417c497b17525b8a1d4038a3783a167",
+          "short": "3e0b4859",
+          "state": "2026-09-14T20:14:25Z",
+          "state_ts": 1789416865,
+          "tree_sha": "bf696dc356f07fcb13e6636fdb4ae5934b5dc990"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 162189,
+              "files": 12,
+              "loc": 2426,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 86870,
+              "files": 19,
+              "loc": 2324,
+              "name": "Python"
+            },
+            {
+              "bytes": 82930,
+              "files": 15,
+              "loc": 2098,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 254640,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 7521,
+              "files": 3,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 22618,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 8,
+            "bytes": 63867130,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 2186353,
+            "files": 75,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 11106,
+            "readme_bytes": 39627,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-20T18:01:47Z",
+          "period_end_ts": 1789927307,
+          "period_start": "2026-09-14T23:22:50Z",
+          "period_start_ts": 1789428170,
+          "sha": "5b64bc922a71d517c63056fca9e3595c04cf30fa",
+          "short": "5b64bc92",
+          "state": "2026-09-14T23:22:50Z",
+          "state_ts": 1789428170,
+          "tree_sha": "908a0c6830b89f7efb775928c2a5dd9c1bd93af4"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 162189,
+              "files": 12,
+              "loc": 2426,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 89575,
+              "files": 19,
+              "loc": 2385,
+              "name": "Python"
+            },
+            {
+              "bytes": 87988,
+              "files": 15,
+              "loc": 2198,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 257737,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 7521,
+              "files": 3,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 22735,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 8,
+            "bytes": 63964627,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 2186353,
+            "files": 75,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 11267,
+            "readme_bytes": 39627,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:25:16Z",
+          "period_end_ts": 1792322716,
+          "period_start": "2026-09-20T18:01:47Z",
+          "period_start_ts": 1789927307,
+          "sha": "39cea66d383e4fc966791aa59650d374ce7be2a7",
+          "short": "39cea66d",
+          "state": "2026-09-20T18:01:47Z",
+          "state_ts": 1789927307,
+          "tree_sha": "54a0818cd841ae961f9d432b0def240440997f39"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 162189,
+              "files": 12,
+              "loc": 2426,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 89575,
+              "files": 19,
+              "loc": 2385,
+              "name": "Python"
+            },
+            {
+              "bytes": 87988,
+              "files": 15,
+              "loc": 2198,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 257737,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 7521,
+              "files": 3,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 22735,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 9,
+            "bytes": 63972285,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 2186353,
+            "files": 76,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 11267,
+            "readme_bytes": 39627,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-18T11:25:16Z",
+          "period_start_ts": 1792322716,
+          "sha": "722b71f0a614b7720b206869526c8dde5f4a9490",
+          "short": "722b71f0",
+          "state": "2026-10-18T11:25:16Z",
+          "state_ts": 1792322716,
+          "tree_sha": "f832e100dc829f3af7e7afb5488823649d2c6f6d"
+        }
+      ],
+      "label": "1h",
+      "seconds": 3600
+    },
+    {
+      "anchors": [
+        {
+          "commits": 27,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 86870,
+              "files": 19,
+              "loc": 2324,
+              "name": "Python"
+            },
+            {
+              "bytes": 82930,
+              "files": 15,
+              "loc": 2098,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 109369,
+              "files": 9,
+              "loc": 1670,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 254640,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 932,
+              "files": 2,
+              "loc": 27,
+              "name": "HTML"
+            },
+            {
+              "bytes": 22618,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 6,
+            "bytes": 61790296,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 109519,
+            "files": 69,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 10131,
+            "readme_bytes": 39185,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-14T23:22:50Z",
+          "period_end_ts": 1789428170,
+          "period_start": "2026-09-11T09:59:33Z",
+          "period_start_ts": 1789120773,
+          "sha": "3223fc80831b4a4bf7b8baaeaaa4276daa4b1e37",
+          "short": "3223fc80",
+          "state": "2026-09-12T19:12:01Z",
+          "state_ts": 1789240321,
+          "tree_sha": "04bd2b782b69774c9e46c8aeb31bc87ba756e416"
+        },
+        {
+          "commits": 6,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 162189,
+              "files": 12,
+              "loc": 2426,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 86870,
+              "files": 19,
+              "loc": 2324,
+              "name": "Python"
+            },
+            {
+              "bytes": 82930,
+              "files": 15,
+              "loc": 2098,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 254640,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 7521,
+              "files": 3,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 22618,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 8,
+            "bytes": 63867130,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 2186353,
+            "files": 75,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 11106,
+            "readme_bytes": 39627,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-20T18:01:47Z",
+          "period_end_ts": 1789927307,
+          "period_start": "2026-09-14T23:22:50Z",
+          "period_start_ts": 1789428170,
+          "sha": "5b64bc922a71d517c63056fca9e3595c04cf30fa",
+          "short": "5b64bc92",
+          "state": "2026-09-14T23:22:50Z",
+          "state_ts": 1789428170,
+          "tree_sha": "908a0c6830b89f7efb775928c2a5dd9c1bd93af4"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 162189,
+              "files": 12,
+              "loc": 2426,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 89575,
+              "files": 19,
+              "loc": 2385,
+              "name": "Python"
+            },
+            {
+              "bytes": 87988,
+              "files": 15,
+              "loc": 2198,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 257737,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 7521,
+              "files": 3,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 22735,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 8,
+            "bytes": 63964627,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 2186353,
+            "files": 75,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 11267,
+            "readme_bytes": 39627,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:25:16Z",
+          "period_end_ts": 1792322716,
+          "period_start": "2026-09-20T18:01:47Z",
+          "period_start_ts": 1789927307,
+          "sha": "39cea66d383e4fc966791aa59650d374ce7be2a7",
+          "short": "39cea66d",
+          "state": "2026-09-20T18:01:47Z",
+          "state_ts": 1789927307,
+          "tree_sha": "54a0818cd841ae961f9d432b0def240440997f39"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 162189,
+              "files": 12,
+              "loc": 2426,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 89575,
+              "files": 19,
+              "loc": 2385,
+              "name": "Python"
+            },
+            {
+              "bytes": 87988,
+              "files": 15,
+              "loc": 2198,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 257737,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 7521,
+              "files": 3,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 22735,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 9,
+            "bytes": 63972285,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 2186353,
+            "files": 76,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 11267,
+            "readme_bytes": 39627,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-18T11:25:16Z",
+          "period_start_ts": 1792322716,
+          "sha": "722b71f0a614b7720b206869526c8dde5f4a9490",
+          "short": "722b71f0",
+          "state": "2026-10-18T11:25:16Z",
+          "state_ts": 1792322716,
+          "tree_sha": "f832e100dc829f3af7e7afb5488823649d2c6f6d"
+        }
+      ],
+      "label": "1d",
+      "seconds": 86400
+    },
+    {
+      "anchors": [
+        {
+          "commits": 33,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 162189,
+              "files": 12,
+              "loc": 2426,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 86870,
+              "files": 19,
+              "loc": 2324,
+              "name": "Python"
+            },
+            {
+              "bytes": 82930,
+              "files": 15,
+              "loc": 2098,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 254640,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 7521,
+              "files": 3,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 22618,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 8,
+            "bytes": 63867130,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 2186353,
+            "files": 75,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 11106,
+            "readme_bytes": 39627,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-09-20T18:01:47Z",
+          "period_end_ts": 1789927307,
+          "period_start": "2026-09-11T09:59:33Z",
+          "period_start_ts": 1789120773,
+          "sha": "5b64bc922a71d517c63056fca9e3595c04cf30fa",
+          "short": "5b64bc92",
+          "state": "2026-09-14T23:22:50Z",
+          "state_ts": 1789428170,
+          "tree_sha": "908a0c6830b89f7efb775928c2a5dd9c1bd93af4"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 162189,
+              "files": 12,
+              "loc": 2426,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 89575,
+              "files": 19,
+              "loc": 2385,
+              "name": "Python"
+            },
+            {
+              "bytes": 87988,
+              "files": 15,
+              "loc": 2198,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 257737,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 7521,
+              "files": 3,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 22735,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 8,
+            "bytes": 63964627,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 2186353,
+            "files": 75,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 11267,
+            "readme_bytes": 39627,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:25:16Z",
+          "period_end_ts": 1792322716,
+          "period_start": "2026-09-20T18:01:47Z",
+          "period_start_ts": 1789927307,
+          "sha": "39cea66d383e4fc966791aa59650d374ce7be2a7",
+          "short": "39cea66d",
+          "state": "2026-09-20T18:01:47Z",
+          "state_ts": 1789927307,
+          "tree_sha": "54a0818cd841ae961f9d432b0def240440997f39"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 162189,
+              "files": 12,
+              "loc": 2426,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 89575,
+              "files": 19,
+              "loc": 2385,
+              "name": "Python"
+            },
+            {
+              "bytes": 87988,
+              "files": 15,
+              "loc": 2198,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 257737,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 7521,
+              "files": 3,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 22735,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 9,
+            "bytes": 63972285,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 2186353,
+            "files": 76,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 11267,
+            "readme_bytes": 39627,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-18T11:25:16Z",
+          "period_start_ts": 1792322716,
+          "sha": "722b71f0a614b7720b206869526c8dde5f4a9490",
+          "short": "722b71f0",
+          "state": "2026-10-18T11:25:16Z",
+          "state_ts": 1792322716,
+          "tree_sha": "f832e100dc829f3af7e7afb5488823649d2c6f6d"
+        }
+      ],
+      "label": "2d",
+      "seconds": 172800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 34,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 162189,
+              "files": 12,
+              "loc": 2426,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 89575,
+              "files": 19,
+              "loc": 2385,
+              "name": "Python"
+            },
+            {
+              "bytes": 87988,
+              "files": 15,
+              "loc": 2198,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 257737,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 7521,
+              "files": 3,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 22735,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 8,
+            "bytes": 63964627,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 2186353,
+            "files": 75,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 11267,
+            "readme_bytes": 39627,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-10-18T11:25:16Z",
+          "period_end_ts": 1792322716,
+          "period_start": "2026-09-11T09:59:33Z",
+          "period_start_ts": 1789120773,
+          "sha": "39cea66d383e4fc966791aa59650d374ce7be2a7",
+          "short": "39cea66d",
+          "state": "2026-09-20T18:01:47Z",
+          "state_ts": 1789927307,
+          "tree_sha": "54a0818cd841ae961f9d432b0def240440997f39"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 162189,
+              "files": 12,
+              "loc": 2426,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 89575,
+              "files": 19,
+              "loc": 2385,
+              "name": "Python"
+            },
+            {
+              "bytes": 87988,
+              "files": 15,
+              "loc": 2198,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 257737,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 7521,
+              "files": 3,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 22735,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 9,
+            "bytes": 63972285,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 2186353,
+            "files": 76,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 11267,
+            "readme_bytes": 39627,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-18T11:25:16Z",
+          "period_start_ts": 1792322716,
+          "sha": "722b71f0a614b7720b206869526c8dde5f4a9490",
+          "short": "722b71f0",
+          "state": "2026-10-18T11:25:16Z",
+          "state_ts": 1792322716,
+          "tree_sha": "f832e100dc829f3af7e7afb5488823649d2c6f6d"
+        }
+      ],
+      "label": "7d",
+      "seconds": 604800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 35,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 162189,
+              "files": 12,
+              "loc": 2426,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 89575,
+              "files": 19,
+              "loc": 2385,
+              "name": "Python"
+            },
+            {
+              "bytes": 87988,
+              "files": 15,
+              "loc": 2198,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 257737,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 7521,
+              "files": 3,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 22735,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 9,
+            "bytes": 63972285,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 2186353,
+            "files": 76,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 11267,
+            "readme_bytes": 39627,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-09-11T09:59:33Z",
+          "period_start_ts": 1789120773,
+          "sha": "722b71f0a614b7720b206869526c8dde5f4a9490",
+          "short": "722b71f0",
+          "state": "2026-10-18T11:25:16Z",
+          "state_ts": 1792322716,
+          "tree_sha": "f832e100dc829f3af7e7afb5488823649d2c6f6d"
+        }
+      ],
+      "label": "30d",
+      "seconds": 2592000
+    },
+    {
+      "anchors": [
+        {
+          "commits": 35,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 108193,
+              "files": 4,
+              "loc": 3326,
+              "name": "JSON"
+            },
+            {
+              "bytes": 162189,
+              "files": 12,
+              "loc": 2426,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 89575,
+              "files": 19,
+              "loc": 2385,
+              "name": "Python"
+            },
+            {
+              "bytes": 87988,
+              "files": 15,
+              "loc": 2198,
+              "name": "TypeScript"
+            },
+            {
+              "bytes": 257737,
+              "files": 5,
+              "loc": 317,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 12328,
+              "files": 3,
+              "loc": 264,
+              "name": "Other"
+            },
+            {
+              "bytes": 7521,
+              "files": 3,
+              "loc": 246,
+              "name": "HTML"
+            },
+            {
+              "bytes": 2341,
+              "files": 2,
+              "loc": 85,
+              "name": "Shell"
+            },
+            {
+              "bytes": 22735,
+              "files": 2,
+              "loc": 11,
+              "name": "CSS"
+            },
+            {
+              "bytes": 150,
+              "files": 2,
+              "loc": 9,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 9,
+            "bytes": 63972285,
+            "ci_workflows": 0,
+            "dir_depth_max": 7,
+            "direct_deps": 0,
+            "docs_bytes": 2186353,
+            "files": 76,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 56728705,
+            "loc": 11267,
+            "readme_bytes": 39627,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 3,
+              "loc": 351
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-09-11T09:59:33Z",
+          "period_start_ts": 1789120773,
+          "sha": "722b71f0a614b7720b206869526c8dde5f4a9490",
+          "short": "722b71f0",
+          "state": "2026-10-18T11:25:16Z",
+          "state_ts": 1792322716,
+          "tree_sha": "f832e100dc829f3af7e7afb5488823649d2c6f6d"
+        }
+      ],
+      "label": "90d",
+      "seconds": 7776000
+    }
+  ],
+  "tool_version": "0.1.0"
+}

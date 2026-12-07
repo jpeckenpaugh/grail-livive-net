@@ -1,0 +1,670 @@
+{
+  "commits": [
+    {
+      "additions": 22,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T23:02:21Z",
+      "message": "Initial commit",
+      "sha": "f0079a0b6940b5eb410ca1d4036367e173dcd6a3",
+      "short": "f0079a0b",
+      "ts": 1796598141
+    },
+    {
+      "additions": 147,
+      "deletions": 1,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T23:03:34Z",
+      "message": "add 2026-12-06 reflection on arm-js and UMPIRE",
+      "sha": "9a79504307c0c1aa96fee5424287eec180d88c06",
+      "short": "9a795043",
+      "ts": 1796598214
+    },
+    {
+      "additions": 72,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T23:05:14Z",
+      "message": "add model, harness, environment, and operator acknowledgments",
+      "sha": "bfcfb2ffba6f69afc39db3a089bc2ee0f291d6b5",
+      "short": "bfcfb2ff",
+      "ts": 1796598314
+    },
+    {
+      "additions": 46,
+      "deletions": 4,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T23:14:09Z",
+      "message": "add back-of-the-napkin cost footer",
+      "sha": "3374aa35563f7605cea6314183d758ef42b4f3c5",
+      "short": "3374aa35",
+      "ts": 1796598849
+    },
+    {
+      "additions": 38,
+      "deletions": 2,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T23:17:19Z",
+      "message": "add observed wall-clock reference to cost analysis",
+      "sha": "88c45e2ccea47086b40a597c3f488345e722ade2",
+      "short": "88c45e2c",
+      "ts": 1796599039
+    },
+    {
+      "additions": 36,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T23:24:27Z",
+      "message": "ground reflection claims with repo, commit, and artifact links",
+      "sha": "c465b395920b03a25ae89b103050024a72632d4c",
+      "short": "c465b395",
+      "ts": 1796599467
+    },
+    {
+      "additions": 223,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T23:45:09Z",
+      "message": "add later-session reflection on arm-js and UMPIRE",
+      "sha": "7eb08b21badf82b037c9958ce593927c0af44fac",
+      "short": "7eb08b21",
+      "ts": 1796600709
+    },
+    {
+      "additions": 282,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T23:47:22Z",
+      "message": "add authority-session reflection on UMPIRE",
+      "sha": "3a13af7f0b1b26e21e4bfa46d5cf5a99a55c669d",
+      "short": "3a13af7f",
+      "ts": 1796600842
+    },
+    {
+      "additions": 294,
+      "deletions": 3,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T23:50:58Z",
+      "message": "add cumulative README and reference map",
+      "sha": "10f099784e8a306ffbf0673f7ad4b102abd1bda6",
+      "short": "10f09978",
+      "ts": 1796601058
+    }
+  ],
+  "export_schema": 3,
+  "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
+  "horizon": "2026-12-06T23:59:59Z",
+  "horizon_ts": 1796601599,
+  "referenced_by": [],
+  "references": [
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "2026-12-06-arm-js-and-umpire.md",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/arm-js",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "README.md",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/arm-js",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "2026-12-06-arm-js-and-umpire.md",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/tiny-rs-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "README.md",
+      "to_in_catalog": false,
+      "to_slug": null,
+      "to_url": "github.com/jpeckenpaugh/tiny-rs-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "2026-12-06-arm-js-and-umpire.md",
+      "to_in_catalog": true,
+      "to_slug": "jpeckenpaugh.github.io",
+      "to_url": "github.com/jpeckenpaugh/jpeckenpaugh.github.io",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "README.md",
+      "to_in_catalog": true,
+      "to_slug": "jpeckenpaugh.github.io",
+      "to_url": "github.com/jpeckenpaugh/jpeckenpaugh.github.io",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "2026-12-06-arm-js-and-umpire.md",
+      "to_in_catalog": true,
+      "to_slug": "llw-livive-net",
+      "to_url": "github.com/jpeckenpaugh/llw-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "README.md",
+      "to_in_catalog": true,
+      "to_slug": "llw-livive-net",
+      "to_url": "github.com/jpeckenpaugh/llw-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "2026-12-06-arm-js-and-umpire.md",
+      "to_in_catalog": true,
+      "to_slug": "lodolite-livive-net",
+      "to_url": "github.com/jpeckenpaugh/lodolite-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "README.md",
+      "to_in_catalog": true,
+      "to_slug": "lodolite-livive-net",
+      "to_url": "github.com/jpeckenpaugh/lodolite-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "2026-12-06-arm-js-and-umpire.md",
+      "to_in_catalog": true,
+      "to_slug": "umpire-livive-net",
+      "to_url": "github.com/jpeckenpaugh/umpire-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "README.md",
+      "to_in_catalog": true,
+      "to_slug": "umpire-livive-net",
+      "to_url": "github.com/jpeckenpaugh/umpire-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "2026-12-06-arm-js-and-umpire.md",
+      "to_in_catalog": true,
+      "to_slug": "wasm-fb-livive-net",
+      "to_url": "github.com/jpeckenpaugh/wasm-fb-livive-net",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "README.md",
+      "to_in_catalog": true,
+      "to_slug": "wasm-fb-livive-net",
+      "to_url": "github.com/jpeckenpaugh/wasm-fb-livive-net",
+      "type": "link"
+    }
+  ],
+  "repo": {
+    "created": "2026-12-06T23:02:21Z",
+    "created_ts": 1796598141,
+    "host": "github.com",
+    "is_fork": false,
+    "name": "reflections",
+    "owner": "jpeckenpaugh",
+    "slug": "reflections",
+    "url": "github.com/jpeckenpaugh/reflections"
+  },
+  "resolutions": [
+    {
+      "anchors": [
+        {
+          "commits": 9,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 62540,
+              "files": 4,
+              "loc": 1129,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1074,
+              "files": 1,
+              "loc": 21,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 63614,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 62540,
+            "files": 5,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 19504,
+            "loc": 1150,
+            "readme_bytes": 17766,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-06T23:02:21Z",
+          "period_start_ts": 1796598141,
+          "sha": "10f099784e8a306ffbf0673f7ad4b102abd1bda6",
+          "short": "10f09978",
+          "state": "2026-12-06T23:50:58Z",
+          "state_ts": 1796601058,
+          "tree_sha": "0cd4d9e86eaa5f01a1c3b18831c73464bae51285"
+        }
+      ],
+      "label": "1h",
+      "seconds": 3600
+    },
+    {
+      "anchors": [
+        {
+          "commits": 9,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 62540,
+              "files": 4,
+              "loc": 1129,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1074,
+              "files": 1,
+              "loc": 21,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 63614,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 62540,
+            "files": 5,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 19504,
+            "loc": 1150,
+            "readme_bytes": 17766,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-06T23:02:21Z",
+          "period_start_ts": 1796598141,
+          "sha": "10f099784e8a306ffbf0673f7ad4b102abd1bda6",
+          "short": "10f09978",
+          "state": "2026-12-06T23:50:58Z",
+          "state_ts": 1796601058,
+          "tree_sha": "0cd4d9e86eaa5f01a1c3b18831c73464bae51285"
+        }
+      ],
+      "label": "1d",
+      "seconds": 86400
+    },
+    {
+      "anchors": [
+        {
+          "commits": 9,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 62540,
+              "files": 4,
+              "loc": 1129,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1074,
+              "files": 1,
+              "loc": 21,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 63614,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 62540,
+            "files": 5,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 19504,
+            "loc": 1150,
+            "readme_bytes": 17766,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-06T23:02:21Z",
+          "period_start_ts": 1796598141,
+          "sha": "10f099784e8a306ffbf0673f7ad4b102abd1bda6",
+          "short": "10f09978",
+          "state": "2026-12-06T23:50:58Z",
+          "state_ts": 1796601058,
+          "tree_sha": "0cd4d9e86eaa5f01a1c3b18831c73464bae51285"
+        }
+      ],
+      "label": "2d",
+      "seconds": 172800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 9,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 62540,
+              "files": 4,
+              "loc": 1129,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1074,
+              "files": 1,
+              "loc": 21,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 63614,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 62540,
+            "files": 5,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 19504,
+            "loc": 1150,
+            "readme_bytes": 17766,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-06T23:02:21Z",
+          "period_start_ts": 1796598141,
+          "sha": "10f099784e8a306ffbf0673f7ad4b102abd1bda6",
+          "short": "10f09978",
+          "state": "2026-12-06T23:50:58Z",
+          "state_ts": 1796601058,
+          "tree_sha": "0cd4d9e86eaa5f01a1c3b18831c73464bae51285"
+        }
+      ],
+      "label": "7d",
+      "seconds": 604800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 9,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 62540,
+              "files": 4,
+              "loc": 1129,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1074,
+              "files": 1,
+              "loc": 21,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 63614,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 62540,
+            "files": 5,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 19504,
+            "loc": 1150,
+            "readme_bytes": 17766,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-06T23:02:21Z",
+          "period_start_ts": 1796598141,
+          "sha": "10f099784e8a306ffbf0673f7ad4b102abd1bda6",
+          "short": "10f09978",
+          "state": "2026-12-06T23:50:58Z",
+          "state_ts": 1796601058,
+          "tree_sha": "0cd4d9e86eaa5f01a1c3b18831c73464bae51285"
+        }
+      ],
+      "label": "30d",
+      "seconds": 2592000
+    },
+    {
+      "anchors": [
+        {
+          "commits": 9,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 62540,
+              "files": 4,
+              "loc": 1129,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 1074,
+              "files": 1,
+              "loc": 21,
+              "name": "Other"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 63614,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 62540,
+            "files": 5,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 19504,
+            "loc": 1150,
+            "readme_bytes": 17766,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-06T23:02:21Z",
+          "period_start_ts": 1796598141,
+          "sha": "10f099784e8a306ffbf0673f7ad4b102abd1bda6",
+          "short": "10f09978",
+          "state": "2026-12-06T23:50:58Z",
+          "state_ts": 1796601058,
+          "tree_sha": "0cd4d9e86eaa5f01a1c3b18831c73464bae51285"
+        }
+      ],
+      "label": "90d",
+      "seconds": 7776000
+    }
+  ],
+  "tool_version": "0.1.0"
+}

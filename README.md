@@ -7,35 +7,26 @@ resolutions. SQLite-backed, Python standard library only.
 
 Live client: <https://grail.livive.net/>
 
-## What v0.0.5 is
+## What v0.1.0 is
 
-v0.0.5 makes the ecosystem graph **temporal**. The v0.0.4 cohort in
-[`cohorts/ecosystem-2026-12-06.txt`](cohorts/ecosystem-2026-12-06.txt) is indexed at
-six resolutions as before, but cross-repo references are now extracted at **every 7d
-anchor**, not just the horizon state. Each edge becomes a span over the anchors where
-it was observed, and the client can view or compare the graph as of a chosen time.
+v0.1.0 is the **full public corpus**. The cohort is
+[`cohorts/all-public-2026-12-06.txt`](cohorts/all-public-2026-12-06.txt): all 90
+non-fork public repos under `jpeckenpaugh`, oldest first, at horizon
+`2026-12-06T23:59:59Z`. One empty repo is skipped, so the current export contains
+**89 repos**.
 
-- **Ordered repositories** from the cohort file (with a size cap; see below).
+- **Parallel crawl**: `--jobs 3` builds one SQLite shard per repo, then merges the
+  shards in deterministic `(created_ts, url)` order. Output is byte-identical to a
+  serial build; completion order cannot affect the result.
 - **Six fixed resolutions**: 1h, 1d, 2d, 7d, 30d, 90d.
 - **Temporal cross-repo edges** (`submodule`, `link`, `mention`, `catalog`,
-  `external`): extracted at every 7d anchor and recorded with `first_seen`,
-  `last_seen`, and `occurrences`. See
-  [`docs/EXPORT_CONTRACT_V3.md`](docs/EXPORT_CONTRACT_V3.md).
-- **Graph as-of / compare**: `graph.json` carries a `window` and per-edge spans, so
-  the Graph view can show the edges active at a timestamp and diff two points in
-  time. Node degrees are computed at the latest anchor; other dates are recomputed
-  from active spans.
-- **Alias resolution** via [`cohorts/aliases.txt`](cohorts/aliases.txt): short names
-  found in text resolve through an explicit `alias target` map (the file is optional;
-  exact names and the `<name>-livive-net` convention still apply).
-- One **full local clone per repo**; no re-fetches across resolutions.
+  `external`): extracted at every 7d anchor, with `first_seen`, `last_seen`,
+  `occurrences`, and `open`. See `docs/EXPORT_CONTRACT_V3.md`.
+- **Graph as-of / compare**: `graph.json` carries a `window` and per-edge spans.
+- **Alias resolution** via [`cohorts/aliases.txt`](cohorts/aliases.txt).
 - **Cache-preserving build**: `make web` deletes only `build/grail.db`, so
-  `build/cache/*.git` is reused on the next run. `make clean` remains the full wipe.
-- **Deterministic export** including `graph.json`.
-
-The cohort file is the source of order; `--max-size-kb` (default 100,000 KB, `0`
-disables the cap) still skips oversized entries before cloning and prints them in
-the crawl summary.
+  `build/cache/*.git` is reused. Forks are excluded; `dwarf`, `tiny-rs-livive-net`,
+  and `arm-js` are not in the full cohort.
 
 ## Quickstart
 
@@ -43,8 +34,8 @@ Requires Python 3.14 and `git` on `PATH`. Network access is needed to clone the
 repository during `make test` (integration test) and `make web`.
 
 ```sh
-make test
-make web
+make build        # tests + full corpus + review
+make build-cohort # fast 26-repo ecosystem cohort
 ```
 
 `make web` removes only `build/grail.db` (not the clone cache), reads the ordered

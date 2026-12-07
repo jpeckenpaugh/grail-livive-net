@@ -2,8 +2,8 @@
 
 - **Repo:** `github.com/jpeckenpaugh/seekdepth-game`
 - **Horizon:** 2026-12-06 23:59:59 UTC
-- **Tool:** GRAIL 0.0.5
-- **Fingerprint:** `467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6`
+- **Tool:** GRAIL 0.1.0
+- **Fingerprint:** `5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1`
 
 ## Summary
 

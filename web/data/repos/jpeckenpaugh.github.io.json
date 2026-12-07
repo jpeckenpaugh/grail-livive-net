@@ -4430,10 +4430,76 @@
     }
   ],
   "export_schema": 3,
-  "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
+  "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
-  "referenced_by": [],
+  "referenced_by": [
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-12-06T23:48:58Z",
+      "first_seen_ts": 1796600938,
+      "from_slug": "grail-livive-net",
+      "from_url": "github.com/jpeckenpaugh/grail-livive-net",
+      "last_seen": "2026-12-06T23:48:58Z",
+      "last_seen_ts": 1796600938,
+      "occurrences": 1,
+      "open": true,
+      "path": "docs/repos/jpeckenpaugh.github.io.md",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-12-06T23:48:58Z",
+      "first_seen_ts": 1796600938,
+      "from_slug": "grail-livive-net",
+      "from_url": "github.com/jpeckenpaugh/grail-livive-net",
+      "last_seen": "2026-12-06T23:48:58Z",
+      "last_seen_ts": 1796600938,
+      "occurrences": 1,
+      "open": true,
+      "path": "web/data/manifest.json",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-12-06T23:48:58Z",
+      "first_seen_ts": 1796600938,
+      "from_slug": "grail-livive-net",
+      "from_url": "github.com/jpeckenpaugh/grail-livive-net",
+      "last_seen": "2026-12-06T23:48:58Z",
+      "last_seen_ts": 1796600938,
+      "occurrences": 1,
+      "open": true,
+      "path": "web/data/repos/jpeckenpaugh.github.io.json",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "from_slug": "reflections",
+      "from_url": "github.com/jpeckenpaugh/reflections",
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "2026-12-06-arm-js-and-umpire.md",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "from_slug": "reflections",
+      "from_url": "github.com/jpeckenpaugh/reflections",
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "README.md",
+      "type": "link"
+    }
+  ],
   "references": [
     {
       "confidence": 0.7,
@@ -13537,5 +13603,5 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.0.5"
+  "tool_version": "0.1.0"
 }

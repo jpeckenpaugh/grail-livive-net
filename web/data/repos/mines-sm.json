@@ -134,10 +134,36 @@
     }
   ],
   "export_schema": 3,
-  "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
+  "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
   "referenced_by": [
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-10-23T07:01:37Z",
+      "first_seen_ts": 1792738897,
+      "from_slug": "ckpe-livive-net",
+      "from_url": "github.com/jpeckenpaugh/ckpe-livive-net",
+      "last_seen": "2026-10-23T07:01:37Z",
+      "last_seen_ts": 1792738897,
+      "occurrences": 1,
+      "open": true,
+      "path": "concept.md",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-10-23T07:01:37Z",
+      "first_seen_ts": 1792738897,
+      "from_slug": "ckpe-livive-net",
+      "from_url": "github.com/jpeckenpaugh/ckpe-livive-net",
+      "last_seen": "2026-10-23T07:01:37Z",
+      "last_seen_ts": 1792738897,
+      "occurrences": 1,
+      "open": true,
+      "path": "index.html",
+      "type": "link"
+    },
     {
       "confidence": 0.4,
       "first_seen": "2026-12-02T22:29:58Z",
@@ -1650,5 +1676,5 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.0.5"
+  "tool_version": "0.1.0"
 }

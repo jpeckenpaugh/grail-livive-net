@@ -10,7 +10,7 @@ Written next to `manifest.json`:
 ```json
 {
   "export_schema": 2,
-  "tool_version": "0.0.4",
+  "tool_version": "0.1.0",
   "horizon_ts": 1796620799,
   "horizon": "2026-12-06T23:59:59Z",
   "nodes": [

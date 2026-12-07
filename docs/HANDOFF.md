@@ -13,6 +13,16 @@ prints the summary. It stops at the first failure and shows the tail of that log
 Then say **done**. The reviewer reads `build/review.json` first and only opens the
 database or logs if something looks wrong.
 
+## Full public corpus
+
+```sh
+make build-all
+```
+
+This uses `cohorts/all-public-2026-12-06.txt` (90 non-fork public repos), disables
+the size cap, and runs 3 repo workers. Expect a much longer first run (multi-GB
+clones); reruns reuse `build/cache`.
+
 ## Artifacts to leave in place
 
 | Path | Why |

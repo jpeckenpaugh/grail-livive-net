@@ -1,0 +1,740 @@
+{
+  "commits": [
+    {
+      "additions": 23,
+      "deletions": 0,
+      "files_changed": 2,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T21:43:58Z",
+      "message": "Initial commit",
+      "sha": "053a0a8b690e5d75722b1c2cd5e16d8db6ab5f61",
+      "short": "053a0a8b",
+      "ts": 1796593438
+    },
+    {
+      "additions": 318,
+      "deletions": 2,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T21:45:23Z",
+      "message": "docs: add UMPIRE RPS-0 design and context",
+      "sha": "20a9fa5b6dc33c0b82cd8a941816a7985afb4796",
+      "short": "20a9fa5b",
+      "ts": 1796593523
+    },
+    {
+      "additions": 881,
+      "deletions": 0,
+      "files_changed": 15,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T21:56:40Z",
+      "message": "scaffold: freeze RPS-0 contract seam (workspace, ABI.md, core/wasm/cli skeletons)",
+      "sha": "fa5983216c90ef257dcede0cd4aaac993bdd0943",
+      "short": "fa598321",
+      "ts": 1796594200
+    },
+    {
+      "additions": 1030,
+      "deletions": 8,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T22:00:59Z",
+      "message": "core: implement RPS-0 authority (apply, canonical JSONL, commitment, 22 tests)",
+      "sha": "7c3255c20027dc99f09323f38a4dc0d00c69b6ef",
+      "short": "7c3255c2",
+      "ts": 1796594459
+    },
+    {
+      "additions": 2313,
+      "deletions": 78,
+      "files_changed": 38,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T22:06:39Z",
+      "message": "rps0: native CLI + scenarios, wasm bridge + Node/Python/browser hosts, conformance matrix (22 checks)",
+      "sha": "3b05ffb6442a56ece495f052f6f01cfeb99962c5",
+      "short": "3b05ffb6",
+      "ts": 1796594799
+    },
+    {
+      "additions": 1184,
+      "deletions": 35,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T22:38:07Z",
+      "message": "core: ABI v2 event journal with info/warn labels and snapshot-persisted history",
+      "sha": "a61b4777bad03af4327ec147ce2d08a53c1c923a",
+      "short": "a61b4777",
+      "ts": 1796596687
+    },
+    {
+      "additions": 936,
+      "deletions": 100,
+      "files_changed": 17,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T22:42:48Z",
+      "message": "journal: expose seq/level history via CLI, wasm, Node, browser; document v2",
+      "sha": "ea6b420c2efffe7d0c7823cc40fe5e215e7a83c0",
+      "short": "ea6b420c",
+      "ts": 1796596968
+    },
+    {
+      "additions": 1,
+      "deletions": 1,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T22:53:51Z",
+      "message": "docs: clarify RPS-0 timer non-goal",
+      "sha": "b4287c34dc8170f3022e66dc2cd95678c91a6b99",
+      "short": "b4287c34",
+      "ts": 1796597631
+    },
+    {
+      "additions": 6,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T22:54:40Z",
+      "message": "docs: record RPS-0 validation counts",
+      "sha": "f52e2356181b9543fe53831edb35513624ac636b",
+      "short": "f52e2356",
+      "ts": 1796597680
+    },
+    {
+      "additions": 543,
+      "deletions": 183,
+      "files_changed": 13,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T23:02:00Z",
+      "message": "streams: keep stdout canonical; journal/hash to stderr; live browser journal panel",
+      "sha": "7e5715b5a15e30937b6430da94e46073ed141d97",
+      "short": "7e5715b5",
+      "ts": 1796598120
+    },
+    {
+      "additions": 155,
+      "deletions": 21,
+      "files_changed": 7,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-06T23:19:12Z",
+      "message": "build: add Makefile targets and snapshot demo; route docs through make",
+      "sha": "5637e18b784f3678a713e495674c188d8f0a7160",
+      "short": "5637e18b",
+      "ts": 1796599152
+    }
+  ],
+  "export_schema": 3,
+  "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
+  "horizon": "2026-12-06T23:59:59Z",
+  "horizon_ts": 1796601599,
+  "referenced_by": [
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "from_slug": "reflections",
+      "from_url": "github.com/jpeckenpaugh/reflections",
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "2026-12-06-arm-js-and-umpire.md",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-06T23:50:58Z",
+      "first_seen_ts": 1796601058,
+      "from_slug": "reflections",
+      "from_url": "github.com/jpeckenpaugh/reflections",
+      "last_seen": "2026-12-06T23:50:58Z",
+      "last_seen_ts": 1796601058,
+      "occurrences": 1,
+      "open": true,
+      "path": "README.md",
+      "type": "link"
+    }
+  ],
+  "references": [],
+  "repo": {
+    "created": "2026-12-06T21:43:58Z",
+    "created_ts": 1796593438,
+    "host": "github.com",
+    "is_fork": false,
+    "name": "umpire-livive-net",
+    "owner": "jpeckenpaugh",
+    "slug": "umpire-livive-net",
+    "url": "github.com/jpeckenpaugh/umpire-livive-net"
+  },
+  "resolutions": [
+    {
+      "anchors": [
+        {
+          "commits": 11,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 128765,
+              "files": 13,
+              "loc": 4205,
+              "name": "Rust"
+            },
+            {
+              "bytes": 35896,
+              "files": 6,
+              "loc": 1115,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 34860,
+              "files": 7,
+              "loc": 892,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 10410,
+              "files": 20,
+              "loc": 266,
+              "name": "Other"
+            },
+            {
+              "bytes": 5337,
+              "files": 1,
+              "loc": 208,
+              "name": "HTML"
+            },
+            {
+              "bytes": 6052,
+              "files": 1,
+              "loc": 185,
+              "name": "Python"
+            },
+            {
+              "bytes": 977,
+              "files": 4,
+              "loc": 51,
+              "name": "TOML"
+            },
+            {
+              "bytes": 943,
+              "files": 2,
+              "loc": 40,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 223240,
+            "ci_workflows": 0,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 34860,
+            "files": 54,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 33028,
+            "loc": 6962,
+            "readme_bytes": 3997,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 338
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-06T21:43:58Z",
+          "period_start_ts": 1796593438,
+          "sha": "5637e18b784f3678a713e495674c188d8f0a7160",
+          "short": "5637e18b",
+          "state": "2026-12-06T23:19:12Z",
+          "state_ts": 1796599152,
+          "tree_sha": "74266dab24cc605525393492edf373a466bb8b0a"
+        }
+      ],
+      "label": "1h",
+      "seconds": 3600
+    },
+    {
+      "anchors": [
+        {
+          "commits": 11,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 128765,
+              "files": 13,
+              "loc": 4205,
+              "name": "Rust"
+            },
+            {
+              "bytes": 35896,
+              "files": 6,
+              "loc": 1115,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 34860,
+              "files": 7,
+              "loc": 892,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 10410,
+              "files": 20,
+              "loc": 266,
+              "name": "Other"
+            },
+            {
+              "bytes": 5337,
+              "files": 1,
+              "loc": 208,
+              "name": "HTML"
+            },
+            {
+              "bytes": 6052,
+              "files": 1,
+              "loc": 185,
+              "name": "Python"
+            },
+            {
+              "bytes": 977,
+              "files": 4,
+              "loc": 51,
+              "name": "TOML"
+            },
+            {
+              "bytes": 943,
+              "files": 2,
+              "loc": 40,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 223240,
+            "ci_workflows": 0,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 34860,
+            "files": 54,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 33028,
+            "loc": 6962,
+            "readme_bytes": 3997,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 338
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-06T21:43:58Z",
+          "period_start_ts": 1796593438,
+          "sha": "5637e18b784f3678a713e495674c188d8f0a7160",
+          "short": "5637e18b",
+          "state": "2026-12-06T23:19:12Z",
+          "state_ts": 1796599152,
+          "tree_sha": "74266dab24cc605525393492edf373a466bb8b0a"
+        }
+      ],
+      "label": "1d",
+      "seconds": 86400
+    },
+    {
+      "anchors": [
+        {
+          "commits": 11,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 128765,
+              "files": 13,
+              "loc": 4205,
+              "name": "Rust"
+            },
+            {
+              "bytes": 35896,
+              "files": 6,
+              "loc": 1115,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 34860,
+              "files": 7,
+              "loc": 892,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 10410,
+              "files": 20,
+              "loc": 266,
+              "name": "Other"
+            },
+            {
+              "bytes": 5337,
+              "files": 1,
+              "loc": 208,
+              "name": "HTML"
+            },
+            {
+              "bytes": 6052,
+              "files": 1,
+              "loc": 185,
+              "name": "Python"
+            },
+            {
+              "bytes": 977,
+              "files": 4,
+              "loc": 51,
+              "name": "TOML"
+            },
+            {
+              "bytes": 943,
+              "files": 2,
+              "loc": 40,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 223240,
+            "ci_workflows": 0,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 34860,
+            "files": 54,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 33028,
+            "loc": 6962,
+            "readme_bytes": 3997,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 338
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-06T21:43:58Z",
+          "period_start_ts": 1796593438,
+          "sha": "5637e18b784f3678a713e495674c188d8f0a7160",
+          "short": "5637e18b",
+          "state": "2026-12-06T23:19:12Z",
+          "state_ts": 1796599152,
+          "tree_sha": "74266dab24cc605525393492edf373a466bb8b0a"
+        }
+      ],
+      "label": "2d",
+      "seconds": 172800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 11,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 128765,
+              "files": 13,
+              "loc": 4205,
+              "name": "Rust"
+            },
+            {
+              "bytes": 35896,
+              "files": 6,
+              "loc": 1115,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 34860,
+              "files": 7,
+              "loc": 892,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 10410,
+              "files": 20,
+              "loc": 266,
+              "name": "Other"
+            },
+            {
+              "bytes": 5337,
+              "files": 1,
+              "loc": 208,
+              "name": "HTML"
+            },
+            {
+              "bytes": 6052,
+              "files": 1,
+              "loc": 185,
+              "name": "Python"
+            },
+            {
+              "bytes": 977,
+              "files": 4,
+              "loc": 51,
+              "name": "TOML"
+            },
+            {
+              "bytes": 943,
+              "files": 2,
+              "loc": 40,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 223240,
+            "ci_workflows": 0,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 34860,
+            "files": 54,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 33028,
+            "loc": 6962,
+            "readme_bytes": 3997,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 338
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-06T21:43:58Z",
+          "period_start_ts": 1796593438,
+          "sha": "5637e18b784f3678a713e495674c188d8f0a7160",
+          "short": "5637e18b",
+          "state": "2026-12-06T23:19:12Z",
+          "state_ts": 1796599152,
+          "tree_sha": "74266dab24cc605525393492edf373a466bb8b0a"
+        }
+      ],
+      "label": "7d",
+      "seconds": 604800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 11,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 128765,
+              "files": 13,
+              "loc": 4205,
+              "name": "Rust"
+            },
+            {
+              "bytes": 35896,
+              "files": 6,
+              "loc": 1115,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 34860,
+              "files": 7,
+              "loc": 892,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 10410,
+              "files": 20,
+              "loc": 266,
+              "name": "Other"
+            },
+            {
+              "bytes": 5337,
+              "files": 1,
+              "loc": 208,
+              "name": "HTML"
+            },
+            {
+              "bytes": 6052,
+              "files": 1,
+              "loc": 185,
+              "name": "Python"
+            },
+            {
+              "bytes": 977,
+              "files": 4,
+              "loc": 51,
+              "name": "TOML"
+            },
+            {
+              "bytes": 943,
+              "files": 2,
+              "loc": 40,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 223240,
+            "ci_workflows": 0,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 34860,
+            "files": 54,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 33028,
+            "loc": 6962,
+            "readme_bytes": 3997,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 338
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-06T21:43:58Z",
+          "period_start_ts": 1796593438,
+          "sha": "5637e18b784f3678a713e495674c188d8f0a7160",
+          "short": "5637e18b",
+          "state": "2026-12-06T23:19:12Z",
+          "state_ts": 1796599152,
+          "tree_sha": "74266dab24cc605525393492edf373a466bb8b0a"
+        }
+      ],
+      "label": "30d",
+      "seconds": 2592000
+    },
+    {
+      "anchors": [
+        {
+          "commits": 11,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 128765,
+              "files": 13,
+              "loc": 4205,
+              "name": "Rust"
+            },
+            {
+              "bytes": 35896,
+              "files": 6,
+              "loc": 1115,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 34860,
+              "files": 7,
+              "loc": 892,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 10410,
+              "files": 20,
+              "loc": 266,
+              "name": "Other"
+            },
+            {
+              "bytes": 5337,
+              "files": 1,
+              "loc": 208,
+              "name": "HTML"
+            },
+            {
+              "bytes": 6052,
+              "files": 1,
+              "loc": 185,
+              "name": "Python"
+            },
+            {
+              "bytes": 977,
+              "files": 4,
+              "loc": 51,
+              "name": "TOML"
+            },
+            {
+              "bytes": 943,
+              "files": 2,
+              "loc": 40,
+              "name": "Shell"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 223240,
+            "ci_workflows": 0,
+            "dir_depth_max": 2,
+            "direct_deps": 0,
+            "docs_bytes": 34860,
+            "files": 54,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 33028,
+            "loc": 6962,
+            "readme_bytes": 3997,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 2,
+              "loc": 338
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-12-06T21:43:58Z",
+          "period_start_ts": 1796593438,
+          "sha": "5637e18b784f3678a713e495674c188d8f0a7160",
+          "short": "5637e18b",
+          "state": "2026-12-06T23:19:12Z",
+          "state_ts": 1796599152,
+          "tree_sha": "74266dab24cc605525393492edf373a466bb8b0a"
+        }
+      ],
+      "label": "90d",
+      "seconds": 7776000
+    }
+  ],
+  "tool_version": "0.1.0"
+}

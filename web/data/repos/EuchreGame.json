@@ -218,10 +218,49 @@
     }
   ],
   "export_schema": 3,
-  "fingerprint": "467fea2f2be4fb9e403c807d876cd9ce93b41559607b97aef5db9464aad06ef6",
+  "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
   "horizon": "2026-12-06T23:59:59Z",
   "horizon_ts": 1796601599,
   "referenced_by": [
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-12-06T23:48:58Z",
+      "first_seen_ts": 1796600938,
+      "from_slug": "grail-livive-net",
+      "from_url": "github.com/jpeckenpaugh/grail-livive-net",
+      "last_seen": "2026-12-06T23:48:58Z",
+      "last_seen_ts": 1796600938,
+      "occurrences": 1,
+      "open": true,
+      "path": "docs/repos/EuchreGame.md",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-12-06T23:48:58Z",
+      "first_seen_ts": 1796600938,
+      "from_slug": "grail-livive-net",
+      "from_url": "github.com/jpeckenpaugh/grail-livive-net",
+      "last_seen": "2026-12-06T23:48:58Z",
+      "last_seen_ts": 1796600938,
+      "occurrences": 1,
+      "open": true,
+      "path": "web/data/manifest.json",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-12-06T23:48:58Z",
+      "first_seen_ts": 1796600938,
+      "from_slug": "grail-livive-net",
+      "from_url": "github.com/jpeckenpaugh/grail-livive-net",
+      "last_seen": "2026-12-06T23:48:58Z",
+      "last_seen_ts": 1796600938,
+      "occurrences": 1,
+      "open": true,
+      "path": "web/data/repos/EuchreGame.json",
+      "type": "mention"
+    },
     {
       "confidence": 0.4,
       "first_seen": "2026-11-04T06:31:36Z",
@@ -246,6 +285,58 @@
       "occurrences": 2,
       "open": true,
       "path": "web/web/livive.net/rendered.html",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.9,
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "from_slug": "wasm-livive-net",
+      "from_url": "github.com/jpeckenpaugh/wasm-livive-net",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "path": "data/projects.json",
+      "type": "catalog"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "from_slug": "wasm-livive-net",
+      "from_url": "github.com/jpeckenpaugh/wasm-livive-net",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "path": "index.html",
+      "type": "link"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "from_slug": "wasm-livive-net",
+      "from_url": "github.com/jpeckenpaugh/wasm-livive-net",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "path": "docs/editorial-recommendation.md",
+      "type": "mention"
+    },
+    {
+      "confidence": 0.4,
+      "first_seen": "2026-10-18T13:36:47Z",
+      "first_seen_ts": 1792330607,
+      "from_slug": "wasm-livive-net",
+      "from_url": "github.com/jpeckenpaugh/wasm-livive-net",
+      "last_seen": "2026-10-18T13:36:47Z",
+      "last_seen_ts": 1792330607,
+      "occurrences": 1,
+      "open": true,
+      "path": "docs/sources.md",
       "type": "mention"
     },
     {
@@ -2503,5 +2594,5 @@
       "seconds": 7776000
     }
   ],
-  "tool_version": "0.0.5"
+  "tool_version": "0.1.0"
 }

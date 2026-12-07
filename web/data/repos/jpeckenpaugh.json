@@ -1,0 +1,341 @@
+{
+  "commits": [
+    {
+      "additions": 1,
+      "deletions": 0,
+      "files_changed": 1,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-10-23T08:02:17Z",
+      "message": "Add AI-Atlas badge to README",
+      "sha": "cda9ed394c65d660c2656217dba51e5a49456aba",
+      "short": "cda9ed39",
+      "ts": 1792742537
+    }
+  ],
+  "export_schema": 3,
+  "fingerprint": "5ef2011c3ccf2f7bf802971e540ac42d3bbb2d042f2bd28e9c3ac9d97bff23a1",
+  "horizon": "2026-12-06T23:59:59Z",
+  "horizon_ts": 1796601599,
+  "referenced_by": [],
+  "references": [],
+  "repo": {
+    "created": "2026-10-23T08:02:17Z",
+    "created_ts": 1792742537,
+    "host": "github.com",
+    "is_fork": false,
+    "name": "jpeckenpaugh",
+    "owner": "jpeckenpaugh",
+    "slug": "jpeckenpaugh",
+    "url": "github.com/jpeckenpaugh/jpeckenpaugh"
+  },
+  "resolutions": [
+    {
+      "anchors": [
+        {
+          "commits": 1,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 100,
+              "files": 1,
+              "loc": 1,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 100,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 100,
+            "files": 1,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 100,
+            "loc": 1,
+            "readme_bytes": 100,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-23T08:02:17Z",
+          "period_start_ts": 1792742537,
+          "sha": "cda9ed394c65d660c2656217dba51e5a49456aba",
+          "short": "cda9ed39",
+          "state": "2026-10-23T08:02:17Z",
+          "state_ts": 1792742537,
+          "tree_sha": "1e957169f134047eb32fc85840cb3c20d03c7fc9"
+        }
+      ],
+      "label": "1h",
+      "seconds": 3600
+    },
+    {
+      "anchors": [
+        {
+          "commits": 1,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 100,
+              "files": 1,
+              "loc": 1,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 100,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 100,
+            "files": 1,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 100,
+            "loc": 1,
+            "readme_bytes": 100,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-23T08:02:17Z",
+          "period_start_ts": 1792742537,
+          "sha": "cda9ed394c65d660c2656217dba51e5a49456aba",
+          "short": "cda9ed39",
+          "state": "2026-10-23T08:02:17Z",
+          "state_ts": 1792742537,
+          "tree_sha": "1e957169f134047eb32fc85840cb3c20d03c7fc9"
+        }
+      ],
+      "label": "1d",
+      "seconds": 86400
+    },
+    {
+      "anchors": [
+        {
+          "commits": 1,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 100,
+              "files": 1,
+              "loc": 1,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 100,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 100,
+            "files": 1,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 100,
+            "loc": 1,
+            "readme_bytes": 100,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-23T08:02:17Z",
+          "period_start_ts": 1792742537,
+          "sha": "cda9ed394c65d660c2656217dba51e5a49456aba",
+          "short": "cda9ed39",
+          "state": "2026-10-23T08:02:17Z",
+          "state_ts": 1792742537,
+          "tree_sha": "1e957169f134047eb32fc85840cb3c20d03c7fc9"
+        }
+      ],
+      "label": "2d",
+      "seconds": 172800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 1,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 100,
+              "files": 1,
+              "loc": 1,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 100,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 100,
+            "files": 1,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 100,
+            "loc": 1,
+            "readme_bytes": 100,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-23T08:02:17Z",
+          "period_start_ts": 1792742537,
+          "sha": "cda9ed394c65d660c2656217dba51e5a49456aba",
+          "short": "cda9ed39",
+          "state": "2026-10-23T08:02:17Z",
+          "state_ts": 1792742537,
+          "tree_sha": "1e957169f134047eb32fc85840cb3c20d03c7fc9"
+        }
+      ],
+      "label": "7d",
+      "seconds": 604800
+    },
+    {
+      "anchors": [
+        {
+          "commits": 1,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 100,
+              "files": 1,
+              "loc": 1,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 100,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 100,
+            "files": 1,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 100,
+            "loc": 1,
+            "readme_bytes": 100,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-23T08:02:17Z",
+          "period_start_ts": 1792742537,
+          "sha": "cda9ed394c65d660c2656217dba51e5a49456aba",
+          "short": "cda9ed39",
+          "state": "2026-10-23T08:02:17Z",
+          "state_ts": 1792742537,
+          "tree_sha": "1e957169f134047eb32fc85840cb3c20d03c7fc9"
+        }
+      ],
+      "label": "30d",
+      "seconds": 2592000
+    },
+    {
+      "anchors": [
+        {
+          "commits": 1,
+          "is_genesis": true,
+          "languages": [
+            {
+              "bytes": 100,
+              "files": 1,
+              "loc": 1,
+              "name": "Markdown"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 0,
+            "binary_files": 0,
+            "bytes": 100,
+            "ci_workflows": 0,
+            "dir_depth_max": 0,
+            "direct_deps": 0,
+            "docs_bytes": 100,
+            "files": 1,
+            "generated_files": 0,
+            "has_agents_md": false,
+            "largest_file_bytes": 100,
+            "loc": 1,
+            "readme_bytes": 100,
+            "submodules": {
+              "external": 0,
+              "own": 0
+            },
+            "tests": {
+              "files": 0,
+              "loc": 0
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-06T23:59:59Z",
+          "period_end_ts": 1796601599,
+          "period_start": "2026-10-23T08:02:17Z",
+          "period_start_ts": 1792742537,
+          "sha": "cda9ed394c65d660c2656217dba51e5a49456aba",
+          "short": "cda9ed39",
+          "state": "2026-10-23T08:02:17Z",
+          "state_ts": 1792742537,
+          "tree_sha": "1e957169f134047eb32fc85840cb3c20d03c7fc9"
+        }
+      ],
+      "label": "90d",
+      "seconds": 7776000
+    }
+  ],
+  "tool_version": "0.1.0"
+}
