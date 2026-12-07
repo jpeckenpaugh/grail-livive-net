@@ -121,7 +121,7 @@ grail-cli doctor --data web/data
 
 ### Phase 0 — Document and freeze vocabulary (this doc)
 
-- Use **GRAIL Builder / `grail-xkv8`** and **GRAIL CLI / `grail`** in new docs.
+- Use **GRAIL Builder / `grail-xkv8`** and **GRAIL CLI / `grail-cli`** in new docs.
 - Stop calling the Python builder “the CLI” without qualification.
 
 ### Phase 1 — Rename the Rust read-only client to `grail-cli`
