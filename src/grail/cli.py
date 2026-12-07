@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from . import db, edges, export, gitio, indexer, report, taxonomy, verify
+from .arch import cli as arch_cli
 
 DEFAULT_DB = "build/grail.db"
 DEFAULT_CACHE = "build/cache"
@@ -285,6 +286,8 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--resolution", default="7d")
     s.add_argument("--cache", default=DEFAULT_CACHE)
     s.set_defaults(func=cmd_taxonomy)
+
+    arch_cli.add_parser(sub)
 
     return p
 

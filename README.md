@@ -158,6 +158,7 @@ git (one full bare clone/repo) -> gitio -> indexer/sessionize -> metrics -> SQLi
 - `web/` — static client (`index.html`, `app.js`, `styles.css`) plus generated `data/`
   (timeline, constellation, and graph views).
 - `docs/repos/` — generated per-repo reports.
+- `docs/arch/ch/` — `ch` architecture snapshots, anchors, diffs, and Mermaid graphs.
 - `schema.sql` — SQLite schema.
 
 Determinism is enforced by `grail verify`, which prints a logical fingerprint over
@@ -188,6 +189,29 @@ docs/nexttext-report.md     generated report (make web)
 Run `make build`. It runs tests, the crawl/export, and the read-only review, then
 prints the handoff summary. The reviewer reads `build/review.json` and the logs
 instead of rebuilding. See [`docs/HANDOFF.md`](docs/HANDOFF.md).
+
+## Architecture extractor
+
+`src/grail/arch/` derives a deterministic architecture graph from a commit:
+components, runtimes, data stores, third-party providers, deployment surfaces, and
+evidenced edges. It is commit-specific, so providers appear only after the commit
+that introduced them.
+
+```sh
+PYTHONPATH=src python3.14 -m grail arch scan \
+  --repo build/cache/jpeckenpaugh__ch.git --at 2bdb210 \
+  --out docs/arch/ch/2bdb210.json --mermaid docs/arch/ch/2bdb210.mmd
+
+PYTHONPATH=src python3.14 -m grail arch anchors \
+  --repo build/cache/jpeckenpaugh__ch.git --from 66dc61a --to fb3f682 \
+  --out docs/arch/ch/anchors.json
+
+PYTHONPATH=src python3.14 -m grail arch diff \
+  --repo build/cache/jpeckenpaugh__ch.git --a 2bdb210 --b f837b0b \
+  --markdown docs/arch/ch/diffs/2bdb210-f837b0b.md
+```
+
+See `docs/ARCH_IMPLEMENTATION.md` and `docs/arch/ch/README.md`.
 
 ## Testing
 
