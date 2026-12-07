@@ -6,6 +6,10 @@
  * This module is imported lazily by app.js only when the Atlas tab is opened.
  * It shares no state with app.js: the caller passes the already-filtered graph
  * (the same one the 2D Graph view uses) and receives click/hover callbacks.
+ *
+ * Explode is a view-only transform. Base positions from graph.json are stored
+ * separately and never mutated; every rebuild recomputes screen positions from
+ * the immutable source payload.
  */
 
 import * as THREE from "three";
@@ -17,12 +21,30 @@ const EDGE_COLOR = "#7f8e9d";
 const EDGE_STRONG_COLOR = "#b5ddff";
 const EDGE_ADDED_COLOR = "#7ee0a6";
 const EDGE_REMOVED_COLOR = "#ff9b9b";
+const INTERNAL_EDGE_FACTOR = 0.34;
+const CROSS_EDGE_LIFT = 1.18;
+const EXPLODE_DISTANCE = 3.6;
+const LABEL_DISTANCE = 7.6;
+const CATEGORY_FILL_OPACITY = 0.07;
+const CATEGORY_WIRE_OPACITY = 0.13;
+const CATEGORY_FILL_HOVER = 0.18;
+const CATEGORY_WIRE_HOVER = 0.34;
+const CATEGORY_FILL_DIM = 0.022;
+const CATEGORY_WIRE_DIM = 0.045;
+const CATEGORY_FILL_FOCUS = 0.15;
+const CATEGORY_WIRE_FOCUS = 0.26;
 
 export function createAtlas(options) {
   const container = options.container;
   const tooltip = options.tooltip || null;
   const onSelect = typeof options.onSelect === "function" ? options.onSelect : () => {};
   const onHover = typeof options.onHover === "function" ? options.onHover : () => {};
+  const onCategorySelect = typeof options.onCategorySelect === "function"
+    ? options.onCategorySelect
+    : () => {};
+  const onHoverCategory = typeof options.onHoverCategory === "function"
+    ? options.onHoverCategory
+    : () => {};
   const reduceMotion = Boolean(options.reduceMotion);
 
   if (!container) throw new Error("Atlas container is missing.");
@@ -37,6 +59,7 @@ export function createAtlas(options) {
   renderer.domElement.className = "atlas-canvas";
   renderer.domElement.setAttribute("aria-label", "Interactive 3D atlas of repositories and categories");
   renderer.domElement.setAttribute("role", "img");
+  renderer.domElement.tabIndex = 0;
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -50,7 +73,7 @@ export function createAtlas(options) {
   controls.zoomSpeed = 0.85;
   controls.panSpeed = 0.6;
   controls.minDistance = 1.2;
-  controls.maxDistance = 40;
+  controls.maxDistance = 60;
 
   const categoryGroup = new THREE.Group();
   const edgeGroup = new THREE.Group();
@@ -60,23 +83,43 @@ export function createAtlas(options) {
 
   const glowTexture = makeGlowTexture();
   let data = null;
-  let nodeMeshes = [];
-  let meshByKey = new Map();
-  let boundsCenter = new THREE.Vector3(0, 0, 0);
   let framed = false;
-  let hovered = null;
-  let pointerDown = null;
-  let cameraTween = null;
   let disposed = false;
   let lastWidth = 0;
   let lastHeight = 0;
-  let reduced = reduceMotion || prefersReducedMotion();
+  const reduced = reduceMotion || prefersReducedMotion();
+
+  let explodeValue = clamp01(options.explode);
+  let showRepoLabels = options.showRepoLabels !== false;
+  let crossCategoryOnly = Boolean(options.crossCategoryOnly);
+  let edgeOpacityValue = clamp01(options.edgeOpacity === undefined ? 1 : options.edgeOpacity);
+  let showEdges = options.showEdges !== false;
+
+  let hoveredNode = null;
+  let hoveredCategory = null;
+  let selectedKey = null;
+  let pointerDown = null;
+  let cameraTween = null;
+  let lastLabelUpdate = 0;
+  let boundsCenter = new THREE.Vector3(0, 0, 0);
+
+  const categoriesBySlug = new Map();
+  const categoryMeshes = [];
+  const nodeEntries = [];
+  const nodeEntriesByKey = new Map();
+  const edgeEntries = [];
 
   function prefersReducedMotion() {
     return Boolean(
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     );
+  }
+
+  function clamp01(value) {
+    const number = Number(value);
+    if (!Number.isFinite(number)) return 0;
+    return Math.min(1, Math.max(0, number));
   }
 
   function makeGlowTexture() {
@@ -174,9 +217,13 @@ export function createAtlas(options) {
     disposeObject(edgeGroup);
     disposeObject(nodeGroup);
     disposeObject(labelGroup);
-    nodeMeshes = [];
-    meshByKey = new Map();
-    hovered = null;
+    nodeEntries.length = 0;
+    nodeEntriesByKey.clear();
+    edgeEntries.length = 0;
+    categoriesBySlug.clear();
+    categoryMeshes.length = 0;
+    hoveredNode = null;
+    hoveredCategory = null;
     hideTooltip();
   }
 
@@ -188,29 +235,43 @@ export function createAtlas(options) {
     return NODE_COLOR_FALLBACK;
   }
 
-  function addCategorySphere(category, color) {
+  function fallbackDirection(index, total) {
+    // Deterministic Fibonacci-sphere direction for categories centred at the origin.
+    const count = Math.max(1, total);
+    const offset = 2 / count;
+    const increment = Math.PI * (3 - Math.sqrt(5));
+    const y = 1 - (index + 0.5) * offset;
+    const radius = Math.sqrt(Math.max(0, 1 - y * y));
+    const angle = index * increment;
+    return new THREE.Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+  }
+
+  function addCategorySphere(category, color, index, total) {
     const center = new THREE.Vector3().fromArray(category.center || [0, 0, 0]);
     const radius = Math.max(0.05, Number(category.radius) || 0.5);
     const geometry = new THREE.SphereGeometry(radius, 32, 24);
 
-    const fill = new THREE.MeshBasicMaterial({
-      color,
-      transparent: true,
-      opacity: 0.07,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-    });
-    const mesh = new THREE.Mesh(geometry, fill);
-    mesh.position.copy(center);
-    mesh.renderOrder = 1;
-    categoryGroup.add(mesh);
+    const fill = new THREE.Mesh(
+      geometry,
+      new THREE.MeshBasicMaterial({
+        color,
+        transparent: true,
+        opacity: CATEGORY_FILL_OPACITY,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      })
+    );
+    fill.position.copy(center);
+    fill.renderOrder = 1;
+    fill.userData.categorySlug = category.slug;
+    categoryGroup.add(fill);
 
     const wire = new THREE.Mesh(
       geometry.clone(),
       new THREE.MeshBasicMaterial({
         color,
         transparent: true,
-        opacity: 0.13,
+        opacity: CATEGORY_WIRE_OPACITY,
         wireframe: true,
         depthWrite: false,
       })
@@ -224,9 +285,31 @@ export function createAtlas(options) {
       label.position.copy(center).add(new THREE.Vector3(0, radius + 0.13, 0));
       labelGroup.add(label);
     }
+
+    const isOrigin = center.lengthSq() < 1e-6;
+    const direction = isOrigin
+      ? fallbackDirection(index, total)
+      : center.clone().normalize();
+
+    const entry = {
+      slug: category.slug,
+      label: category.label || category.slug,
+      count: Math.max(0, Number(category.count) || 0),
+      color,
+      radius,
+      fill,
+      wire,
+      labelSprite: label,
+      baseCenter: center,
+      direction,
+      currentCenter: center.clone(),
+    };
+    categoriesBySlug.set(category.slug, entry);
+    categoryMeshes.push(fill);
+    return entry;
   }
 
-  function addRepoNode(node, color, showLabel) {
+  function addRepoNode(node, color) {
     const position = new THREE.Vector3().fromArray(node.position || [0, 0, 0]);
     const inDegree = Math.max(0, Number(node.inDegree) || 0);
     const radius = node.external
@@ -247,20 +330,19 @@ export function createAtlas(options) {
     } else {
       mesh = new THREE.Mesh(
         new THREE.SphereGeometry(radius, 18, 14),
-        new THREE.MeshBasicMaterial({ color })
+        new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 1 })
       );
     }
     mesh.position.copy(position);
     mesh.userData.node = node;
     mesh.renderOrder = 5;
     nodeGroup.add(mesh);
-    nodeMeshes.push(mesh);
-    meshByKey.set(node.key, mesh);
 
     const multi = Array.isArray(node.categories) && node.categories.length > 1;
     const glow = Boolean(!node.external && (multi || node.live || node.deployed));
+    let glowSprite = null;
     if (glow && glowTexture) {
-      const sprite = new THREE.Sprite(
+      glowSprite = new THREE.Sprite(
         new THREE.SpriteMaterial({
           map: glowTexture,
           color,
@@ -270,32 +352,58 @@ export function createAtlas(options) {
           depthWrite: false,
         })
       );
-      sprite.position.copy(position);
+      glowSprite.position.copy(position);
       const scale = radius * (multi ? 7.5 : 5.5);
-      sprite.scale.set(scale, scale, 1);
-      sprite.renderOrder = 4;
-      nodeGroup.add(sprite);
+      glowSprite.scale.set(scale, scale, 1);
+      glowSprite.renderOrder = 4;
+      nodeGroup.add(glowSprite);
     }
 
-    if (showLabel && !node.external) {
-      const label = makeLabelSprite(node.label || node.slug, "#e8eef5", 0.115);
-      if (label) {
-        label.position.copy(position).add(new THREE.Vector3(0, radius + 0.09, 0));
-        labelGroup.add(label);
+    let labelSprite = null;
+    if (!node.external) {
+      labelSprite = makeLabelSprite(node.label || node.slug, "#e8eef5", 0.115);
+      if (labelSprite) {
+        labelSprite.position.copy(position).add(new THREE.Vector3(0, radius + 0.09, 0));
+        labelSprite.visible = false;
+        labelGroup.add(labelSprite);
       }
     }
+
+    const entry = {
+      node,
+      mesh,
+      radius,
+      glowSprite,
+      labelSprite,
+      baseOpacity: node.external ? 0.65 : 1,
+      basePosition: position.clone(),
+      currentPosition: position.clone(),
+      displacement: new THREE.Vector3(),
+    };
+    nodeEntries.push(entry);
+    nodeEntriesByKey.set(node.key, entry);
+    return entry;
   }
 
-  function addEdge(edge, nodeByKey) {
-    const fromNode = nodeByKey.get(edge.fromKey);
-    const toNode = nodeByKey.get(edge.toKey);
-    if (!fromNode || !toNode) return;
+  function sharedCategory(fromNode, toNode) {
+    const a = Array.isArray(fromNode.categories) ? fromNode.categories : [];
+    const b = Array.isArray(toNode.categories) ? toNode.categories : [];
+    if (!a.length && !b.length) return true;
+    const set = new Set(a);
+    return b.some((slug) => set.has(slug));
+  }
 
-    const from = new THREE.Vector3().fromArray(fromNode.position || [0, 0, 0]);
-    const to = new THREE.Vector3().fromArray(toNode.position || [0, 0, 0]);
+  function addEdge(edge, entryByKey) {
+    const fromEntry = entryByKey.get(edge.fromKey);
+    const toEntry = entryByKey.get(edge.toKey);
+    if (!fromEntry || !toEntry) return;
+
+    const from = fromEntry.currentPosition.clone();
+    const to = toEntry.currentPosition.clone();
     const type = String(edge.type || "link");
     const strong = STRONG_EDGE_TYPES.has(type);
-    const external = toNode.external || fromNode.external;
+    const external = toEntry.node.external || fromEntry.node.external;
+    const internal = sharedCategory(fromEntry.node, toEntry.node);
 
     let color = strong ? EDGE_STRONG_COLOR : EDGE_COLOR;
     let opacity = strong ? 0.8 : type === "mention" ? 0.24 : 0.4;
@@ -305,6 +413,11 @@ export function createAtlas(options) {
     } else if (edge.status === "removed") {
       color = EDGE_REMOVED_COLOR;
       opacity = 0.8;
+    }
+    if (internal) {
+      opacity *= INTERNAL_EDGE_FACTOR;
+    } else if (edge.status === "active" || !edge.status) {
+      opacity = Math.min(1, opacity * CROSS_EDGE_LIFT + 0.04);
     }
 
     const geometry = new THREE.BufferGeometry().setFromPoints([from, to]);
@@ -322,23 +435,116 @@ export function createAtlas(options) {
     line.renderOrder = 3;
     if (external) line.computeLineDistances();
     edgeGroup.add(line);
+
+    edgeEntries.push({
+      edge,
+      line,
+      fromKey: edge.fromKey,
+      toKey: edge.toKey,
+      internal,
+      baseOpacity: opacity,
+    });
+  }
+
+  function categoryDisplacement(entry) {
+    if (!entry || explodeValue === 0) return new THREE.Vector3();
+    return entry.direction.clone().multiplyScalar(EXPLODE_DISTANCE * explodeValue);
+  }
+
+  function nodeDisplacement(entry, seen) {
+    if (!entry || explodeValue === 0) return new THREE.Vector3();
+    const node = entry.node;
+    const categories = Array.isArray(node.categories) ? node.categories : [];
+    const total = new THREE.Vector3();
+    let weightTotal = 0;
+    for (const slug of categories) {
+      const category = categoriesBySlug.get(slug);
+      if (!category) continue;
+      const weight = slug === node.primaryCategory ? 1.4 : 1;
+      total.addScaledVector(categoryDisplacement(category), weight);
+      weightTotal += weight;
+    }
+    if (weightTotal > 0) return total.multiplyScalar(1 / weightTotal);
+
+    if (node.external && node.anchorKey) {
+      const visited = seen || new Set();
+      if (!visited.has(node.key)) {
+        visited.add(node.key);
+        const anchor = nodeEntriesByKey.get(node.anchorKey);
+        if (anchor && !anchor.node.external) {
+          return nodeDisplacement(anchor, visited);
+        }
+      }
+    }
+
+    const uncategorized = categoriesBySlug.get("uncategorized");
+    return uncategorized ? categoryDisplacement(uncategorized) : new THREE.Vector3();
+  }
+
+  function applyExplode() {
+    for (const entry of categoriesBySlug.values()) {
+      const displacement = categoryDisplacement(entry);
+      entry.currentCenter.copy(entry.baseCenter).add(displacement);
+      entry.fill.position.copy(entry.currentCenter);
+      entry.wire.position.copy(entry.currentCenter);
+      if (entry.labelSprite) {
+        entry.labelSprite.position
+          .copy(entry.currentCenter)
+          .add(new THREE.Vector3(0, entry.radius + 0.13, 0));
+      }
+    }
+
+    for (const entry of nodeEntries) {
+      entry.displacement = nodeDisplacement(entry);
+      entry.currentPosition.copy(entry.basePosition).add(entry.displacement);
+      entry.mesh.position.copy(entry.currentPosition);
+      if (entry.glowSprite) entry.glowSprite.position.copy(entry.currentPosition);
+      if (entry.labelSprite) {
+        entry.labelSprite.position
+          .copy(entry.currentPosition)
+          .add(new THREE.Vector3(0, entry.radius + 0.09, 0));
+      }
+    }
+
+    for (const entry of edgeEntries) {
+      const from = nodeEntriesByKey.get(entry.fromKey);
+      const to = nodeEntriesByKey.get(entry.toKey);
+      if (!from || !to) continue;
+      entry.line.geometry.setFromPoints([
+        from.currentPosition.clone(),
+        to.currentPosition.clone(),
+      ]);
+      entry.line.geometry.computeBoundingSphere();
+      if (entry.line.material && entry.line.material.isLineDashedMaterial) {
+        entry.line.computeLineDistances();
+      }
+    }
+
+    updateRepoLabelVisibility(true);
+  }
+
+  function applyEdgeAppearance() {
+    for (const entry of edgeEntries) {
+      const opacity = clamp01(entry.baseOpacity * edgeOpacityValue);
+      const hidden = crossCategoryOnly && entry.internal;
+      entry.line.visible = showEdges && !hidden && opacity > 0.002;
+      entry.line.material.opacity = opacity;
+    }
   }
 
   function setData(next) {
     if (disposed) return;
-    const previousCamera = {
-      position: camera.position.clone(),
-      target: controls.target.clone(),
-    };
     clearScene();
     data = next || { categories: [], nodes: [], edges: [] };
 
     const categoryColors = new Map();
     const categories = Array.isArray(data.categories) ? data.categories : [];
+    const sphereCount = categories.length + (data.uncategorized && data.uncategorized.center ? 1 : 0);
+
     for (const category of categories) {
       const color = category.color || NODE_COLOR_FALLBACK;
       categoryColors.set(category.slug, color);
-      addCategorySphere(category, color);
+      addCategorySphere(category, color, categoriesBySlug.size, sphereCount);
     }
 
     if (data.uncategorized && data.uncategorized.center) {
@@ -348,21 +554,20 @@ export function createAtlas(options) {
           label: data.uncategorized.label || "Uncategorized",
           center: data.uncategorized.center,
           radius: data.uncategorized.radius,
+          count: data.uncategorized.count,
         },
-        NODE_COLOR_FALLBACK
+        NODE_COLOR_FALLBACK,
+        categoriesBySlug.size,
+        sphereCount
       );
     }
 
     const nodes = Array.isArray(data.nodes) ? data.nodes : [];
-    const nodeByKey = new Map(nodes.map((node) => [node.key, node]));
-    const catalogCount = nodes.filter((node) => !node.external).length;
-    const showLabels = catalogCount <= 80;
-
     for (const node of nodes) {
-      addRepoNode(node, colorForNode(node, categoryColors), showLabels);
+      addRepoNode(node, colorForNode(node, categoryColors));
     }
     for (const edge of Array.isArray(data.edges) ? data.edges : []) {
-      addEdge(edge, nodeByKey);
+      addEdge(edge, nodeEntriesByKey);
     }
 
     const bounds = data.bounds || null;
@@ -373,40 +578,66 @@ export function createAtlas(options) {
     } else {
       const box = new THREE.Box3();
       for (const node of nodes) {
-        if (Array.isArray(node.position)) box.expandByPoint(new THREE.Vector3().fromArray(node.position));
+        if (Array.isArray(node.position)) {
+          box.expandByPoint(new THREE.Vector3().fromArray(node.position));
+        }
       }
       boundsCenter = box.isEmpty() ? new THREE.Vector3() : box.getCenter(new THREE.Vector3());
     }
 
+    applyExplode();
+    applyEdgeAppearance();
+    applyHoverCategory(hoveredCategory);
+    updateRepoLabelVisibility(true);
+
     if (!framed) {
-      frameAll();
+      frameAll(true);
       framed = true;
-    } else {
-      // Keep the current camera and orbit target. Filtering must not move the view.
-      if (data.preserveCamera === false) {
-        camera.position.copy(previousCamera.position);
-        controls.target.copy(previousCamera.target);
-        controls.update();
-      }
     }
+    // Filtering and scope changes keep the current camera and orbit target.
     updateCanvasLabel();
   }
 
   function updateCanvasLabel() {
-    const catalog = data ? data.nodes.filter((node) => !node.external).length : 0;
-    const edges = data ? data.edges.length : 0;
+    const catalog = nodeEntries.filter((entry) => !entry.node.external).length;
+    const edges = edgeEntries.filter((entry) => entry.line.visible).length;
     renderer.domElement.setAttribute(
       "aria-label",
       `Interactive 3D atlas with ${catalog} repositories and ${edges} visible references`
     );
   }
 
-  function frameAll() {
-    const distance = 8.6;
+  function currentBounds() {
+    const box = new THREE.Box3();
+    for (const entry of nodeEntries) box.expandByPoint(entry.currentPosition);
+    for (const entry of categoriesBySlug.values()) {
+      box.expandByPoint(
+        entry.currentCenter.clone().add(new THREE.Vector3(entry.radius, entry.radius, entry.radius))
+      );
+      box.expandByPoint(
+        entry.currentCenter.clone().add(new THREE.Vector3(-entry.radius, -entry.radius, -entry.radius))
+      );
+    }
+    if (box.isEmpty()) {
+      return { center: boundsCenter.clone(), radius: 3 };
+    }
+    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    return { center: sphere.center, radius: Math.max(1.5, sphere.radius) };
+  }
+
+  function frameAll(immediate) {
+    const { center, radius } = currentBounds();
     const direction = new THREE.Vector3(0.58, 0.42, 0.7).normalize();
-    camera.position.copy(boundsCenter).addScaledVector(direction, distance);
-    controls.target.copy(boundsCenter);
-    controls.update();
+    const distance = Math.max(6.2, radius * 2.25);
+    const toPosition = center.clone().addScaledVector(direction, distance);
+    if (immediate || reduced) {
+      camera.position.copy(toPosition);
+      controls.target.copy(center);
+      controls.update();
+      cameraTween = null;
+      return;
+    }
+    animateCamera(toPosition, center);
   }
 
   function animateCamera(toPosition, toTarget) {
@@ -414,6 +645,7 @@ export function createAtlas(options) {
       camera.position.copy(toPosition || camera.position);
       controls.target.copy(toTarget || controls.target);
       controls.update();
+      cameraTween = null;
       return;
     }
     cameraTween = {
@@ -436,25 +668,131 @@ export function createAtlas(options) {
   }
 
   function focusSlug(slug) {
-    const mesh = meshByKey.get(`c:${slug}`);
-    if (!mesh) return false;
-    const node = mesh.userData.node;
-    if (!node || !Array.isArray(node.position)) return false;
-    const target = new THREE.Vector3().fromArray(node.position);
+    const entry = nodeEntriesByKey.get(`c:${slug}`);
+    if (!entry) return false;
+    const target = entry.currentPosition.clone();
+    selectedKey = entry.node.key;
+    updateRepoLabelVisibility(true);
     const direction = camera.position.clone().sub(controls.target);
     if (direction.lengthSq() < 0.0001) direction.set(0.6, 0.4, 0.7);
-    const distance = THREE.MathUtils.clamp(direction.length(), 2.2, 6.5);
+    const distance = THREE.MathUtils.clamp(direction.length(), 2.2, 9);
     direction.normalize();
-    const toPosition = target.clone().addScaledVector(direction, distance);
-    animateCamera(toPosition, target);
+    animateCamera(target.clone().addScaledVector(direction, distance), target);
+    return true;
+  }
+
+  function focusCategory(slug) {
+    const entry = categoriesBySlug.get(slug);
+    if (!entry) return false;
+    const target = entry.currentCenter.clone();
+    const direction = camera.position.clone().sub(controls.target);
+    if (direction.lengthSq() < 0.0001) direction.set(0.58, 0.42, 0.7);
+    const distance = THREE.MathUtils.clamp(entry.radius * 4.4, 2.6, 14);
+    direction.normalize();
+    animateCamera(target.clone().addScaledVector(direction, distance), target);
     return true;
   }
 
   function resetView() {
-    animateCamera(
-      boundsCenter.clone().addScaledVector(new THREE.Vector3(0.58, 0.42, 0.7).normalize(), 8.6),
-      boundsCenter.clone()
-    );
+    setHoveredCategory(null);
+    setHoveredNode(null);
+    frameAll(false);
+  }
+
+  function setExplode(value) {
+    explodeValue = clamp01(value);
+    applyExplode();
+    updateCanvasLabel();
+  }
+
+  function setShowRepoLabels(value) {
+    showRepoLabels = Boolean(value);
+    updateRepoLabelVisibility(true);
+  }
+
+  function setCrossCategoryOnly(value) {
+    crossCategoryOnly = Boolean(value);
+    applyEdgeAppearance();
+    updateCanvasLabel();
+  }
+
+  function setEdgeOpacity(value) {
+    edgeOpacityValue = clamp01(value);
+    applyEdgeAppearance();
+    updateCanvasLabel();
+  }
+
+  function setShowEdges(value) {
+    showEdges = Boolean(value);
+    applyEdgeAppearance();
+    updateCanvasLabel();
+  }
+
+  function updateRepoLabelVisibility(force) {
+    const now = performance.now();
+    if (!force && now - lastLabelUpdate < 90) return;
+    lastLabelUpdate = now;
+
+    const cameraPosition = camera.position;
+    const forward = new THREE.Vector3();
+    camera.getWorldDirection(forward);
+
+    for (const entry of nodeEntries) {
+      const label = entry.labelSprite;
+      if (!label) continue;
+      const hovered = hoveredNode === entry.node;
+      const selected = selectedKey === entry.node.key;
+      let visible = hovered || selected;
+      if (!visible && showRepoLabels) {
+        const toPoint = entry.currentPosition.clone().sub(cameraPosition);
+        const distance = toPoint.length();
+        const behind = toPoint.dot(forward) <= 0;
+        visible = !behind && distance <= LABEL_DISTANCE;
+      }
+      label.visible = visible;
+    }
+  }
+
+  function applyHoverCategory(slug) {
+    for (const entry of categoriesBySlug.values()) {
+      const isHovered = Boolean(slug) && entry.slug === slug;
+      const dimmed = Boolean(slug) && !isHovered;
+      entry.fill.material.opacity = isHovered
+        ? CATEGORY_FILL_HOVER
+        : dimmed
+          ? CATEGORY_FILL_DIM
+          : CATEGORY_FILL_OPACITY;
+      entry.wire.material.opacity = isHovered
+        ? CATEGORY_WIRE_HOVER
+        : dimmed
+          ? CATEGORY_WIRE_DIM
+          : CATEGORY_WIRE_OPACITY;
+      if (entry.labelSprite) {
+        entry.labelSprite.material.opacity = dimmed ? 0.4 : 1;
+      }
+      entry.fill.material.needsUpdate = true;
+      entry.wire.material.needsUpdate = true;
+    }
+
+    for (const entry of nodeEntries) {
+      if (!slug) {
+        entry.mesh.material.opacity = entry.baseOpacity;
+        continue;
+      }
+      const categories = Array.isArray(entry.node.categories) ? entry.node.categories : [];
+      const related = slug === "uncategorized"
+        ? categories.length === 0
+        : categories.includes(slug);
+      entry.mesh.material.opacity = related ? 1 : 0.14;
+      entry.mesh.material.needsUpdate = true;
+    }
+  }
+
+  function setHoveredCategory(slug) {
+    if (hoveredCategory === slug) return;
+    hoveredCategory = slug;
+    applyHoverCategory(slug);
+    onHoverCategory(slug ? categoriesBySlug.get(slug) || null : null);
   }
 
   function resize() {
@@ -487,17 +825,38 @@ export function createAtlas(options) {
     return pointer;
   }
 
-  function pick(event) {
+  function pickNode(event) {
     const ndc = pointerToNdc(event);
     if (!ndc) return null;
     raycaster.setFromCamera(ndc, camera);
-    const hits = raycaster.intersectObjects(nodeMeshes, false);
+    const hits = raycaster.intersectObjects(
+      nodeEntries.map((entry) => entry.mesh),
+      false
+    );
     return hits.length ? hits[0].object.userData.node : null;
+  }
+
+  function pickCategory(event) {
+    const ndc = pointerToNdc(event);
+    if (!ndc) return null;
+    raycaster.setFromCamera(ndc, camera);
+    const hits = raycaster.intersectObjects(categoryMeshes, false);
+    return hits.length ? categoriesBySlug.get(hits[0].object.userData.categorySlug) || null : null;
   }
 
   function showTooltip(node, event) {
     if (!tooltip) return;
     tooltip.innerHTML = tooltipMarkup(node);
+    tooltip.hidden = false;
+    positionTooltip(event);
+  }
+
+  function showCategoryTooltip(entry, event) {
+    if (!tooltip || !entry) return;
+    tooltip.innerHTML =
+      `<p class="atlas-tip-title">${escapeHtml(entry.label)}</p>` +
+      `<p class="atlas-tip-row"><span>Repos</span>${escapeHtml(String(entry.count))}</p>` +
+      '<p class="atlas-tip-note">Select the sphere to filter by this category and focus it.</p>';
     tooltip.hidden = false;
     positionTooltip(event);
   }
@@ -550,32 +909,53 @@ export function createAtlas(options) {
     );
   }
 
-  function setHovered(node, event) {
-    if (hovered === node) {
+  function setHoveredNode(node, event) {
+    if (hoveredNode === node) {
       if (node && event) positionTooltip(event);
       return;
     }
-    if (hovered && meshByKey.get(hovered.key)) {
-      const mesh = meshByKey.get(hovered.key);
-      mesh.scale.setScalar(1);
+    if (hoveredNode) {
+      const previous = nodeEntriesByKey.get(hoveredNode.key);
+      if (previous) previous.mesh.scale.setScalar(1);
     }
-    hovered = node;
-    if (hovered && meshByKey.get(hovered.key)) {
-      meshByKey.get(hovered.key).scale.setScalar(1.35);
+    hoveredNode = node;
+    if (hoveredNode) {
+      const entry = nodeEntriesByKey.get(hoveredNode.key);
+      if (entry) entry.mesh.scale.setScalar(1.35);
     }
-    canvas.style.cursor = hovered && hovered.slug ? "pointer" : "default";
-    if (hovered && event) showTooltip(hovered, event);
+    if (hoveredNode) setHoveredCategory(null);
+    canvas.style.cursor = hoveredNode && hoveredNode.slug ? "pointer" : "default";
+    if (hoveredNode && event) showTooltip(hoveredNode, event);
     else hideTooltip();
-    onHover(hovered);
+    updateRepoLabelVisibility(true);
+    onHover(hoveredNode);
   }
 
   function onPointerMove(event) {
     if (event.pointerType === "touch") return;
-    setHovered(pick(event), event);
+    const node = pickNode(event);
+    if (node) {
+      setHoveredNode(node, event);
+      return;
+    }
+    setHoveredNode(null);
+    const category = pickCategory(event);
+    if (category) {
+      setHoveredCategory(category.slug);
+      canvas.style.cursor = "pointer";
+      showCategoryTooltip(category, event);
+      return;
+    }
+    setHoveredCategory(null);
+    canvas.style.cursor = "default";
+    hideTooltip();
   }
 
   function onPointerLeave() {
-    setHovered(null);
+    setHoveredNode(null);
+    setHoveredCategory(null);
+    hideTooltip();
+    canvas.style.cursor = "default";
   }
 
   function onPointerDown(event) {
@@ -589,13 +969,27 @@ export function createAtlas(options) {
     const dy = event.clientY - pointerDown.y;
     pointerDown = null;
     if (Math.hypot(dx, dy) > 6) return;
-    const node = pick(event);
-    if (node && node.slug) onSelect(node.slug);
+
+    const node = pickNode(event);
+    if (node && node.slug) {
+      selectedKey = node.key;
+      updateRepoLabelVisibility(true);
+      onSelect(node.slug);
+      return;
+    }
+
+    const category = pickCategory(event);
+    if (category) {
+      selectedKey = null;
+      focusCategory(category.slug);
+      onCategorySelect(category.slug);
+    }
   }
 
   function onKeyDown(event) {
     if (event.key === "Escape") {
-      setHovered(null);
+      setHoveredNode(null);
+      setHoveredCategory(null);
       hideTooltip();
     }
   }
@@ -613,6 +1007,7 @@ export function createAtlas(options) {
     stepCameraTween(now);
     controls.update();
     resize();
+    updateRepoLabelVisibility(false);
     if (!lastWidth || !lastHeight) return;
     renderer.render(scene, camera);
   }
@@ -640,9 +1035,15 @@ export function createAtlas(options) {
   return {
     setData,
     focusSlug,
+    focusCategory,
     resetView,
     resize,
     dispose,
+    setExplode,
+    setShowRepoLabels,
+    setCrossCategoryOnly,
+    setEdgeOpacity,
+    setShowEdges,
     getCameraState() {
       return {
         position: camera.position.toArray(),
@@ -650,9 +1051,9 @@ export function createAtlas(options) {
       };
     },
     projectSlug(slug) {
-      const mesh = meshByKey.get(`c:${slug}`);
-      if (!mesh) return null;
-      const point = mesh.position.clone().project(camera);
+      const entry = nodeEntriesByKey.get(`c:${slug}`);
+      if (!entry) return null;
+      const point = entry.currentPosition.clone().project(camera);
       const rect = canvas.getBoundingClientRect();
       return {
         x: rect.left + ((point.x + 1) / 2) * rect.width,
@@ -660,8 +1061,59 @@ export function createAtlas(options) {
         visible: point.z >= -1 && point.z <= 1,
       };
     },
+    projectCategory(slug) {
+      const entry = categoriesBySlug.get(slug);
+      if (!entry) return null;
+      const center = entry.currentCenter.clone().project(camera);
+      const scale = entry.radius;
+      const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+      const edge = entry.currentCenter.clone().addScaledVector(right, scale).project(camera);
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: rect.left + ((center.x + 1) / 2) * rect.width,
+        y: rect.top + ((1 - center.y) / 2) * rect.height,
+        radiusPx: Math.abs(edge.x - center.x) * rect.width * 0.5,
+        visible: center.z >= -1 && center.z <= 1,
+      };
+    },
+    getState() {
+      const visibleLabels = nodeEntries.filter(
+        (entry) => entry.labelSprite && entry.labelSprite.visible
+      ).length;
+      const visibleEdges = edgeEntries.filter((entry) => entry.line.visible).length;
+      return {
+        explode: explodeValue,
+        showRepoLabels,
+        crossCategoryOnly,
+        edgeOpacity: edgeOpacityValue,
+        showEdges,
+        hoveredCategory,
+        camera: {
+          position: camera.position.toArray(),
+          target: controls.target.toArray(),
+        },
+        categories: Array.from(categoriesBySlug.values()).map((entry) => ({
+          slug: entry.slug,
+          center: entry.currentCenter.toArray(),
+          radius: entry.radius,
+        })),
+        nodes: nodeEntries.map((entry) => ({
+          key: entry.node.key,
+          slug: entry.node.slug,
+          external: Boolean(entry.node.external),
+          position: entry.currentPosition.toArray(),
+        })),
+        edges: {
+          total: edgeEntries.length,
+          visible: visibleEdges,
+          internal: edgeEntries.filter((entry) => entry.internal).length,
+          cross: edgeEntries.filter((entry) => !entry.internal).length,
+        },
+        visibleRepoLabels: visibleLabels,
+      };
+    },
     get nodeCount() {
-      return data ? data.nodes.filter((node) => !node.external).length : 0;
+      return nodeEntries.filter((entry) => !entry.node.external).length;
     },
   };
 }

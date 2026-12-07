@@ -39,6 +39,10 @@ export contains **89 repos**.
 - **3D Atlas**: 8 category spheres plus an uncategorized region, 89 repo positions,
   deterministic `atlas-1` layout stored in `graph.json`. Three.js and OrbitControls
   are vendored locally and lazy-loaded; no CDN.
+- **Atlas controls**: camera presets, explode slider, label decluttering,
+  cross-category edge highlighting, sphere-click category scope.
+- **UpSet panel**: exact category-intersection counts and matrix, with a `combo`
+  URL filter shared by Atlas, Graph, and Browse.
 - Forks are excluded (`dwarf`, `tiny-rs-livive-net`, `arm-js`).
 ## Quickstart
 

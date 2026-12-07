@@ -40,6 +40,7 @@ const state = {
   view: null,
   cat: null,
   tag: null,
+  combo: [],
   loadSeq: 0,
   repoCache: new Map(),
   repoPromises: new Map(),
@@ -75,6 +76,14 @@ const state = {
     pendingFocus: null,
     webgl: undefined,
     unavailableNotice: null,
+    ui: {
+      explode: 0,
+      showRepoLabels: true,
+      crossCategoryOnly: false,
+      edgeOpacity: 1,
+      showEdges: true,
+      cameraPreset: "",
+    },
   },
   search: {
     available: false,
@@ -120,6 +129,9 @@ function init() {
   state.view = params.has("view") ? normalizeView(params.get("view")) : null;
   state.cat = params.get("cat");
   state.tag = params.get("tag");
+  state.combo = window.GrailUpset
+    ? window.GrailUpset.parseComboParam(params.get("combo"))
+    : [];
   state.graphAsOfTs = parseAsof(params.get("gasof"));
   state.graphCompareTs = parseAsof(params.get("gcompare"));
   state.arch.urlShort = params.get("archsha");
@@ -158,6 +170,10 @@ function cacheElements() {
     "atlas-tooltip", "atlas-empty", "atlas-asof", "atlas-cat-filter",
     "atlas-tag-filter", "atlas-show-unresolved", "atlas-hide-mentions",
     "atlas-reset", "atlas-hover-status",
+    "atlas-camera-preset", "atlas-explode", "atlas-explode-value",
+    "atlas-show-labels", "atlas-cross-category-only", "atlas-show-edges",
+    "atlas-edge-opacity", "atlas-edge-opacity-value",
+    "upset-panel", "upset-heading", "upset-active", "upset-status", "upset-chart",
   ];
   for (const id of ids) {
     els[id.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = document.getElementById(id);
@@ -217,8 +233,28 @@ function bindEvents() {
   }
   if (els.atlasShowUnresolved) els.atlasShowUnresolved.addEventListener("change", handleAtlasFilterChange);
   if (els.atlasHideMentions) els.atlasHideMentions.addEventListener("change", handleAtlasFilterChange);
+  if (els.atlasCameraPreset) {
+    els.atlasCameraPreset.addEventListener("change", handleAtlasCameraPresetChange);
+  }
+  if (els.atlasExplode) els.atlasExplode.addEventListener("input", handleAtlasExplodeInput);
+  if (els.atlasShowLabels) {
+    els.atlasShowLabels.addEventListener("change", handleAtlasViewToggleChange);
+  }
+  if (els.atlasCrossCategoryOnly) {
+    els.atlasCrossCategoryOnly.addEventListener("change", handleAtlasViewToggleChange);
+  }
+  if (els.atlasShowEdges) {
+    els.atlasShowEdges.addEventListener("change", handleAtlasViewToggleChange);
+  }
+  if (els.atlasEdgeOpacity) {
+    els.atlasEdgeOpacity.addEventListener("input", handleAtlasEdgeOpacityInput);
+  }
   if (els.atlasReset) {
     els.atlasReset.addEventListener("click", () => {
+      state.atlas.ui.cameraPreset = "";
+      if (els.atlasCameraPreset) els.atlasCameraPreset.value = "";
+      if (state.cat || state.tag) setScope(null, null);
+      if (state.combo.length) setCombo([]);
       if (state.atlas.instance) state.atlas.instance.resetView();
     });
   }
@@ -227,6 +263,8 @@ function bindEvents() {
       if (event.target.closest("[data-atlas-graph]")) activateView("graph");
     });
   }
+  if (els.upsetPanel) els.upsetPanel.addEventListener("click", handleUpsetClick);
+  if (els.upsetPanel) els.upsetPanel.addEventListener("keydown", handleUpsetKeydown);
 
   if (els.searchInput) {
     els.searchInput.addEventListener("focus", handleSearchFocus);
@@ -280,6 +318,61 @@ function handleAtlasAsOfChange() {
     if (state.atlas.instance) renderAtlas();
   }
   syncUrl();
+}
+
+function handleAtlasCameraPresetChange() {
+  const slug = els.atlasCameraPreset ? els.atlasCameraPreset.value : "";
+  state.atlas.ui.cameraPreset = slug;
+  if (!state.atlas.instance) return;
+  if (slug) state.atlas.instance.focusCategory(slug);
+  else state.atlas.instance.resetView();
+}
+
+function handleAtlasExplodeInput() {
+  const value = Number(els.atlasExplode.value);
+  state.atlas.ui.explode = Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 0;
+  if (els.atlasExplodeValue) {
+    els.atlasExplodeValue.textContent = `${Math.round(state.atlas.ui.explode * 100)}%`;
+  }
+  if (state.atlas.instance) state.atlas.instance.setExplode(state.atlas.ui.explode);
+}
+
+function handleAtlasEdgeOpacityInput() {
+  const value = Number(els.atlasEdgeOpacity.value);
+  state.atlas.ui.edgeOpacity = Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : 1;
+  if (els.atlasEdgeOpacityValue) {
+    els.atlasEdgeOpacityValue.textContent = `${Math.round(state.atlas.ui.edgeOpacity * 100)}%`;
+  }
+  if (state.atlas.instance) state.atlas.instance.setEdgeOpacity(state.atlas.ui.edgeOpacity);
+}
+
+function handleAtlasViewToggleChange() {
+  state.atlas.ui.showRepoLabels = Boolean(els.atlasShowLabels && els.atlasShowLabels.checked);
+  state.atlas.ui.crossCategoryOnly = Boolean(
+    els.atlasCrossCategoryOnly && els.atlasCrossCategoryOnly.checked
+  );
+  state.atlas.ui.showEdges = Boolean(els.atlasShowEdges && els.atlasShowEdges.checked);
+  const instance = state.atlas.instance;
+  if (!instance) return;
+  instance.setShowRepoLabels(state.atlas.ui.showRepoLabels);
+  instance.setCrossCategoryOnly(state.atlas.ui.crossCategoryOnly);
+  instance.setShowEdges(state.atlas.ui.showEdges);
+}
+
+function syncAtlasViewControls() {
+  const ui = state.atlas.ui;
+  if (els.atlasExplode) els.atlasExplode.value = String(ui.explode);
+  if (els.atlasExplodeValue) {
+    els.atlasExplodeValue.textContent = `${Math.round(ui.explode * 100)}%`;
+  }
+  if (els.atlasEdgeOpacity) els.atlasEdgeOpacity.value = String(ui.edgeOpacity);
+  if (els.atlasEdgeOpacityValue) {
+    els.atlasEdgeOpacityValue.textContent = `${Math.round(ui.edgeOpacity * 100)}%`;
+  }
+  if (els.atlasShowLabels) els.atlasShowLabels.checked = ui.showRepoLabels;
+  if (els.atlasCrossCategoryOnly) els.atlasCrossCategoryOnly.checked = ui.crossCategoryOnly;
+  if (els.atlasShowEdges) els.atlasShowEdges.checked = ui.showEdges;
+  if (els.atlasCameraPreset) els.atlasCameraPreset.disabled = !state.atlas.instance;
 }
 
 function handleGraphAsOfChange() {
@@ -867,6 +960,64 @@ function validTagSlug(slug) {
   return tagDef(String(slug)) ? String(slug) : null;
 }
 
+function validComboSlugs(slugs) {
+  const normalized = window.GrailUpset
+    ? window.GrailUpset.normalizeSlugs(slugs)
+    : [];
+  if (!normalized.length) return [];
+  const known = new Set(taxonomyCategories().map((category) => category.slug));
+  const atlas = state.graph && state.graph.atlas;
+  if (atlas && Array.isArray(atlas.categories)) {
+    for (const category of atlas.categories) {
+      if (category && typeof category.slug === "string") known.add(category.slug);
+    }
+  }
+  // With no taxonomy or graph loaded yet there is nothing to validate against.
+  if (!known.size) return normalized;
+  return normalized.filter((slug) => known.has(slug));
+}
+
+function comboMatchesCategories(categories) {
+  if (!state.combo.length) return true;
+  const present = new Set(Array.isArray(categories) ? categories : []);
+  return state.combo.every((slug) => present.has(slug));
+}
+
+function comboKey(slugs) {
+  return window.GrailUpset
+    ? window.GrailUpset.serializeComboParam(slugs)
+    : (Array.isArray(slugs) ? slugs.slice().sort().join("+") : "");
+}
+
+function comboLabels(slugs) {
+  return (Array.isArray(slugs) ? slugs : []).map((slug) => categoryLabel(slug));
+}
+
+function comboTitle(slugs) {
+  return comboLabels(slugs).join(" + ");
+}
+
+function sameCombo(a, b) {
+  return comboKey(a) === comboKey(b);
+}
+
+function setCombo(slugs, options) {
+  const next = validComboSlugs(slugs);
+  if (sameCombo(state.combo, next)) return false;
+  state.combo = next;
+
+  populateRepoSelect();
+  renderBrowse();
+  if (state.constellation.loaded) renderConstellation();
+  if (state.graph) renderGraph();
+  if (state.atlas.instance) renderAtlas();
+  renderUpset();
+  syncUrl();
+
+  if (options && options.status) setStatus(options.status);
+  return true;
+}
+
 function normalizeCategories(value) {
   if (!Array.isArray(value)) return [];
   return value
@@ -939,6 +1090,10 @@ function applyUrlScope() {
   const params = new URLSearchParams(window.location.search);
   state.cat = validCategorySlug(params.get("cat"));
   state.tag = validTagSlug(params.get("tag"));
+  const combo = window.GrailUpset
+    ? window.GrailUpset.parseComboParam(params.get("combo"))
+    : [];
+  state.combo = validComboSlugs(combo);
 }
 
 function browseEntryForSlug(slug) {
@@ -956,11 +1111,12 @@ function entryMatchesScope(entry, cat, tag) {
     return false;
   }
   if (tag && !tags.includes(tag)) return false;
+  if (!comboMatchesCategories(categories)) return false;
   return true;
 }
 
 function repoMatchesScope(repo, meta) {
-  if (!state.cat && !state.tag) return true;
+  if (!state.cat && !state.tag && !state.combo.length) return true;
   const entry = browseEntryForSlug(meta && meta.slug);
   if (entry) return entryMatchesScope(entry, state.cat, state.tag);
   return entryMatchesScope(
@@ -982,6 +1138,8 @@ function setScope(cat, tag, options) {
 
   if (els.graphCatFilter) els.graphCatFilter.value = state.cat || "";
   if (els.graphTagFilter) els.graphTagFilter.value = state.tag || "";
+  if (els.atlasCatFilter) els.atlasCatFilter.value = state.cat || "";
+  if (els.atlasTagFilter) els.atlasTagFilter.value = state.tag || "";
 
   populateRepoSelect();
   renderBrowse();
@@ -1017,7 +1175,12 @@ function handleBrowseClick(event) {
     return;
   }
   if (event.target.closest("[data-clear-scope]")) {
+    if (state.combo.length) setCombo([]);
     setScope(null, null);
+    return;
+  }
+  if (event.target.closest("[data-clear-combo]")) {
+    setCombo([]);
     return;
   }
 
@@ -1174,6 +1337,16 @@ function renderScopeBar() {
       `<button type="button" class="scope-clear" data-clear-tag aria-label="Clear tag filter">×</button></span>`
     );
   }
+  if (state.combo.length) {
+    const count = state.browse.entries.filter(
+      (entry) => comboMatchesCategories(entry.categories)
+    ).length;
+    parts.push(
+      `<span class="scope-pill">Exact: <strong>${escapeHtml(comboTitle(state.combo))}</strong>` +
+      `<span class="scope-count">${escapeHtml(`${fmtInt(count)} ${count === 1 ? "repo" : "repos"}`)}</span>` +
+      `<button type="button" class="scope-clear" data-clear-combo aria-label="Clear exact-intersection filter">×</button></span>`
+    );
+  }
   if (!parts.length) {
     els.browseScope.innerHTML =
       '<p class="scope-note">Showing the whole corpus. Select a category tile or tag chip to narrow every view.</p>';
@@ -1256,6 +1429,7 @@ function renderBrowseList(entries) {
   const scopeBits = [];
   if (state.cat) scopeBits.push(categoryLabel(state.cat));
   if (state.tag) scopeBits.push(tagLabel(state.tag));
+  if (state.combo.length) scopeBits.push(comboTitle(state.combo));
   els.browseListStats.textContent =
     `${pluralCount(visible.length, "repository", "repositories")}` +
     (visible.length !== entries.length ? ` of ${fmtInt(entries.length)}` : "") +
@@ -2503,6 +2677,7 @@ async function loadGraph() {
     renderGraphTimeControls();
     els.graphStatus.textContent = state.atlas.unavailableNotice || "";
     renderGraph();
+    renderUpset();
     if (state.atlas.instance) renderAtlas();
     syncUrl();
     return;
@@ -2519,6 +2694,7 @@ async function loadGraph() {
     renderGraphTimeControls();
     els.graphStatus.textContent = state.atlas.unavailableNotice || "";
     renderGraph();
+    renderUpset();
     if (state.atlas.instance) renderAtlas();
     syncUrl();
   } catch (error) {
@@ -2878,7 +3054,7 @@ function renderGraph() {
     els.graphCompareSummary.textContent = "";
     els.graphChart.innerHTML = emptyHtml(
       "No graph nodes match",
-      "Clear the category or tag filter to see the reference graph."
+      "Clear the category, tag, or exact-intersection filter to see the reference graph."
     );
     return;
   }
@@ -2965,6 +3141,7 @@ function renderGraph() {
   const scopeBits = [];
   if (state.cat) scopeBits.push(categoryLabel(state.cat));
   if (state.tag) scopeBits.push(tagLabel(state.tag));
+  if (state.combo.length) scopeBits.push(comboTitle(state.combo));
   els.graphStats.textContent =
     `${repoCountText}` +
     (scopeBits.length ? ` (${scopeBits.join(" + ")})` : "") + " · " +
@@ -3165,6 +3342,7 @@ async function loadAtlas() {
     renderGraphTimeControls();
     syncAtlasFilterControls();
     updateTabAvailability();
+    renderUpset();
 
     if (!atlasWebGLAvailable()) {
       renderAtlasFallback(
@@ -3192,6 +3370,11 @@ async function loadAtlas() {
       atlasState.instance = module.createAtlas({
         container: els.atlasChart,
         tooltip: els.atlasTooltip,
+        explode: atlasState.ui.explode,
+        showRepoLabels: atlasState.ui.showRepoLabels,
+        crossCategoryOnly: atlasState.ui.crossCategoryOnly,
+        edgeOpacity: atlasState.ui.edgeOpacity,
+        showEdges: atlasState.ui.showEdges,
         onSelect: (slug) => openCatalogRepo(slug),
         onHover: (node) => {
           if (!els.atlasHoverStatus) return;
@@ -3206,12 +3389,32 @@ async function loadAtlas() {
           els.atlasHoverStatus.textContent =
             `${node.label || node.slug} · ${category}` + (tags ? ` · ${tags}` : "");
         },
+        onHoverCategory: (category) => {
+          if (!els.atlasHoverStatus) return;
+          if (!category) {
+            els.atlasHoverStatus.textContent = "";
+            return;
+          }
+          els.atlasHoverStatus.textContent =
+            `${category.label} · ${pluralCount(category.count, "repository", "repositories")}` +
+            " · select the sphere to filter";
+        },
+        onCategorySelect: (slug) => {
+          state.atlas.ui.cameraPreset = slug;
+          if (els.atlasCameraPreset) {
+            els.atlasCameraPreset.value = slug;
+            els.atlasCameraPreset.disabled = false;
+          }
+          setScope(slug === "uncategorized" ? "uncategorized" : slug, state.tag);
+          if (state.atlas.instance) state.atlas.instance.focusCategory(slug);
+        },
         reduceMotion: window.matchMedia
           ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
           : false,
       });
     }
 
+    syncAtlasViewControls();
     els.atlasStatus.textContent = "";
     renderAtlas();
   } catch (error) {
@@ -3297,6 +3500,7 @@ function buildAtlasPayload(filtered) {
       deployed: raw.deployed === true || raw.is_deployed === true,
       color: categoryColors.get(raw.primary_category || (node.categories && node.categories[0])) || (node.external ? null : ATLAS_COLORS[0]),
       position,
+      anchorKey: null,
     };
   });
 
@@ -3308,6 +3512,7 @@ function buildAtlasPayload(filtered) {
     if (incident) anchorKey = incident.fromKey === node.key ? incident.toKey : incident.fromKey;
     const anchor = positions.get(anchorKey) || [0, 0, 0];
     const offset = externalOffset(externalIndex++);
+    node.anchorKey = anchorKey;
     node.position = [
       Number(anchor[0]) + offset[0],
       Number(anchor[1]) + offset[1],
@@ -3336,6 +3541,35 @@ function buildAtlasPayload(filtered) {
   };
 }
 
+function renderAtlasCameraPreset() {
+  const select = els.atlasCameraPreset;
+  if (!select) return;
+  const atlas = state.graph && state.graph.atlas;
+  const options = ['<option value="">Overview</option>'];
+  if (atlas && Array.isArray(atlas.categories)) {
+    const categories = atlas.categories
+      .filter((category) => category && typeof category.slug === "string")
+      .slice()
+      .sort((a, b) => String(a.label || a.slug).localeCompare(String(b.label || b.slug)));
+    for (const category of categories) {
+      options.push(
+        `<option value="${escapeHtml(category.slug)}">${escapeHtml(category.label || category.slug)}</option>`
+      );
+    }
+    if (atlas.uncategorized && Array.isArray(atlas.uncategorized.center)) {
+      options.push(
+        `<option value="uncategorized">${escapeHtml(atlas.uncategorized.label || "Uncategorized")}</option>`
+      );
+    }
+  }
+  select.innerHTML = options.join("");
+  select.disabled = !state.atlas.instance;
+  const wanted = state.atlas.ui.cameraPreset || "";
+  const valid = Array.from(select.options).some((option) => option.value === wanted);
+  select.value = valid ? wanted : "";
+  if (!valid) state.atlas.ui.cameraPreset = "";
+}
+
 function renderAtlas() {
   const instance = state.atlas.instance;
   if (!instance || !state.graph) return;
@@ -3351,12 +3585,15 @@ function renderAtlas() {
   const filtered = buildFilteredGraph(state.graph);
   const payload = buildAtlasPayload(filtered);
   instance.setData(payload);
+  renderAtlasCameraPreset();
+  syncAtlasViewControls();
   els.atlasEmpty.hidden = true;
   els.atlasStage.hidden = false;
 
   const scopeBits = [];
   if (state.cat) scopeBits.push(categoryLabel(state.cat));
   if (state.tag) scopeBits.push(tagLabel(state.tag));
+  if (state.combo.length) scopeBits.push(comboTitle(state.combo));
   const externalCount = payload.nodes.filter((node) => node.external).length;
   const multiCount = payload.nodes.filter((node) => !node.external && node.categories.length > 1).length;
   els.atlasStats.textContent =
@@ -3374,11 +3611,271 @@ function renderAtlas() {
     ? ""
     : `As of ${formatDateTime(state.graphAsOfTs)}. Hover a point for details; select it to open Timeline.`;
 
+  renderUpset();
+
   if (state.atlas.pendingFocus) {
     const slug = state.atlas.pendingFocus;
     state.atlas.pendingFocus = null;
     instance.focusSlug(slug);
   }
+}
+
+/* -------------------------------------------------------------------------
+ * Exact intersections (UpSet)
+ * ---------------------------------------------------------------------- */
+
+function atlasCategoryColorMap() {
+  const colors = new Map();
+  const atlas = state.graph && state.graph.atlas;
+  if (!atlas || !Array.isArray(atlas.categories)) return colors;
+  atlas.categories.forEach((category, index) => {
+    if (category && typeof category.slug === "string") {
+      colors.set(category.slug, ATLAS_COLORS[index % ATLAS_COLORS.length]);
+    }
+  });
+  return colors;
+}
+
+function atlasCategoryOrderMap() {
+  const order = new Map();
+  const atlas = state.graph && state.graph.atlas;
+  if (!atlas || !Array.isArray(atlas.categories)) return order;
+  atlas.categories.forEach((category, index) => {
+    if (category && typeof category.slug === "string") order.set(category.slug, index);
+  });
+  return order;
+}
+
+function comboVisibleCount() {
+  if (!state.graph) return 0;
+  return state.graph.nodes.filter((node) => graphNodeMatchesScope(node)).length;
+}
+
+function upsetActiveMarkup(activeCombo, visibleCount) {
+  if (!state.combo.length) {
+    return '<p class="scope-note">Select a combination to filter Atlas, Graph, and Browse to repositories that contain every listed category.</p>';
+  }
+  const total = activeCombo ? activeCombo.count : 0;
+  return (
+    '<div class="scope-pills">' +
+      '<span class="scope-pill">Exact: ' +
+        `<strong>${escapeHtml(comboTitle(state.combo))}</strong>` +
+        `<span class="scope-count">${escapeHtml(`${fmtInt(total)} ${total === 1 ? "repo" : "repos"}`)}</span>` +
+        `<span class="scope-count">${escapeHtml(`${fmtInt(visibleCount)} visible`)}</span>` +
+        '<button type="button" class="scope-clear" data-clear-combo aria-label="Clear exact-intersection filter">×</button>' +
+      "</span>" +
+      '<button type="button" class="scope-clear scope-clear-all" data-clear-combo>Clear combo</button>' +
+    "</div>"
+  );
+}
+
+function upsetDotsMarkup(slugs, categories, colors) {
+  const members = new Set(Array.isArray(slugs) ? slugs : []);
+  return categories.map((slug) => {
+    const included = members.has(slug);
+    const label = categoryLabel(slug);
+    const color = colors.get(slug) || "var(--accent)";
+    return (
+      `<span class="upset-cell${included ? " is-on" : ""}" role="img" ` +
+        `aria-label="${escapeHtml(`${label}: ${included ? "included" : "not included"}`)}">` +
+        `<span class="upset-dot"${included ? ` style="--upset-dot-color:${escapeHtml(color)}"` : ""}>` +
+          (included ? '<span class="sr-only">included</span>' : "") +
+        "</span>" +
+      "</span>"
+    );
+  }).join("");
+}
+
+function upsetRowMarkup(combo, options) {
+  const settings = options || {};
+  const categories = settings.categories || [];
+  const colors = settings.colors || new Map();
+  const maxCount = Math.max(1, Number(settings.maxCount) || 1);
+  const slugKey = comboKey(combo.slugs);
+  const active = settings.activeKey === slugKey;
+  const label = settings.label || comboTitle(combo.slugs);
+  const title = settings.title || comboTitle(combo.slugs);
+  const count = combo.count;
+  const percent = Math.max(2, Math.min(100, Math.round((count / maxCount) * 100)));
+  const includedLabels = combo.slugs.map((slug) => categoryLabel(slug)).join(", ");
+  const aria = `${title}, exact intersection: ${count} ${count === 1 ? "repository" : "repositories"}. ` +
+    `Included categories: ${includedLabels}. ` +
+    (active ? "Activate to clear this exact-intersection filter." : "Activate to filter Atlas, Graph, and Browse.");
+  const dots = upsetDotsMarkup(combo.slugs, categories, colors);
+  return (
+    `<button type="button" class="upset-row${active ? " is-active" : ""}" data-combo="${escapeHtml(slugKey)}" ` +
+      `aria-pressed="${active ? "true" : "false"}" aria-label="${escapeHtml(aria)}">` +
+      `<span class="upset-row-label">${escapeHtml(label)}</span>` +
+      '<span class="upset-bar-track" aria-hidden="true">' +
+        `<span class="upset-bar" style="width:${percent}%"></span>` +
+      "</span>" +
+      `<span class="upset-row-count">${escapeHtml(fmtInt(count))}</span>` +
+      `<span class="upset-dots" style="grid-template-columns:repeat(${categories.length}, 26px)">${dots}</span>` +
+    "</button>"
+  );
+}
+
+function renderUpset() {
+  if (!els.upsetPanel || !els.upsetChart) return;
+  if (!state.graph || !atlasAvailable()) {
+    els.upsetPanel.hidden = true;
+    els.upsetChart.innerHTML = "";
+    if (els.upsetActive) els.upsetActive.innerHTML = "";
+    if (els.upsetStatus) els.upsetStatus.textContent = "";
+    return;
+  }
+  if (!window.GrailUpset) {
+    els.upsetPanel.hidden = true;
+    return;
+  }
+
+  els.upsetPanel.hidden = false;
+  const model = window.GrailUpset.buildUpsetModel(state.graph.nodes, 12);
+  const activeKey = state.combo.length ? comboKey(state.combo) : "";
+  const activeCombo = state.combo.length
+    ? model.all.find((combo) => comboKey(combo.slugs) === activeKey) || null
+    : null;
+  const visibleCount = state.combo.length ? comboVisibleCount() : 0;
+
+  if (els.upsetActive) {
+    els.upsetActive.innerHTML = upsetActiveMarkup(activeCombo, visibleCount);
+  }
+
+  if (!model.combos.length) {
+    if (els.upsetStatus) {
+      els.upsetStatus.textContent = "No repositories have categories, so there are no exact intersections to show.";
+    }
+    els.upsetChart.innerHTML = emptyHtml(
+      "No categorized repositories",
+      "Uncategorized repositories stay in the separate Browse bucket and do not form an intersection."
+    );
+    return;
+  }
+
+  if (state.combo.length && visibleCount === 0) {
+    if (els.upsetStatus) {
+      els.upsetStatus.textContent =
+        "The active exact intersection matches no repositories after the category and tag filters.";
+    }
+    els.upsetChart.innerHTML = emptyHtml(
+      "No repositories in this exact intersection",
+      "The active category, tag, and exact-intersection filters have no overlap. Clear the combo or loosen the other filters."
+    );
+    return;
+  }
+
+  const otherCombo = model.other && model.other.combos.length === 1
+    ? model.other.combos[0]
+    : null;
+  const columnSet = new Set();
+  for (const combo of model.combos) {
+    for (const slug of combo.slugs) columnSet.add(slug);
+  }
+  if (otherCombo) {
+    for (const slug of otherCombo.slugs) columnSet.add(slug);
+  }
+  const order = atlasCategoryOrderMap();
+  const categories = Array.from(columnSet).sort((a, b) => {
+    const left = order.has(a) ? order.get(a) : Number.MAX_SAFE_INTEGER;
+    const right = order.has(b) ? order.get(b) : Number.MAX_SAFE_INTEGER;
+    if (left !== right) return left - right;
+    return String(a).localeCompare(String(b));
+  });
+  const colors = atlasCategoryColorMap();
+  const maxCount = model.maxCount;
+
+  const headCells = categories.map((slug) => (
+    `<span class="upset-cat-head" title="${escapeHtml(categoryLabel(slug))}">` +
+      `<span>${escapeHtml(categoryLabel(slug))}</span>` +
+    "</span>"
+  )).join("");
+
+  const rows = model.combos.map((combo) => upsetRowMarkup(combo, {
+    categories,
+    colors,
+    maxCount,
+    activeKey,
+  })).join("");
+
+  let otherRow = "";
+  if (model.other) {
+    if (otherCombo) {
+      otherRow = upsetRowMarkup(otherCombo, {
+        categories,
+        colors,
+        maxCount,
+        activeKey,
+        label: `Other: ${comboTitle(otherCombo.slugs)}`,
+        title: `Other, ${comboTitle(otherCombo.slugs)}`,
+      });
+    } else {
+      const count = model.other.count;
+      const combos = model.other.combos.length;
+      const percent = Math.max(2, Math.min(100, Math.round((count / maxCount) * 100)));
+      otherRow =
+        '<div class="upset-row is-other" role="note" ' +
+          `aria-label="Other: ${count} repositories across ${combos} combinations. Not filterable."> ` +
+          `<span class="upset-row-label">Other (${escapeHtml(fmtInt(combos))} combinations)</span>` +
+          '<span class="upset-bar-track" aria-hidden="true">' +
+            `<span class="upset-bar" style="width:${percent}%"></span>` +
+          "</span>" +
+          `<span class="upset-row-count">${escapeHtml(fmtInt(count))}</span>` +
+          `<span class="upset-dots is-varies" style="grid-template-columns:repeat(${categories.length}, 26px)">` +
+            '<span class="upset-varies" style="grid-column:1 / -1">varies</span>' +
+          "</span>" +
+        "</div>";
+    }
+  }
+
+  if (els.upsetStatus) {
+    const combosText = pluralCount(model.totalCombos, "combination");
+    const reposText = pluralCount(model.totalRepositories, "categorized repository", "categorized repositories");
+    els.upsetStatus.textContent = state.combo.length
+      ? `${combosText} total · ${reposText}. Showing the top ${model.combos.length} by count.`
+      : `${combosText} · ${reposText}. Showing the top ${model.combos.length} by count; select a row to filter every view.`;
+  }
+
+  els.upsetChart.innerHTML =
+    '<div class="upset-scroll">' +
+      '<div class="upset-grid">' +
+        '<div class="upset-row upset-head" aria-hidden="true">' +
+          '<span class="upset-row-label">Intersection</span>' +
+          '<span class="upset-bar-head">Repositories</span>' +
+          '<span class="upset-row-count">Count</span>' +
+          `<span class="upset-dots" style="grid-template-columns:repeat(${categories.length}, 26px)">${headCells}</span>` +
+        "</div>" +
+        rows + otherRow +
+      "</div>" +
+    "</div>";
+}
+
+function handleUpsetClick(event) {
+  const clear = event.target.closest("[data-clear-combo]");
+  if (clear) {
+    setCombo([]);
+    return;
+  }
+  const row = event.target.closest("[data-combo]");
+  if (!row) return;
+  const slugs = window.GrailUpset
+    ? window.GrailUpset.parseComboParam(row.getAttribute("data-combo"))
+    : [];
+  if (!slugs.length) return;
+  if (sameCombo(state.combo, slugs)) {
+    setCombo([]);
+  } else {
+    setCombo(slugs, {
+      status: `Exact intersection: ${comboTitle(slugs)}.`,
+    });
+  }
+}
+
+function handleUpsetKeydown(event) {
+  if (event.key !== "Enter" && event.key !== " " && event.key !== "Spacebar") return;
+  const row = event.target.closest("[data-combo]");
+  if (!row) return;
+  event.preventDefault();
+  row.click();
 }
 
 /* -------------------------------------------------------------------------
@@ -4202,6 +4699,12 @@ function syncUrl() {
       url.searchParams.set("tag", state.tag);
     } else {
       url.searchParams.delete("tag");
+    }
+
+    if (state.combo.length) {
+      url.searchParams.set("combo", comboKey(state.combo));
+    } else {
+      url.searchParams.delete("combo");
     }
 
     const query = state.search.query.trim();

@@ -1851,6 +1851,33 @@ th.num {
   align-self: flex-end;
 }
 
+.atlas-toolbar .field-range {
+  width: min(230px, 100%);
+}
+
+.atlas-toolbar .field-range label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.atlas-toolbar .field-range output {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.atlas-toolbar input[type="range"] {
+  width: 100%;
+  margin: 0.35rem 0 0;
+  accent-color: var(--accent);
+}
+
+.atlas-toolbar .checkbox-field {
+  align-self: center;
+}
+
 .atlas-status,
 .atlas-hover-status {
   min-height: 1.15rem;
@@ -1957,6 +1984,218 @@ th.num {
 
   .atlas-toolbar .field {
     width: min(180px, 100%);
+  }
+}
+
+/* Exact intersections (UpSet) --------------------------------------------- */
+
+.upset-panel {
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.upset-panel .section-head {
+  margin-bottom: 0.5rem;
+}
+
+.upset-panel h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+}
+
+.scope-count {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.upset-active {
+  margin: 0.35rem 0 0.15rem;
+}
+
+.upset-status {
+  min-height: 1.1rem;
+  margin: 0.2rem 0 0.5rem;
+}
+
+.upset-scroll {
+  overflow-x: auto;
+  padding: 0.15rem 0 0.45rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.upset-grid {
+  display: flex;
+  min-width: max-content;
+  flex-direction: column;
+  gap: 0.26rem;
+}
+
+.upset-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(120px, 1fr) 3.2rem auto;
+  gap: 0.3rem 0.65rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.76rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.upset-row:hover {
+  border-color: var(--line);
+  background: var(--panel-raised);
+}
+
+.upset-row.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.upset-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.upset-row.is-other {
+  cursor: default;
+  color: var(--muted);
+}
+
+.upset-head {
+  cursor: default;
+  color: var(--faint);
+  font-size: 0.62rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.upset-row-label {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upset-bar-head {
+  color: var(--faint);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+}
+
+.upset-bar-track {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--band-alt);
+}
+
+.upset-bar {
+  display: block;
+  min-width: 3px;
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  opacity: 0.72;
+}
+
+.upset-row.is-active .upset-bar {
+  opacity: 1;
+}
+
+.upset-row-count {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.upset-dots {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-width: 0;
+}
+
+.upset-cell {
+  display: flex;
+  width: 26px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.upset-cell.is-on {
+  background: var(--accent-band);
+}
+
+.upset-dot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.upset-cell.is-on .upset-dot {
+  border-color: var(--upset-dot-color, var(--accent));
+  background: var(--upset-dot-color, var(--accent));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--upset-dot-color, var(--accent)) 18%, transparent);
+}
+
+.upset-cat-head {
+  display: flex;
+  width: 26px;
+  height: 76px;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.upset-cat-head span {
+  max-height: 72px;
+  overflow: hidden;
+  color: var(--faint);
+  font-size: 0.6rem;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.upset-varies {
+  grid-column: 1 / -1;
+  color: var(--faint);
+  font-size: 0.68rem;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .upset-row {
+    grid-template-columns: minmax(118px, 160px) minmax(64px, 1fr) 2.6rem auto;
+    gap: 0.3rem 0.45rem;
+    font-size: 0.72rem;
+  }
+
+  .upset-row-label {
+    white-space: normal;
   }
 }
 

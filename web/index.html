@@ -15,6 +15,7 @@
       }
     }
   </script>
+  <script src="upset.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -389,6 +390,16 @@
           <label for="atlas-asof">As of (UTC)</label>
           <input id="atlas-asof" type="datetime-local" step="1" disabled>
         </div>
+        <div class="field">
+          <label for="atlas-camera-preset">Camera preset</label>
+          <select id="atlas-camera-preset" disabled>
+            <option value="">Overview</option>
+          </select>
+        </div>
+        <div class="field field-range">
+          <label for="atlas-explode">Explode <output id="atlas-explode-value" for="atlas-explode">0%</output></label>
+          <input id="atlas-explode" type="range" min="0" max="1" step="0.01" value="0">
+        </div>
         <div class="field graph-taxonomy-field">
           <label for="atlas-cat-filter">Category</label>
           <select id="atlas-cat-filter" disabled>
@@ -401,6 +412,10 @@
             <option value="">All tags</option>
           </select>
         </div>
+        <div class="field field-range">
+          <label for="atlas-edge-opacity">Edge opacity <output id="atlas-edge-opacity-value" for="atlas-edge-opacity">100%</output></label>
+          <input id="atlas-edge-opacity" type="range" min="0" max="1" step="0.05" value="1">
+        </div>
         <label class="checkbox-field">
           <input id="atlas-show-unresolved" type="checkbox">
           <span>Show unresolved targets</span>
@@ -408,6 +423,18 @@
         <label class="checkbox-field">
           <input id="atlas-hide-mentions" type="checkbox" checked>
           <span>Hide mention edges</span>
+        </label>
+        <label class="checkbox-field">
+          <input id="atlas-show-labels" type="checkbox" checked>
+          <span>Show repo labels</span>
+        </label>
+        <label class="checkbox-field">
+          <input id="atlas-cross-category-only" type="checkbox">
+          <span>Cross-category only</span>
+        </label>
+        <label class="checkbox-field">
+          <input id="atlas-show-edges" type="checkbox" checked>
+          <span>Show edges</span>
         </label>
         <button id="atlas-reset" class="button button-quiet" type="button">Reset view</button>
       </div>
@@ -429,7 +456,17 @@
         <span class="legend-item"><span class="legend-line legend-strong"></span> submodule / catalog</span>
         <span class="legend-item"><span class="legend-line legend-weak"></span> link / mention</span>
       </div>
-      <p class="section-note graph-hint">Category spheres are approximate, translucent regions; repository points sit at build-time positions from <code>atlas-1</code>. Repo size reflects in-degree, colour reflects primary category, and a glow marks multi-category or live repositories. Filters, as-of time, and search scope are shared with Graph. Drag to orbit, scroll to zoom; hover for details, select a repository to open Timeline.</p>
+      <p class="section-note graph-hint">Category spheres are approximate, translucent regions; repository points sit at build-time positions from <code>atlas-1</code>. Repo size reflects in-degree, colour reflects primary category, and a glow marks multi-category or live repositories. Intra-category edges are drawn faintly; cross-category edges are stronger. Camera presets fly to a category, Explode spreads spheres and points apart, and Show repo labels reveals names when zoomed in. Filters, as-of time, and search scope are shared with Graph. Drag to orbit, scroll to zoom; hover for details, select a repository to open Timeline, or select a sphere to filter and focus its category.</p>
+
+      <section id="upset-panel" class="upset-panel" aria-labelledby="upset-heading" hidden>
+        <div class="section-head">
+          <h3 id="upset-heading">Exact category intersections</h3>
+          <p class="section-note">Repositories grouped by their full category set. Bar length is the exact repository count. Category spheres in the Atlas stage above are approximate; this panel is exact.</p>
+        </div>
+        <div id="upset-active" class="upset-active" aria-live="polite"></div>
+        <p id="upset-status" class="section-note upset-status" role="status" aria-live="polite"></p>
+        <div id="upset-chart" class="upset-chart"></div>
+      </section>
     </section>
 
     <noscript>

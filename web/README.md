@@ -41,9 +41,9 @@ about the port or path prefix.
 - Resolves the as-of time against half-open anchor periods
   `[period_start_ts, period_end_ts)` and reports a clear empty state before the
   first period, at/after the horizon, or in a gap.
-- Keeps `view`, `repo`, `res`, `asof`, `gasof`, `gcompare`, `cat`, and `tag` in
-  the URL via `history.replaceState`, while preserving any `data` parameter. On
-  load, those params are restored and checked against the taxonomy.
+- Keeps `view`, `repo`, `res`, `asof`, `gasof`, `gcompare`, `cat`, `tag`, and
+  `combo` in the URL via `history.replaceState`, while preserving any `data`
+  parameter. On load, those params are restored and checked against the taxonomy.
 - Shows a timeline of anchor settle marks, anchor details, signed
   colour-neutral deltas, reference panels with v3 spans, and a
   collapsible/filterable commit list.
@@ -65,7 +65,7 @@ about the port or path prefix.
 | `architecture` | One repository's architecture anchors, layered snapshot graph, reachable/deployed badges, and a diff against the previous anchor. Visible only when `arch/<slug>/index.json` exists. |
 | `constellation` | Every repository (or the current Browse scope) on one shared time axis. Lanes are ordered by `repo.created_ts`; marks are anchors at the selected resolution; dormancy appears as gaps. Select a lane to open that repo in Timeline. |
 | `graph` | Cross-repository references from `graph.json`, loaded lazily and verified against `manifest.graph.sha256`. Circular layout, curved chords, component colours, and unresolved targets. Hover/focus highlights incident edges; select a node to open the source repository in Timeline. |
-| `atlas` | Three-dimensional `atlas-1` layout from `graph.json`. Translucent category spheres, category-coloured repo points sized by in-degree, glow for multi-category/live repos, and active reference edges at the same as-of time and filters as Graph. Hover shows name/category/tags; select opens Timeline. Visible only when `graph.json` contains an `atlas` block. |
+| `atlas` | Three-dimensional `atlas-1` layout from `graph.json`. Translucent category spheres, category-coloured repo points sized by in-degree, glow for multi-category/live repos, and active reference edges at the same as-of time and filters as Graph. Below the stage, an exact category-intersection (UpSet-style) panel counts repositories by their full category set. Hover shows name/category/tags; select opens Timeline. Visible only when `graph.json` contains an `atlas` block. |
 
 Browse is hidden when the manifest has no `taxonomy` object. The Graph and Atlas
 tabs are hidden when the manifest has `export_schema: 1` or no `graph` object;
@@ -186,17 +186,59 @@ Three.js bytes are requested on the initial page load, and no CDN is used.
   follows in-degree, and a glow marks multi-category or live/deployed repos.
 - Edges use the same filtered, as-of graph as the Graph tab: category/tag scope,
   `gasof`, unresolved-target visibility, and mention hiding all apply.
-  Submodule/catalog edges are strong; link/mention edges are weak. Unresolved
-  targets are dashed.
+  Submodule/catalog edges are strong; link/mention edges are weak. Edges that
+  stay within one category are drawn at low opacity, while cross-category edges
+  are stronger. Unresolved targets are dashed.
+- **Camera preset** selects the overview or flies to any category sphere (plus
+  Uncategorized). **Reset view** returns to the overview and clears the shared
+  category/tag scope. OrbitControls keep working after a fly-to.
+- **Explode** (0–100%) moves category spheres outward from the origin. Repo
+  points follow the weighted centroid of their category memberships (primary
+  category weighted higher); uncategorized repos move with the Uncategorized
+  sphere and unresolved targets follow their anchor. Edges are repositioned
+  live. Polylines keep their base positions, so the source graph is never
+  mutated.
+- **Show repo labels** reveals repository names while zoomed in. Labels for the
+  hovered or selected repo always show; category labels are always visible.
+  Labels behind the camera or beyond the label distance are hidden.
+- **Cross-category only** hides intra-category edges. **Edge opacity** scales all
+  edge opacities, and **Show edges** hides the edge layer entirely.
 - OrbitControls provide drag-orbit, scroll-zoom, and pan. Hovering a point shows
-  its name, categories, tags, degree, and badges; selecting a catalog repo opens
-  it in Timeline.
+  its name, categories, tags, degree, and badges; hovering a category sphere
+  highlights it and dims unrelated spheres and points. Selecting a catalog repo
+  opens it in Timeline; selecting a category sphere applies that category to the
+  shared `cat` scope and focuses the sphere.
 - Category, tag, as-of, and edge-filter changes rebuild points and edges without
-  resetting the camera. **Reset view** reframes the scene.
+  resetting the camera.
 - Search results fly the camera to the matching node while Atlas is active.
 - If `atlas` is absent, the tab is hidden and the Graph view remains the
   fallback. If WebGL is unavailable or the renderer cannot start, the Atlas panel
   shows a clear fallback with a button to open Graph.
+
+### Exact category intersections (UpSet)
+
+The Atlas tab includes an UpSet-style panel below the 3D stage. It is exact: it
+groups `graph.nodes[]` by their full `categories` array, counts repositories per
+combination, and sorts by count descending then by the category-slug tuple. Empty
+category sets are ignored here; Uncategorized remains the separate Browse bucket.
+The top 12 combinations are shown, with an aggregate **Other** row when needed.
+Other is informational unless it represents a single combination.
+
+- Bars are repository counts; the matrix dots mark category membership. Dot
+  colours match the Atlas sphere colours, and category labels match Browse.
+- Each combination is a keyboard-focusable button with a count and an accessible
+  label listing its included categories. Selecting it applies an exact
+  intersection filter: a node must contain **all** slugs in the combination.
+- The filter composes with `cat`, `tag`, `gasof`, mention hiding, and unresolved
+  target visibility. It applies to Atlas, Graph, and the Browse repository list.
+- Selecting the active combination again clears it. An active combo pill shows
+  its total and visible counts with a clear button.
+- The URL keeps `combo` as sorted slugs joined by `+`, e.g.
+  `?combo=games+web-apps`. All other parameters are preserved.
+- If the active combo plus the other filters yields no visible repositories, the
+  panel and graph show an explicit empty state instead of a blank chart.
+- The panel explains that exact intersections are authoritative while the
+  surrounding Atlas spheres are an approximate spatial layout.
 
 ## References and repo taxonomy
 
@@ -226,6 +268,7 @@ before.
 | `gcompare` | Optional Graph comparison time (same formats) | `2026-11-20T00:00:00Z` |
 | `cat` | Browse category scope: a taxonomy slug or `uncategorized` | `games` |
 | `tag` | Browse tag scope: a taxonomy tag slug | `wasm` |
+| `combo` | Exact category intersection: sorted category slugs joined by `+` | `games+web-apps` |
 
 `?cat=games&tag=wasm` selects the intersection and survives reload. Invalid or
 unknown scope values are ignored after the manifest loads. The default view is
@@ -245,6 +288,8 @@ mention edges start mid-window so comparison additions are visible.
 
 The fixture taxonomy has four categories and eight tags. Its four repos produce
 five category assignments (two multi-category repos) and one Uncategorized repo.
+The exact-intersection panel therefore shows three combinations, each with one
+repository: `dev-tools`, `dev-tools+infrastructure`, and `games+web-apps`.
 Every repo and graph node has v4 category/tag slugs; repo files also carry tag
 spans. `manifest.json` contains the SHA-256 and byte count of every repo file and
 of `graph.json`, computed over the exact canonical bytes. The graph fixture also
@@ -276,6 +321,8 @@ directly; the optional manifest hash path is supported when present.
   rendering, Atlas orchestration, URL state.
 - `atlas.js` — lazily imported Three.js/OrbitControls Atlas renderer with
   categories, points, edges, hover, camera fly-to, and fallbacks.
+- `upset.js` — dependency-free exact-intersection helpers for the Atlas UpSet
+  panel: grouping, sorting, top-12 + Other aggregation, and `combo` parsing.
 - `styles.css` — responsive dark/light styling; no external assets.
 - `vendor/three/` — vendored Three.js `0.170.0`, OrbitControls, and licence.
 - `tests/fixtures/webdata/` — mock v4 manifest, repo files, graph (including
