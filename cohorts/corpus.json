@@ -1,0 +1,39 @@
+{
+  "contract_version": 1,
+  "system": "GRAIL",
+  "source_of_truth": {
+    "provider": "github",
+    "owner": "jpeckenpaugh",
+    "scope": "github.com/jpeckenpaugh/*",
+    "include_forks": false,
+    "cohort_file": "cohorts/all-public-2026-12-06.txt"
+  },
+  "artifacts": {
+    "db": "build/grail.db",
+    "export_dir": "web/data",
+    "cache_dir": "build/cache",
+    "reports_dir": "docs/repos"
+  },
+  "build": {
+    "builder": "grail-xkv8",
+    "builder_entrypoint_legacy": "python -m grail",
+    "default_horizon_policy": "explicit-utc",
+    "default_horizon": "2026-12-07T23:59:59Z",
+    "resolutions": [
+      "3600s",
+      "86400s",
+      "172800s",
+      "604800s",
+      "2592000s",
+      "7776000s"
+    ],
+    "edge_resolution": "7d",
+    "refresh_fetch_full_rebuild": true,
+    "incremental_db_ingest": false
+  },
+  "query": {
+    "cli": "grail-cli",
+    "read_only": true,
+    "default_data_dir": "web/data"
+  }
+}

@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import db, edges, export, gitio, indexer, report, search, taxonomy, verify
+from . import db, drift, edges, export, gitio, indexer, report, search, taxonomy, verify
 from .arch import cli as arch_cli
 
 DEFAULT_DB = "build/grail.db"
@@ -219,6 +219,28 @@ def _print_coverage(cov: dict) -> None:
         )
 
 
+def cmd_drift(args):
+    cohort_file = Path(args.cohort_file)
+    if not cohort_file.exists():
+        raise SystemExit(f"cohort file not found: {cohort_file}")
+    report_obj = drift.build_report(
+        cohort_file=cohort_file,
+        cache_dir=Path(args.cache),
+        db_path=Path(args.db),
+        data_dir=Path(args.data),
+        horizon=args.horizon,
+        no_remote=args.no_remote,
+        jobs=args.jobs,
+        timeout=30,
+    )
+    if args.json:
+        print(json.dumps(report_obj, indent=2))
+    else:
+        print(drift.format_text_report(report_obj))
+    if not report_obj.get("ok", False):
+        raise SystemExit(2)
+
+
 def cmd_taxonomy(args):
     conn = _connect(args)
     try:
@@ -303,6 +325,17 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--resolution", default="7d")
     s.add_argument("--cache", default=DEFAULT_CACHE)
     s.set_defaults(func=cmd_taxonomy)
+
+    s = sub.add_parser("drift", help="report scope/source drift against the cohort (dry-run)")
+    s.add_argument("--cohort-file", required=True, help="ordered repo-URL file (blank/comment lines ignored)")
+    s.add_argument("--cache", default=DEFAULT_CACHE, help="local bare-clone cache directory")
+    s.add_argument("--db", default=DEFAULT_DB, help="SQLite DB path (read-only; optional)")
+    s.add_argument("--data", default="web/data", help="exported data directory (read-only; optional)")
+    s.add_argument("--horizon", default=None, help="optional horizon ISO8601 for temporal drift context")
+    s.add_argument("--no-remote", action="store_true", help="skip remote ls-remote checks")
+    s.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+    s.add_argument("--jobs", type=int, default=1, help="parallel remote checks")
+    s.set_defaults(func=cmd_drift)
 
     arch_cli.add_parser(sub)
 
