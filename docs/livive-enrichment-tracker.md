@@ -81,17 +81,18 @@ gh workflow run record-demos.yml -f keys="<keys>" -f ms=30000 -f force=true
 | Grail repos | 93 |
 | Matched apps (panel will render) | 83 |
 | Live apps (`live_url`) | 67 |
-| Apps with a video | 57 |
-| Apps with ≥ 2 gallery shots | 60 |
-| Complete (✅) | 65 |
-| Needs visuals (🟡) | 3 |
+| Apps with a video | 60 |
+| Apps with ≥ 2 gallery shots | 63 |
+| Complete (✅) | 68 |
+| Needs visuals (🟡) | 0 |
 | Metadata/poster only (📝) | 15 |
 | Missing GRAIL coverage (⬜) | 4 |
 
 ## Remaining work
 
-1. **Record visuals** for the 3 live apps still missing both: `arm-rs-livive-net`,
-   `lodalite-sql-livive-net`, `bym-livive-net`.
+1. ~~Record visuals for the 3 live apps still missing both~~ — done 2026-12-08:
+   `arm-rs-livive-net`, `lodalite-sql-livive-net`, `bym-livive-net` each got a
+   Tier 1 video + 5 stills.
 2. **Decide `loombench-livive-net`**: it is a private repo, so unauthenticated CI
    clones fail. Make it public, or add an authenticated crawl token to CI.
 3. **Advance the horizon** to include `cde-book-workflow`, `ll-pact-livive-net`,
@@ -125,6 +126,8 @@ gh workflow run record-demos.yml -f keys="<keys>" -f ms=30000 -f force=true
       `snow-compliance-demo`
 - [x] New videos: `lodolite-livive-net`, `grail-livive-net`, `llw-livive-net`
 - [x] Refreshed Tier-2 galleries and validated 13/13 entries
+- [x] Recorded `arm-rs-livive-net`, `lodalite-sql-livive-net`, `bym-livive-net`
+      (Tier 1 video + 5 stills each; curated capture steps added)
 - [x] Published `www-livive-net` + backend source
 
 ### Phase 3 — Missing galleries
@@ -172,9 +175,9 @@ Legend: **Live** = has a hosted demo; **GRAIL** = repo is in the Grail export;
 | CDE Revision Ledger | `cde-book-workflow` | Dev Tools | — | — | ✅ | — | 0 | ⬜ | Deferred: first commit after frozen horizon |
 | LodaLite PACT | `ll-pact-livive-net` | Dev Tools | — | — | ✅ | — | 0 | ⬜ | Deferred: first commit after frozen horizon |
 | LodaLite PADR | `ll-padr-livive-net` | Dev Tools | — | — | ✅ | — | 0 | ⬜ | Deferred: first commit after frozen horizon |
-| arm-rs — Game Appliance | `arm-rs-livive-net` | Dev Tools | ✅ | ✅ | ✅ | — | 0 | 🟡 | Record demo clip or gallery |
-| lodalite-sql — read-only SQLite in WebAssembly | `lodalite-sql-livive-net` | Dev Tools | ✅ | ✅ | ✅ | — | 0 | 🟡 | Record demo clip or gallery |
-| Byte-Y-Mice | `bym-livive-net` | Games | ✅ | ✅ | ✅ | — | 0 | 🟡 | Record demo clip or gallery |
+| arm-rs — Game Appliance | `arm-rs-livive-net` | Dev Tools | ✅ | ✅ | ✅ | ✅ | 5 | ✅ | — |
+| lodalite-sql — read-only SQLite in WebAssembly | `lodalite-sql-livive-net` | Dev Tools | ✅ | ✅ | ✅ | ✅ | 5 | ✅ | — |
+| Byte-Y-Mice | `bym-livive-net` | Games | ✅ | ✅ | ✅ | ✅ | 5 | ✅ | — |
 | Closed-System Speech POC | `ai_chat_distil_01` | AI/ML Experiments | — | ✅ | ✅ | — | 0 | 📝 | N/A — no live demo; keep poster/metadata |
 | Compiled Domain Expertise (CDE) | `cde` | AI/ML Experiments | — | ✅ | ✅ | — | 0 | 📝 | N/A — no live demo; keep poster/metadata |
 | QSBC — Quantized Semantic Bottleneck Classifier | `qsbc` | AI/ML Experiments | — | ✅ | ✅ | — | 0 | 📝 | N/A — no live demo; keep poster/metadata |
@@ -260,7 +263,7 @@ Legend: **Live** = has a hosted demo; **GRAIL** = repo is in the Grail export;
 
 - [x] Every app with a GRAIL repo renders the “About this project” panel.
 - [x] Every app has a poster.
-- [ ] Every live app has a video or a gallery (3 remaining).
+- [x] Every live app has a video or a gallery.
 - [ ] Excluded/non-app repos keep the panel hidden.
 - [ ] CI and Pages green after each cohort/export refresh.
 
@@ -271,5 +274,6 @@ Legend: **Live** = has a hosted demo; **GRAIL** = repo is in the Grail export;
 | 2026-12-08 | Feature shipped and deployed | agent | Initial audit: 51 complete, 13 visual gaps, 15 metadata-only, 8 missing from GRAIL |
 | 2026-12-08 | Phase 1 coverage | sub-agent | Added 4 public apps; loombench is private; 3 newer apps deferred |
 | 2026-12-08 | Phase 2 media | sub-agent | 13 keys recorded; 3 new videos; Tier-2 galleries refreshed; published www + backend |
+| 2026-12-08 | Phase 2b media | sub-agent | Recorded arm-rs, lodalite-sql, bym (Tier 1 video + 5 stills each); published www + backend |
 | 2026-12-08 | Topology correction | coordinator | Live source is `backend-livive-net` → publishes `www-livive-net`; old `livive-net` checkout is archived |
 |  |  |  |  |
