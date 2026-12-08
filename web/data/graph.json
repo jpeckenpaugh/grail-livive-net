@@ -110,7 +110,7 @@
         -2.2,
         0.0
       ],
-      "count": 8,
+      "count": 7,
       "label": "Uncategorized",
       "radius": 0.65
     }
@@ -18054,54 +18054,6 @@
     },
     {
       "confidence": 0.7,
-      "first_seen": "2026-12-02T03:28:25Z",
-      "first_seen_ts": 1796182105,
-      "from_slug": "loombench-livive-net",
-      "from_url": "github.com/jpeckenpaugh/loombench-livive-net",
-      "last_seen": "2026-12-02T03:28:25Z",
-      "last_seen_ts": 1796182105,
-      "occurrences": 1,
-      "open": true,
-      "path": "00-preface.md",
-      "to_in_catalog": true,
-      "to_slug": "chtbx-livive-net",
-      "to_url": "github.com/jpeckenpaugh/chtbx-livive-net",
-      "type": "link"
-    },
-    {
-      "confidence": 0.7,
-      "first_seen": "2026-12-02T03:28:25Z",
-      "first_seen_ts": 1796182105,
-      "from_slug": "loombench-livive-net",
-      "from_url": "github.com/jpeckenpaugh/loombench-livive-net",
-      "last_seen": "2026-12-02T03:28:25Z",
-      "last_seen_ts": 1796182105,
-      "occurrences": 1,
-      "open": true,
-      "path": "audio/00-preface/lineup.json",
-      "to_in_catalog": true,
-      "to_slug": "chtbx-livive-net",
-      "to_url": "github.com/jpeckenpaugh/chtbx-livive-net",
-      "type": "link"
-    },
-    {
-      "confidence": 1.0,
-      "first_seen": "2026-12-02T03:28:25Z",
-      "first_seen_ts": 1796182105,
-      "from_slug": "loombench-livive-net",
-      "from_url": "github.com/jpeckenpaugh/loombench-livive-net",
-      "last_seen": "2026-12-02T03:28:25Z",
-      "last_seen_ts": 1796182105,
-      "occurrences": 1,
-      "open": true,
-      "path": ".gitmodules",
-      "to_in_catalog": true,
-      "to_slug": "chtbx-livive-net",
-      "to_url": "github.com/jpeckenpaugh/chtbx-livive-net",
-      "type": "submodule"
-    },
-    {
-      "confidence": 0.7,
       "first_seen": "2026-12-02T18:26:29Z",
       "first_seen_ts": 1796235989,
       "from_slug": "lumentera",
@@ -24567,9 +24519,9 @@
       "out_degree": 12,
       "owner": "jpeckenpaugh",
       "position": [
-        -0.168365,
-        -2.045763,
-        0.182813
+        -0.176999,
+        -2.037855,
+        0.167143
       ],
       "primary_category": null,
       "slug": "arm-rs-livive-net",
@@ -26396,7 +26348,7 @@
       "component": 0,
       "created": "2026-10-18T14:42:53Z",
       "created_ts": 1792334573,
-      "in_degree": 26,
+      "in_degree": 23,
       "name": "chtbx-livive-net",
       "orphan": false,
       "out_degree": 0,
@@ -26652,9 +26604,9 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "position": [
-        0.176573,
-        -1.969692,
-        0.036563
+        0.177968,
+        -1.967872,
+        0.0
       ],
       "primary_category": null,
       "slug": "jpeckenpaugh",
@@ -26984,9 +26936,9 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "position": [
-        0.141606,
+        0.150661,
         -2.2,
-        0.255938
+        0.250714
       ],
       "primary_category": null,
       "slug": "app-livive-net",
@@ -27142,9 +27094,9 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "position": [
-        -0.065267,
-        -2.325668,
-        -0.255938
+        -0.039112,
+        -2.054505,
+        -0.250714
       ],
       "primary_category": null,
       "slug": "tiny-rs-livive-net",
@@ -27340,34 +27292,6 @@
         "python"
       ],
       "url": "github.com/jpeckenpaugh/tbb-livive-net"
-    },
-    {
-      "anchor_sha": "e2237457160c3a1d634d373d88508f1ae9654a79",
-      "anchor_state": "2026-12-02T03:28:25Z",
-      "anchor_state_ts": 1796182105,
-      "categories": [],
-      "component": 0,
-      "created": "2026-12-01T02:18:15Z",
-      "created_ts": 1796091495,
-      "in_degree": 0,
-      "name": "loombench-livive-net",
-      "orphan": false,
-      "out_degree": 3,
-      "owner": "jpeckenpaugh",
-      "position": [
-        0.228788,
-        -2.345536,
-        -0.109688
-      ],
-      "primary_category": null,
-      "slug": "loombench-livive-net",
-      "tags": [
-        "article",
-        "deterministic",
-        "python",
-        "tts"
-      ],
-      "url": "github.com/jpeckenpaugh/loombench-livive-net"
     },
     {
       "anchor_sha": "010411136056d5e063e1b5779ef5d9784ba9f432",
@@ -27680,9 +27604,9 @@
       "out_degree": 12,
       "owner": "jpeckenpaugh",
       "position": [
-        -0.059276,
-        -1.979496,
-        -0.182813
+        0.202536,
+        -2.328837,
+        -0.167143
       ],
       "primary_category": null,
       "slug": "reflections",
@@ -27713,9 +27637,9 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "position": [
-        -0.28577,
-        -2.250549,
-        -0.036563
+        -0.276022,
+        -2.248824,
+        -0.083571
       ],
       "primary_category": null,
       "slug": "lodalite-sql-livive-net",
@@ -27750,9 +27674,9 @@
       "out_degree": 0,
       "owner": "jpeckenpaugh",
       "position": [
-        0.023706,
-        -2.470117,
-        0.109688
+        0.024506,
+        -2.479234,
+        0.083571
       ],
       "primary_category": null,
       "slug": "bym-livive-net",

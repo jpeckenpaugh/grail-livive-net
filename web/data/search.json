@@ -1054,23 +1054,6 @@
       "url": "github.com/jpeckenpaugh/lokarta-v4"
     },
     {
-      "categories": [],
-      "commits": 17,
-      "first": "2026-12-01T02:18:15Z",
-      "has_arch": false,
-      "last": "2026-12-02T03:28:25Z",
-      "name": "loombench-livive-net",
-      "primary_category": "uncategorized",
-      "slug": "loombench-livive-net",
-      "tags": [
-        "article",
-        "deterministic",
-        "python",
-        "tts"
-      ],
-      "url": "github.com/jpeckenpaugh/loombench-livive-net"
-    },
-    {
       "categories": [
         "games"
       ],
