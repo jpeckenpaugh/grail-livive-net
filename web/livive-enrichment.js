@@ -203,6 +203,14 @@
     }
   }
 
+  function prefersReducedMotion() {
+    try {
+      return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    } catch (_err) {
+      return false;
+    }
+  }
+
   function mediaBlock(project, preview) {
     var videoUrl = resolveMediaUrl(preview && preview.video);
     var gallery = Array.isArray(preview && preview.gallery)
@@ -219,15 +227,25 @@
     var stage = element("div", "livive-media-stage");
 
     if (videoUrl) {
+      var autoplay = !prefersReducedMotion();
       var video = document.createElement("video");
       video.src = videoUrl;
       video.controls = true;
-      video.loop = true;
       video.muted = true;
+      video.setAttribute("muted", "");
       video.playsInline = true;
-      video.preload = "none"; /* Fetch the clip only when the viewer plays it. */
+      /* Play once automatically, then stop on the final frame. */
+      video.autoplay = autoplay;
+      video.loop = false;
+      video.preload = autoplay ? "auto" : "none";
       if (posterUrl) video.poster = posterUrl;
       video.setAttribute("aria-label", (project.display_title || project.key || "Project") + " preview");
+      if (autoplay) {
+        video.addEventListener("canplay", function () {
+          var started = video.play();
+          if (started && typeof started.catch === "function") started.catch(function () {});
+        }, { once: true });
+      }
       stage.appendChild(video);
     } else if (posterUrl) {
       var image = document.createElement("img");
