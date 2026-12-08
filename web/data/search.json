@@ -118,6 +118,52 @@
       "url": "github.com/jpeckenpaugh/app-livive-net"
     },
     {
+      "categories": [],
+      "commits": 209,
+      "first": "2012-05-20T09:54:15Z",
+      "has_arch": false,
+      "last": "2026-12-07T23:43:02Z",
+      "name": "arm-rs-livive-net",
+      "primary_category": "uncategorized",
+      "slug": "arm-rs-livive-net",
+      "tags": [
+        "article",
+        "browser",
+        "cli",
+        "dataset",
+        "deterministic",
+        "javascript",
+        "library",
+        "no_std",
+        "python",
+        "rust",
+        "server",
+        "static",
+        "tool",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/arm-rs-livive-net"
+    },
+    {
+      "categories": [],
+      "commits": 5,
+      "first": "2026-12-07T13:05:40Z",
+      "has_arch": false,
+      "last": "2026-12-07T13:36:31Z",
+      "name": "bym-livive-net",
+      "primary_category": "uncategorized",
+      "slug": "bym-livive-net",
+      "tags": [
+        "article",
+        "deterministic",
+        "library",
+        "no_std",
+        "rust",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/bym-livive-net"
+    },
+    {
       "categories": [
         "web-apps"
       ],
@@ -868,6 +914,32 @@
       "url": "github.com/jpeckenpaugh/llw-livive-net"
     },
     {
+      "categories": [],
+      "commits": 13,
+      "first": "2026-12-07T10:10:06Z",
+      "has_arch": false,
+      "last": "2026-12-07T14:07:10Z",
+      "name": "lodalite-sql-livive-net",
+      "primary_category": "uncategorized",
+      "slug": "lodalite-sql-livive-net",
+      "tags": [
+        "browser",
+        "cli",
+        "demo",
+        "deterministic",
+        "javascript",
+        "library",
+        "no_std",
+        "rl",
+        "rust",
+        "sqlite",
+        "static",
+        "tool",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/lodalite-sql-livive-net"
+    },
+    {
       "categories": [
         "ai-ml",
         "infrastructure"
@@ -980,6 +1052,23 @@
         "javascript"
       ],
       "url": "github.com/jpeckenpaugh/lokarta-v4"
+    },
+    {
+      "categories": [],
+      "commits": 17,
+      "first": "2026-12-01T02:18:15Z",
+      "has_arch": false,
+      "last": "2026-12-02T03:28:25Z",
+      "name": "loombench-livive-net",
+      "primary_category": "uncategorized",
+      "slug": "loombench-livive-net",
+      "tags": [
+        "article",
+        "deterministic",
+        "python",
+        "tts"
+      ],
+      "url": "github.com/jpeckenpaugh/loombench-livive-net"
     },
     {
       "categories": [
@@ -1773,6 +1862,29 @@
         "static"
       ],
       "url": "github.com/jpeckenpaugh/threat-sweep"
+    },
+    {
+      "categories": [],
+      "commits": 9,
+      "first": "2026-11-15T21:38:22Z",
+      "has_arch": false,
+      "last": "2026-12-04T09:09:33Z",
+      "name": "tiny-rs-livive-net",
+      "primary_category": "uncategorized",
+      "slug": "tiny-rs-livive-net",
+      "tags": [
+        "browser",
+        "dataset",
+        "demo",
+        "deterministic",
+        "javascript",
+        "model",
+        "no_std",
+        "python",
+        "static",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/tiny-rs-livive-net"
     },
     {
       "categories": [

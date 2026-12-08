@@ -146,10 +146,49 @@
     }
   ],
   "export_schema": 4,
-  "fingerprint": "b57d2e126f36cb18a08274847540c9a62dfa4fec084a6e2ccd8e18f59b9c1481",
+  "fingerprint": "23bd39d6104d053ac4d483240091c407dab942e6ba8b4fa93374be8d890c8384",
   "horizon": "2026-12-07T23:59:59Z",
   "horizon_ts": 1796687999,
   "referenced_by": [
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-07T23:43:02Z",
+      "first_seen_ts": 1796686982,
+      "from_slug": "arm-rs-livive-net",
+      "from_url": "github.com/jpeckenpaugh/arm-rs-livive-net",
+      "last_seen": "2026-12-07T23:43:02Z",
+      "last_seen_ts": 1796686982,
+      "occurrences": 1,
+      "open": true,
+      "path": "docs/frontier/README.md",
+      "type": "link"
+    },
+    {
+      "confidence": 0.7,
+      "first_seen": "2026-12-07T23:43:02Z",
+      "first_seen_ts": 1796686982,
+      "from_slug": "arm-rs-livive-net",
+      "from_url": "github.com/jpeckenpaugh/arm-rs-livive-net",
+      "last_seen": "2026-12-07T23:43:02Z",
+      "last_seen_ts": 1796686982,
+      "occurrences": 1,
+      "open": true,
+      "path": "docs/initiatives/2026-12-06-umpire-rps.md",
+      "type": "link"
+    },
+    {
+      "confidence": 1.0,
+      "first_seen": "2026-12-07T23:43:02Z",
+      "first_seen_ts": 1796686982,
+      "from_slug": "arm-rs-livive-net",
+      "from_url": "github.com/jpeckenpaugh/arm-rs-livive-net",
+      "last_seen": "2026-12-07T23:43:02Z",
+      "last_seen_ts": 1796686982,
+      "occurrences": 1,
+      "open": true,
+      "path": ".gitmodules",
+      "type": "submodule"
+    },
     {
       "confidence": 0.4,
       "first_seen": "2026-12-07T20:42:41Z",

@@ -3,7 +3,7 @@
 - **Repo:** `github.com/jpeckenpaugh/apertiasm-en-es`
 - **Horizon:** 2026-12-07 23:59:59 UTC
 - **Tool:** GRAIL 0.4.0
-- **Fingerprint:** `b57d2e126f36cb18a08274847540c9a62dfa4fec084a6e2ccd8e18f59b9c1481`
+- **Fingerprint:** `23bd39d6104d053ac4d483240091c407dab942e6ba8b4fa93374be8d890c8384`
 
 ## Summary
 
