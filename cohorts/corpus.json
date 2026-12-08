@@ -18,7 +18,7 @@
     "builder": "grail-xkv8",
     "builder_entrypoint_legacy": "python -m grail",
     "default_horizon_policy": "explicit-utc",
-    "default_horizon": "2026-12-07T23:59:59Z",
+    "default_horizon": "2026-12-08T07:30:00Z",
     "resolutions": [
       "3600s",
       "86400s",

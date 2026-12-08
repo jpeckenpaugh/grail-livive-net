@@ -2508,20 +2508,32 @@
       "sha": "6be2437193982f4ca5fb00d752f628a2dc24e5ff",
       "short": "6be24371",
       "ts": 1796686982
+    },
+    {
+      "additions": 32,
+      "deletions": 6,
+      "files_changed": 3,
+      "is_bot": false,
+      "is_merge": false,
+      "iso": "2026-12-08T01:37:24Z",
+      "message": "Map keyboard arrows to guest direction actions",
+      "sha": "61d87ab539a364ee325367d44b6d5dd4e09c43eb",
+      "short": "61d87ab5",
+      "ts": 1796693844
     }
   ],
   "export_schema": 4,
-  "fingerprint": "6470b5e0edd49a7f08d762823b56e643e6016e85993413804d28ee5688798149",
-  "horizon": "2026-12-07T23:59:59Z",
-  "horizon_ts": 1796687999,
+  "fingerprint": "659a28406512cd4d96e171e7994cd0ae3888ee462dc7bb64dc19a80d6d6677fb",
+  "horizon": "2026-12-08T07:30:00Z",
+  "horizon_ts": 1796715000,
   "referenced_by": [],
   "references": [
     {
       "confidence": 0.4,
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "path": "docs/results/2026-12-06-frontier-and-initiative.md",
@@ -2534,8 +2546,8 @@
       "confidence": 0.5,
       "first_seen": "2013-04-08T18:18:12Z",
       "first_seen_ts": 1365445092,
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 5,
       "open": true,
       "path": ".gitmodules",
@@ -2546,10 +2558,10 @@
     },
     {
       "confidence": 1.0,
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "path": ".gitmodules",
@@ -2560,10 +2572,10 @@
     },
     {
       "confidence": 0.7,
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "path": "rust/color-cube-core/VENDORED.md",
@@ -2574,10 +2586,10 @@
     },
     {
       "confidence": 1.0,
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "path": ".gitmodules",
@@ -2588,10 +2600,10 @@
     },
     {
       "confidence": 0.7,
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "path": "docs/frontier/README.md",
@@ -2602,10 +2614,10 @@
     },
     {
       "confidence": 1.0,
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "path": ".gitmodules",
@@ -2616,10 +2628,10 @@
     },
     {
       "confidence": 1.0,
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "path": ".gitmodules",
@@ -2630,10 +2642,10 @@
     },
     {
       "confidence": 0.4,
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "path": "docs/results/2026-12-07-theseus-port.md",
@@ -2644,10 +2656,10 @@
     },
     {
       "confidence": 1.0,
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "path": ".gitmodules",
@@ -2658,10 +2670,10 @@
     },
     {
       "confidence": 0.7,
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "path": "docs/frontier/README.md",
@@ -2672,10 +2684,10 @@
     },
     {
       "confidence": 0.7,
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "path": "docs/initiatives/2026-12-06-umpire-rps.md",
@@ -2686,10 +2698,10 @@
     },
     {
       "confidence": 1.0,
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "path": ".gitmodules",
@@ -2700,10 +2712,10 @@
     },
     {
       "confidence": 1.0,
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "path": ".gitmodules",
@@ -6877,8 +6889,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:59:59Z",
-          "period_end_ts": 1796687999,
+          "period_end": "2026-12-08T01:37:24Z",
+          "period_end_ts": 1796693844,
           "period_start": "2026-12-07T23:43:02Z",
           "period_start_ts": 1796686982,
           "sha": "6be2437193982f4ca5fb00d752f628a2dc24e5ff",
@@ -6886,6 +6898,129 @@
           "state": "2026-12-07T23:43:02Z",
           "state_ts": 1796686982,
           "tree_sha": "0c2727b66c31ca7db0e9ac188827015f17915564"
+        },
+        {
+          "commits": 1,
+          "is_genesis": false,
+          "languages": [
+            {
+              "bytes": 1529728,
+              "files": 28,
+              "loc": 41241,
+              "name": "JavaScript"
+            },
+            {
+              "bytes": 947684,
+              "files": 53,
+              "loc": 28498,
+              "name": "Rust"
+            },
+            {
+              "bytes": 460471,
+              "files": 83,
+              "loc": 9833,
+              "name": "Markdown"
+            },
+            {
+              "bytes": 160048,
+              "files": 21,
+              "loc": 4636,
+              "name": "Python"
+            },
+            {
+              "bytes": 90166,
+              "files": 41,
+              "loc": 2992,
+              "name": "Other"
+            },
+            {
+              "bytes": 44696,
+              "files": 19,
+              "loc": 1649,
+              "name": "C"
+            },
+            {
+              "bytes": 33698,
+              "files": 2,
+              "loc": 1065,
+              "name": "CSS"
+            },
+            {
+              "bytes": 23678,
+              "files": 2,
+              "loc": 623,
+              "name": "HTML"
+            },
+            {
+              "bytes": 18410,
+              "files": 8,
+              "loc": 568,
+              "name": "Shell"
+            },
+            {
+              "bytes": 11786,
+              "files": 2,
+              "loc": 389,
+              "name": "JSON"
+            },
+            {
+              "bytes": 5852,
+              "files": 2,
+              "loc": 226,
+              "name": "YAML"
+            },
+            {
+              "bytes": 3615,
+              "files": 13,
+              "loc": 176,
+              "name": "TOML"
+            },
+            {
+              "bytes": 1003,
+              "files": 2,
+              "loc": 46,
+              "name": "Ruby"
+            },
+            {
+              "bytes": 669,
+              "files": 2,
+              "loc": 25,
+              "name": "Text"
+            }
+          ],
+          "metrics": {
+            "artifacts_bytes": 17510,
+            "binary_files": 19,
+            "bytes": 6018570,
+            "ci_workflows": 2,
+            "dir_depth_max": 3,
+            "direct_deps": 0,
+            "docs_bytes": 461140,
+            "files": 299,
+            "generated_files": 2,
+            "has_agents_md": true,
+            "largest_file_bytes": 1701248,
+            "loc": 91967,
+            "readme_bytes": 10139,
+            "submodules": {
+              "external": 8,
+              "own": 0
+            },
+            "tests": {
+              "files": 11,
+              "loc": 2423
+            },
+            "vendored_files": 0
+          },
+          "period_end": "2026-12-08T07:30:00Z",
+          "period_end_ts": 1796715000,
+          "period_start": "2026-12-08T01:37:24Z",
+          "period_start_ts": 1796693844,
+          "sha": "61d87ab539a364ee325367d44b6d5dd4e09c43eb",
+          "short": "61d87ab5",
+          "state": "2026-12-08T01:37:24Z",
+          "state_ts": 1796693844,
+          "tree_sha": "29312d8d6ff7d97199bbb412119495930fda7ee3"
         }
       ],
       "label": "1h",
@@ -8746,8 +8881,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:43:02Z",
-          "period_end_ts": 1796686982,
+          "period_end": "2026-12-08T01:37:24Z",
+          "period_end_ts": 1796693844,
           "period_start": "2014-02-11T13:26:10Z",
           "period_start_ts": 1392125170,
           "sha": "5afce124bfbc370413655e5325faea07a92fc0a4",
@@ -8757,13 +8892,13 @@
           "tree_sha": "6313e19c4569072a0dd68fefbbec996e4934bf36"
         },
         {
-          "commits": 92,
+          "commits": 93,
           "is_genesis": false,
           "languages": [
             {
-              "bytes": 1529010,
+              "bytes": 1529728,
               "files": 28,
-              "loc": 41218,
+              "loc": 41241,
               "name": "JavaScript"
             },
             {
@@ -8773,9 +8908,9 @@
               "name": "Rust"
             },
             {
-              "bytes": 460360,
+              "bytes": 460471,
               "files": 83,
-              "loc": 9832,
+              "loc": 9833,
               "name": "Markdown"
             },
             {
@@ -8803,9 +8938,9 @@
               "name": "CSS"
             },
             {
-              "bytes": 23566,
+              "bytes": 23678,
               "files": 2,
-              "loc": 621,
+              "loc": 623,
               "name": "HTML"
             },
             {
@@ -8848,16 +8983,16 @@
           "metrics": {
             "artifacts_bytes": 17510,
             "binary_files": 19,
-            "bytes": 6017629,
+            "bytes": 6018570,
             "ci_workflows": 2,
             "dir_depth_max": 3,
             "direct_deps": 0,
-            "docs_bytes": 461029,
+            "docs_bytes": 461140,
             "files": 299,
             "generated_files": 2,
             "has_agents_md": true,
             "largest_file_bytes": 1701248,
-            "loc": 91941,
+            "loc": 91967,
             "readme_bytes": 10139,
             "submodules": {
               "external": 8,
@@ -8869,15 +9004,15 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:59:59Z",
-          "period_end_ts": 1796687999,
-          "period_start": "2026-12-07T23:43:02Z",
-          "period_start_ts": 1796686982,
-          "sha": "6be2437193982f4ca5fb00d752f628a2dc24e5ff",
-          "short": "6be24371",
-          "state": "2026-12-07T23:43:02Z",
-          "state_ts": 1796686982,
-          "tree_sha": "0c2727b66c31ca7db0e9ac188827015f17915564"
+          "period_end": "2026-12-08T07:30:00Z",
+          "period_end_ts": 1796715000,
+          "period_start": "2026-12-08T01:37:24Z",
+          "period_start_ts": 1796693844,
+          "sha": "61d87ab539a364ee325367d44b6d5dd4e09c43eb",
+          "short": "61d87ab5",
+          "state": "2026-12-08T01:37:24Z",
+          "state_ts": 1796693844,
+          "tree_sha": "29312d8d6ff7d97199bbb412119495930fda7ee3"
         }
       ],
       "label": "1d",
@@ -10057,8 +10192,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:43:02Z",
-          "period_end_ts": 1796686982,
+          "period_end": "2026-12-08T01:37:24Z",
+          "period_end_ts": 1796693844,
           "period_start": "2014-02-11T13:26:10Z",
           "period_start_ts": 1392125170,
           "sha": "5afce124bfbc370413655e5325faea07a92fc0a4",
@@ -10068,13 +10203,13 @@
           "tree_sha": "6313e19c4569072a0dd68fefbbec996e4934bf36"
         },
         {
-          "commits": 92,
+          "commits": 93,
           "is_genesis": false,
           "languages": [
             {
-              "bytes": 1529010,
+              "bytes": 1529728,
               "files": 28,
-              "loc": 41218,
+              "loc": 41241,
               "name": "JavaScript"
             },
             {
@@ -10084,9 +10219,9 @@
               "name": "Rust"
             },
             {
-              "bytes": 460360,
+              "bytes": 460471,
               "files": 83,
-              "loc": 9832,
+              "loc": 9833,
               "name": "Markdown"
             },
             {
@@ -10114,9 +10249,9 @@
               "name": "CSS"
             },
             {
-              "bytes": 23566,
+              "bytes": 23678,
               "files": 2,
-              "loc": 621,
+              "loc": 623,
               "name": "HTML"
             },
             {
@@ -10159,16 +10294,16 @@
           "metrics": {
             "artifacts_bytes": 17510,
             "binary_files": 19,
-            "bytes": 6017629,
+            "bytes": 6018570,
             "ci_workflows": 2,
             "dir_depth_max": 3,
             "direct_deps": 0,
-            "docs_bytes": 461029,
+            "docs_bytes": 461140,
             "files": 299,
             "generated_files": 2,
             "has_agents_md": true,
             "largest_file_bytes": 1701248,
-            "loc": 91941,
+            "loc": 91967,
             "readme_bytes": 10139,
             "submodules": {
               "external": 8,
@@ -10180,15 +10315,15 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:59:59Z",
-          "period_end_ts": 1796687999,
-          "period_start": "2026-12-07T23:43:02Z",
-          "period_start_ts": 1796686982,
-          "sha": "6be2437193982f4ca5fb00d752f628a2dc24e5ff",
-          "short": "6be24371",
-          "state": "2026-12-07T23:43:02Z",
-          "state_ts": 1796686982,
-          "tree_sha": "0c2727b66c31ca7db0e9ac188827015f17915564"
+          "period_end": "2026-12-08T07:30:00Z",
+          "period_end_ts": 1796715000,
+          "period_start": "2026-12-08T01:37:24Z",
+          "period_start_ts": 1796693844,
+          "sha": "61d87ab539a364ee325367d44b6d5dd4e09c43eb",
+          "short": "61d87ab5",
+          "state": "2026-12-08T01:37:24Z",
+          "state_ts": 1796693844,
+          "tree_sha": "29312d8d6ff7d97199bbb412119495930fda7ee3"
         }
       ],
       "label": "2d",
@@ -10849,8 +10984,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:43:02Z",
-          "period_end_ts": 1796686982,
+          "period_end": "2026-12-08T01:37:24Z",
+          "period_end_ts": 1796693844,
           "period_start": "2014-02-11T13:26:10Z",
           "period_start_ts": 1392125170,
           "sha": "5afce124bfbc370413655e5325faea07a92fc0a4",
@@ -10860,13 +10995,13 @@
           "tree_sha": "6313e19c4569072a0dd68fefbbec996e4934bf36"
         },
         {
-          "commits": 92,
+          "commits": 93,
           "is_genesis": false,
           "languages": [
             {
-              "bytes": 1529010,
+              "bytes": 1529728,
               "files": 28,
-              "loc": 41218,
+              "loc": 41241,
               "name": "JavaScript"
             },
             {
@@ -10876,9 +11011,9 @@
               "name": "Rust"
             },
             {
-              "bytes": 460360,
+              "bytes": 460471,
               "files": 83,
-              "loc": 9832,
+              "loc": 9833,
               "name": "Markdown"
             },
             {
@@ -10906,9 +11041,9 @@
               "name": "CSS"
             },
             {
-              "bytes": 23566,
+              "bytes": 23678,
               "files": 2,
-              "loc": 621,
+              "loc": 623,
               "name": "HTML"
             },
             {
@@ -10951,16 +11086,16 @@
           "metrics": {
             "artifacts_bytes": 17510,
             "binary_files": 19,
-            "bytes": 6017629,
+            "bytes": 6018570,
             "ci_workflows": 2,
             "dir_depth_max": 3,
             "direct_deps": 0,
-            "docs_bytes": 461029,
+            "docs_bytes": 461140,
             "files": 299,
             "generated_files": 2,
             "has_agents_md": true,
             "largest_file_bytes": 1701248,
-            "loc": 91941,
+            "loc": 91967,
             "readme_bytes": 10139,
             "submodules": {
               "external": 8,
@@ -10972,15 +11107,15 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:59:59Z",
-          "period_end_ts": 1796687999,
-          "period_start": "2026-12-07T23:43:02Z",
-          "period_start_ts": 1796686982,
-          "sha": "6be2437193982f4ca5fb00d752f628a2dc24e5ff",
-          "short": "6be24371",
-          "state": "2026-12-07T23:43:02Z",
-          "state_ts": 1796686982,
-          "tree_sha": "0c2727b66c31ca7db0e9ac188827015f17915564"
+          "period_end": "2026-12-08T07:30:00Z",
+          "period_end_ts": 1796715000,
+          "period_start": "2026-12-08T01:37:24Z",
+          "period_start_ts": 1796693844,
+          "sha": "61d87ab539a364ee325367d44b6d5dd4e09c43eb",
+          "short": "61d87ab5",
+          "state": "2026-12-08T01:37:24Z",
+          "state_ts": 1796693844,
+          "tree_sha": "29312d8d6ff7d97199bbb412119495930fda7ee3"
         }
       ],
       "label": "7d",
@@ -11347,8 +11482,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:43:02Z",
-          "period_end_ts": 1796686982,
+          "period_end": "2026-12-08T01:37:24Z",
+          "period_end_ts": 1796693844,
           "period_start": "2014-02-11T13:26:10Z",
           "period_start_ts": 1392125170,
           "sha": "5afce124bfbc370413655e5325faea07a92fc0a4",
@@ -11358,13 +11493,13 @@
           "tree_sha": "6313e19c4569072a0dd68fefbbec996e4934bf36"
         },
         {
-          "commits": 92,
+          "commits": 93,
           "is_genesis": false,
           "languages": [
             {
-              "bytes": 1529010,
+              "bytes": 1529728,
               "files": 28,
-              "loc": 41218,
+              "loc": 41241,
               "name": "JavaScript"
             },
             {
@@ -11374,9 +11509,9 @@
               "name": "Rust"
             },
             {
-              "bytes": 460360,
+              "bytes": 460471,
               "files": 83,
-              "loc": 9832,
+              "loc": 9833,
               "name": "Markdown"
             },
             {
@@ -11404,9 +11539,9 @@
               "name": "CSS"
             },
             {
-              "bytes": 23566,
+              "bytes": 23678,
               "files": 2,
-              "loc": 621,
+              "loc": 623,
               "name": "HTML"
             },
             {
@@ -11449,16 +11584,16 @@
           "metrics": {
             "artifacts_bytes": 17510,
             "binary_files": 19,
-            "bytes": 6017629,
+            "bytes": 6018570,
             "ci_workflows": 2,
             "dir_depth_max": 3,
             "direct_deps": 0,
-            "docs_bytes": 461029,
+            "docs_bytes": 461140,
             "files": 299,
             "generated_files": 2,
             "has_agents_md": true,
             "largest_file_bytes": 1701248,
-            "loc": 91941,
+            "loc": 91967,
             "readme_bytes": 10139,
             "submodules": {
               "external": 8,
@@ -11470,15 +11605,15 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:59:59Z",
-          "period_end_ts": 1796687999,
-          "period_start": "2026-12-07T23:43:02Z",
-          "period_start_ts": 1796686982,
-          "sha": "6be2437193982f4ca5fb00d752f628a2dc24e5ff",
-          "short": "6be24371",
-          "state": "2026-12-07T23:43:02Z",
-          "state_ts": 1796686982,
-          "tree_sha": "0c2727b66c31ca7db0e9ac188827015f17915564"
+          "period_end": "2026-12-08T07:30:00Z",
+          "period_end_ts": 1796715000,
+          "period_start": "2026-12-08T01:37:24Z",
+          "period_start_ts": 1796693844,
+          "sha": "61d87ab539a364ee325367d44b6d5dd4e09c43eb",
+          "short": "61d87ab5",
+          "state": "2026-12-08T01:37:24Z",
+          "state_ts": 1796693844,
+          "tree_sha": "29312d8d6ff7d97199bbb412119495930fda7ee3"
         }
       ],
       "label": "30d",
@@ -11770,8 +11905,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:43:02Z",
-          "period_end_ts": 1796686982,
+          "period_end": "2026-12-08T01:37:24Z",
+          "period_end_ts": 1796693844,
           "period_start": "2014-02-11T13:26:10Z",
           "period_start_ts": 1392125170,
           "sha": "5afce124bfbc370413655e5325faea07a92fc0a4",
@@ -11781,13 +11916,13 @@
           "tree_sha": "6313e19c4569072a0dd68fefbbec996e4934bf36"
         },
         {
-          "commits": 92,
+          "commits": 93,
           "is_genesis": false,
           "languages": [
             {
-              "bytes": 1529010,
+              "bytes": 1529728,
               "files": 28,
-              "loc": 41218,
+              "loc": 41241,
               "name": "JavaScript"
             },
             {
@@ -11797,9 +11932,9 @@
               "name": "Rust"
             },
             {
-              "bytes": 460360,
+              "bytes": 460471,
               "files": 83,
-              "loc": 9832,
+              "loc": 9833,
               "name": "Markdown"
             },
             {
@@ -11827,9 +11962,9 @@
               "name": "CSS"
             },
             {
-              "bytes": 23566,
+              "bytes": 23678,
               "files": 2,
-              "loc": 621,
+              "loc": 623,
               "name": "HTML"
             },
             {
@@ -11872,16 +12007,16 @@
           "metrics": {
             "artifacts_bytes": 17510,
             "binary_files": 19,
-            "bytes": 6017629,
+            "bytes": 6018570,
             "ci_workflows": 2,
             "dir_depth_max": 3,
             "direct_deps": 0,
-            "docs_bytes": 461029,
+            "docs_bytes": 461140,
             "files": 299,
             "generated_files": 2,
             "has_agents_md": true,
             "largest_file_bytes": 1701248,
-            "loc": 91941,
+            "loc": 91967,
             "readme_bytes": 10139,
             "submodules": {
               "external": 8,
@@ -11893,15 +12028,15 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:59:59Z",
-          "period_end_ts": 1796687999,
-          "period_start": "2026-12-07T23:43:02Z",
-          "period_start_ts": 1796686982,
-          "sha": "6be2437193982f4ca5fb00d752f628a2dc24e5ff",
-          "short": "6be24371",
-          "state": "2026-12-07T23:43:02Z",
-          "state_ts": 1796686982,
-          "tree_sha": "0c2727b66c31ca7db0e9ac188827015f17915564"
+          "period_end": "2026-12-08T07:30:00Z",
+          "period_end_ts": 1796715000,
+          "period_start": "2026-12-08T01:37:24Z",
+          "period_start_ts": 1796693844,
+          "sha": "61d87ab539a364ee325367d44b6d5dd4e09c43eb",
+          "short": "61d87ab5",
+          "state": "2026-12-08T01:37:24Z",
+          "state_ts": 1796693844,
+          "tree_sha": "29312d8d6ff7d97199bbb412119495930fda7ee3"
         }
       ],
       "label": "90d",
@@ -11911,44 +12046,44 @@
   "tags": [
     {
       "facet": "artifact",
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
       "label": "Article",
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "slug": "article"
     },
     {
       "facet": "artifact",
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
       "label": "Dataset",
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "slug": "dataset"
     },
     {
       "facet": "artifact",
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
       "label": "Library",
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "slug": "library"
     },
     {
       "facet": "artifact",
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
       "label": "Tool",
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "slug": "tool"
@@ -11958,8 +12093,8 @@
       "first_seen": "2012-05-20T10:27:47Z",
       "first_seen_ts": 1337509667,
       "label": "Browser",
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 10,
       "open": true,
       "slug": "browser"
@@ -11969,8 +12104,8 @@
       "first_seen": "2012-10-12T10:56:45Z",
       "first_seen_ts": 1350039405,
       "label": "CLI",
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 8,
       "open": true,
       "slug": "cli"
@@ -11980,19 +12115,19 @@
       "first_seen": "2012-06-06T00:15:00Z",
       "first_seen_ts": 1338941700,
       "label": "Server",
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 9,
       "open": true,
       "slug": "server"
     },
     {
       "facet": "technique",
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
       "label": "Deterministic",
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "slug": "deterministic"
@@ -12002,63 +12137,63 @@
       "first_seen": "2012-05-20T10:27:47Z",
       "first_seen_ts": 1337509667,
       "label": "JavaScript",
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 10,
       "open": true,
       "slug": "javascript"
     },
     {
       "facet": "technique",
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
       "label": "Python",
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "slug": "python"
     },
     {
       "facet": "technique",
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
       "label": "Rust",
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "slug": "rust"
     },
     {
       "facet": "technique",
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
       "label": "Static / No-build",
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "slug": "static"
     },
     {
       "facet": "technique",
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
       "label": "WebAssembly",
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "slug": "wasm"
     },
     {
       "facet": "technique",
-      "first_seen": "2026-12-07T23:43:02Z",
-      "first_seen_ts": 1796686982,
+      "first_seen": "2026-12-08T01:37:24Z",
+      "first_seen_ts": 1796693844,
       "label": "no_std",
-      "last_seen": "2026-12-07T23:43:02Z",
-      "last_seen_ts": 1796686982,
+      "last_seen": "2026-12-08T01:37:24Z",
+      "last_seen_ts": 1796693844,
       "occurrences": 1,
       "open": true,
       "slug": "no_std"

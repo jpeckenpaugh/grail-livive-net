@@ -119,10 +119,10 @@
     },
     {
       "categories": [],
-      "commits": 209,
+      "commits": 210,
       "first": "2012-05-20T09:54:15Z",
       "has_arch": false,
-      "last": "2026-12-07T23:43:02Z",
+      "last": "2026-12-08T01:37:24Z",
       "name": "arm-rs-livive-net",
       "primary_category": "uncategorized",
       "slug": "arm-rs-livive-net",
@@ -702,10 +702,10 @@
         "dev-tools",
         "infrastructure"
       ],
-      "commits": 28,
+      "commits": 29,
       "first": "2026-12-06T22:36:50Z",
       "has_arch": false,
-      "last": "2026-12-07T20:42:41Z",
+      "last": "2026-12-08T07:27:24Z",
       "name": "grail-livive-net",
       "primary_category": "dev-tools",
       "slug": "grail-livive-net",
@@ -888,6 +888,46 @@
         "deterministic"
       ],
       "url": "github.com/jpeckenpaugh/lexd-sl-src"
+    },
+    {
+      "categories": [],
+      "commits": 3,
+      "first": "2026-12-08T04:29:27Z",
+      "has_arch": false,
+      "last": "2026-12-08T06:21:18Z",
+      "name": "ll-pact-livive-net",
+      "primary_category": "uncategorized",
+      "slug": "ll-pact-livive-net",
+      "tags": [
+        "deterministic",
+        "javascript",
+        "library",
+        "no_std",
+        "python",
+        "rust",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/ll-pact-livive-net"
+    },
+    {
+      "categories": [],
+      "commits": 7,
+      "first": "2026-12-08T04:31:24Z",
+      "has_arch": false,
+      "last": "2026-12-08T06:44:36Z",
+      "name": "ll-padr-livive-net",
+      "primary_category": "uncategorized",
+      "slug": "ll-padr-livive-net",
+      "tags": [
+        "article",
+        "cli",
+        "deterministic",
+        "no_std",
+        "python",
+        "tool",
+        "wasm"
+      ],
+      "url": "github.com/jpeckenpaugh/ll-padr-livive-net"
     },
     {
       "categories": [
@@ -2047,10 +2087,10 @@
         "dev-tools",
         "infrastructure"
       ],
-      "commits": 75,
+      "commits": 76,
       "first": "2026-10-29T09:28:15Z",
       "has_arch": false,
-      "last": "2026-11-30T13:52:48Z",
+      "last": "2026-12-08T03:01:34Z",
       "name": "wasm-fb-livive-net",
       "primary_category": "infrastructure",
       "slug": "wasm-fb-livive-net",

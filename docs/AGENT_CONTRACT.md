@@ -124,7 +124,7 @@ PYTHONPATH=src python3.14 -m grail drift --cohort-file cohorts/all-public-2026-1
 # Refresh clones and rebuild corpus at an explicit UTC horizon
 PYTHONPATH=src python3.14 scripts/crawl_first_public.py \
   --cohort-file cohorts/all-public-2026-12-06.txt \
-  --horizon 2026-12-07T23:59:59Z \
+  --horizon 2026-12-08T07:30:00Z \
   --db build/grail.db \
   --cache build/cache \
   --max-size-kb 0 \

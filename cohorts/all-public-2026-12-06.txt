@@ -1,5 +1,5 @@
 # Public non-fork cohort for jpeckenpaugh, generated oldest-first.
-# Repos: 94; size cap: none KB.
+# Repos: 96; size cap: none KB.
 https://github.com/jpeckenpaugh/nexttext
 https://github.com/jpeckenpaugh/gemini_bootstrap
 https://github.com/jpeckenpaugh/seekdepth-game
@@ -94,3 +94,5 @@ https://github.com/jpeckenpaugh/tiny-rs-livive-net
 https://github.com/jpeckenpaugh/arm-rs-livive-net
 https://github.com/jpeckenpaugh/lodalite-sql-livive-net
 https://github.com/jpeckenpaugh/bym-livive-net
+https://github.com/jpeckenpaugh/ll-pact-livive-net
+https://github.com/jpeckenpaugh/ll-padr-livive-net
