@@ -1,0 +1,11 @@
+[grail]
+schema = "schema.sql"
+db = "build/grail.db"
+cohort = "cohorts/all-public-2026-12-06.txt"
+horizon = "2026-12-08T07:30:00Z"
+resolutions = ["3600s", "86400s", "172800s", "604800s", "2592000s", "7776000s"]
+jobs = 3
+
+[export]
+out_dir = "web/data"
+reports_dir = "docs/repos"

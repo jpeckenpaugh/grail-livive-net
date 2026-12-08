@@ -1,0 +1,9 @@
+services:
+  grail-web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8765:8765"
+    volumes:
+      - ../web:/app/web:ro

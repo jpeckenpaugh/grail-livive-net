@@ -18,8 +18,11 @@ jobs:
         with:
           python-version: '3.14'
 
-      - name: Run tests
+      - name: Run Python tests
         run: make test
+
+      - name: Run Rust CLI tests
+        run: cargo test --manifest-path grail-cli/Cargo.toml
 
       # Reuse the bare clones across runs. The crawler's --fresh flag rebuilds
       # the DB, but build/cache/*.git is safe to keep: a cache hit skips the
