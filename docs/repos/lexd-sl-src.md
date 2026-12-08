@@ -1,9 +1,9 @@
 # GRAIL report — lexd-sl-src
 
 - **Repo:** `github.com/jpeckenpaugh/lexd-sl-src`
-- **Horizon:** 2026-12-07 23:59:59 UTC
+- **Horizon:** 2026-12-08 23:59:59 UTC
 - **Tool:** GRAIL 0.4.0
-- **Fingerprint:** `3a39f07760c86a5ccdbdef6f4818d3d3fccbc590431dc6c27b812f220b638f0f`
+- **Fingerprint:** `ca52bfbc6bc8f01fac02e79bc0335fb53c563a0ecbb112ad0522f9cdaecef350`
 
 ## Summary
 
@@ -28,7 +28,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-25 | `8b26adf1` | 7 | 2026-10-25 → 2026-12-07 | 7 | 705,904 | 1,839 | 0 | 2,645 | 0 | 0 | 0 |
+| 1 | 2026-10-25 | `8b26adf1` | 7 | 2026-10-25 → 2026-12-08 | 7 | 705,904 | 1,839 | 0 | 2,645 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -41,7 +41,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-25 | `8b26adf1` | 7 | 2026-10-25 → 2026-12-07 | 7 | 705,904 | 1,839 | 0 | 2,645 | 0 | 0 | 0 |
+| 1 | 2026-10-25 | `8b26adf1` | 7 | 2026-10-25 → 2026-12-08 | 7 | 705,904 | 1,839 | 0 | 2,645 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -54,7 +54,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-25 | `8b26adf1` | 7 | 2026-10-25 → 2026-12-07 | 7 | 705,904 | 1,839 | 0 | 2,645 | 0 | 0 | 0 |
+| 1 | 2026-10-25 | `8b26adf1` | 7 | 2026-10-25 → 2026-12-08 | 7 | 705,904 | 1,839 | 0 | 2,645 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -67,7 +67,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-25 | `8b26adf1` | 7 | 2026-10-25 → 2026-12-07 | 7 | 705,904 | 1,839 | 0 | 2,645 | 0 | 0 | 0 |
+| 1 | 2026-10-25 | `8b26adf1` | 7 | 2026-10-25 → 2026-12-08 | 7 | 705,904 | 1,839 | 0 | 2,645 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -80,7 +80,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-25 | `8b26adf1` | 7 | 2026-10-25 → 2026-12-07 | 7 | 705,904 | 1,839 | 0 | 2,645 | 0 | 0 | 0 |
+| 1 | 2026-10-25 | `8b26adf1` | 7 | 2026-10-25 → 2026-12-08 | 7 | 705,904 | 1,839 | 0 | 2,645 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -93,7 +93,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-25 | `8b26adf1` | 7 | 2026-10-25 → 2026-12-07 | 7 | 705,904 | 1,839 | 0 | 2,645 | 0 | 0 | 0 |
+| 1 | 2026-10-25 | `8b26adf1` | 7 | 2026-10-25 → 2026-12-08 | 7 | 705,904 | 1,839 | 0 | 2,645 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 

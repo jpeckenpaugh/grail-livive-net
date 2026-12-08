@@ -13222,8 +13222,8 @@
     }
   ],
   "export_schema": 4,
-  "horizon": "2026-12-07T23:59:59Z",
-  "horizon_ts": 1796687999,
+  "horizon": "2026-12-08T23:59:59Z",
+  "horizon_ts": 1796774399,
   "nodes": [
     {
       "anchor_sha": "8afd57be8aed079019761768d9552c54cfe7053f",

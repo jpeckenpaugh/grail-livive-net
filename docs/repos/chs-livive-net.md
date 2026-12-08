@@ -1,9 +1,9 @@
 # GRAIL report — chs-livive-net
 
 - **Repo:** `github.com/jpeckenpaugh/chs-livive-net`
-- **Horizon:** 2026-12-07 23:59:59 UTC
+- **Horizon:** 2026-12-08 23:59:59 UTC
 - **Tool:** GRAIL 0.4.0
-- **Fingerprint:** `3a39f07760c86a5ccdbdef6f4818d3d3fccbc590431dc6c27b812f220b638f0f`
+- **Fingerprint:** `ca52bfbc6bc8f01fac02e79bc0335fb53c563a0ecbb112ad0522f9cdaecef350`
 
 ## Summary
 
@@ -28,7 +28,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-11-02 | `633d281e` | 3 | 2026-11-02 → 2026-12-07 | 5 | 30,171 | 863 | 0 | 1,316 | 0 | 0 | 0 |
+| 1 | 2026-11-02 | `633d281e` | 3 | 2026-11-02 → 2026-12-08 | 5 | 30,171 | 863 | 0 | 1,316 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -43,7 +43,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-11-02 | `633d281e` | 3 | 2026-11-02 → 2026-12-07 | 5 | 30,171 | 863 | 0 | 1,316 | 0 | 0 | 0 |
+| 1 | 2026-11-02 | `633d281e` | 3 | 2026-11-02 → 2026-12-08 | 5 | 30,171 | 863 | 0 | 1,316 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -58,7 +58,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-11-02 | `633d281e` | 3 | 2026-11-02 → 2026-12-07 | 5 | 30,171 | 863 | 0 | 1,316 | 0 | 0 | 0 |
+| 1 | 2026-11-02 | `633d281e` | 3 | 2026-11-02 → 2026-12-08 | 5 | 30,171 | 863 | 0 | 1,316 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -73,7 +73,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-11-02 | `633d281e` | 3 | 2026-11-02 → 2026-12-07 | 5 | 30,171 | 863 | 0 | 1,316 | 0 | 0 | 0 |
+| 1 | 2026-11-02 | `633d281e` | 3 | 2026-11-02 → 2026-12-08 | 5 | 30,171 | 863 | 0 | 1,316 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -88,7 +88,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-11-02 | `633d281e` | 3 | 2026-11-02 → 2026-12-07 | 5 | 30,171 | 863 | 0 | 1,316 | 0 | 0 | 0 |
+| 1 | 2026-11-02 | `633d281e` | 3 | 2026-11-02 → 2026-12-08 | 5 | 30,171 | 863 | 0 | 1,316 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -103,7 +103,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-11-02 | `633d281e` | 3 | 2026-11-02 → 2026-12-07 | 5 | 30,171 | 863 | 0 | 1,316 | 0 | 0 | 0 |
+| 1 | 2026-11-02 | `633d281e` | 3 | 2026-11-02 → 2026-12-08 | 5 | 30,171 | 863 | 0 | 1,316 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 

@@ -422,9 +422,9 @@
     }
   ],
   "export_schema": 4,
-  "fingerprint": "3a39f07760c86a5ccdbdef6f4818d3d3fccbc590431dc6c27b812f220b638f0f",
-  "horizon": "2026-12-07T23:59:59Z",
-  "horizon_ts": 1796687999,
+  "fingerprint": "ca52bfbc6bc8f01fac02e79bc0335fb53c563a0ecbb112ad0522f9cdaecef350",
+  "horizon": "2026-12-08T23:59:59Z",
+  "horizon_ts": 1796774399,
   "referenced_by": [
     {
       "confidence": 0.4,
@@ -1126,8 +1126,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:59:59Z",
-          "period_end_ts": 1796687999,
+          "period_end": "2026-12-08T23:59:59Z",
+          "period_end_ts": 1796774399,
           "period_start": "2026-10-25T04:24:59Z",
           "period_start_ts": 1792902299,
           "sha": "c00e77703d04fce931ac06841459f7aa2535e50d",
@@ -1237,8 +1237,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:59:59Z",
-          "period_end_ts": 1796687999,
+          "period_end": "2026-12-08T23:59:59Z",
+          "period_end_ts": 1796774399,
           "period_start": "2026-10-24T07:39:46Z",
           "period_start_ts": 1792827586,
           "sha": "c00e77703d04fce931ac06841459f7aa2535e50d",
@@ -1348,8 +1348,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:59:59Z",
-          "period_end_ts": 1796687999,
+          "period_end": "2026-12-08T23:59:59Z",
+          "period_end_ts": 1796774399,
           "period_start": "2026-10-24T07:39:46Z",
           "period_start_ts": 1792827586,
           "sha": "c00e77703d04fce931ac06841459f7aa2535e50d",
@@ -1459,8 +1459,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:59:59Z",
-          "period_end_ts": 1796687999,
+          "period_end": "2026-12-08T23:59:59Z",
+          "period_end_ts": 1796774399,
           "period_start": "2026-10-24T07:39:46Z",
           "period_start_ts": 1792827586,
           "sha": "c00e77703d04fce931ac06841459f7aa2535e50d",
@@ -1570,8 +1570,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:59:59Z",
-          "period_end_ts": 1796687999,
+          "period_end": "2026-12-08T23:59:59Z",
+          "period_end_ts": 1796774399,
           "period_start": "2026-10-24T07:39:46Z",
           "period_start_ts": 1792827586,
           "sha": "c00e77703d04fce931ac06841459f7aa2535e50d",
@@ -1681,8 +1681,8 @@
             },
             "vendored_files": 0
           },
-          "period_end": "2026-12-07T23:59:59Z",
-          "period_end_ts": 1796687999,
+          "period_end": "2026-12-08T23:59:59Z",
+          "period_end_ts": 1796774399,
           "period_start": "2026-10-24T07:39:46Z",
           "period_start_ts": 1792827586,
           "sha": "c00e77703d04fce931ac06841459f7aa2535e50d",
