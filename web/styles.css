@@ -2973,3 +2973,211 @@ button.upset-row:hover {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Livive project enrichment ----------------------------------------------- */
+
+.repo-enrichment-panel {
+  padding: clamp(1rem, 2.5vw, 1.35rem);
+  margin-bottom: 1rem;
+}
+
+.livive-enrichment {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.livive-media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #000;
+}
+
+.livive-media img,
+.livive-media video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.livive-media video {
+  background: #000;
+}
+
+.livive-media-badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.18rem 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.66);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+
+.livive-info {
+  min-width: 0;
+}
+
+.livive-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.livive-tagline {
+  margin: 0 0 0.6rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.livive-desc {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.livive-meta {
+  margin: 0;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+.livive-more {
+  margin: 0 0 0.75rem;
+}
+
+.livive-more summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.livive-more p {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.livive-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.livive-chip-label {
+  color: var(--faint);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.livive-chip {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel-raised);
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.livive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.livive-action {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--panel-raised);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.livive-action:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.livive-action.is-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.livive-action.is-primary:hover {
+  background: var(--accent-strong);
+  color: var(--accent-ink);
+}
+
+@media (max-width: 720px) {
+  .livive-enrichment {
+    grid-template-columns: 1fr;
+  }
+}
+
+.livive-media-col {
+  min-width: 0;
+}
+
+.livive-media-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.livive-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.livive-gallery-thumb {
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  background: #000;
+  cursor: pointer;
+}
+
+.livive-gallery-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.livive-gallery-thumb:hover {
+  border-color: var(--line-strong);
+}
+
+.livive-gallery-thumb.is-active {
+  border-color: var(--accent);
+}

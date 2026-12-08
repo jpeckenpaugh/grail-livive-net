@@ -456,6 +456,7 @@ async function loadRepo(meta, options) {
   els.repoSelect.value = meta.slug;
   renderHeader();
   clearError();
+  clearLiviveEnrichment();
 
   try {
     setStatus(`Fetching ${meta.path}…`);
@@ -493,6 +494,8 @@ async function loadRepo(meta, options) {
     if (seq !== state.loadSeq) return;
     updateTabAvailability();
     applyView();
+
+    renderLiviveEnrichment(meta);
 
     const anchorCount = resolution ? currentAnchors().length : 0;
     setStatus(
