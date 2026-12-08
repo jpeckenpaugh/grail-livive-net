@@ -1,9 +1,9 @@
 # GRAIL report — jpeckenpaugh
 
 - **Repo:** `github.com/jpeckenpaugh/jpeckenpaugh`
-- **Horizon:** 2026-12-08 23:59:59 UTC
+- **Horizon:** 2026-12-07 23:59:59 UTC
 - **Tool:** GRAIL 0.4.0
-- **Fingerprint:** `ca52bfbc6bc8f01fac02e79bc0335fb53c563a0ecbb112ad0522f9cdaecef350`
+- **Fingerprint:** `b57d2e126f36cb18a08274847540c9a62dfa4fec084a6e2ccd8e18f59b9c1481`
 
 ## Summary
 
@@ -28,7 +28,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-23 | `cda9ed39` | 1 | 2026-10-23 → 2026-12-08 | 1 | 100 | 1 | 0 | 100 | 0 | 0 | 0 |
+| 1 | 2026-10-23 | `cda9ed39` | 1 | 2026-10-23 → 2026-12-07 | 1 | 100 | 1 | 0 | 100 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -40,7 +40,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-23 | `cda9ed39` | 1 | 2026-10-23 → 2026-12-08 | 1 | 100 | 1 | 0 | 100 | 0 | 0 | 0 |
+| 1 | 2026-10-23 | `cda9ed39` | 1 | 2026-10-23 → 2026-12-07 | 1 | 100 | 1 | 0 | 100 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -52,7 +52,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-23 | `cda9ed39` | 1 | 2026-10-23 → 2026-12-08 | 1 | 100 | 1 | 0 | 100 | 0 | 0 | 0 |
+| 1 | 2026-10-23 | `cda9ed39` | 1 | 2026-10-23 → 2026-12-07 | 1 | 100 | 1 | 0 | 100 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -64,7 +64,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-23 | `cda9ed39` | 1 | 2026-10-23 → 2026-12-08 | 1 | 100 | 1 | 0 | 100 | 0 | 0 | 0 |
+| 1 | 2026-10-23 | `cda9ed39` | 1 | 2026-10-23 → 2026-12-07 | 1 | 100 | 1 | 0 | 100 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -76,7 +76,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-23 | `cda9ed39` | 1 | 2026-10-23 → 2026-12-08 | 1 | 100 | 1 | 0 | 100 | 0 | 0 | 0 |
+| 1 | 2026-10-23 | `cda9ed39` | 1 | 2026-10-23 → 2026-12-07 | 1 | 100 | 1 | 0 | 100 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
@@ -88,7 +88,7 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-10-23 | `cda9ed39` | 1 | 2026-10-23 → 2026-12-08 | 1 | 100 | 1 | 0 | 100 | 0 | 0 | 0 |
+| 1 | 2026-10-23 | `cda9ed39` | 1 | 2026-10-23 → 2026-12-07 | 1 | 100 | 1 | 0 | 100 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 

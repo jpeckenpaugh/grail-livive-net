@@ -656,10 +656,10 @@
         "dev-tools",
         "infrastructure"
       ],
-      "commits": 11,
+      "commits": 28,
       "first": "2026-12-06T22:36:50Z",
       "has_arch": false,
-      "last": "2026-12-07T01:26:37Z",
+      "last": "2026-12-07T20:42:41Z",
       "name": "grail-livive-net",
       "primary_category": "dev-tools",
       "slug": "grail-livive-net",
@@ -672,6 +672,8 @@
         "javascript",
         "library",
         "python",
+        "rust",
+        "server",
         "sqlite",
         "static",
         "tool"
@@ -740,10 +742,10 @@
       "categories": [
         "games"
       ],
-      "commits": 369,
+      "commits": 370,
       "first": "2026-01-29T22:58:49Z",
       "has_arch": false,
-      "last": "2026-12-03T08:28:10Z",
+      "last": "2026-12-07T11:54:16Z",
       "name": "jpeckenpaugh.github.io",
       "primary_category": "games",
       "slug": "jpeckenpaugh.github.io",
@@ -754,6 +756,7 @@
         "deterministic",
         "edge",
         "javascript",
+        "library",
         "no_std",
         "pyodide",
         "python",
@@ -869,10 +872,10 @@
         "ai-ml",
         "infrastructure"
       ],
-      "commits": 29,
+      "commits": 30,
       "first": "2026-12-04T06:57:31Z",
       "has_arch": false,
-      "last": "2026-12-04T10:55:20Z",
+      "last": "2026-12-07T14:07:38Z",
       "name": "lodolite-livive-net",
       "primary_category": "infrastructure",
       "slug": "lodolite-livive-net",
@@ -1654,16 +1657,17 @@
         "ai-ml",
         "education"
       ],
-      "commits": 11,
+      "commits": 33,
       "first": "2026-11-30T18:23:52Z",
       "has_arch": false,
-      "last": "2026-12-03T03:42:28Z",
+      "last": "2026-12-07T09:50:40Z",
       "name": "tbb-livive-net",
       "primary_category": "education",
       "slug": "tbb-livive-net",
       "tags": [
-        "article",
-        "deterministic"
+        "dataset",
+        "deterministic",
+        "python"
       ],
       "url": "github.com/jpeckenpaugh/tbb-livive-net"
     },
@@ -2031,10 +2035,10 @@
       "categories": [
         "games"
       ],
-      "commits": 7,
+      "commits": 10,
       "first": "2026-11-30T06:58:54Z",
       "has_arch": false,
-      "last": "2026-11-30T07:49:43Z",
+      "last": "2026-12-07T08:06:42Z",
       "name": "wwyd-livive-net",
       "primary_category": "games",
       "slug": "wwyd-livive-net",

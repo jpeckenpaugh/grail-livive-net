@@ -33,9 +33,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: build/cache
-          key: grail-clones-${{ hashFiles('cohorts/*.txt','scripts/crawl_first_public.py') }}
+          key: grail-clones-v2-${{ hashFiles('cohorts/*.txt','scripts/crawl_first_public.py','Makefile') }}
           restore-keys: |
-            grail-clones-
+            grail-clones-v2-
 
       - name: Build deterministic site data
         run: make web

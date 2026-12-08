@@ -1,25 +1,25 @@
 # GRAIL report — wwyd-livive-net
 
 - **Repo:** `github.com/jpeckenpaugh/wwyd-livive-net`
-- **Horizon:** 2026-12-08 23:59:59 UTC
+- **Horizon:** 2026-12-07 23:59:59 UTC
 - **Tool:** GRAIL 0.4.0
-- **Fingerprint:** `ca52bfbc6bc8f01fac02e79bc0335fb53c563a0ecbb112ad0522f9cdaecef350`
+- **Fingerprint:** `b57d2e126f36cb18a08274847540c9a62dfa4fec084a6e2ccd8e18f59b9c1481`
 
 ## Summary
 
-- Commits: **7**
+- Commits: **10**
 - First commit: 2026-11-30 06:58:54 UTC
-- Last commit: 2026-11-30 07:49:43 UTC
-- Span: **0.0 days**
-- Largest quiet gap: **0.0 days**
+- Last commit: 2026-12-07 08:06:42 UTC
+- Span: **7.0 days**
+- Largest quiet gap: **7.0 days**
 
 ## Resolution curve
 
 | Resolution | Anchors |
 |---|---:|
-| 1h | 1 |
-| 1d | 1 |
-| 2d | 1 |
+| 1h | 2 |
+| 1d | 2 |
+| 2d | 2 |
 | 7d | 1 |
 | 30d | 1 |
 | 90d | 1 |
@@ -28,97 +28,100 @@
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-11-30 | `14ea4ba6` | 7 | 2026-11-30 → 2026-12-08 | 10 | 143,184 | 4,960 | 0 | 97 | 0 | 0 | 0 |
+| 1 | 2026-11-30 | `14ea4ba6` | 7 | 2026-11-30 → 2026-12-07 | 10 | 143,184 | 4,960 | 0 | 97 | 0 | 0 | 0 |
+| 2 | 2026-12-07 | `d4e9edf7` | 3 | 2026-12-07 → 2026-12-07 | 16 | 272,560 | 8,651 | 1 | 492 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
 | Language | Files | LOC | Bytes |
 |---|---:|---:|---:|
-| JavaScript | 5 | 4,287 | 127,389 |
-| CSS | 1 | 501 | 8,480 |
-| HTML | 1 | 148 | 6,129 |
+| JavaScript | 11 | 7,227 | 237,454 |
+| CSS | 1 | 1,147 | 21,728 |
+| HTML | 1 | 249 | 11,797 |
 | Other | 2 | 22 | 1,089 |
-| Markdown | 1 | 2 | 97 |
+| Markdown | 1 | 6 | 492 |
 
 ## Anchors @ 86400s
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-11-30 | `14ea4ba6` | 7 | 2026-11-30 → 2026-12-08 | 10 | 143,184 | 4,960 | 0 | 97 | 0 | 0 | 0 |
+| 1 | 2026-11-30 | `14ea4ba6` | 7 | 2026-11-30 → 2026-12-07 | 10 | 143,184 | 4,960 | 0 | 97 | 0 | 0 | 0 |
+| 2 | 2026-12-07 | `d4e9edf7` | 3 | 2026-12-07 → 2026-12-07 | 16 | 272,560 | 8,651 | 1 | 492 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
 | Language | Files | LOC | Bytes |
 |---|---:|---:|---:|
-| JavaScript | 5 | 4,287 | 127,389 |
-| CSS | 1 | 501 | 8,480 |
-| HTML | 1 | 148 | 6,129 |
+| JavaScript | 11 | 7,227 | 237,454 |
+| CSS | 1 | 1,147 | 21,728 |
+| HTML | 1 | 249 | 11,797 |
 | Other | 2 | 22 | 1,089 |
-| Markdown | 1 | 2 | 97 |
+| Markdown | 1 | 6 | 492 |
 
 ## Anchors @ 172800s
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-11-30 | `14ea4ba6` | 7 | 2026-11-30 → 2026-12-08 | 10 | 143,184 | 4,960 | 0 | 97 | 0 | 0 | 0 |
+| 1 | 2026-11-30 | `14ea4ba6` | 7 | 2026-11-30 → 2026-12-07 | 10 | 143,184 | 4,960 | 0 | 97 | 0 | 0 | 0 |
+| 2 | 2026-12-07 | `d4e9edf7` | 3 | 2026-12-07 → 2026-12-07 | 16 | 272,560 | 8,651 | 1 | 492 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
 | Language | Files | LOC | Bytes |
 |---|---:|---:|---:|
-| JavaScript | 5 | 4,287 | 127,389 |
-| CSS | 1 | 501 | 8,480 |
-| HTML | 1 | 148 | 6,129 |
+| JavaScript | 11 | 7,227 | 237,454 |
+| CSS | 1 | 1,147 | 21,728 |
+| HTML | 1 | 249 | 11,797 |
 | Other | 2 | 22 | 1,089 |
-| Markdown | 1 | 2 | 97 |
+| Markdown | 1 | 6 | 492 |
 
 ## Anchors @ 604800s
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-11-30 | `14ea4ba6` | 7 | 2026-11-30 → 2026-12-08 | 10 | 143,184 | 4,960 | 0 | 97 | 0 | 0 | 0 |
+| 1 | 2026-12-07 | `d4e9edf7` | 10 | 2026-11-30 → 2026-12-07 | 16 | 272,560 | 8,651 | 1 | 492 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
 | Language | Files | LOC | Bytes |
 |---|---:|---:|---:|
-| JavaScript | 5 | 4,287 | 127,389 |
-| CSS | 1 | 501 | 8,480 |
-| HTML | 1 | 148 | 6,129 |
+| JavaScript | 11 | 7,227 | 237,454 |
+| CSS | 1 | 1,147 | 21,728 |
+| HTML | 1 | 249 | 11,797 |
 | Other | 2 | 22 | 1,089 |
-| Markdown | 1 | 2 | 97 |
+| Markdown | 1 | 6 | 492 |
 
 ## Anchors @ 2592000s
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-11-30 | `14ea4ba6` | 7 | 2026-11-30 → 2026-12-08 | 10 | 143,184 | 4,960 | 0 | 97 | 0 | 0 | 0 |
+| 1 | 2026-12-07 | `d4e9edf7` | 10 | 2026-11-30 → 2026-12-07 | 16 | 272,560 | 8,651 | 1 | 492 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
 | Language | Files | LOC | Bytes |
 |---|---:|---:|---:|
-| JavaScript | 5 | 4,287 | 127,389 |
-| CSS | 1 | 501 | 8,480 |
-| HTML | 1 | 148 | 6,129 |
+| JavaScript | 11 | 7,227 | 237,454 |
+| CSS | 1 | 1,147 | 21,728 |
+| HTML | 1 | 249 | 11,797 |
 | Other | 2 | 22 | 1,089 |
-| Markdown | 1 | 2 | 97 |
+| Markdown | 1 | 6 | 492 |
 
 ## Anchors @ 7776000s
 
 | # | Settled | SHA | Commits | Period | Files | Bytes | LOC | Tests | Docs B | CI | Deps | Artifacts B |
 |---:|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 2026-11-30 | `14ea4ba6` | 7 | 2026-11-30 → 2026-12-08 | 10 | 143,184 | 4,960 | 0 | 97 | 0 | 0 | 0 |
+| 1 | 2026-12-07 | `d4e9edf7` | 10 | 2026-11-30 → 2026-12-07 | 16 | 272,560 | 8,651 | 1 | 492 | 0 | 0 | 0 |
 
 ### Languages at latest anchor
 
 | Language | Files | LOC | Bytes |
 |---|---:|---:|---:|
-| JavaScript | 5 | 4,287 | 127,389 |
-| CSS | 1 | 501 | 8,480 |
-| HTML | 1 | 148 | 6,129 |
+| JavaScript | 11 | 7,227 | 237,454 |
+| CSS | 1 | 1,147 | 21,728 |
+| HTML | 1 | 249 | 11,797 |
 | Other | 2 | 22 | 1,089 |
-| Markdown | 1 | 2 | 97 |
+| Markdown | 1 | 6 | 492 |
 
 ## Notes
 

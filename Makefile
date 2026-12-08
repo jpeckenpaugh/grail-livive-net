@@ -1,6 +1,6 @@
 PY      ?= python3.14
 REPO    ?= github.com/jpeckenpaugh/nexttext
-HORIZON ?= 2026-12-08T23:59:59Z
+HORIZON ?= 2026-12-07T23:59:59Z
 COHORT  ?= cohorts/all-public-2026-12-06.txt
 DB      ?= build/grail.db
 LIMIT   ?= 10
