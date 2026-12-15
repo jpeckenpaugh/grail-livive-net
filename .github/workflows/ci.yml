@@ -12,9 +12,9 @@ jobs:
   test-and-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.14'
 
@@ -28,7 +28,7 @@ jobs:
       # the DB, but build/cache/*.git is safe to keep: a cache hit skips the
       # network entirely. Keyed on the cohort inputs, not on the DB or export.
       - name: Restore clone cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: build/cache
           key: grail-clones-v2-${{ hashFiles('cohorts/*.txt','scripts/crawl_first_public.py','Makefile') }}
